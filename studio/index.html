@@ -129,7 +129,9 @@ body[data-tab=result] #results{display:flex!important;position:fixed;inset:var(-
 #taskList{margin-top:8px}#taskList button{font-size:12px;width:100%;justify-content:start;padding:5px 2px;color:#096959}
 #taskList b{font-size:10px;padding:2px 5px;background:#dbf2ec;border-radius:4px}
 #taskList small{margin-left:auto;font-size:11px}
-</style>
+#labLink{display:inline-block;color:#006859;text-decoration:none;font-weight:600;padding:7px 10px;border-radius:7px;background:#e7f5f0;white-space:nowrap}
+@media(max-width:720px){.crumb{display:none}#labLink{font-size:12px;padding:6px}}
+.town{text-align:center;color:#768689;font-size:11px;text-shadow:0 1px white}</style>
 <body data-tab="map">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs><filter id="quietMap" color-interpolation-filters="sRGB">
@@ -142,6 +144,7 @@ body[data-tab=result] #results{display:flex!important;position:fixed;inset:var(-
 <div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="11" fill="#073c40"/><path d="M5 19 29 7 17 31 15 21Z" fill="#72efcd"/><path d="m5 19 10 2L29 7Z" fill="white"/><path d="m6 28 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>风迹</div>
 <div class="crumb"><span>澳门巡检</span><i data-icon="chevron"></i><strong id="case">历史回放</strong><small>历史仿真</small></div>
 <div class="actions">
+<a href="/lab" id="labLink">实验中心</a>
 <button id="evidenceBtn" aria-label="通报证据" title="通报证据"><i data-icon="file"></i>通报证据</button>
 <button id="auditBtn" aria-label="求解审计" title="求解审计"><i data-icon="audit"></i>求解审计</button>
 <button id="export" aria-label="导出" title="导出" aria-expanded="false"><i data-icon="download"></i>导出<i data-icon="down"></i></button>
@@ -177,7 +180,7 @@ body[data-tab=result] #results{display:flex!important;position:fixed;inset:var(-
 <button id="fit" title="定位全部航线" aria-label="定位全部航线"><i data-icon="fit"></i></button>
 <button id="expand" title="专注地图" aria-label="专注地图"><i data-icon="expand"></i></button>
 </div>
-<div class="pop" id="panel" hidden><h3>地图显示</h3><select id="style" aria-label="底图样式"><option>浅色街道</option><option>原色街道</option><option>深色街道</option><option>无底图</option></select></div>
+<div class="pop" id="panel" hidden><h3>地图显示</h3><select id="style" aria-label="底图样式"><option>浅色街道</option><option>原色街道</option><option>深色街道</option><option>无底图</option><option selected>本地矢量 · 离线</option></select></div>
 <div id="notice" hidden></div>
 <div class="legend"><span class="solid">驻机基地</span><span class="idleKey">备用基地</span><span class="circleKey">巡检目标</span><span class="lateKey">迟到</span></div>
 <div id="coords"></div><div id="badge"></div>
@@ -201,11 +204,11 @@ body[data-tab=result] #results{display:flex!important;position:fixed;inset:var(-
 <form id="findForm"><input id="query" placeholder="街道、设施或葡文名称" minlength="2" maxlength="70" required><button>查找</button></form><div id="hits"></div>
 <small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · 2026-01 快照</small></article>
 <aside id="config"><h2>实验设置</h2><div class="sub">澳门案例 · 固定信息截止时点</div>
-<label>实例与解法<select id="source"><option value="demo">独立布局 · 快速演示</option><option value="roads">通报道路 · LBBD</option><option value="archive">通报道路与区域代理 · LBBD</option><option value="paper">固定四点 · LBBD</option></select></label>
+<label>实例与解法<select id="source"><option value="demo">独立布局 · 快速演示</option><option value="diagnosed">双轮证据归档 · LBBD</option><option value="roads">通报道路 · LBBD</option><option value="archive">通报道路与区域代理 · LBBD</option><option value="paper">固定四点 · LBBD</option></select></label>
 <label id="pField" hidden>开启基地数<select id="p"><option>1</option><option selected>2</option></select></label>
 <div class="sub" id="policy"></div>
 <label>历史影响时段<select id="event"></select></label><div class="sub" id="time"></div>
-<label>证据诊断<select id="mode"><option value="R">R　冻结规则 · 离线</option><option value="S">S　单角色 · DeepSeek</option><option value="M">M　抽取与独立核验 · DeepSeek</option></select></label>
+<label>证据诊断<select id="mode"><option value="cached" hidden disabled>DeepSeek · 已归档</option><option value="R">R　冻结规则 · 离线</option><option value="S">S　单角色 · DeepSeek</option><option value="M">M　抽取与独立核验 · DeepSeek</option></select></label>
 <button id="check">检查 DeepSeek 连接</button><div class="sub" id="key"></div><hr>
 <details open id="params"><summary>风情景与风险偏好</summary><div class="pair"><label>风情景数<select id="n"><option>3</option><option selected>6</option><option>12</option><option>30</option><option id="large" disabled hidden>150</option></select></label><label>随机种子<input id="seed" type="number" value="42"></label><label>置信水平 α<input id="alpha" type="number" value="0.90" step=".01"></label><label>风险权重 λ<input id="lam" type="number" value="0.50" step=".1"></label></div>
 <label>单架电池容量 · Wh<input id="battery" type="number" value="90"></label>
@@ -213,4 +216,4 @@ body[data-tab=result] #results{display:flex!important;position:fixed;inset:var(-
 <details><summary>仿真假设</summary><p class="sub">2 架同型机，3 个假设基地，可同址。空速 15 m/s，风速上限 10 m/s，巡航 300 W，保留 20% 电量。起降、服务与换电耗时为零。到达期限 2 分钟。坐标仅用于算法演示。</p></details>
 </aside>
 </div>
-<script src="/leaflet.js"></script><script src="/app.js"></script></body></html>
+<script src="/leaflet.js"></script><script src="/basemap.js"></script><script src="/app.js"></script></body></html>

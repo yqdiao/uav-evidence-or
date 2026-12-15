@@ -10,7 +10,11 @@ import model
 def experiment(e,n,seed,alpha,lam,battery,p,source='archive'):
     started=time.monotonic()
     stats,winds=scenarios(e,n,seed)
-    audit=compile_event(e)
+    if source=='diagnosed':
+        import geo_policy
+        audit=geo_policy.compile_event(e)
+    else:
+        audit=compile_event(e)
     if source=='paper':
         audit['tasks']=[]
     if source=='roads':
@@ -28,8 +32,11 @@ def experiment(e,n,seed,alpha,lam,battery,p,source='archive'):
         result['certificate']['evidence_sha256']=canonical_hash(audit)
     files=[Path(__file__),Path(__file__).with_name('engine.py'),Path(__file__).with_name('compile_tasks.py'),
            Path(__file__).with_name('paper_solver.py')]+[SRC/f for f in ('lbbd.py','model.py','structural_cuts.py','p0_benders.py','check_solution.py')]
+    if source=='diagnosed':
+        files.extend([Path(geo_policy.__file__),geo_policy.NETWORK,geo_policy.diagnose.OUT,
+            ROOT/'typhoon_wind_pipeline/data/targets.csv'])
     hashes={str(f.resolve().relative_to(ROOT)):digest(f.read_bytes()) for f in files}
-    return dict(event=e,mode='R',source=source,params=dict(n=n,seed=seed,alpha=alpha,lam=lam,battery=battery,p=p),
+    return dict(event=e,mode='M-cache' if source=='diagnosed' else 'R',source=source,params=dict(n=n,seed=seed,alpha=alpha,lam=lam,battery=battery,p=p),
         stats=stats,winds=winds,count=audit['scanned'],records=audit['records'],usage=[],places=names,result=result,
         created=datetime.now(timezone.utc).isoformat(),seconds=time.monotonic()-started,engine=canonical_hash(hashes),
         modules=hashes,scope='历史条件仿真，非完整需求，非实飞指令',audit=audit,status=status)
@@ -75,7 +82,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--batch',type=Path)
     parser.add_argument('--event',choices=events,default='2017-08')
-    parser.add_argument('--source',choices=['archive','roads','paper'],default='archive')
+    parser.add_argument('--source',choices=['archive','roads','paper','diagnosed'],default='archive')
     parser.add_argument('--p',type=int,choices=[1,2],default=2)
     parser.add_argument('--n',type=int,choices=[3,6,12,30,150],default=6)
     parser.add_argument('--check',action='store_true')

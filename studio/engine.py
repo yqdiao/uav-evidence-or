@@ -178,10 +178,10 @@ def solve(points,winds,alpha,lam,battery):
 
 def run(event='2023-01',mode='R',n=6,seed=42,alpha=.9,lam=.5,battery=90,source='demo',mapping=None,p=2):
     start=time.monotonic()
-    if event not in events or mode not in ('R','S','M') or n not in (3,6,12,30,150) or source not in ('demo','linked','archive','roads','paper') or not (0<=alpha<=.99 and 0<=lam<=10 and 1<=battery<=500 and 0<=seed<=999999 and type(seed)==int):raise ValueError('参数超出范围')
+    if event not in events or mode not in ('R','S','M') or n not in (3,6,12,30,150) or source not in ('demo','linked','archive','roads','paper','diagnosed') or not (0<=alpha<=.99 and 0<=lam<=10 and 1<=battery<=500 and 0<=seed<=999999 and type(seed)==int):raise ValueError('参数超出范围')
     e=events[event]
     if n==150 and source not in ('archive','roads'):raise ValueError('150 scenarios only for historical locations')
-    if source in ('archive','roads','paper'):
+    if source in ('archive','roads','paper','diagnosed'):
         if mode!='R' or p not in (1,2) or type(p)!=int:raise ValueError('invalid paper settings')
         from research import experiment
         return experiment(e,n,seed,alpha,lam,battery,p,source)

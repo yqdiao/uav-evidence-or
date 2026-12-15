@@ -1,0 +1,39 @@
+:root{--ink:#172f39;--sub:#586e79;--line:#dce5e7;--bg:#f3f6f6;--green:#006858;--blue:#376fac;--mint:#008370;--amber:#a24c16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input,.btn{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:7px;padding:7px 12px}
+button,.btn,a,select{cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:#e9f4f0;color:var(--green)}button:disabled{opacity:.5;cursor:default}
+a{color:var(--green)}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.8px}h2{font-size:17px}h3{font-size:14px}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,main{max-width:1400px;width:94%;margin:auto}.bar,.brand,nav,.intro,.tabs,.filter,.btn,.title,.tog,.pager,footer{display:flex;align-items:center;gap:12px}
+.bar{height:66px;gap:42px}.brand{font-size:22px;font-weight:730;color:var(--ink);gap:9px}
+nav{height:100%;gap:27px}nav a{display:grid;align-items:center;height:100%;color:var(--sub);border-bottom:3px solid transparent;padding-top:3px}nav .on{font-weight:650;border-color:var(--green);color:var(--green)}
+.btn{font-size:13px;gap:7px;font-weight:550}.bar .btn{margin-left:auto}.intro,.title,footer{justify-content:space-between}.intro{margin:28px 0 20px}
+.kicker{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:600}.tabs,.tog{background:#e6ecec;padding:4px;gap:2px;border-radius:9px}
+.tabs button,.tog button{border:0;background:transparent;color:#4c656f;font-size:13px;font-weight:550}.tog button{padding:3px 14px}
+.tabs button.active,.tog button.active{background:white;color:var(--green);box-shadow:0 1px 3px #1949401c}
+.filter{flex-wrap:wrap;gap:14px 24px;font-size:13px;margin-bottom:16px}.filter label, .sub,.axis,.tip,footer{color:var(--sub);font-size:13px}select{padding:7px 26px 7px 11px;margin-left:6px;font-weight:550;color:var(--ink)}.tip{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+article{background:white;border-radius:12px;border:1px solid var(--line);min-width:0;overflow:hidden}
+.compare,.detail{padding:22px 24px}.detail{margin-bottom:16px}.grid+.detail{margin-top:16px}
+.title{margin-bottom:12px}.geo{display:flex;flex-direction:column}.geo .title{margin:16px 20px 14px}.chip{font-size:12px;color:var(--green);font-weight:550;border-radius:4px;padding:3px 9px;background:#e2f3ee}.chip.warn,.warn{color:var(--amber);background:#fff2e6}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;white-space:nowrap}th,td{padding:11px 12px;border-bottom:1px solid #eaf0f0}th{color:var(--sub);font-weight:500;background:#f6f8f9}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}tr:hover td{background:#f5faf9}
+#numbers th,#numbers td{padding:10px 4px}#numbers td{font-size:16px;font-weight:630}#numbers td:first-child{font-size:14px}
+.key:before{display:inline-block;content:"";background:var(--blue);width:9px;height:9px;margin-right:7px;border-radius:2px}.key.alt:before{background:var(--mint)}
+.caps{margin:20px 0 8px}.caps .sub,.axis{font-size:12px}
+#plot{height:128px;display:flex;align-items:stretch;background:repeating-linear-gradient(to top,#e7eeee 0 1px,transparent 1px 25%);border-bottom:1px solid #bfcfd2}
+#plot button{display:flex;align-items:end;justify-content:center;gap:1px;flex:1;padding:0;border:0;border-radius:0;background:none;min-width:0}
+#plot i{background:var(--blue);width:36%;max-width:9px;border-radius:2px 2px 0 0}#plot i+i{background:var(--mint)}#plot button.selected,#plot button:hover{background:#dfeae9;outline:1px solid #20494b}
+.axis{display:flex;justify-content:space-between;margin-top:5px}.memo{padding:11px 13px;background:#f0f7f5;border-left:3px solid #12947c;font-size:13px;margin-top:14px;color:#264c4a}
+#map{min-height:330px;flex:1;position:relative;background:#eaf0ef;z-index:0}#wind{position:absolute;left:12px;top:12px;background:white;padding:7px 12px;box-shadow:0 1px 6px #143e4024;border-radius:7px;z-index:600;font:13px/1.5 "PingFang SC",sans-serif}
+.homePin{display:grid;place-items:center;width:32px;height:32px;color:white;background:#143a49;border:2px solid white;border-radius:8px;box-shadow:0 1px 6px #153f4655;font-weight:700}
+.pager{justify-content:center;padding:10px 16px;gap:10px;font-size:13px}.geo button{line-height:1.5}.geo .pager button{padding:2px 9px;font-size:17px}input[type=range]{accent-color:var(--green);min-width:60px;padding:0;flex:1}.geo output{min-width:56px;text-align:center}
+.primary{background:var(--green);color:white;border-color:transparent;font-size:13px}.primary:hover{background:#07493e;color:white}
+#confirmation:not(:empty),.desc{font-size:13px;line-height:1.8;color:var(--sub);margin:12px 0}
+footer{padding:14px 0 30px;justify-content:flex-start}footer a{margin-left:auto}#notice:not(:empty){padding:16px;background:white;border-radius:10px}
+.link{border:0;background:none;color:var(--green);padding:2px 0;font-weight:600}
+.record{border-top:1px solid var(--line);padding:18px 0}.record p{margin:9px 0;font-size:15px}.record small{display:block;color:var(--sub);font-size:13px;overflow-wrap:anywhere}.record a{font-weight:600;overflow-wrap:anywhere}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dual div{padding:9px 13px;background:var(--bg);border-radius:6px;font-size:13px}
+#keyword{flex:1;min-width:150px}#event{max-width:180px}.meter{display:inline-block;vertical-align:middle;background:#ecf1f3;width:50px;height:6px;border-radius:2px;margin-left:6px}.meter i{display:block;height:100%;background:var(--mint)}
+@media(max-width:990px){.grid{grid-template-columns:100%}.tip{display:none}.intro{flex-wrap:wrap}.bar,main{width:95%}#map{height:390px;flex:auto}}
+@media(max-width:630px){.bar,main{width:94%}.bar{height:56px;gap:18px}.brand{font-size:17px;gap:6px}.brand svg{width:27px}nav{gap:12px;font-size:12px}.bar .btn{padding:5px 7px;font-size:12px}.intro{margin:16px 0}h1{font-size:25px}h2{font-size:16px}.tabs{width:100%;gap:0}.tabs button{padding:6px 2px;flex:1;font-size:12px}.compare,.detail{padding:14px}.filter{gap:10px}.filter select{padding:6px 8px;margin-left:2px}.title{flex-wrap:wrap}.dual{grid-template-columns:1fr}footer{display:block}footer a{display:block}#numbers td{font-size:13px}.sub,.axis{font-size:11px}.pager{padding:9px}#plot{height:110px}.geo .title{margin:12px 14px}#map{height:320px}.memo{font-size:12px}}

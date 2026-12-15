@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验中心 · 风迹</title>
+<link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/lab.css">
+<script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/lab.js"></script><style>.town{text-align:center;color:#768689;font:550 11px/18px 'PingFang SC',sans-serif;text-shadow:0 0 4px white,0 1px white;letter-spacing:1px}</style></head>
+<body>
+<header><div class="bar">
+<a class="brand" href="/"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#073c40"/><path d="M5 19 29 7 17 31 15 21Z" fill="#72efcd"/><path d="m5 19 10 2L29 7Z" fill="white"/><path d="m6 28 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>风迹</a>
+<nav><a href="/">地图工作台</a><a href="/lab" class="on">实验中心</a></nav>
+<a id="export" class="btn" download href="/results/training.json"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg>导出数据</a>
+</div></header>
+<main>
+<div class="intro"><div><small class="kicker">澳门 &nbsp;/&nbsp; 历史仿真</small><h1 id="heading">风险偏好与部署</h1></div>
+<div class="tabs"><button data-tab="decision" class="active">部署比较</button><button data-tab="evidence">证据诊断</button><button data-tab="history">事件回放</button><button data-tab="speed">求解验证</button></div></div>
+<div id="notice" role="status">正在读取本地实验档案…</div>
+<section id="decision" hidden>
+<div class="filter">
+<label>巡检目标 <select id="size"></select></label>
+<label>布点种子 <select id="seed"></select></label>
+<label>评价集 <select id="sample"><option value="all">留出风 · 50 小时</option><option value="train">训练风 · 30 情景</option><option value="2025-13">风神 · 25 小时</option><option value="2025-14">凤凰 · 25 小时</option></select></label>
+<span class="tip">固定部署后按风况重排航线</span>
+</div>
+<div class="grid">
+<article class="compare"><div class="title"><h2>同一组目标下的表现</h2><span class="chip" id="switch"></span></div>
+<div id="numbers"></div>
+<div class="title caps"><h3>逐情景运行损失</h3><span class="sub">点击柱形查看航线</span></div>
+<div id="plot"></div><div class="axis" id="axis"></div>
+<div id="note" class="memo"></div>
+</article>
+<article class="geo"><div class="title"><h2>部署与架次</h2><div class="tog"><button data-k="0">中性</button><button data-k="1" class="active">规避</button></div></div>
+<div id="map"><div id="wind"></div></div>
+<div class="pager"><button id="prev" aria-label="上一情景">‹</button><input type="range" id="windIndex" min="0" value="0" aria-label="风情景"><button id="next" aria-label="下一情景">›</button><output id="position"></output></div>
+</article></div>
+<article class="detail"><div class="title"><h2>训练集求解记录</h2><button class="primary" id="compute">重新求解当前部署问题</button></div><div id="bounds"></div><div id="confirmation" role="status"></div></article>
+<article class="detail"><div class="title"><h2>全部 25 组实验</h2><button id="csv" class="btn">下载配对 CSV</button></div>
+<div id="overall"></div></article>
+</section>
+<section id="evidence" hidden><article class="detail">
+<div class="title"><h2>双轮原文核验</h2><span class="chip">离线归档</span></div>
+<div id="eHead"></div>
+<div class="filter"><label>类别 <select id="state"></select></label><label>事件 <select id="event"></select></label><input id="keyword" type="search" placeholder="搜索原文、地名或编号" aria-label="搜索证据"><span id="total"></span></div>
+<div id="eRows"></div>
+<div class="pager"><button id="back">上一页</button><span id="page"></span><button id="forward">下一页</button></div>
+</article></section>
+<section id="history" hidden><article class="detail"><div class="title"><h2>通报生成的条件任务</h2><label><input type="checkbox" id="empty"> 包括无准入点的窗口</label></div>
+<div id="hRows"></div></article></section>
+<section id="speed" hidden><article class="detail"><div class="title"><h2>相同实例的重复求解</h2><button class="primary" id="verify">核验本地归档</button></div><div id="verified" role="status"></div><div id="bench"></div></article>
+<article class="detail"><h2>分支定价与完整航段 MILP</h2><div id="scale"></div></article><article class="detail" id="extra"></article></section>
+<footer><b>研究用途</b>　固定时点的历史仿真，候选基地和设备均为理想化设定。未使用人工金标准。<a href="/">返回地图工作台 ↗</a></footer>
+</main></body></html>

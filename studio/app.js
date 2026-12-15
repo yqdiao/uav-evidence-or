@@ -51,7 +51,8 @@ function timeline(){
 
 const map=L.map('map',{zoomSnap:.25,zoomControl:false}).setView([22.19,113.54],13)
 L.control.zoom({position:'topright',zoomInTitle:'放大地图',zoomOutTitle:'缩小地图'}).addTo(map)
-const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)
+const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
+const offline=localMap(map)
 const paths=L.layerGroup().addTo(map),points=L.layerGroup().addTo(map),fac=L.layerGroup(),draft=L.layerGroup().addTo(map)
 L.control.scale({imperial:false}).addTo(map)
 let data,meta,features=[],mapping={},pending=false
@@ -81,7 +82,8 @@ $('eta').onchange=()=>$('map').classList.toggle('noeta',!$('eta').checked)
 $('style').onchange=()=>{
  const i=$('style').selectedIndex
  $('map').classList.toggle('natural',i===1);$('map').classList.toggle('night',i===2)
- if(i===3)osm.remove();else osm.addTo(map)
+ if(i===4)offline.addTo(map);else offline.remove()
+ if(i>=3)osm.remove();else osm.addTo(map)
 }
 $('layers').onclick=()=>{ $('panel').hidden=!$('panel').hidden;$('layers').setAttribute('aria-expanded',!$('panel').hidden) }
 function expand(){
@@ -187,11 +189,11 @@ function draw(){
  })
  r.points.forEach((p,j)=>{
    const k=plan?.drones.findIndex(d=>Object.hasOwn(d.arrivals,j)),t=plan?.drones[k]?.arrivals[j]
-   const name=['linked','archive','roads'].includes(data.source)?esc(data.places[j]):'巡检目标'
+   const name=['linked','archive','roads','diagnosed'].includes(data.source)?esc(data.places[j]):'巡检目标'
    const m=pin(p,'T'+(j+1),'target',t==null?'':'<div class="eta '+(t>2?'late':'')+'">'+clock(t)+'</div>',name+(t==null?'':'<br>机 '+(k+1)+' · 到达 '+clock(t)+' · 迟到 '+Math.max(0,t-2).toFixed(2)+' 分钟'))
    m.on('add',()=>m.getElement().style.setProperty('--route',colors[k]||'#5f7182'))
    m.getElement()?.style.setProperty('--route',colors[k]||'#5f7182')
-   feature('Point',ll(p).reverse(),{target:['linked','archive','roads'].includes(data.source)?data.places[j]:'T'+(j+1),rule:data.audit?.tasks[j]?.rule,evidence:data.audit?.tasks[j]?.evidence,osm:data.audit?.tasks[j]?.feature.osm,arrival_min:t,drone:k==null?null:k+1})
+   feature('Point',ll(p).reverse(),{target:['linked','archive','roads','diagnosed'].includes(data.source)?data.places[j]:'T'+(j+1),rule:data.audit?.tasks[j]?.rule,evidence:data.audit?.tasks[j]?.evidence,osm:data.audit?.tasks[j]?.feature.osm,arrival_min:t,drone:k==null?null:k+1})
  })
  if(!plan)return
  plan.drones.forEach((d,k)=>{
@@ -352,7 +354,7 @@ async function post(path,args){
 }
 $('scenario').onchange=draw;$('fit').onclick=fit;$('check').onclick=()=>post('/check',{})
 $('run').onclick=()=>{
- const mode=$('mode').value
+ const mode=$('source').value==='diagnosed'?'R':$('mode').value
  if(mode!=='R'&&!confirm('将向 DeepSeek 发送至多 6 条公开通报片段，产生至多 '+(mode==='S'?1:2)+' 次付费调用。继续？'))return
  post('/run',{mode,source:$('source').value,p:+$('p').value,event:$('event').value,...Object.fromEntries(['n','seed','alpha','lam','battery'].map(k=>[k,Number($(k).value)]))})
 }
@@ -368,7 +370,10 @@ drawer('');playState(false)
 fetch('/meta').then(r=>r.json()).then(m=>{
  meta=m
  for(const e of m.events)$('event').add(new Option(e.event_id+'　'+e.simplified,e.event_id))
- $('event').value='2023-01'
+ const args=new URLSearchParams(location.search)
+ const chosen=args.get('event')
+ $('event').value=m.events.some(e=>e.event_id===chosen)?chosen:'2023-01'
+ if(chosen&&$('event').value===chosen){$('source').value='diagnosed';$('source').onchange()}
  $('event').onchange=()=>{const e=m.events.find(x=>x.event_id===$('event').value);$('time').textContent=e.T0+' · '+(e.cutoff_basis.includes('exploratory')?'探索时点':'开发时点')+' · '+e.pre_candidates+' 篇候选'}
  $('event').onchange()
  $('key').textContent=m.configured?'已读取本地配置':'尚未配置密钥'
@@ -389,7 +394,7 @@ function preview(k){
 const statusText={BOUND_CONFLICT:'上下界异常，需检查',SUBPROBLEM_LIMIT:'子问题未认证',NO_ADMITTED_TARGET:'没有通过筛查的目标，未求解',NO_TRAINING_WIND:'训练风不足',INFEASIBLE:'当前配置不可行',OPTIMAL_TOL:'容差内最优',TIME_LIMIT:'求解达到时限',NUMERICAL_LIMIT:'数值停止',SIZE_LIMIT:'超出当前路线规模限制'}
 function researchView(d){
  const c=d.result?.certificate,a=d.audit,items=d.source==='paper'?[]:a.tasks
- const display=t=>t.rule==='area_sentinel'?'区域设施代理':'道路代理'
+ const display=t=>({area_sentinel:'区域设施代理',district_sentinel:'区域代理',landmark_segment:'地标路段代理',junction:'道路交点',facility:'设施代理'})[t.rule]||'道路代理'
  const scope=d.source==='paper'?'固定四个假设点':items.length?items.map(display).filter((s,i,v)=>v.indexOf(s)===i).join('、'):'无准入点'
  items.forEach((t,j)=>{
   const button=document.createElement('button')
@@ -398,7 +403,7 @@ function researchView(d){
   $('taskList').append(button)
  })
  $('warning').textContent='LBBD · '+statusText[d.status]+'。'+scope+'。基地为假设。'+(c?.ub!=null?' 绝对间隙 '+c.gap.toExponential(2):'')
- $('summary').textContent='全量规则扫描 '+a.scanned+' 句 · 留下 '+d.records.length+' 句供核查。2026 年地图代理，不能推断完整需求。'
+ $('summary').textContent=(d.source==='diagnosed'?'双轮离线诊断 ':'全量规则扫描 ')+a.scanned+' 句 · 留下 '+d.records.length+' 句供核查。2026 年地图代理，不能推断完整需求。'
  $('records').innerHTML=d.records.map(x=>'<div class="record"><b>'+esc(x.place)+'</b> · '+esc(x.state)+' · '+(items.some(t=>t.evidence.includes(x.id))?'关联代理任务':'未纳入')+'<br>'+esc(x.quote)+'<br><small>'+esc(x.id)+' · '+esc(x.published)+' · '+esc(x.match)+'</small><a target="_blank" rel="noopener" href="'+esc(x.url)+'">'+esc(x.title)+'</a></div>').join('')||'没有符合实况规则的记录。'
  $('link').innerHTML='<p>'+esc(scope)+'。区域代理不代表设施发生水浸。请在实验设置中切换筛选政策。</p>'+items.map((t,j)=>'<div class="record"><b>T'+(j+1)+' · '+esc(t.name)+'</b><br>'+display(t)+' · '+t.feature.lat+', '+t.feature.lon+'<br><small>'+esc(t.evidence.join(' · '))+'</small></div>').join('')
  $('audit').textContent='截止 '+d.event.T0+' · '+d.event.cutoff_basis+'。域内 '+d.stats.inside+' / '+d.stats.total+' 小时。'+statusText[d.status]
@@ -413,9 +418,9 @@ $('source').onchange=()=>{
  $('large').hidden=$('large').disabled=!large
  if(!large&&$('n').value==='150')$('n').value='6'
  $('pField').hidden=!active
- if(active)$('mode').value='R'
+ if(active||$('mode').value==='cached')$('mode').value=s==='diagnosed'?'cached':'R'
  $('mode').disabled=active
- $('policy').textContent=({demo:'独立布局支持 R/S/M 与手动布点。',archive:'建议选泰利 2023-01。内港区域按泵站代理，非水浸实测点。',roads:'建议选卡努 2017-08。只取事件关联明确的道路代理。',paper:'按固定基地数求解四点算例。需等待情景整数求解。'})[s]
+ $('policy').textContent=({diagnosed:'只读双轮诊断，无 API 费用。卡努可查看地标路段，山竹包含五个目标。',demo:'独立布局支持 R/S/M 与手动布点。',archive:'建议选泰利 2023-01。内港区域按泵站代理，非水浸实测点。',roads:'建议选卡努 2017-08。只取事件关联明确的道路代理。',paper:'按固定基地数求解四点算例。需等待情景整数求解。'})[s]
 }
 let searchMarker
 $('findForm').onsubmit=async e=>{

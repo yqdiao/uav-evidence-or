@@ -6,6 +6,11 @@ from compile_tasks import index
 from urllib.parse import parse_qs,urlsplit
 STATIC=ROOT/'studio'
 files={'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/leaflet.js':('vendor/leaflet.js','text/javascript'),'/leaflet.css':('vendor/leaflet.css','text/css')}
+files.update({'/lab':('lab.html','text/html'),'/lab.css':('lab.css','text/css'),'/lab.js':('lab.js','text/javascript')})
+for name in ('training','holdout','benchmark','history','scale_check','diagnoses','exact_ten','ablation','sensitivity','paired_scale'):
+    files['/results/'+name+'.json']=('results/'+name+'.json','application/json')
+files['/basemap.json']=('macau/basemap.json','application/json')
+files['/basemap.js']=('basemap.js','text/javascript')
 guard=threading.Lock()
 class Handler(BaseHTTPRequestHandler):
     def reply(self,obj,code=200,mime='application/json'):
@@ -21,6 +26,10 @@ class Handler(BaseHTTPRequestHandler):
         return self.headers.get('Host')==host and self.headers.get('Origin',url)==url
     def do_GET(self):
         if not self.valid():return self.reply({},403)
+        if self.path=='/evidence':
+            from lab_api import evidence
+            return self.reply(evidence())
+        if urlsplit(self.path).path=='/':return self.reply((STATIC/'index.html').read_bytes(),200,'text/html')
         if self.path in files:
             name,mime=files[self.path]
             return self.reply((STATIC/name).read_bytes(),200,mime)
@@ -34,12 +43,19 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(dict(events=list(events.values()),geo=geo,configured=bool(config()[0])))
         self.reply({},404)
     def do_POST(self):
-        if not self.valid() or self.headers.get('Content-Type')!='application/json' or self.path not in ('/run','/check','/link'):return self.reply({},403)
+        if not self.valid() or self.headers.get('Content-Type')!='application/json' or self.path not in ('/run','/check','/link','/rerun','/verify'):return self.reply({},403)
         if not guard.acquire(False):return self.reply({'error':'已有实验在执行'},409)
         try:
             size=int(self.headers['Content-Length'])
             if not 0<size<10000:raise ValueError()
             args=json.loads(self.rfile.read(size))
+            if self.path=='/verify':
+                from lab_api import audit
+                try:return self.reply(audit())
+                except Exception:return self.reply(dict(error='校验失败，请核对数据版本或运行 verify_lab.py 查看失败项。'),409)
+            if self.path=='/rerun':
+                from lab_api import rerun
+                return self.reply(rerun(args))
             if self.path=='/check':return self.reply(dict(message=check()))
             if self.path=='/link':
                 from engine import solve

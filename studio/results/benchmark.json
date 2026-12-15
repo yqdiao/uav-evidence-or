@@ -1,0 +1,1687 @@
+{
+  "python": "3.13.4",
+  "scipy": "1.17.1",
+  "numpy": "2.4.6",
+  "cpu": 10,
+  "platform": "Darwin arm64",
+  "limit_s": 25,
+  "repetitions": 3,
+  "cases": [
+    {
+      "n": 2,
+      "m": 6,
+      "p": 1,
+      "lam": 0,
+      "instance": {
+        "targets": [
+          [
+            805.655,
+            1985.181
+          ],
+          [
+            704.253,
+            2046.807
+          ]
+        ],
+        "bases": [
+          [
+            0,
+            0
+          ],
+          [
+            2400,
+            600
+          ],
+          [
+            1100,
+            3000
+          ]
+        ],
+        "p": 1,
+        "types": [
+          {
+            "count": 2,
+            "battery_wh": 90,
+            "air_cost_per_min": 1.0
+          }
+        ],
+        "speed_ms": 15,
+        "operating_wind_max_ms": 10,
+        "reserve": 0.2,
+        "cruise_w": 300,
+        "service_w": 0,
+        "service_min": [
+          0,
+          0
+        ],
+        "turn_min": 0,
+        "takeoff_min": 0,
+        "landing_min": 0,
+        "takeoff_wh": 0,
+        "landing_wh": 0,
+        "turn_cost": 0,
+        "launch_cost": 0,
+        "priority": [
+          1,
+          1
+        ],
+        "deadlines_min": [
+          2,
+          2
+        ],
+        "energy_cost_per_wh": 0,
+        "theta": 0.7,
+        "beta_l": 1,
+        "t_ref": 10,
+        "c_ref": 20,
+        "alpha": 0.9,
+        "risk_weight": 0,
+        "winds": [
+          {
+            "scenario_id": "W000",
+            "east_ms": -1.668807983398438,
+            "north_ms": 3.467453002929687,
+            "prob": 0.0848
+          },
+          {
+            "scenario_id": "W001",
+            "east_ms": -3.2390747070312504,
+            "north_ms": -0.08799743652343811,
+            "prob": 0.2688
+          },
+          {
+            "scenario_id": "W002",
+            "east_ms": 1.6682586669921877,
+            "north_ms": 3.9761962890625,
+            "prob": 0.2624
+          },
+          {
+            "scenario_id": "W003",
+            "east_ms": -2.990509033203125,
+            "north_ms": 7.199127197265625,
+            "prob": 0.1312
+          },
+          {
+            "scenario_id": "W004",
+            "east_ms": -3.211029052734374,
+            "north_ms": 4.791076660156251,
+            "prob": 0.1624
+          },
+          {
+            "scenario_id": "W005",
+            "east_ms": -1.6316833496093757,
+            "north_ms": 6.210708618164062,
+            "prob": 0.0904
+          }
+        ]
+      },
+      "id": "df1b25874ab985f354c55cbc3900ba40749ea252aa1e4f0c30cf6f2d56510f88",
+      "oracle": 0.23273742891981614,
+      "runs": [
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 700,
+          "build_s": 0.001343458003248088,
+          "lb": 0.23273742891981614,
+          "ub": 0.23273742891981614,
+          "checked": true,
+          "method": "milp",
+          "seconds": 0.04711633300757967,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.23273742791981608,
+          "ub": 0.23273742891981614,
+          "checked": true,
+          "iterations": 3,
+          "cuts": 66,
+          "cut_checks": 162,
+          "method": "lbbd1",
+          "seconds": 0.454507750007906,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.23273742791981608,
+          "ub": 0.23273742891981614,
+          "checked": true,
+          "iterations": 3,
+          "cuts": 66,
+          "cut_checks": 162,
+          "method": "lbbd2",
+          "seconds": 0.4022791250026785,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.23273742791981608,
+          "ub": 0.23273742891981614,
+          "checked": true,
+          "iterations": 3,
+          "cuts": 66,
+          "cut_checks": 162,
+          "method": "lbbd1",
+          "seconds": 0.4208198340056697,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.23273742791981608,
+          "ub": 0.23273742891981614,
+          "checked": true,
+          "iterations": 3,
+          "cuts": 66,
+          "cut_checks": 162,
+          "method": "lbbd2",
+          "seconds": 0.3890404169942485,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 700,
+          "build_s": 0.0013292919902596623,
+          "lb": 0.23273742891981614,
+          "ub": 0.23273742891981614,
+          "checked": true,
+          "method": "milp",
+          "seconds": 0.04063795899855904,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.23273742791981608,
+          "ub": 0.23273742891981614,
+          "checked": true,
+          "iterations": 3,
+          "cuts": 66,
+          "cut_checks": 162,
+          "method": "lbbd2",
+          "seconds": 0.3905820830113953,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 700,
+          "build_s": 0.0012598340108525008,
+          "lb": 0.23273742891981614,
+          "ub": 0.23273742891981614,
+          "checked": true,
+          "method": "milp",
+          "seconds": 0.042048500006785616,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.23273742791981608,
+          "ub": 0.23273742891981614,
+          "checked": true,
+          "iterations": 3,
+          "cuts": 66,
+          "cut_checks": 162,
+          "method": "lbbd1",
+          "seconds": 0.4291090000042459,
+          "rep": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "m": 6,
+      "p": 2,
+      "lam": 0.5,
+      "instance": {
+        "targets": [
+          [
+            805.655,
+            1985.181
+          ],
+          [
+            704.253,
+            2046.807
+          ]
+        ],
+        "bases": [
+          [
+            0,
+            0
+          ],
+          [
+            2400,
+            600
+          ],
+          [
+            1100,
+            3000
+          ]
+        ],
+        "p": 2,
+        "types": [
+          {
+            "count": 2,
+            "battery_wh": 90,
+            "air_cost_per_min": 1.0
+          }
+        ],
+        "speed_ms": 15,
+        "operating_wind_max_ms": 10,
+        "reserve": 0.2,
+        "cruise_w": 300,
+        "service_w": 0,
+        "service_min": [
+          0,
+          0
+        ],
+        "turn_min": 0,
+        "takeoff_min": 0,
+        "landing_min": 0,
+        "takeoff_wh": 0,
+        "landing_wh": 0,
+        "turn_cost": 0,
+        "launch_cost": 0,
+        "priority": [
+          1,
+          1
+        ],
+        "deadlines_min": [
+          2,
+          2
+        ],
+        "energy_cost_per_wh": 0,
+        "theta": 0.7,
+        "beta_l": 1,
+        "t_ref": 10,
+        "c_ref": 20,
+        "alpha": 0.9,
+        "risk_weight": 0.5,
+        "winds": [
+          {
+            "scenario_id": "W000",
+            "east_ms": -1.668807983398438,
+            "north_ms": 3.467453002929687,
+            "prob": 0.0848
+          },
+          {
+            "scenario_id": "W001",
+            "east_ms": -3.2390747070312504,
+            "north_ms": -0.08799743652343811,
+            "prob": 0.2688
+          },
+          {
+            "scenario_id": "W002",
+            "east_ms": 1.6682586669921877,
+            "north_ms": 3.9761962890625,
+            "prob": 0.2624
+          },
+          {
+            "scenario_id": "W003",
+            "east_ms": -2.990509033203125,
+            "north_ms": 7.199127197265625,
+            "prob": 0.1312
+          },
+          {
+            "scenario_id": "W004",
+            "east_ms": -3.211029052734374,
+            "north_ms": 4.791076660156251,
+            "prob": 0.1624
+          },
+          {
+            "scenario_id": "W005",
+            "east_ms": -1.6316833496093757,
+            "north_ms": 6.210708618164062,
+            "prob": 0.0904
+          }
+        ]
+      },
+      "id": "f65aa5e4d4c9c2b4204502c3a8667df5476dea651408faa20708ba46469961ec",
+      "oracle": 0.3724037140166807,
+      "runs": [
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3724037125166621,
+          "ub": 0.3724037140166807,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 120,
+          "cut_checks": 648,
+          "method": "lbbd1",
+          "seconds": 0.5733244169969112,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3724037125166621,
+          "ub": 0.3724037140166807,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 120,
+          "cut_checks": 648,
+          "method": "lbbd2",
+          "seconds": 0.4876767919922713,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 700,
+          "build_s": 0.0012477089912863448,
+          "lb": 0.3724037140166807,
+          "ub": 0.3724037140166807,
+          "checked": true,
+          "method": "milp",
+          "seconds": 0.037541708996286616,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3724037125166621,
+          "ub": 0.3724037140166807,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 120,
+          "cut_checks": 648,
+          "method": "lbbd2",
+          "seconds": 0.49931633299274836,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 700,
+          "build_s": 0.0013577920035459101,
+          "lb": 0.3724037140166807,
+          "ub": 0.3724037140166807,
+          "checked": true,
+          "method": "milp",
+          "seconds": 0.037795042007928714,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3724037125166621,
+          "ub": 0.3724037140166807,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 120,
+          "cut_checks": 648,
+          "method": "lbbd1",
+          "seconds": 0.5669780419993913,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 700,
+          "build_s": 0.0012564579956233501,
+          "lb": 0.3724037140166807,
+          "ub": 0.3724037140166807,
+          "checked": true,
+          "method": "milp",
+          "seconds": 0.03823579200252425,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3724037125166621,
+          "ub": 0.3724037140166807,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 120,
+          "cut_checks": 648,
+          "method": "lbbd1",
+          "seconds": 0.5682592499942984,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3724037125166621,
+          "ub": 0.3724037140166807,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 120,
+          "cut_checks": 648,
+          "method": "lbbd2",
+          "seconds": 0.49925112500204705,
+          "rep": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "m": 30,
+      "p": 2,
+      "lam": 0.5,
+      "instance": {
+        "targets": [
+          [
+            805.655,
+            1985.181
+          ],
+          [
+            704.253,
+            2046.807
+          ]
+        ],
+        "bases": [
+          [
+            0,
+            0
+          ],
+          [
+            2400,
+            600
+          ],
+          [
+            1100,
+            3000
+          ]
+        ],
+        "p": 2,
+        "types": [
+          {
+            "count": 2,
+            "battery_wh": 90,
+            "air_cost_per_min": 1.0
+          }
+        ],
+        "speed_ms": 15,
+        "operating_wind_max_ms": 10,
+        "reserve": 0.2,
+        "cruise_w": 300,
+        "service_w": 0,
+        "service_min": [
+          0,
+          0
+        ],
+        "turn_min": 0,
+        "takeoff_min": 0,
+        "landing_min": 0,
+        "takeoff_wh": 0,
+        "landing_wh": 0,
+        "turn_cost": 0,
+        "launch_cost": 0,
+        "priority": [
+          1,
+          1
+        ],
+        "deadlines_min": [
+          2,
+          2
+        ],
+        "energy_cost_per_wh": 0,
+        "theta": 0.7,
+        "beta_l": 1,
+        "t_ref": 10,
+        "c_ref": 20,
+        "alpha": 0.9,
+        "risk_weight": 0.5,
+        "winds": [
+          {
+            "scenario_id": "W000",
+            "east_ms": -1.668807983398438,
+            "north_ms": 3.467453002929687,
+            "prob": 0.0396
+          },
+          {
+            "scenario_id": "W001",
+            "east_ms": -3.2390747070312504,
+            "north_ms": -0.08799743652343811,
+            "prob": 0.024
+          },
+          {
+            "scenario_id": "W002",
+            "east_ms": 1.6682586669921877,
+            "north_ms": 3.9761962890625,
+            "prob": 0.0318
+          },
+          {
+            "scenario_id": "W003",
+            "east_ms": -2.990509033203125,
+            "north_ms": 7.199127197265625,
+            "prob": 0.0388
+          },
+          {
+            "scenario_id": "W004",
+            "east_ms": -3.211029052734374,
+            "north_ms": 4.791076660156251,
+            "prob": 0.045
+          },
+          {
+            "scenario_id": "W005",
+            "east_ms": -1.6316833496093757,
+            "north_ms": 6.210708618164062,
+            "prob": 0.0354
+          },
+          {
+            "scenario_id": "W006",
+            "east_ms": 6.3001861572265625,
+            "north_ms": 4.211105346679688,
+            "prob": 0.0106
+          },
+          {
+            "scenario_id": "W007",
+            "east_ms": -0.5830535888671875,
+            "north_ms": -0.35998535156249994,
+            "prob": 0.0182
+          },
+          {
+            "scenario_id": "W008",
+            "east_ms": -3.7223358154296875,
+            "north_ms": 1.9697265624999991,
+            "prob": 0.0414
+          },
+          {
+            "scenario_id": "W009",
+            "east_ms": -3.400466918945315,
+            "north_ms": 7.8500213623046875,
+            "prob": 0.0294
+          },
+          {
+            "scenario_id": "W010",
+            "east_ms": 1.2498321533203132,
+            "north_ms": 3.418731689453125,
+            "prob": 0.0586
+          },
+          {
+            "scenario_id": "W011",
+            "east_ms": -3.1151123046875,
+            "north_ms": -0.858657836914063,
+            "prob": 0.0524
+          },
+          {
+            "scenario_id": "W012",
+            "east_ms": 2.0332336425781254,
+            "north_ms": 5.148956298828124,
+            "prob": 0.0454
+          },
+          {
+            "scenario_id": "W013",
+            "east_ms": -5.005187988281251,
+            "north_ms": 3.506622314453125,
+            "prob": 0.0256
+          },
+          {
+            "scenario_id": "W014",
+            "east_ms": 2.6213226318359375,
+            "north_ms": 3.098861694335937,
+            "prob": 0.0444
+          },
+          {
+            "scenario_id": "W015",
+            "east_ms": 0.7158508300781231,
+            "north_ms": 4.1082916259765625,
+            "prob": 0.046
+          },
+          {
+            "scenario_id": "W016",
+            "east_ms": -2.250930786132813,
+            "north_ms": 4.714035034179687,
+            "prob": 0.0408
+          },
+          {
+            "scenario_id": "W017",
+            "east_ms": 0.12591552734375022,
+            "north_ms": 0.8941040039062499,
+            "prob": 0.021
+          },
+          {
+            "scenario_id": "W018",
+            "east_ms": -3.8610992431640625,
+            "north_ms": 0.06179809570312521,
+            "prob": 0.0584
+          },
+          {
+            "scenario_id": "W019",
+            "east_ms": -1.0128936767578112,
+            "north_ms": 7.19891357421875,
+            "prob": 0.024
+          },
+          {
+            "scenario_id": "W020",
+            "east_ms": -2.946029663085937,
+            "north_ms": 3.4672698974609384,
+            "prob": 0.024
+          },
+          {
+            "scenario_id": "W021",
+            "east_ms": -0.6986541748046864,
+            "north_ms": 5.598953247070313,
+            "prob": 0.0246
+          },
+          {
+            "scenario_id": "W022",
+            "east_ms": -3.817550659179689,
+            "north_ms": 5.035171508789062,
+            "prob": 0.0464
+          },
+          {
+            "scenario_id": "W023",
+            "east_ms": -3.89271545410156,
+            "north_ms": 8.096984863281252,
+            "prob": 0.0244
+          },
+          {
+            "scenario_id": "W024",
+            "east_ms": -2.5235595703125,
+            "north_ms": -0.1932067871093754,
+            "prob": 0.0292
+          },
+          {
+            "scenario_id": "W025",
+            "east_ms": -3.481155395507812,
+            "north_ms": -1.6867675781250007,
+            "prob": 0.0098
+          },
+          {
+            "scenario_id": "W026",
+            "east_ms": -3.111480712890625,
+            "north_ms": 0.7248382568359382,
+            "prob": 0.0354
+          },
+          {
+            "scenario_id": "W027",
+            "east_ms": 7.509307861328126,
+            "north_ms": 4.787414550781248,
+            "prob": 0.0148
+          },
+          {
+            "scenario_id": "W028",
+            "east_ms": -3.7138519287109375,
+            "north_ms": 7.5135498046875,
+            "prob": 0.0386
+          },
+          {
+            "scenario_id": "W029",
+            "east_ms": 0.14703369140624922,
+            "north_ms": 3.8928070068359375,
+            "prob": 0.022
+          }
+        ]
+      },
+      "id": "6a36c03d314a4b8162f13c4dacc379731a522797c5914b7152341e482d7fe3ca",
+      "oracle": 0.39538666517787224,
+      "runs": [
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3953866636778722,
+          "ub": 0.39538666517787224,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 600,
+          "cut_checks": 3240,
+          "method": "lbbd2",
+          "seconds": 1.0121087089937646,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 3460,
+          "build_s": 0.005949583995970897,
+          "lb": 0.39538666517787213,
+          "ub": 0.39538666517787213,
+          "checked": true,
+          "method": "milp",
+          "seconds": 0.4562639169889735,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3953866636778722,
+          "ub": 0.39538666517787224,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 600,
+          "cut_checks": 3240,
+          "method": "lbbd1",
+          "seconds": 1.5397560840065125,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 3460,
+          "build_s": 0.0058146660012425855,
+          "lb": 0.39538666517787213,
+          "ub": 0.39538666517787213,
+          "checked": true,
+          "method": "milp",
+          "seconds": 0.45508608300588094,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3953866636778722,
+          "ub": 0.39538666517787224,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 600,
+          "cut_checks": 3240,
+          "method": "lbbd1",
+          "seconds": 1.5389567910024198,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3953866636778722,
+          "ub": 0.39538666517787224,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 600,
+          "cut_checks": 3240,
+          "method": "lbbd2",
+          "seconds": 1.1415547500073444,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3953866636778722,
+          "ub": 0.39538666517787224,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 600,
+          "cut_checks": 3240,
+          "method": "lbbd1",
+          "seconds": 1.5478785000013886,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.3953866636778722,
+          "ub": 0.39538666517787224,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 600,
+          "cut_checks": 3240,
+          "method": "lbbd2",
+          "seconds": 1.0203175420028856,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 3460,
+          "build_s": 0.005999665998388082,
+          "lb": 0.39538666517787213,
+          "ub": 0.39538666517787213,
+          "checked": true,
+          "method": "milp",
+          "seconds": 0.46434175000467803,
+          "rep": 2
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "m": 3,
+      "p": 2,
+      "lam": 0,
+      "instance": {
+        "targets": [
+          [
+            300,
+            1100
+          ],
+          [
+            1600,
+            2500
+          ],
+          [
+            2550,
+            1350
+          ]
+        ],
+        "bases": [
+          [
+            0,
+            0
+          ],
+          [
+            2400,
+            600
+          ],
+          [
+            1100,
+            3000
+          ]
+        ],
+        "p": 2,
+        "types": [
+          {
+            "count": 2,
+            "battery_wh": 90,
+            "air_cost_per_min": 1.0
+          }
+        ],
+        "speed_ms": 15,
+        "operating_wind_max_ms": 10,
+        "reserve": 0.2,
+        "cruise_w": 300,
+        "service_w": 0,
+        "service_min": [
+          0,
+          0,
+          0
+        ],
+        "turn_min": 0,
+        "takeoff_min": 0,
+        "landing_min": 0,
+        "takeoff_wh": 0,
+        "landing_wh": 0,
+        "turn_cost": 0,
+        "launch_cost": 0,
+        "priority": [
+          1,
+          1,
+          1
+        ],
+        "deadlines_min": [
+          2,
+          2,
+          2
+        ],
+        "energy_cost_per_wh": 0,
+        "theta": 0.7,
+        "beta_l": 1,
+        "t_ref": 10,
+        "c_ref": 20,
+        "alpha": 0.9,
+        "risk_weight": 0,
+        "winds": [
+          {
+            "scenario_id": "W000",
+            "east_ms": -2.7680511474609375,
+            "north_ms": 1.387969970703125,
+            "prob": 0.4622
+          },
+          {
+            "scenario_id": "W001",
+            "east_ms": -1.6757965087890636,
+            "north_ms": -4.040786743164062,
+            "prob": 0.2254
+          },
+          {
+            "scenario_id": "W002",
+            "east_ms": -1.6134185791015614,
+            "north_ms": 4.8991851806640625,
+            "prob": 0.3124
+          }
+        ]
+      },
+      "id": "9ad00287d92e497336735b889c71d37ad6e6001696c99d1d0074a036a07e0b2e",
+      "oracle": 0.48619384454585796,
+      "runs": [
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 1711,
+          "build_s": 0.00338325000484474,
+          "lb": 0.4861938445456119,
+          "ub": 0.4861938445456119,
+          "checked": true,
+          "method": "milp",
+          "seconds": 4.161419625001145,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.4861938435458578,
+          "ub": 0.48619384454585796,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 63,
+          "cut_checks": 324,
+          "method": "lbbd1",
+          "seconds": 0.822834624996176,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.4861938435458578,
+          "ub": 0.48619384454585796,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 63,
+          "cut_checks": 324,
+          "method": "lbbd2",
+          "seconds": 0.6928018750040792,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.4861938435458578,
+          "ub": 0.48619384454585796,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 63,
+          "cut_checks": 324,
+          "method": "lbbd1",
+          "seconds": 0.8116130830021575,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.4861938435458578,
+          "ub": 0.48619384454585796,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 63,
+          "cut_checks": 324,
+          "method": "lbbd2",
+          "seconds": 0.7343649160029599,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 1711,
+          "build_s": 0.004456958995433524,
+          "lb": 0.4861938445456119,
+          "ub": 0.4861938445456119,
+          "checked": true,
+          "method": "milp",
+          "seconds": 4.311027374991681,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.4861938435458578,
+          "ub": 0.48619384454585796,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 63,
+          "cut_checks": 324,
+          "method": "lbbd2",
+          "seconds": 0.7304507910012035,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 1711,
+          "build_s": 0.0031818330025998875,
+          "lb": 0.4861938445456119,
+          "ub": 0.4861938445456119,
+          "checked": true,
+          "method": "milp",
+          "seconds": 4.191075292008463,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.4861938435458578,
+          "ub": 0.48619384454585796,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 63,
+          "cut_checks": 324,
+          "method": "lbbd1",
+          "seconds": 0.8426940000063041,
+          "rep": 2
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "m": 6,
+      "p": 2,
+      "lam": 0.5,
+      "instance": {
+        "targets": [
+          [
+            300,
+            1100
+          ],
+          [
+            1600,
+            2500
+          ],
+          [
+            2550,
+            1350
+          ]
+        ],
+        "bases": [
+          [
+            0,
+            0
+          ],
+          [
+            2400,
+            600
+          ],
+          [
+            1100,
+            3000
+          ]
+        ],
+        "p": 2,
+        "types": [
+          {
+            "count": 2,
+            "battery_wh": 90,
+            "air_cost_per_min": 1.0
+          }
+        ],
+        "speed_ms": 15,
+        "operating_wind_max_ms": 10,
+        "reserve": 0.2,
+        "cruise_w": 300,
+        "service_w": 0,
+        "service_min": [
+          0,
+          0,
+          0
+        ],
+        "turn_min": 0,
+        "takeoff_min": 0,
+        "landing_min": 0,
+        "takeoff_wh": 0,
+        "landing_wh": 0,
+        "turn_cost": 0,
+        "launch_cost": 0,
+        "priority": [
+          1,
+          1,
+          1
+        ],
+        "deadlines_min": [
+          2,
+          2,
+          2
+        ],
+        "energy_cost_per_wh": 0,
+        "theta": 0.7,
+        "beta_l": 1,
+        "t_ref": 10,
+        "c_ref": 20,
+        "alpha": 0.9,
+        "risk_weight": 0.5,
+        "winds": [
+          {
+            "scenario_id": "W000",
+            "east_ms": -2.7680511474609375,
+            "north_ms": 1.387969970703125,
+            "prob": 0.1552
+          },
+          {
+            "scenario_id": "W001",
+            "east_ms": -1.6757965087890636,
+            "north_ms": -4.040786743164062,
+            "prob": 0.1774
+          },
+          {
+            "scenario_id": "W002",
+            "east_ms": -1.6134185791015614,
+            "north_ms": 4.8991851806640625,
+            "prob": 0.217
+          },
+          {
+            "scenario_id": "W003",
+            "east_ms": -6.1888275146484375,
+            "north_ms": 1.156280517578125,
+            "prob": 0.199
+          },
+          {
+            "scenario_id": "W004",
+            "east_ms": 1.573822021484375,
+            "north_ms": 0.4843902587890629,
+            "prob": 0.1158
+          },
+          {
+            "scenario_id": "W005",
+            "east_ms": -5.092315673828126,
+            "north_ms": 3.6834869384765616,
+            "prob": 0.1356
+          }
+        ]
+      },
+      "id": "7887f2f4baf992e29e89c79d52624a828dcb2ba5282a0ea725649f784c3df202",
+      "oracle": 0.75942903336521,
+      "runs": [
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.7594290318652098,
+          "ub": 0.75942903336521,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 126,
+          "cut_checks": 648,
+          "method": "lbbd1",
+          "seconds": 1.2691897500044433,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.7594290318652098,
+          "ub": 0.75942903336521,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 126,
+          "cut_checks": 648,
+          "method": "lbbd2",
+          "seconds": 0.8728365840070182,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 3412,
+          "build_s": 0.006350791998556815,
+          "lb": 0.7594290333651961,
+          "ub": 0.7594290333651961,
+          "checked": true,
+          "method": "milp",
+          "seconds": 7.5455435829935595,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.7594290318652098,
+          "ub": 0.75942903336521,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 126,
+          "cut_checks": 648,
+          "method": "lbbd2",
+          "seconds": 0.876522999998997,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 3412,
+          "build_s": 0.0063936660008039325,
+          "lb": 0.7594290333651961,
+          "ub": 0.7594290333651961,
+          "checked": true,
+          "method": "milp",
+          "seconds": 7.629680540994741,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.7594290318652098,
+          "ub": 0.75942903336521,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 126,
+          "cut_checks": 648,
+          "method": "lbbd1",
+          "seconds": 1.2887999590020627,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 3412,
+          "build_s": 0.006330083007924259,
+          "lb": 0.7594290333651961,
+          "ub": 0.7594290333651961,
+          "checked": true,
+          "method": "milp",
+          "seconds": 8.67506737500662,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.7594290318652098,
+          "ub": 0.75942903336521,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 126,
+          "cut_checks": 648,
+          "method": "lbbd1",
+          "seconds": 1.4824937090015737,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.7594290318652098,
+          "ub": 0.75942903336521,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 126,
+          "cut_checks": 648,
+          "method": "lbbd2",
+          "seconds": 0.9726231670065317,
+          "rep": 2
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "m": 3,
+      "p": 2,
+      "lam": 0.5,
+      "instance": {
+        "targets": [
+          [
+            300,
+            1100
+          ],
+          [
+            1600,
+            2500
+          ],
+          [
+            2550,
+            1350
+          ],
+          [
+            500,
+            2800
+          ]
+        ],
+        "bases": [
+          [
+            0,
+            0
+          ],
+          [
+            2400,
+            600
+          ],
+          [
+            1100,
+            3000
+          ]
+        ],
+        "p": 2,
+        "types": [
+          {
+            "count": 2,
+            "battery_wh": 90,
+            "air_cost_per_min": 1.0
+          }
+        ],
+        "speed_ms": 15,
+        "operating_wind_max_ms": 10,
+        "reserve": 0.2,
+        "cruise_w": 300,
+        "service_w": 0,
+        "service_min": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "turn_min": 0,
+        "takeoff_min": 0,
+        "landing_min": 0,
+        "takeoff_wh": 0,
+        "landing_wh": 0,
+        "turn_cost": 0,
+        "launch_cost": 0,
+        "priority": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "deadlines_min": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy_cost_per_wh": 0,
+        "theta": 0.7,
+        "beta_l": 1,
+        "t_ref": 10,
+        "c_ref": 20,
+        "alpha": 0.9,
+        "risk_weight": 0.5,
+        "winds": [
+          {
+            "scenario_id": "W000",
+            "east_ms": -2.7680511474609375,
+            "north_ms": 1.387969970703125,
+            "prob": 0.4622
+          },
+          {
+            "scenario_id": "W001",
+            "east_ms": -1.6757965087890636,
+            "north_ms": -4.040786743164062,
+            "prob": 0.2254
+          },
+          {
+            "scenario_id": "W002",
+            "east_ms": -1.6134185791015614,
+            "north_ms": 4.8991851806640625,
+            "prob": 0.3124
+          }
+        ]
+      },
+      "id": "c024e570e7b78ac0a5af64ac66d2bbbfd95a9c0914bc1849a72abc2a57f92171",
+      "oracle": 0.825279839633495,
+      "runs": [
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8252798381334939,
+          "ub": 0.825279839633495,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 66,
+          "cut_checks": 324,
+          "method": "lbbd2",
+          "seconds": 4.843353082993417,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 9235,
+          "build_s": 0.03528445799020119,
+          "lb": 0.8252798396334952,
+          "ub": 0.8252798396334952,
+          "checked": true,
+          "method": "milp",
+          "seconds": 20.389259249990573,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8252798381334939,
+          "ub": 0.825279839633495,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 66,
+          "cut_checks": 324,
+          "method": "lbbd1",
+          "seconds": 6.221266583990655,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 9235,
+          "build_s": 0.020798500001546927,
+          "lb": 0.8252798396334952,
+          "ub": 0.8252798396334952,
+          "checked": true,
+          "method": "milp",
+          "seconds": 19.57594708399847,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8252798381334939,
+          "ub": 0.825279839633495,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 66,
+          "cut_checks": 324,
+          "method": "lbbd1",
+          "seconds": 6.128599749994464,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8252798381334939,
+          "ub": 0.825279839633495,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 66,
+          "cut_checks": 324,
+          "method": "lbbd2",
+          "seconds": 4.62168749999546,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8252798381334939,
+          "ub": 0.825279839633495,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 66,
+          "cut_checks": 324,
+          "method": "lbbd1",
+          "seconds": 5.488784417000716,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8252798381334939,
+          "ub": 0.825279839633495,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 66,
+          "cut_checks": 324,
+          "method": "lbbd2",
+          "seconds": 4.451209999999264,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "variables": 9235,
+          "build_s": 0.021216207998804748,
+          "lb": 0.8252798396334952,
+          "ub": 0.8252798396334952,
+          "checked": true,
+          "method": "milp",
+          "seconds": 18.86573458299972,
+          "rep": 2
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "m": 6,
+      "p": 2,
+      "lam": 0.5,
+      "instance": {
+        "targets": [
+          [
+            300,
+            1100
+          ],
+          [
+            1600,
+            2500
+          ],
+          [
+            2550,
+            1350
+          ],
+          [
+            500,
+            2800
+          ]
+        ],
+        "bases": [
+          [
+            0,
+            0
+          ],
+          [
+            2400,
+            600
+          ],
+          [
+            1100,
+            3000
+          ]
+        ],
+        "p": 2,
+        "types": [
+          {
+            "count": 2,
+            "battery_wh": 90,
+            "air_cost_per_min": 1.0
+          }
+        ],
+        "speed_ms": 15,
+        "operating_wind_max_ms": 10,
+        "reserve": 0.2,
+        "cruise_w": 300,
+        "service_w": 0,
+        "service_min": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "turn_min": 0,
+        "takeoff_min": 0,
+        "landing_min": 0,
+        "takeoff_wh": 0,
+        "landing_wh": 0,
+        "turn_cost": 0,
+        "launch_cost": 0,
+        "priority": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "deadlines_min": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy_cost_per_wh": 0,
+        "theta": 0.7,
+        "beta_l": 1,
+        "t_ref": 10,
+        "c_ref": 20,
+        "alpha": 0.9,
+        "risk_weight": 0.5,
+        "winds": [
+          {
+            "scenario_id": "W000",
+            "east_ms": -2.7680511474609375,
+            "north_ms": 1.387969970703125,
+            "prob": 0.1552
+          },
+          {
+            "scenario_id": "W001",
+            "east_ms": -1.6757965087890636,
+            "north_ms": -4.040786743164062,
+            "prob": 0.1774
+          },
+          {
+            "scenario_id": "W002",
+            "east_ms": -1.6134185791015614,
+            "north_ms": 4.8991851806640625,
+            "prob": 0.217
+          },
+          {
+            "scenario_id": "W003",
+            "east_ms": -6.1888275146484375,
+            "north_ms": 1.156280517578125,
+            "prob": 0.199
+          },
+          {
+            "scenario_id": "W004",
+            "east_ms": 1.573822021484375,
+            "north_ms": 0.4843902587890629,
+            "prob": 0.1158
+          },
+          {
+            "scenario_id": "W005",
+            "east_ms": -5.092315673828126,
+            "north_ms": 3.6834869384765616,
+            "prob": 0.1356
+          }
+        ]
+      },
+      "id": "5d4458db38a1424c1d24c2b50a13fabbdbd1604c819fc65a76a289288e49cc9b",
+      "oracle": 0.8451757037047575,
+      "runs": [
+        {
+          "status": "LIMIT",
+          "variables": 18332,
+          "build_s": 0.05134116699628066,
+          "lb": 0.7012953872968237,
+          "ub": 0.9157799083460837,
+          "checked": true,
+          "method": "milp",
+          "seconds": 25.325869624997722,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8451757022047574,
+          "ub": 0.8451757037047575,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 132,
+          "cut_checks": 648,
+          "method": "lbbd1",
+          "seconds": 13.335603665997041,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8451757022047574,
+          "ub": 0.8451757037047575,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 132,
+          "cut_checks": 648,
+          "method": "lbbd2",
+          "seconds": 8.249403834008262,
+          "rep": 0
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8451757022047574,
+          "ub": 0.8451757037047575,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 132,
+          "cut_checks": 648,
+          "method": "lbbd1",
+          "seconds": 13.090170915995259,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8451757022047574,
+          "ub": 0.8451757037047575,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 132,
+          "cut_checks": 648,
+          "method": "lbbd2",
+          "seconds": 10.90527462499449,
+          "rep": 1
+        },
+        {
+          "status": "LIMIT",
+          "variables": 18332,
+          "build_s": 0.04310204100329429,
+          "lb": 0.7012953872968237,
+          "ub": 0.9157799083460837,
+          "checked": true,
+          "method": "milp",
+          "seconds": 25.26587712499895,
+          "rep": 1
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8451757022047574,
+          "ub": 0.8451757037047575,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 132,
+          "cut_checks": 648,
+          "method": "lbbd2",
+          "seconds": 7.03228549999767,
+          "rep": 2
+        },
+        {
+          "status": "LIMIT",
+          "variables": 18332,
+          "build_s": 0.056178958009695634,
+          "lb": 0.7012953872968237,
+          "ub": 0.9157799083460837,
+          "checked": true,
+          "method": "milp",
+          "seconds": 25.53098541700456,
+          "rep": 2
+        },
+        {
+          "status": "OPTIMAL_TOL",
+          "lb": 0.8451757022047574,
+          "ub": 0.8451757037047575,
+          "checked": true,
+          "iterations": 6,
+          "cuts": 132,
+          "cut_checks": 648,
+          "method": "lbbd1",
+          "seconds": 11.34842966699216,
+          "rep": 2
+        }
+      ]
+    }
+  ]
+}
