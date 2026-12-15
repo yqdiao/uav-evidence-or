@@ -1,0 +1,4 @@
+interface:
+  display_name: "构建成对训练风情景"
+  short_description: "Review UAV research runs for uav-wind"
+  default_prompt: "Use $uav-wind to review the selected historical event."

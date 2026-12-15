@@ -1,0 +1,4 @@
+interface:
+  display_name: "编排巡检历史回放"
+  short_description: "Review UAV research runs for uav-orchestrate"
+  default_prompt: "Use $uav-orchestrate to review the selected historical event."

@@ -1,0 +1,59 @@
+import json,sys,webbrowser,threading,urllib.error
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from engine import ROOT,events,geo,config,run
+from check_key import check
+STATIC=ROOT/'studio'
+files={'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/leaflet.js':('vendor/leaflet.js','text/javascript'),'/leaflet.css':('vendor/leaflet.css','text/css')}
+guard=threading.Lock()
+class Handler(BaseHTTPRequestHandler):
+    def reply(self,obj,code=200,mime='application/json'):
+        data=obj if isinstance(obj,bytes) else json.dumps(obj,ensure_ascii=False,allow_nan=False).encode()
+        self.send_response(code)
+        self.send_header('Content-Type',mime+'; charset=utf-8')
+        self.send_header('Content-Length',str(len(data)))
+        self.send_header('X-Frame-Options','DENY')
+        self.send_header('Cache-Control','no-store')
+        self.end_headers()
+        self.wfile.write(data)
+    def valid(self):
+        return self.headers.get('Host')==host and self.headers.get('Origin',url)==url
+    def do_GET(self):
+        if not self.valid():return self.reply({},403)
+        if self.path in files:
+            name,mime=files[self.path]
+            return self.reply((STATIC/name).read_bytes(),200,mime)
+        if self.path=='/meta':
+            return self.reply(dict(events=list(events.values()),geo=geo,configured=bool(config()[0])))
+        self.reply({},404)
+    def do_POST(self):
+        if not self.valid() or self.headers.get('Content-Type')!='application/json' or self.path not in ('/run','/check','/link'):return self.reply({},403)
+        if not guard.acquire(False):return self.reply({'error':'已有实验在执行'},409)
+        try:
+            size=int(self.headers['Content-Length'])
+            if not 0<size<10000:raise ValueError()
+            args=json.loads(self.rfile.read(size))
+            if self.path=='/check':return self.reply(dict(message=check()))
+            if self.path=='/link':
+                from engine import solve
+                data=self.server.last
+                if not data or data['created']!=args['created']:return self.reply({'error':'实验已切换，请重新运行'},409)
+                pts=[args['mapping'][p] for p in data['places']]
+                if not 1<=len(pts)<=4 or any(len(p)!=2 or any(type(x) not in (int,float) or not -10000<=x<=10000 for x in p) for p in pts) or len(set(map(tuple,pts)))!=len(pts) or not data['winds']:raise ValueError()
+                pars=data['params']
+                result=solve(pts,data['winds'],pars['alpha'],pars['lam'],pars['battery'])
+                return self.reply(dict(data,params=dict(pars,mapping=args['mapping']),source='linked',result=result))
+            data=run(**args)
+            self.server.last=data
+            self.reply(data)
+        except urllib.error.HTTPError as ex:self.reply({'error':'DeepSeek HTTP '+str(ex.code)},502)
+        except Exception as ex:self.reply({'error':'请检查输入、网络或返回格式 · '+type(ex).__name__},400)
+        finally:guard.release()
+if __name__=='__main__':
+    port=8765
+    host='127.0.0.1:'+str(port)
+    url='http://'+host
+    server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
+    server.last=None
+    print(url,flush=True)
+    if '--open' in sys.argv:webbrowser.open(url)
+    server.serve_forever()

@@ -1,0 +1,4 @@
+interface:
+  display_name: "诊断通报证据冲突"
+  short_description: "Review UAV research runs for uav-diagnose"
+  default_prompt: "Use $uav-diagnose to review the selected historical event."

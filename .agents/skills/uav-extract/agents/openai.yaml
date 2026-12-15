@@ -1,0 +1,4 @@
+interface:
+  display_name: "提取水浸证据"
+  short_description: "Review UAV research runs for uav-extract"
+  default_prompt: "Use $uav-extract to review the selected historical event."

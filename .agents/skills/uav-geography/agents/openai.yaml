@@ -1,0 +1,4 @@
+interface:
+  display_name: "核验巡检点地理依据"
+  short_description: "Review UAV research runs for uav-geography"
+  default_prompt: "Use $uav-geography to review the selected historical event."

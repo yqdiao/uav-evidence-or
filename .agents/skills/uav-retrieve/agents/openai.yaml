@@ -1,0 +1,4 @@
+interface:
+  display_name: "检索澳门归档通报"
+  short_description: "Review UAV research runs for uav-retrieve"
+  default_prompt: "Use $uav-retrieve to review the selected historical event."

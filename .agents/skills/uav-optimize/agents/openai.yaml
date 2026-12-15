@@ -1,0 +1,4 @@
+interface:
+  display_name: "核对两阶段巡检部署"
+  short_description: "Review UAV research runs for uav-optimize"
+  default_prompt: "Use $uav-optimize to review the selected historical event."
