@@ -61,6 +61,7 @@ static Closed duties(int n,int h,double limit,const double d[][14]) {
     }
     return complete;
 }
+#ifndef WINDTRACE_DUTIES_ONLY
 int main() {
     int n=0;
     double limit=0,d[14][14]{};
@@ -89,3 +90,4 @@ int main() {
         std::cout<<std::flush;
     }
 }
+#endif

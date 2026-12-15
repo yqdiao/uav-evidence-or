@@ -37,3 +37,18 @@ footer{padding:14px 0 30px;justify-content:flex-start}footer a{margin-left:auto}
 #keyword{flex:1;min-width:150px}#event{max-width:180px}.meter{display:inline-block;vertical-align:middle;background:#ecf1f3;width:50px;height:6px;border-radius:2px;margin-left:6px}.meter i{display:block;height:100%;background:var(--mint)}
 @media(max-width:990px){.grid{grid-template-columns:100%}.tip{display:none}.intro{flex-wrap:wrap}.bar,main{width:95%}#map{height:390px;flex:auto}}
 @media(max-width:630px){.bar,main{width:94%}.bar{height:56px;gap:18px}.brand{font-size:17px;gap:6px}.brand svg{width:27px}nav{gap:12px;font-size:12px}.bar .btn{padding:5px 7px;font-size:12px}.intro{margin:16px 0}h1{font-size:25px}h2{font-size:16px}.tabs{width:100%;gap:0}.tabs button{padding:6px 2px;flex:1;font-size:12px}.compare,.detail{padding:14px}.filter{gap:10px}.filter select{padding:6px 8px;margin-left:2px}.title{flex-wrap:wrap}.dual{grid-template-columns:1fr}footer{display:block}footer a{display:block}#numbers td{font-size:13px}.sub,.axis{font-size:11px}.pager{padding:9px}#plot{height:110px}.geo .title{margin:12px 14px}#map{height:320px}.memo{font-size:12px}}
+#map2{min-height:352px;position:relative;z-index:0;flex:1;background:#eaf0ef}
+#wind2{position:absolute;top:12px;left:12px;padding:8px 12px;box-shadow:0 2px 9px #17394320;border-radius:6px;z-index:610;background:#ffffffef;font:12px/1.7 "PingFang SC",sans-serif}
+#bars{display:flex;height:130px;gap:1px;position:relative;background:linear-gradient(to bottom,#f9f6f3 49.5%,#8f9e9e 49.5% 50.5%,#eef7f4 50.5%)}
+#bars button{position:relative;flex:1;min-width:0;padding:0;border:0;background:none;border-radius:0}
+#bars button.picked,#bars button:hover{background:#163c4212;outline:1px solid #396469}
+#bars i{position:absolute;left:12%;right:12%;min-height:1px}
+#numbers2 td{font-weight:600;font-size:14px;padding:10px 5px}
+#numbers2 th{padding:10px 5px}
+#scaleup .filter .btn{margin-left:auto}
+#strengthTable td .meter{width:80px}
+#strengthTable a+a{margin-left:18px}
+#resourceTable .rowChosen td{background:#eaf6f3}
+#scaleup .axis{flex-wrap:wrap}
+@media(max-width:990px){#map2{height:380px;flex:auto}.tabs{flex-wrap:wrap}}
+@media(max-width:630px){.tabs button{font-size:11px;white-space:nowrap}.tabs{gap:2px}.filter label{font-size:12px}.filter{gap:8px}#scaleup .filter .btn{margin:0}.bar{gap:10px}#map2{height:320px;min-height:310px}#numbers2 td{font-size:12px}.tabs button{flex-basis:auto}}

@@ -14,8 +14,8 @@ from paper_solver import instance, unpack, validate, validate_first_stage
 Duty=namedtuple('Duty','k seq mask duration fee')
 EPS=1e-8
 
-def physics(points,homes,w):
-    pos=np.array(list(points)+[BASES[j] for j in homes],float)
+def physics(points,homes,w,bases=BASES):
+    pos=np.array(list(points)+[bases[j] for j in homes],float)
     delta=pos[None,:,:]-pos[:,None,:]
     dsq=(delta**2).sum(axis=2)
     wind=np.array([w['u'],w['v']],float)
@@ -253,7 +253,7 @@ class Search:
         z=validate_first_stage(c,[int(j==a) for j in range(3) for a in self.z])
         return unpack(c,c['winds'][0],z,sol)
 
-    def solve(self,nodes=3,iterations=5,exact_max=5,retain=True):
+    def solve(self,nodes=3,iterations=5,exact_max=5,retain=True,strength=0):
         start=time.perf_counter()
         if not self.ok.any(axis=0).all():
             return dict(status='INFEASIBLE',unreachable=np.flatnonzero(~self.ok.any(axis=0)).tolist())
@@ -263,6 +263,14 @@ class Search:
         self.improve()
         if retain:self.improve()
         original=self.inc
+        if strength:
+            from strong import certified,walk
+            tree=certified(self.t,2,iterations=min(strength,75))
+            dual=walk(self.t,2,original,strength,self.max_time)
+            if strength>120:dual=max(dual,walk(self.t,2,original,120,self.max_time))
+            lower=max(lower,tree,dual)
+            if lower>original+1.e-7:raise ArithmeticError('new bound exceeds feasible')
+            self.stats.update(forest_wins=int(lower==tree),walk_wins=int(lower==dual))
         queue=[(fixed,lower)]
         exact=self.n<=min(6,exact_max)
         bounds=[]

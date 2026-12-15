@@ -1,5 +1,7 @@
 # 风迹 · 本地巡检研究台
 
+新增 [扩容与回测说明](EXTENSION.md) 和 [量化结果](extension/REPORT.md)。实验中心增加「扩容回测」，可查看 2026 年五场外部风暴、八基地四架机及整场重抽样结果。以下保留首版实验口径。
+
 [实验中心](http://127.0.0.1:8765/lab) 提供部署比较、证据核验、事件回放和求解验证。请先阅读 [实验操作及原理](EXPERIMENTS.md) 和 [配对结果](results/REPORT.md)。
 
 从仓库根目录双击「启动巡检研究台.command」，或执行 `python3 -B studio/server.py --open`。运行需要 Python 3.13、NumPy、SciPy 和现代浏览器。仅监听 http://127.0.0.1:8765 。关闭启动终端或按 Ctrl+C 停止自行启动的服务。单人单标签页使用。手动重算结果只驻留内存，按「导出」中的「完整实验」保存。GeoJSON 使用 WGS84 经纬度，包含当前情景的路线、基地、目标和风向示意。默认离线底图来自 OpenStreetMap 快照，手动选择在线底图后才请求当前视野瓦片。Leaflet 1.9.4 见 vendor/LICENSE。

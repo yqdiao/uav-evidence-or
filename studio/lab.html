@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>实验中心 · 风迹</title>
 <link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/lab.css">
-<script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/lab.js"></script><style>.town{text-align:center;color:#768689;font:550 11px/18px 'PingFang SC',sans-serif;text-shadow:0 0 4px white,0 1px white;letter-spacing:1px}</style></head>
+<script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/extension.js"></script><script defer src="/lab.js"></script><style>.town{text-align:center;color:#768689;font:550 11px/18px 'PingFang SC',sans-serif;text-shadow:0 0 4px white,0 1px white;letter-spacing:1px}</style></head>
 <body>
 <header><div class="bar">
 <a class="brand" href="/"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#073c40"/><path d="M5 19 29 7 17 31 15 21Z" fill="#72efcd"/><path d="m5 19 10 2L29 7Z" fill="white"/><path d="m6 28 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>风迹</a>
@@ -12,7 +12,7 @@
 </div></header>
 <main>
 <div class="intro"><div><small class="kicker">澳门 &nbsp;/&nbsp; 历史仿真</small><h1 id="heading">风险偏好与部署</h1></div>
-<div class="tabs"><button data-tab="decision" class="active">部署比较</button><button data-tab="evidence">证据诊断</button><button data-tab="history">事件回放</button><button data-tab="speed">求解验证</button></div></div>
+<div class="tabs"><button data-tab="decision" class="active">部署比较</button><button data-tab="scaleup">扩容回测</button><button data-tab="evidence">证据诊断</button><button data-tab="history">事件回放</button><button data-tab="speed">求解验证</button></div></div>
 <div id="notice" role="status">正在读取本地实验档案…</div>
 <section id="decision" hidden>
 <div class="filter">
@@ -32,9 +32,33 @@
 <div id="map"><div id="wind"></div></div>
 <div class="pager"><button id="prev" aria-label="上一情景">‹</button><input type="range" id="windIndex" min="0" value="0" aria-label="风情景"><button id="next" aria-label="下一情景">›</button><output id="position"></output></div>
 </article></div>
-<article class="detail"><div class="title"><h2>训练集求解记录</h2><button class="primary" id="compute">重新求解当前部署问题</button></div><div id="bounds"></div><div id="confirmation" role="status"></div></article>
+<article class="detail"><div class="title"><h2>训练集求解记录</h2><label class="sub">下界 <select id="strength"><option value="0">首版</option><option value="120" selected>强化 120 轮</option><option value="360">强化 120 + 360 轮</option></select> · 强化需 C++17</label><button class="primary" id="compute">重新求解当前部署问题</button></div><div id="bounds"></div><div id="confirmation" role="status"></div></article>
 <article class="detail"><div class="title"><h2>全部 25 组实验</h2><button id="csv" class="btn">下载配对 CSV</button></div>
 <div id="overall"></div></article>
+</section>
+<section id="scaleup" hidden>
+<div class="filter">
+<label>资源配置 <select id="design"></select></label>
+<label>目标 <select id="n2"></select></label>
+<label>种子 <select id="s2"></select></label>
+<label>外部风暴 <select id="weather"></select></label>
+<button class="btn" id="savePair">保存当前对照 ↓</button>
+</div>
+<div class="grid">
+<article class="compare">
+<div class="title"><h2>固定驻机 · 样本外损失</h2><span class="chip" id="change"></span></div>
+<div id="numbers2"></div>
+<div class="title caps"><h3>逐小时损失差</h3><span class="sub">规避减中性　·　选择时刻看航线</span></div>
+<div id="bars"></div><div id="baxis" class="axis"></div>
+<div class="memo" id="difference"></div>
+</article>
+<article class="geo"><div class="title"><h2>2026 年风况回放</h2><div class="tog"><button data-mode="0">中性</button><button data-mode="1" class="active">规避</button></div></div>
+<div id="map2"><div id="wind2"></div></div>
+<div class="pager"><button id="before" aria-label="上一小时">‹</button><input type="range" id="hour" min="0" value="0" aria-label="风暴小时"><button id="after" aria-label="下一小时">›</button><output id="position2"></output></div>
+</article>
+</div>
+<article class="detail"><div class="title"><h2>候选基地与机队规模</h2><a class="btn" download href="/extension/comparison.csv">逐风暴对照 ↓</a></div><div id="resourceTable"></div></article>
+<article class="detail"><div class="title"><h2>10 目标 · 精确补救回测</h2><a class="btn" href="/extension/rolling.csv" download>年度明细 ↓</a></div><div id="foldTable"></div></article>
 </section>
 <section id="evidence" hidden><article class="detail">
 <div class="title"><h2>双轮原文核验</h2><span class="chip">离线归档</span></div>
@@ -46,6 +70,6 @@
 <section id="history" hidden><article class="detail"><div class="title"><h2>通报生成的条件任务</h2><label><input type="checkbox" id="empty"> 包括无准入点的窗口</label></div>
 <div id="hRows"></div></article></section>
 <section id="speed" hidden><article class="detail"><div class="title"><h2>相同实例的重复求解</h2><button class="primary" id="verify">核验本地归档</button></div><div id="verified" role="status"></div><div id="bench"></div></article>
-<article class="detail"><h2>分支定价与完整航段 MILP</h2><div id="scale"></div></article><article class="detail" id="extra"></article></section>
+<article class="detail" id="strengthTable"></article><article class="detail"><h2>首版分支定价与航段 MILP</h2><div id="scale"></div></article><article class="detail" id="extra"></article></section>
 <footer><b>研究用途</b>　固定时点的历史仿真，候选基地和设备均为理想化设定。未使用人工金标准。<a href="/">返回地图工作台 ↗</a></footer>
 </main></body></html>

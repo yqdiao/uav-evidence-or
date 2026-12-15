@@ -10,7 +10,7 @@ const desc=x=>'<p class="desc">'+x+'</p>'
 const names=['风险中性','风险规避']
 const states={A:'已发生',R:'恢复',F:'预报',P:'防备',N:'否认',U:'不明确',review:'待复核'}
 const status={OPTIMAL_TOL:'容差内最优',INFEASIBLE:'不可行',TIME_LIMIT:'达到时限',LIMIT:'达到时限',NO_ADMITTED_TARGET:'无准入点',FEASIBLE_LIMIT:'可行 · 未证最优'}
-const tabs={decision:['风险偏好与部署','training'],evidence:['证据诊断','diagnoses'],history:['历史事件回放','history'],speed:['求解器验证','benchmark']}
+const tabs={scaleup:['扩容与独立风暴回测','summary'],decision:['风险偏好与部署','training'],evidence:['证据诊断','diagnoses'],history:['历史事件回放','history'],speed:['求解器验证','benchmark']}
 let train,test,hist,perf,check,diag,dp,ablation,paired,evidence,current,which=1,page=0,layer,map
 const load=async url=>{
  const r=await fetch(url)
@@ -29,6 +29,10 @@ function show(tab){
  $('heading').textContent=tabs[tab][0]
  $('export').href='/results/'+(tab==='decision'&&$('sample').value!=='train'?'holdout':tabs[tab][1])+'.json'
  if(tab==='decision'){map.invalidateSize();render()}
+ if(tab==='scaleup'){
+   $('export').href='/extension/summary.json'
+   initStudy().catch(e=>{$('notice').textContent=e.message})
+ }
 }
 const coords=p=>[22.18+p[1]/111320,113.53+p[0]/103083]
 function initializeMap(){
@@ -94,6 +98,8 @@ function render(){
  $('bounds').innerHTML=table(['策略','风险权重 λ','有效下界','可行上界','相对间隙','定价新增列','结论'],a.policies.map((p,k)=>[names[k],p.lam,f(p.lb),f(p.ub),pct(p.relative_gap),a.patterns[p.index].stats.added,status[p.status]]))+
  desc('从 '+a.population.toLocaleString()+' 个地图交点抽取嵌套样本。到达即完成巡检。每个子问题搜索 5 个分支节点，每节点最多 6 轮定价。两种策略分别比较各自目标的上下界。定价新增列数按选定部署的 30 个情景合计。')+
  desc('完整风资料截止于 2025 年 10 月 18 日零时（UTC+8）。实验固定三个候选基地、两架同型机与两个开启基地。路口仅用于控制计算规模，未经水浸确认。')
+ const enhanced=summary2.bounds.filter(r=>r.n===n&&r.seed===s)
+ $('bounds').insertAdjacentHTML('beforeend',desc('上表为首版。保持同一组路线并强化下界后，'+enhanced.map((r,k)=>names[k]+'下界 '+f(r.new_lb,5)+'，间隙 '+pct(r.new_gap)).join('　/　')+'。'))
  if(n===10){
    const oracle=dp.cases.find(v=>v.seed===s)
    $('bounds').insertAdjacentHTML('beforeend',desc('独立动态规划给出的精确值　'+oracle.policies.map((p,i)=>names[i]+' '+f(p.ub,6)+'，当前解偏差 '+f(100*(a.policies[i].ub/p.ub-1),2)+'%').join('　/　')))
@@ -165,14 +171,14 @@ function speed(){
  '<a href="/results/scale_check.json" download>下载规模验证记录 ↗</a>'
 }
 async function compute(){
- const a=current.a,k=which,lam=a.policies[k].lam
+ const a=current.a,k=which,lam=a.policies[k].lam,iterations=+$('strength').value,strong=iterations>0
  const button=$('compute')
  button.disabled=true;button.textContent='本机并行求解中…'
  try{
- const r=await fetch('/rerun',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seed:a.seed,n:a.n,lam})})
+ const r=await fetch('/rerun',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seed:a.seed,n:a.n,lam,strong,iterations})})
  const d=await r.json()
  if(!r.ok)throw Error(d.error)
- const line='种子 '+a.seed+' · '+a.n+' 点 · '+names[k]+'　'+status[d.status]+'　上下界 ['+f(d.lb,6)+', '+f(d.ub,6)+']　'+f(d.seconds,2)+' 秒　'
+ const line=(strong?(iterations===360?'120 + 360 轮 · ':'120 轮 · '):'首版下界 · ')+'种子 '+a.seed+' · '+a.n+' 点 · '+names[k]+'　'+status[d.status]+'　上下界 ['+f(d.lb,6)+', '+f(d.ub,6)+']　'+f(d.seconds,2)+' 秒　'
  $('confirmation').textContent=line
  const b=document.createElement('button');b.className='link';b.textContent='保存本次路线与割'
  b.onclick=()=>download(JSON.stringify(d),'lbbd-'+a.seed+'-'+a.n+'.json')
@@ -184,6 +190,7 @@ async function main(){
  [train,test,hist,perf,check,diag,dp,ablation,paired,evidence]=await Promise.all([...['training','holdout','history','benchmark','scale_check','diagnoses','exact_ten','ablation','paired_scale'].map(x=>load('/results/'+x+'.json')),load('/evidence')])
  if([check,dp,ablation,paired].some(x=>x.train_sha256!==test.train_sha256))throw Error('结果版本不一致，请完成实验后重新加载。')
  initializeMap()
+ await loadExtension()
  for(const n of train.sizes)$('size').add(new Option(n+' 个',n))
  for(const s of train.seeds)$('seed').add(new Option(s,s))
  $('size').value='20';$('seed').value='2026'
@@ -197,7 +204,7 @@ async function main(){
     const r=await fetch('/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
     const d=await r.json()
     if(!r.ok)throw Error(d.error)
-    $('verified').innerHTML='<div class="memo">已通过　'+d.evidence+' 条片段 · '+d.events+' 个窗口 · '+d.plans+' 套情景方案 · '+d.scales+' 个规模　<button id="saveAudit" class="link">保存校验摘要</button></div>'
+    $('verified').innerHTML='<div class="memo">已通过　'+d.evidence+' 条片段 · '+d.events+' 个窗口 · '+d.plans+' 套情景方案 · '+d.scales+' 个规模 · 共 '+d.extension.test_storm_ids+' 个回测风暴编号 · '+d.extension.fleet_test.toLocaleString()+' 套扩容留出方案　<button id="saveAudit" class="link">保存校验摘要</button></div>'
     $('saveAudit').onclick=()=>download(JSON.stringify(d,null,2),'verification.json')
   }catch(e){$('verified').textContent=e.message}
   finally{b.disabled=false}

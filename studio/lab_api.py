@@ -16,7 +16,9 @@ def rerun(args):
         raise ValueError('outside experiment grid')
     points=[campaign.local(g) for g in campaign.points(seed)[0][:n]]
     _,w=campaign.train_wind()
-    result=large_lbbd.solve(points,w,lam=lam)
+    strength=(360 if args.get('iterations')==360 else 120) if args.get('strong') is True else 0
+    result=large_lbbd.solve(points,w,lam=lam,options=dict(campaign.OPTIONS,strength=strength))
+    result['strength']=strength
     return dict(result,n=n,seed=seed,lam=lam,winds=w,points=points)
 
 def audit():
@@ -25,4 +27,14 @@ def audit():
     geo_policy.labels.cache_clear()
     geo_policy.network.cache_clear()
     counts=verify_lab.verify_archive(folder)
-    return dict(counts,files={p.name:engine.digest(p.read_bytes()) for p in sorted(folder.glob('*.json'))})
+    import extension_check
+    summary=json.loads((ROOT/'extension'/'summary.json').read_bytes())
+    extended=extension_check.validate(include_matched=summary.get('cold_source')=='matched')
+    if extended!=summary['stats']:raise ValueError('stale summary')
+    for rel,expected in summary['checksums'].items():
+        path=(ROOT/'extension'/rel).resolve()
+        if not path.is_relative_to((ROOT/'extension').resolve()) or engine.digest(path.read_bytes())!=expected:
+            raise ValueError('archive changed')
+    import verify_blocks
+    rows=verify_blocks.verify(ROOT/'extension')
+    return dict(counts,storm_rows=rows,extension=extended,extension_hashes=summary['checksums'],files={p.name:engine.digest(p.read_bytes()) for p in sorted(folder.glob('*.json'))})

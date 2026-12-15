@@ -37,16 +37,45 @@ with sync_playwright() as pw:
     print(p.inner_text('#confirmation'))
     with p.expect_download() as save:p.click('#confirmation button')
     d=json.load(open(save.value.path()))
+    assert d['strength']==120
+    for budget in ('0','360'):
+        p.select_option('#strength',budget)
+        p.click('#compute')
+        p.wait_for_selector('#compute:not([disabled])',timeout=40000)
+        with p.expect_download() as other:p.click('#confirmation button')
+        new=json.load(open(other.value.path()))
+        assert new['strength']==int(budget) and abs(new['ub']-d['ub'])<1e-7
+        assert (new['lb']<=d['lb']+1e-7 if budget=='0' else new['lb']+1e-7>=d['lb'])
     assert d['lam']==0 and d['n']==10 and len(d['best']['plans'])==30
     with p.expect_download() as file:p.click('#csv')
     assert len(file.value.path().read_text().splitlines())==26
+    p.click('[data-tab="scaleup"]')
+    p.wait_for_selector('#numbers2 table')
+    assert p.locator('#bars button').count()==125
+    assert p.inner_text('#change')=='驻机改变'
+    assert p.locator('#resourceTable table').count()==2
+    p.wait_for_timeout(700)
+    p.screenshot(path=out/'expansion.png')
+    p.select_option('#weather',index=1)
+    p.click('#after')
+    assert p.input_value('#hour')=='1'
+    p.click('[data-mode="0"]')
+    with p.expect_download() as pair:p.click('#savePair')
+    pairdata=json.load(open(pair.value.path()))
+    assert len(pairdata['winds'])==25 and len(pairdata['homes'])==8
+    p.select_option('#n2','100')
+    for k in range(6):
+        p.select_option('#design',str(k))
+        assert p.locator('#bars button').count()==25
     p.click('[data-tab="speed"]')
     p.wait_for_selector('#bench table')
     assert p.locator('#extra table').first.locator('tbody tr').count()==2
     p.click('#verify')
-    p.wait_for_selector('#saveAudit',timeout=30000)
+    p.wait_for_selector('#saveAudit',timeout=60000)
     with p.expect_download() as output:p.click('#saveAudit')
-    assert json.load(open(output.value.path()))['plans']==3650
+    audit=json.load(open(output.value.path()))
+    assert audit['plans']==3650 and audit['storm_rows']==792 and audit['extension']['matched']==15
+    assert audit['extension']['iteration_pairs']==2250
     p.screenshot(path=out/'performance.png')
     p.click('[data-tab="evidence"]')
     p.select_option('#state','review')
@@ -64,7 +93,7 @@ with sync_playwright() as pw:
     p.select_option('#size','20')
     p.wait_for_timeout(600)
     p.screenshot(path=out/'mobile-lab.png')
-    for tab in ('decision','speed','evidence','history'):
+    for tab in ('decision','scaleup','speed','evidence','history'):
         p.click('[data-tab="'+tab+'"]')
         p.wait_for_selector('#'+tab)
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab

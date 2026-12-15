@@ -9,6 +9,11 @@ files={'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/l
 files.update({'/lab':('lab.html','text/html'),'/lab.css':('lab.css','text/css'),'/lab.js':('lab.js','text/javascript')})
 for name in ('training','holdout','benchmark','history','scale_check','diagnoses','exact_ten','ablation','sensitivity','paired_scale'):
     files['/results/'+name+'.json']=('results/'+name+'.json','application/json')
+for name in ('summary','tight','fleet','fleet_hold','external','fleet_exact','rolling_train','rolling_hold'):
+    files['/extension/'+name+'.json']=('extension/'+name+'.json','application/json')
+for name in ('bounds','iterations','storm_blocks','comparison','rolling','exact','milp'):
+    files['/extension/'+name+'.csv']=('extension/'+name+'.csv','text/csv')
+files['/extension.js']=('extension.js','text/javascript')
 files['/basemap.json']=('macau/basemap.json','application/json')
 files['/basemap.js']=('basemap.js','text/javascript')
 guard=threading.Lock()
