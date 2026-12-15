@@ -1,5 +1,54 @@
+const glyphs={
+ chevron:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',close:'M6 6l12 12M6 18 18 6',
+ file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4',
+ audit:'M4 3v17h17M8 15v-4m5 4V6m5 9V9',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ sidebar:'M3 4h18v16H3ZM10 4v16',settings:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ pin:'M19 10q0 5-7 12-7-7-7-12a7 7 0 1 1 14 0ZM14 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ fit:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ expand:'M14 3h7v7m0-7-8 8M10 21H3v-7m0 7 8-8',
+ map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15',
+ drone:'M6 6l12 12M18 6 6 18M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ play:'M6 3L21 12 6 21Z',pause:'M5 4h5v16H5zM14 4h5v16h-5z'
+}
+const icon=name=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyphs[name]+'"/></svg>'
 const $=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const map=L.map('map',{zoomSnap:.25}).setView([22.19,113.54],13)
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
+function playState(active){
+ $('play').innerHTML=icon(active?'pause':'play')
+ $('play').setAttribute('aria-label',active?'暂停':'回放')
+}
+function chart(plans,index){
+ const bars=$('bars')
+ bars.replaceChildren()
+ bars.classList.toggle('dense',plans.length>12)
+ const top=Math.max(...plans.map(p=>p.loss),.00001)
+ plans.forEach((p,i)=>{
+  const button=document.createElement('button')
+  button.style.setProperty('--size',Math.max(3,p.loss/top*(plans.length<=6?60:73))+'%')
+  const code=String(i+1).padStart(2,'0')
+  button.title='情景 '+code+' · 损失 '+fmt(p.loss)+' · 概率 '+(data.winds[i].p*100).toFixed(2)+'%'
+  button.setAttribute('aria-label',button.title)
+  button.setAttribute('aria-pressed',i===index)
+  button.dataset.amount=plans.length<=6?p.loss.toFixed(3):''
+  button.append(document.createElement('i'),plans.length<=12?code:'')
+  const describe=()=>{$('loss').textContent='情景 '+code+' · '+fmt(p.loss)+' · '+(data.winds[i].p*100).toFixed(1)+'%'}
+  const restore=()=>{$('loss').textContent=fmt(plans[index].loss)+' · 平均迟到 '+clock(plans[index].late)}
+  button.onmouseenter=describe;button.onmouseleave=restore
+  button.onfocus=()=>{if(button.matches(':focus-visible'))describe()};button.onblur=restore
+  button.onclick=()=>{$('scenario').value=i;draw();bars.children[i].focus({preventScroll:true});$('loss').textContent=fmt(plans[i].loss)+' · 平均迟到 '+clock(plans[i].late)}
+  bars.append(button)
+ })
+ bars.hidden=!plans.length
+}
+function timeline(){
+ $('ticks').innerHTML=duration?Array.from({length:5},(_,i)=>'<span>'+clock(duration*i/4)+'</span>').join(''):''
+ $('stops').innerHTML=duration?fleet.flatMap(f=>f.nodes.filter(n=>n.id.startsWith('T')).map(n=>'<i style="left:'+n.t*100/duration+'%"></i>')).join(''):''
+}
+
+const map=L.map('map',{zoomSnap:.25,zoomControl:false}).setView([22.19,113.54],13)
+L.control.zoom({position:'topright',zoomInTitle:'放大地图',zoomOutTitle:'缩小地图'}).addTo(map)
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)
 const paths=L.layerGroup().addTo(map),points=L.layerGroup().addTo(map),fac=L.layerGroup(),draft=L.layerGroup().addTo(map)
 L.control.scale({imperial:false}).addTo(map)
@@ -13,7 +62,7 @@ function mark(layer,p,s,c,text){
 function feature(type,coordinates,properties){
  features.push({type:'Feature',geometry:{type,coordinates},properties:{event:data.event.event_id,simulated:true,scenario:+$('scenario').value+1,...properties}})
 }
-const colors=['#0763ca','#ce481b']
+const colors=['#236bdc','#db5826']
 let fleet=[],focus=-1,playing=false,elapsed=0,duration=0,frame,placing=false,stamp=0
 const planes=L.layerGroup().addTo(map)
 const clock=t=>[Math.floor(Math.round(t*60)/60),Math.round(t*60)%60].map(x=>String(x).padStart(2,'0')).join(':')
@@ -25,7 +74,7 @@ function layer(label,group){
  el.append(box,label);$('panel').append(el)
 }
 for(const [label,l] of [['基地与目标',points],['航线与方向',paths],['回放航空器',planes],['登记设施 · 代理点',fac],['点选位置',draft]])layer(label,l)
-$('panel').insertAdjacentHTML('beforeend','<label><input id="eta" type="checkbox" checked>到达时间（分钟）</label>')
+$('panel').insertAdjacentHTML('beforeend','<label><input id="eta" type="checkbox" checked>到达时间（分秒）</label>')
 $('eta').onchange=()=>$('map').classList.toggle('noeta',!$('eta').checked)
 $('style').onchange=()=>{
  const i=$('style').selectedIndex
@@ -35,11 +84,13 @@ $('style').onchange=()=>{
 $('layers').onclick=()=>{ $('panel').hidden=!$('panel').hidden;$('layers').setAttribute('aria-expanded',!$('panel').hidden) }
 function expand(){
  const active=document.body.classList.toggle('expanded')
- $('expand').querySelector('span').textContent=active?'还原':'放大'
+ $('expand').title=active?'还原布局':'专注地图'
  map.invalidateSize();fit()
 }
 $('expand').onclick=expand
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){
+ if(!$('drawer').hidden)return drawer('')
+ if(!$('exports').hidden)return menu(false)
  if(!$('panel').hidden)$('layers').click()
  else if(placing)setPlace(false)
  else if(document.body.classList.contains('expanded'))expand()
@@ -51,18 +102,17 @@ map.on('mousemove',e=>coord(e.latlng)).on('moveend',()=>coord(map.getCenter()))
 function fit(){
  const r=data?.result
  if(!r){map.setView([22.19,113.54],13);return}
- const wide=innerWidth>1024&&!document.body.classList.contains('expanded')
- const left=wide&&!document.body.classList.contains('hideleft')?$('config').offsetWidth+58:44
- const right=wide&&!document.body.classList.contains('hideright')?$('results').offsetWidth+58:44
- map.fitBounds([...r.points,...r.bases].map(ll),{paddingTopLeft:[left,innerWidth<700?103:122],paddingBottomRight:[right,146],animate:false})
+ const narrow=$('map').clientWidth<550
+ map.fitBounds([...r.points,...r.bases].map(ll),{paddingTopLeft:narrow?[37,104]:[95,117],paddingBottomRight:narrow?[55,99]:[106,93],animate:false})
 }
 function stop(){
- playing=false;cancelAnimationFrame(frame);$('play').textContent='▶ 回放'
+ playing=false;cancelAnimationFrame(frame);playState(false)
 }
 function update(t){
  elapsed=Math.min(duration,t)
  $('seek').value=elapsed
- $('clock').textContent=clock(elapsed)+' / '+clock(duration)
+ $('clock').innerHTML=clock(elapsed)+' <span>/ '+clock(duration)+'</span>'
+ $('progress').style.width=(duration?elapsed/duration*100:0)+'%'
  for(const f of fleet){
   const idx=f.nodes.findIndex(n=>n.t>elapsed)
   const icon=f.craft
@@ -74,7 +124,7 @@ function update(t){
   const node=icon.getElement()?.firstElementChild
   if(node)node.style.transform='rotate('+angle(a.p,b.p)+'deg)'
  }
- if(elapsed>=duration)stop()
+ if(elapsed>=duration&&playing)stop()
 }
 function tick(now){
  update(elapsed+(now-stamp)*parseInt($('speed').value)/60000);stamp=now
@@ -83,7 +133,7 @@ function tick(now){
 $('play').onclick=()=>{
  if(playing)return stop()
  if(elapsed>=duration)elapsed=0
- stamp=performance.now();playing=true;$('play').textContent='Ⅱ 暂停';frame=requestAnimationFrame(tick)
+ stamp=performance.now();playing=true;playState(true);frame=requestAnimationFrame(tick)
 }
 $('seek').oninput=()=>{stop();update(+$('seek').value)}
 function angle(a,b){return Math.atan2((b[1]-a[1])*103083,(b[0]-a[0])*111320)*180/Math.PI}
@@ -101,6 +151,13 @@ function draw(){
  stop();fleet=[];focus=-1;paths.clearLayers();points.clearLayers();planes.clearLayers();features=[]
  const r=data.result,b=r?.best,i=+$('scenario').value,w=data.winds[i],plan=b?.plans[i]
  duration=plan?.finish||0
+ chart(b?.plans||[],i)
+ $('scenarioName').innerHTML=w?'<b>风情景 '+String(i+1).padStart(2,'0')+icon('down')+'</b><small>概率 '+(w.p*100).toFixed(2)+'%</small>':'无可用风情景'
+ $('scenario').disabled=!w
+ $('gis').disabled=!w
+ $('fleetInfo').textContent=plan?plan.drones.length+' 架 · '+r.points.length+' 个目标':''
+ $('plans').innerHTML=''
+ playState(false);timeline()
  $('seek').max=duration||1;$('play').disabled=$('seek').disabled=!duration
  update(0)
  $('badge').textContent=data.source==='demo'?'独立仿真 · 假设坐标':'通报联动 · 假设坐标'
@@ -113,7 +170,7 @@ function draw(){
    $('arrow').style.visibility=w.u||w.v?'visible':'hidden'
  }
  $('plans').innerHTML=''
- $('loss').textContent=plan?'平均迟到 '+plan.late.toFixed(2)+' 分钟　情景损失 '+fmt(plan.loss):'暂无可行路线'
+ $('loss').textContent=plan?fmt(plan.loss)+' · 平均迟到 '+clock(plan.late):'暂无可行路线'
  if(!r)return
  function pin(p,label,cls,extra,info){
    const html='<div class="'+cls+'">'+label+'</div>'+extra
@@ -128,7 +185,7 @@ function draw(){
  r.points.forEach((p,j)=>{
    const k=plan?.drones.findIndex(d=>Object.hasOwn(d.arrivals,j)),t=plan?.drones[k]?.arrivals[j]
    const name=data.source==='linked'?esc(data.places[j]):'巡检目标'
-   const m=pin(p,'T'+(j+1),'target',t==null?'':'<div class="eta '+(t>2?'late':'')+'">'+t.toFixed(2)+'′</div>',name+(t==null?'':'<br>机 '+(k+1)+' · 到达 '+clock(t)+' · 迟到 '+Math.max(0,t-2).toFixed(2)+' 分钟'))
+   const m=pin(p,'T'+(j+1),'target',t==null?'':'<div class="eta '+(t>2?'late':'')+'">'+clock(t)+'</div>',name+(t==null?'':'<br>机 '+(k+1)+' · 到达 '+clock(t)+' · 迟到 '+Math.max(0,t-2).toFixed(2)+' 分钟'))
    m.on('add',()=>m.getElement().style.setProperty('--route',colors[k]||'#5f7182'))
    m.getElement()?.style.setProperty('--route',colors[k]||'#5f7182')
    feature('Point',ll(p).reverse(),{target:data.source==='linked'?data.places[j]:'T'+(j+1),arrival_min:t,drone:k==null?null:k+1})
@@ -144,7 +201,8 @@ function draw(){
    }
    const card=document.createElement('button')
    card.className='routeCard';card.style.setProperty('--route',color);card.title='点击突出显示该航线'
-   card.innerHTML='<span>'+d.sorties.length+' 架次　'+d.sorties.reduce((s,l)=>s+l.wh,0).toFixed(1)+' Wh</span><strong>无人机 0'+(k+1)+'</strong><div>'+nodes.map(n=>n.id+' <em>'+clock(n.t)+'</em>').join('<i>→</i>')+(nodes.length===1?'　待命':'')+'</div>'
+   card.innerHTML='<div class="row"><strong>'+icon('drone')+'无人机 0'+(k+1)+'</strong><small>'+d.sorties.length+' 架次 · '+d.sorties.reduce((s,l)=>s+l.wh,0).toFixed(1)+' Wh</small></div><div class="route">'+nodes.map(n=>'<span><b class="'+(n.id[0]==='B'?'home':'')+'">'+n.id+'</b><em class="'+(n.id[0]==='T'&&n.t>2?'late':'')+'">'+clock(n.t)+'</em></span>').join('')+'</div>'
+   card.setAttribute('aria-pressed','false')
    card.onmouseenter=()=>preview(k);card.onmouseleave=()=>preview(focus);card.onclick=()=>highlight(k);$('plans').append(card)
    const f={k,nodes,card,arrows:[],craft:decor(base,'<svg viewBox="0 0 32 32"><path fill="'+color+'" stroke="white" stroke-width="2" d="M16 2 29 29 16 23 3 29Z"/></svg>',32,'craft').setZIndexOffset(900).setOpacity(0).addTo(planes)}
    fleet.push(f)
@@ -160,7 +218,7 @@ function draw(){
      f.arrows.push(m)
    })
  })
- layout()
+ timeline();layout()
 }
 function layout(){
  const boxes=[]
@@ -182,11 +240,11 @@ function layout(){
 map.on('moveend overlayadd layeradd',e=>{if(e.type==='moveend'||e.layer===points)layout()})
 function render(){
  const d=data,r=d.result,b=r?.best
- $('case').textContent=d.event.simplified+' · '+d.event.event_id+' · 仿真'
+ $('case').textContent=d.event.simplified+' · '+d.event.event_id
  $('warning').textContent=!d.winds.length?'截止前合格风样本不足，已停止求解。':(d.source==='demo'?'独立算例 · 4 个假设目标，与通报地点无关。':'通报联动 · 使用点选假设坐标，未核实真实位置。')+(b?' 仅供历史仿真。':' 当前配置不可行或缺少目标。')
- $('stats').innerHTML=[['分析片段 / 命中',d.records.length+' / '+d.count],['期望损失',fmt(b?.mean)],['CVaR',fmt(b?.cvar)],['风险目标值',fmt(b?.value)]].map(([s,v])=>'<div><small>'+s+'</small><b>'+v+'</b></div>').join('')
+ $('stats').innerHTML=[['风险目标值',fmt(b?.value)],['期望损失',fmt(b?.mean)],['CVaR · '+Math.round(d.params.alpha*100)+'%',fmt(b?.cvar)]].map(([s,v])=>'<div><small>'+s+'</small><b>'+v+'</b></div>').join('')
  $('scenario').replaceChildren(...d.winds.map((w,i)=>new Option('风情景 '+(i+1)+' · '+(100*w.p).toFixed(1)+'%',i)))
- $('summary').textContent=d.mode+' · 仅筛查截止前候选，最多 6 句。日期主题匹配仍需复核。DeepSeek 用量 '+d.usage.reduce((a,x)=>a+x.usage.total_tokens,0)+' tokens'
+ $('summary').textContent='命中 '+d.count+' 句，分析 '+d.records.length+' 句 · '+d.mode+' · 仅筛查截止前候选，最多 6 句。日期主题匹配仍需复核。DeepSeek 用量 '+d.usage.reduce((a,x)=>a+x.usage.total_tokens,0)+' tokens'
  $('records').innerHTML=d.records.map(x=>'<div class="record"><b>'+esc(x.state)+'　'+esc(x.place||'地点未定')+'</b>　'+esc(x.verdict)+' · '+(x.location?'登记代理点':'未唯一定位')+'<br>'+esc(x.quote)+'<br><small>'+esc(x.reason)+'　'+esc(x.match)+'　'+esc(x.published)+'</small>　<a target="_blank" rel="noopener" href="'+esc(x.url)+'">'+esc(x.title)+'</a></div>').join('')||'无可分析片段，不能推断无需求。'
  $('audit').textContent='截止 '+d.event.T0+' · '+d.event.cutoff_basis+'。域内 '+d.stats.inside+' / '+d.stats.total+' 小时。成对抽样 5000 次，800 条选择池。仿真点割主问题只覆盖 6 个驻机组合。'
  $('trace').innerHTML=r?'<table><tr><th>驻机</th><th>割</th><th>下界</th><th>上界</th></tr>'+r.trace.map(x=>'<tr><td>'+x.z.map(z=>'B'+(z+1)).join(' / ')+'</td><td>'+x.cut+'</td><td>'+fmt(x.lb)+'</td><td>'+fmt(x.ub)+'</td></tr>').join('')+'</table>':''
@@ -208,7 +266,7 @@ function setPlace(on){
  if(on){
   if(!map.hasLayer(draft))draft.addTo(map)
   $('notice').textContent='请点选 '+data.places.find(p=>!mapping[p])+' 的仿真位置'
-  if(innerWidth<=1024)tab('map')
+  drawer('');tab('map')
  }
 }
 function show(){
@@ -226,20 +284,32 @@ map.on('click',e=>{
  const coord=xy(e.latlng)
  if(coord.some(x=>Math.abs(x)>10000)||Object.values(mapping).some(v=>v.join()===coord.join())){$('notice').textContent='位置重复或超出仿真范围，请重新选择';return}
  mapping[p]=coord;mark(draft,e.latlng,'+','#7a42b0',p);show()
- if(!placing&&innerWidth<=1024)tab('result')
+ if(!placing)drawer('locations')
 })
 function tab(name){
  document.body.dataset.tab=name
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name))
 }
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>tab(b.dataset.view))
-for(const id of ['left','right']){
- $('toggle'+id).onclick=()=>{
-  document.body.classList.toggle('hide'+id);fit()
- }
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+ const name=b.dataset.view
+ if(name==='settings'||name==='locations')drawer(name==='settings'?'config':name)
+ else tab(name)
+})
+$('toggleleft').onclick=()=>drawer('config')
+$('locate').onclick=()=>drawer('locations')
+$('toggleright').onclick=$('reopen').onclick=expand
+function menu(open){
+ $('exports').hidden=!open
+ $('export').setAttribute('aria-expanded',open)
 }
+$('export').onclick=()=>menu($('exports').hidden)
+document.addEventListener('click',e=>{if(!e.target.closest('#export'))menu(false)})
 function drawer(name){
  const open=!!name
+ $('drawer').scrollTop=0
+ $('config').hidden=name!=='config'
+ $('locations').hidden=name!=='locations'
+ if(open){if(placing)setPlace(false);stop();$('panel').hidden=true;$('layers').setAttribute('aria-expanded','false')}
  $('drawer').hidden=!open
  $('shade').hidden=!open
  $('evidence').hidden=name!=='evidence'
@@ -248,17 +318,21 @@ function drawer(name){
 $('evidenceBtn').onclick=()=>drawer('evidence')
 $('auditBtn').onclick=()=>drawer('auditbox')
 $('shade').onclick=$('close').onclick=()=>drawer('')
-document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer('')})
+
 async function post(path,args){
  if(pending)return
- pending=true;$('run').disabled=true;$('status').textContent='处理中…'
+ $('feedback').hidden=true;pending=true;$('run').disabled=true;$('status').textContent='处理中…'
  try{
  const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)})
  const d=await res.json()
  if(!res.ok)throw Error(d.error||'请求失败')
  if(path==='/check'){$('key').textContent=d.message;$('status').textContent='检查完成'}
- else{data=d;render();$('status').textContent='已完成 · '+d.event.event_id+' / '+d.mode+' · 修改设置后请重新运行'}
- }catch(e){$('status').textContent=e.message+'，未替换原结果'}
+ else{data=d;render();drawer('');tab('map');$('status').textContent='已完成 · '+d.event.event_id+' / '+d.mode+' · 修改设置后请重新运行'}
+ }catch(e){
+  $('feedback').textContent=$('status').textContent=e.message+'，未替换原结果'
+  $('feedback').hidden=false
+  clearTimeout(post.timer);post.timer=setTimeout(()=>$('feedback').hidden=true,6500)
+ }
  finally{pending=false;$('run').disabled=false}
 }
 $('scenario').onchange=draw;$('fit').onclick=fit;$('check').onclick=()=>post('/check',{})
@@ -275,6 +349,7 @@ function save(g){
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 $('save').onclick=()=>save(false);$('gis').onclick=()=>save(true)
+drawer('');playState(false)
 fetch('/meta').then(r=>r.json()).then(m=>{
  meta=m
  for(const e of m.events)$('event').add(new Option(e.event_id+'　'+e.simplified,e.event_id))
