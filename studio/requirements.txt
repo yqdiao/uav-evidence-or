@@ -1,0 +1,2 @@
+# Tested on Python 3.13.4
+numpy==2.4.6

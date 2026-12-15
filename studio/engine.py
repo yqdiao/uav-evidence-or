@@ -70,9 +70,11 @@ def extract(batch,mode,usage):
         if v[:2]!=second[k][:2]:first[k]=('不足','','分歧待复核 '+str(v)+' / '+str(second[k]))
     return first
 
-def evidence(e,mode,usage):
+def evidence(e,mode,usage,*,limit=6):
+    if limit != 6 and mode != "R":
+        raise ValueError("Extended screening is offline only")
     allrows=retrieve(e)
-    batch=allrows[:6]
+    batch=allrows[:limit]
     pred=extract(batch,mode,usage) if batch else {}
     for r in batch:
         status,place,why=pred[r['id']]
