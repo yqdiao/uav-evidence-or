@@ -4,6 +4,18 @@
 
 [快速启动](#快速启动) · [操作指南](#操作指南) · [复现实验](#复现实验) · [65 窗口结果](studio/windows_r.csv) · [中文论文](manuscript/main.pdf) · [数据与原始文件](DATA.md) · [历史实验](docs/research.md)
 
+## 风险敏感性、机型与基地容量
+
+[本地交互实验](http://127.0.0.1:8765/lab#frontier) · [最新计算报告](studio/frontier/REPORT.md) · [算法与复现](studio/FRONTIER.md) · [精确定价](studio/frontier/exact.csv) · [风险网格](studio/frontier/sensitivity.csv) · [风场原件](studio/frontier/cds.json)
+
+![选择参数后查看驻机变化和样本外损失](docs/images/frontier.png)
+
+在 125 组受控十目标回测中，置信水平 90% 时有 122 组的风险中性部署同时实现最低训练 CVaR。风险权重取 0.5 时，其余三组改变驻机，其中两组留出尾损升高。可在风险实验页逐格比较 40 种设置，下载临界权重、逐场剔除结果和路线。原有 37 个风暴编号反复用于不同配置。
+
+新增 1,224 次精确分支定价与动态规划对照。另对 4 个候选基地、3 架机、种子 42 进行预算受限的全组合搜索。异质机队、可共址、100 目标的相对间隙由 30.34% 降至 18.23%，未证明最优。该结果不能外推至全部配置。
+
+安装基础依赖后运行 `python3 -B studio/verify_frontier.py`。深度核验和重跑需要 C++17 和扩展依赖。此轮优化与风场分析离线完成，不调用付费大模型，不含人工标注。
+
 ## 大规模部署与样本外评价
 
 [扩容回测](http://127.0.0.1:8765/lab#scaleup) · [实验报告](studio/extension/REPORT.md) · [模型依据与复现](studio/EXTENSION.md) · [上下界](studio/extension/bounds.csv) · [完整 MILP](studio/extension/milp.csv) · [逐风暴比较](studio/extension/comparison.csv) · [整场重抽样](studio/extension/storm_blocks.csv)

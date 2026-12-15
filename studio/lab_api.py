@@ -37,4 +37,16 @@ def audit():
             raise ValueError('archive changed')
     import verify_blocks
     rows=verify_blocks.verify(ROOT/'extension')
-    return dict(counts,storm_rows=rows,extension=extended,extension_hashes=summary['checksums'],files={p.name:engine.digest(p.read_bytes()) for p in sorted(folder.glob('*.json'))})
+    import verify_frontier
+    return dict(counts,frontier=verify_frontier.quick(),storm_rows=rows,extension=extended,extension_hashes=summary['checksums'],files={p.name:engine.digest(p.read_bytes()) for p in sorted(folder.glob('*.json'))})
+
+def frontier_solve(args):
+    import price_trials as trials, exact_price, verify_frontier as vf
+    ix,j=args['ix'],args['j']
+    if type(ix)!=int or type(j)!=int or not 0<=ix<34 or not 0<=j<30:raise ValueError('outside archive')
+    vf.quick()
+    trials.init()
+    r=next(x for i,x in enumerate(trials.generate()) if i==ix*30+j)
+    if r['seed']!=42 or r['j']!=j:raise ValueError('index mismatch')
+    result=trials.solve(r)
+    return dict(result,points=trials.nodes[42],bases=trials.bases[:4],wind=trials.wind[j])

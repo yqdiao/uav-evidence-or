@@ -13,6 +13,10 @@ for name in ('summary','tight','fleet','fleet_hold','external','fleet_exact','ro
     files['/extension/'+name+'.json']=('extension/'+name+'.json','application/json')
 for name in ('bounds','iterations','storm_blocks','comparison','rolling','exact','milp'):
     files['/extension/'+name+'.csv']=('extension/'+name+'.csv','text/csv')
+files['/frontier.js']=('frontier.js','text/javascript')
+files['/frontier/summary.json']=('frontier/summary.json','application/json')
+for name in ('sweep','scale','final','refined','tightened','capacity','shift','tail_hours','storms','exact','sensitivity'):
+    files['/frontier/'+name+'.csv']=('frontier/'+name+'.csv','text/csv')
 files['/extension.js']=('extension.js','text/javascript')
 files['/basemap.json']=('macau/basemap.json','application/json')
 files['/basemap.js']=('basemap.js','text/javascript')
@@ -48,12 +52,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(dict(events=list(events.values()),geo=geo,configured=bool(config()[0])))
         self.reply({},404)
     def do_POST(self):
-        if not self.valid() or self.headers.get('Content-Type')!='application/json' or self.path not in ('/run','/check','/link','/rerun','/verify'):return self.reply({},403)
+        if not self.valid() or self.headers.get('Content-Type')!='application/json' or self.path not in ('/run','/check','/link','/rerun','/verify','/frontier-solve'):return self.reply({},403)
         if not guard.acquire(False):return self.reply({'error':'已有实验在执行'},409)
         try:
             size=int(self.headers['Content-Length'])
             if not 0<size<10000:raise ValueError()
             args=json.loads(self.rfile.read(size))
+            if self.path=='/frontier-solve':
+                from lab_api import frontier_solve
+                return self.reply(frontier_solve(args))
             if self.path=='/verify':
                 from lab_api import audit
                 try:return self.reply(audit())

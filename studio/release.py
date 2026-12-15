@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 def selected():
-    paths=['启动巡检研究台.command','studio/README.md','studio/EXPERIMENTS.md',
+    paths=['studio/FRONTIER.md','studio/frontier/REPORT.md','docs/images/frontier.png','启动巡检研究台.command','studio/README.md','studio/EXPERIMENTS.md',
         'studio/EXTENSION.md','studio/extra-requirements.txt','studio/extension/REPORT.md',
         'typhoon_wind_pipeline/data/stations.csv','docs/images/expansion.png','studio/results/REPORT.md',
         'corpus/v1/events.csv','corpus/v1/documents.csv','catalog/hourly_wind.csv',
@@ -13,7 +13,8 @@ def selected():
         'studio/macau/README.md','docs/images/roads.png','studio/macau/source.json','studio/macau/gazetteer.json','studio/macau/network.json',
         'studio/macau/basemap.json','studio/vendor/LICENSE','studio/vendor/leaflet.js',
         'studio/vendor/leaflet.css','studio/reproduce.py']
-    for pattern in ('studio/*.py','studio/*.cpp','studio/*.html','studio/*.css','studio/*.js',
+    for pattern in ('studio/frontier/*.json','studio/frontier/*.csv','studio/frontier/*.zip','studio/frontier/*.nc',
+        'studio/*.py','studio/*.cpp','studio/*.html','studio/*.css','studio/*.js',
         'studio/extension/*.json','studio/extension/*.csv','studio/extension/cold/*.json',
         'studio/extension/warm/*.json','studio/extension/matched/*.json','studio/extension/data/*.csv',
         'studio/extension/data/*.json','studio/extension/data/*.nc','studio/extension/data/*.gz',
@@ -56,6 +57,8 @@ python -B studio/server.py --open
 ```
 
 进入 [实验中心](http://127.0.0.1:8765/lab)。默认地图和归档数据均在本地，不需要密钥。当前机器已有依赖时，macOS 可以双击「启动巡检研究台.command」。Windows 可用 `.venv\\Scripts\\python.exe` 代替激活后的 python。
+
+[风险实验](http://127.0.0.1:8765/lab#frontier) 提供可交互的参数对照、异质机队和精确定价重算。详见[最新报告](studio/frontier/REPORT.md)与[复现说明](studio/FRONTIER.md)。
 
 [扩容回测](http://127.0.0.1:8765/lab#scaleup) 提供逐时航线与风暴敏感性分析。[本轮结果](studio/extension/REPORT.md) 和 [重算说明](studio/EXTENSION.md) 可直接离线阅读。重算强化下界需 C++17，完整重跑还需安装 studio/extra-requirements.txt。
 

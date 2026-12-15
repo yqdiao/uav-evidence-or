@@ -14,7 +14,7 @@ struct State { double a=1e75,b=1e75; int i=-1,j=-1;
  }
 };
 }
-extern "C" double lower(int n,int m,const double *d,const unsigned char* ok,int rounds,double initial,double *saved) {
+static double bound_impl(int n,int m,const double *d,const unsigned char* ok,int rounds,double initial,double *saved, int multi) {
  int stride=n+m;
  vector<double> pi(n), direction(n), nearest(n), load(m), weights(m,.07/m);
  vector<int> count(n);
@@ -31,6 +31,7 @@ extern "C" double lower(int n,int m,const double *d,const unsigned char* ok,int 
    double value=0;for(double v:pi)value+=v;
    std::fill(count.begin(),count.end(),0);std::fill(load.begin(),load.end(),0);
    for(int k=0;k<m;k++){
+     const double *dist=d+(multi?k*stride*stride:0);
      int home=n+k; const double a=.015+weights[k];
      double v=0;int first=-1,L=0;
      for(int r=1;r<=n;r++){
@@ -38,28 +39,28 @@ extern "C" double lower(int n,int m,const double *d,const unsigned char* ok,int 
        for(int i=0;i<n;i++){
          s[i]=State();
          if(!ok[k*n+i])continue;
-         if(r==1)s[i].push(a*d[i*stride+home],home);
+         if(r==1)s[i].push(a*dist[i*stride+home],home);
          else {
            auto prev=s-n;
            const double coef=a+(r-1)*q;
            for(int j=0;j<n;j++)if(i!=j){
              const auto &x=prev[j];
-             s[i].push(coef*d[i*stride+j]+(x.i==i?x.b:x.a),j);
+             s[i].push(coef*dist[i*stride+j]+(x.i==i?x.b:x.a),j);
            }
          }
          s[i].a-=pi[i]+2*q;s[i].b-=pi[i]+2*q;
-         double test=(a+r*q)*d[home*stride+i]+s[i].a;
+         double test=(a+r*q)*dist[home*stride+i]+s[i].a;
          if(test<v){v=test;first=i;L=r;}
        }
      }
      value+=v;int prev=home;
      for(int r=L;r>0;r--){
-       count[first]++;load[k]+=d[prev*stride+first];
+       count[first]++;load[k]+=dist[prev*stride+first];
        const auto &s=states[(r-1)*n+first];
        int next=r==1?home:(s.i==prev?s.j:s.i);
        prev=first;first=next;
      }
-     load[k]+=d[prev*stride+home];
+     load[k]+=dist[prev*stride+home];
    }
    if(value>best){
      best=value;
@@ -83,4 +84,11 @@ extern "C" double lower(int n,int m,const double *d,const unsigned char* ok,int 
    for(double& v:weights)v=std::max(0.,v-theta);
  }
  return best;
+}
+
+extern "C" double lower(int n,int m,const double *d,const unsigned char* ok,int rounds,double initial,double *saved){
+ return bound_impl(n,m,d,ok,rounds,initial,saved,0);
+}
+extern "C" double lower_mixed(int n,int m,const double *d,const unsigned char* ok,int rounds,double initial,double *saved){
+ return bound_impl(n,m,d,ok,rounds,initial,saved,1);
 }

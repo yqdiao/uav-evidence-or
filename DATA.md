@@ -55,3 +55,7 @@ shasum -a 256 -c typhoon_wind_pipeline/data/raw/ibtracs.sha256
 [主缓存](typhoon_wind_pipeline/data/raw/era5)包含 86 个文件（含其他年份和旧窗口）。[韦帕补充缓存](output/next_stage_campaign_v4_20261009/data/raw/era5)另含 2 个文件与请求记录。[文件表](catalog/netcdf_files.csv)列出时间覆盖、格点及摘要。[逐小时对照](catalog/wind_lineage.csv)用表名、风暴编号和 UTC 时刻定位匹配文件。多个缓存有相同数值时用竖线并列，表示数值可复核，不推定当时读取的唯一文件。评价资料只在固定部署后使用。
 
 重新下载需在 [CDS](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels) 接受相应条款并在本机配置凭证。按 [配置](typhoon_wind_pipeline/config.yaml) 选择 reanalysis、10 m u/v、逐小时 UTC、NetCDF，区域按北西南东依次为 22.41、113.315、21.91、113.815。以 22.16°N、113.565°E 为查询点，实际最近格点为 22.25°N、113.5°E。事件参考时刻优先采用登陆时间，缺失则取最近接近时间，使用其后第 6 至 30 小时。详见 [下载与提取程序](typhoon_wind_pipeline/typhoon_pipeline/wind.py) 和 [补充请求](output/next_stage_campaign_v4_20261009/data/raw/era5/requests.json)。主缓存未保留完整成功请求日志，重新下载以时间、格点和分量核对。地面区域代理风未作航高与地形订正。
+
+## 2026 年新增留出风的交叉核对
+
+[CDS 逐小时时序](https://doi.org/10.24381/1cf1ad76) 保存为[原始下载包](studio/frontier/era5.zip)和[解包后的单点 NetCDF](studio/frontier/era5.nc)。[请求与逐小时索引](studio/frontier/cds.json)列出网格、时段、单位核对所用数据及文件摘要。5 个事件的全部 125 个留出小时由同一时序文件覆盖。原始区域切片与单格时序分开归档。另三个格点的压缩原件、NetCDF、对照结果以及 5 个派生区域切片见[四格索引](studio/frontier/grid.json)。[详细说明](studio/FRONTIER.md)。

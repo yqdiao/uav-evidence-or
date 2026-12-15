@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>实验中心 · 风迹</title>
 <link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/lab.css">
-<script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/extension.js"></script><script defer src="/lab.js"></script><style>.town{text-align:center;color:#768689;font:550 11px/18px 'PingFang SC',sans-serif;text-shadow:0 0 4px white,0 1px white;letter-spacing:1px}</style></head>
+<script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/extension.js"></script><script defer src="/frontier.js"></script><script defer src="/lab.js"></script><style>.town{text-align:center;color:#768689;font:550 11px/18px 'PingFang SC',sans-serif;text-shadow:0 0 4px white,0 1px white;letter-spacing:1px}</style></head>
 <body>
 <header><div class="bar">
 <a class="brand" href="/"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#073c40"/><path d="M5 19 29 7 17 31 15 21Z" fill="#72efcd"/><path d="m5 19 10 2L29 7Z" fill="white"/><path d="m6 28 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>风迹</a>
@@ -12,7 +12,7 @@
 </div></header>
 <main>
 <div class="intro"><div><small class="kicker">澳门 &nbsp;/&nbsp; 历史仿真</small><h1 id="heading">风险偏好与部署</h1></div>
-<div class="tabs"><button data-tab="decision" class="active">部署比较</button><button data-tab="scaleup">扩容回测</button><button data-tab="evidence">证据诊断</button><button data-tab="history">事件回放</button><button data-tab="speed">求解验证</button></div></div>
+<div class="tabs"><button data-tab="decision" class="active">部署比较</button><button data-tab="scaleup">扩容回测</button><button data-tab="frontier">风险实验</button><button data-tab="evidence">证据诊断</button><button data-tab="history">事件回放</button><button data-tab="speed">求解验证</button></div></div>
 <div id="notice" role="status">正在读取本地实验档案…</div>
 <section id="decision" hidden>
 <div class="filter">
@@ -59,6 +59,34 @@
 </div>
 <article class="detail"><div class="title"><h2>候选基地与机队规模</h2><a class="btn" download href="/extension/comparison.csv">逐风暴对照 ↓</a></div><div id="resourceTable"></div></article>
 <article class="detail"><div class="title"><h2>10 目标 · 精确补救回测</h2><a class="btn" href="/extension/rolling.csv" download>年度明细 ↓</a></div><div id="foldTable"></div></article>
+</section>
+<section id="frontier" hidden>
+<div class="grid">
+<article class="compare">
+<div class="title"><h2>多少组改变了驻机？</h2><a download href="/frontier/sweep.csv">逐组 CSV ↓</a></div>
+<p class="sub">选择色块查看 125 组对照。行表示置信水平 α，列表示风险权重 λ。</p>
+<div id="heat" aria-label="改变驻机的组数"></div>
+<div id="riskNote" class="memo" aria-live="polite"></div>
+</article>
+<article class="compare">
+<div class="title"><h2>留出风下的尾部损失</h2><span id="pairTag" class="chip"></span></div>
+<div id="pairDetail" aria-live="polite"></div>
+</article>
+</div>
+<article class="detail">
+<div class="title"><h2>风况变化与排序反转</h2><a download href="/frontier/storms.csv">逐场剔除 ↓</a></div>
+<p class="sub">固定 α = 90%、λ = 0.5，仅列改变部署的三组。差值为风险规避减中性，负数表示改善。</p>
+<div id="shiftRows"></div>
+</article>
+<div class="grid">
+<article class="compare"><div class="title"><h2>机队与基地容量</h2><a download href="/frontier/capacity.csv">800 组配置 ↓</a></div><div id="capRows"></div></article>
+<article class="compare"><div class="title"><h2>分支定价的剩余间隙</h2><a download href="/frontier/final.csv">全部上下界 ↓</a></div><div id="limitRows"></div></article>
+</div>
+<article class="detail"><div class="title"><h2>精确重算 · 10 个目标</h2><a download href="/frontier/exact.csv">第一阶段结果 ↓</a></div>
+<p class="desc">固定布点种子 42。选择一个驻机组合和一个训练风，重算单个第二阶段子问题，并与子集动态规划核对。需要 C++17。</p>
+<div class="filter"><label>机型与驻地 <select id="dutyHome"></select></label><label>训练风 <select id="dutyWind"></select></label><button class="primary" id="rerunDuty">重算并核对</button></div>
+<div role="status" id="dutyCheck"></div></article>
+<article class="detail"><div class="title"><h2>ERA5 风场交叉核对</h2><a download href="/frontier/shift.csv">风分布距离 ↓</a></div><div id="cdsRows"></div></article>
 </section>
 <section id="evidence" hidden><article class="detail">
 <div class="title"><h2>双轮原文核验</h2><span class="chip">离线归档</span></div>

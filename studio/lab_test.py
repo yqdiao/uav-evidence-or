@@ -67,6 +67,18 @@ with sync_playwright() as pw:
     for k in range(6):
         p.select_option('#design',str(k))
         assert p.locator('#bars button').count()==25
+    p.click('[data-tab="frontier"]')
+    p.wait_for_selector('#heat button')
+    assert p.locator('#heat button').count()==40
+    assert '122' in p.inner_text('#riskNote')
+    p.screenshot(path=out/'frontier.png')
+    p.click('[data-risk="39"]')
+    assert '17' in p.inner_text('#pairDetail')
+    p.click('#rerunDuty')
+    p.wait_for_selector('#dutyDownload',timeout=40000)
+    with p.expect_download() as solved:p.click('#dutyDownload')
+    case=json.load(open(solved.value.path()))
+    assert len(case['plan'])==3 and abs(case['ub']-case['reference'])<2.e-7
     p.click('[data-tab="speed"]')
     p.wait_for_selector('#bench table')
     assert p.locator('#extra table').first.locator('tbody tr').count()==2
@@ -75,6 +87,7 @@ with sync_playwright() as pw:
     with p.expect_download() as output:p.click('#saveAudit')
     audit=json.load(open(output.value.path()))
     assert audit['plans']==3650 and audit['storm_rows']==792 and audit['extension']['matched']==15
+    assert audit['frontier']['exact']==1224
     assert audit['extension']['iteration_pairs']==2250
     p.screenshot(path=out/'performance.png')
     p.click('[data-tab="evidence"]')
@@ -93,7 +106,7 @@ with sync_playwright() as pw:
     p.select_option('#size','20')
     p.wait_for_timeout(600)
     p.screenshot(path=out/'mobile-lab.png')
-    for tab in ('decision','scaleup','speed','evidence','history'):
+    for tab in ('decision','scaleup','frontier','speed','evidence','history'):
         p.click('[data-tab="'+tab+'"]')
         p.wait_for_selector('#'+tab)
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab

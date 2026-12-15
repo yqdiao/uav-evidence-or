@@ -1,0 +1,138 @@
+{
+  "dataset": "reanalysis-era5-single-levels-timeseries",
+  "grid": [
+    {
+      "file": "era5.nc",
+      "member": "reanalysis-era5-single-levels-timeseries-sfcbqoomsta.nc",
+      "request": {
+        "variable": [
+          "10m_u_component_of_wind",
+          "10m_v_component_of_wind"
+        ],
+        "location": {
+          "latitude": 22.25,
+          "longitude": 113.5
+        },
+        "date": [
+          "2026-07-02/2026-09-02"
+        ],
+        "data_format": "netcdf"
+      },
+      "zip": "b83ab348c500a70babaa91de71603190e3fcd9aaac6afc95e981fe9d579621c1",
+      "nc": "1b79a4e038b2b4d23b38b805364d1f3ddd4f6e41649785da33330f321ac6df55",
+      "max_component_error": 0.0
+    },
+    {
+      "file": "ne.nc",
+      "member": "reanalysis-era5-single-levels-timeseries-sfci93awd4b.nc",
+      "request": {
+        "variable": [
+          "10m_u_component_of_wind",
+          "10m_v_component_of_wind"
+        ],
+        "location": {
+          "latitude": 22.25,
+          "longitude": 113.75
+        },
+        "date": [
+          "2026-07-02/2026-09-02"
+        ],
+        "data_format": "netcdf"
+      },
+      "zip": "05c58ea253840ae84799ed36f24d1c109dee79fb9d5792c98cc98bc26e66e6bf",
+      "nc": "7d8ca68476689b846862edf70601eb6515051cbe11cc5c29c59af690fbad0291",
+      "max_component_error": 0.0
+    },
+    {
+      "file": "sw.nc",
+      "member": "reanalysis-era5-single-levels-timeseries-sfc71haqw01.nc",
+      "request": {
+        "variable": [
+          "10m_u_component_of_wind",
+          "10m_v_component_of_wind"
+        ],
+        "location": {
+          "latitude": 22.0,
+          "longitude": 113.5
+        },
+        "date": [
+          "2026-07-02/2026-09-02"
+        ],
+        "data_format": "netcdf"
+      },
+      "zip": "2192991421b0fac72aa4071a7a3a8de12d92193459b6732ff6a8ec1e0799e752",
+      "nc": "8d3e56759c3f071c370a6408c2225be98a667abdc5c7a60dd7948f48b0a6edcd",
+      "max_component_error": 0.0
+    },
+    {
+      "file": "se.nc",
+      "member": "reanalysis-era5-single-levels-timeseries-sfcutrltra3.nc",
+      "request": {
+        "variable": [
+          "10m_u_component_of_wind",
+          "10m_v_component_of_wind"
+        ],
+        "location": {
+          "latitude": 22.0,
+          "longitude": 113.75
+        },
+        "date": [
+          "2026-07-02/2026-09-02"
+        ],
+        "data_format": "netcdf"
+      },
+      "zip": "9c3a90f3a5fbf64c356930ef6431f45478b46ae2568223cfdc1a1111bd22ef3c",
+      "nc": "26e7685071beec1cc6e231b6b0c367387b6c984a8e306aebacabebb38f5dcdde",
+      "max_component_error": 0.0
+    }
+  ],
+  "events": [
+    {
+      "sid": "2026183N17115",
+      "start": "2026-07-02T00:00Z",
+      "end": "2026-07-03T23:00Z",
+      "hours": 48,
+      "grid_cells": 4,
+      "derived": "derived_2026183N17115.nc",
+      "sha256": "b8af39f05cc2bcc0e22b382850d45128aedb02f421d6a4f4f98e64d30f2f2813"
+    },
+    {
+      "sid": "2026204N17128",
+      "start": "2026-07-26T00:00Z",
+      "end": "2026-07-27T23:00Z",
+      "hours": 48,
+      "grid_cells": 4,
+      "derived": "derived_2026204N17128.nc",
+      "sha256": "60cf8d77e330fd3ed37917b5a799595e30b78c3c678b58cae5687d3133114cfc"
+    },
+    {
+      "sid": "2026217N18119",
+      "start": "2026-08-05T00:00Z",
+      "end": "2026-08-06T23:00Z",
+      "hours": 48,
+      "grid_cells": 4,
+      "derived": "derived_2026217N18119.nc",
+      "sha256": "42217f2f2172ccab907eafe1d7fb39f7ca23c96901d676a9c69b5922331ddcf9"
+    },
+    {
+      "sid": "2026233N20108",
+      "start": "2026-08-26T00:00Z",
+      "end": "2026-08-27T23:00Z",
+      "hours": 48,
+      "grid_cells": 4,
+      "derived": "derived_2026233N20108.nc",
+      "sha256": "c31975da60fcfde1db5cdf9462c8467d598500f780bf0782123c66ce377580d4"
+    },
+    {
+      "sid": "2026243N20110",
+      "start": "2026-09-01T00:00Z",
+      "end": "2026-09-02T23:00Z",
+      "hours": 48,
+      "grid_cells": 4,
+      "derived": "derived_2026243N20110.nc",
+      "sha256": "2cf341c5d119a8bcbcbfad8d7855e677a252b626d5eedf1d8a3ef9406c758c64"
+    }
+  ],
+  "reference": "7eed93d8a7b0dc95b48f6537759a3ccab3221e23f1f4b11eba335d34cc6a7cee",
+  "reference_hours": 48
+}
