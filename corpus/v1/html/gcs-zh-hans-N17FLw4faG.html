@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html prefix="og: http://ogp.me/ns#" lang="zh-hans" xml:lang="zh-hans" itemscope="" itemtype="http://schema.org/WebPage">
+<head><meta name="charset" content="UTF-8" />
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.shareLib.wicket.errDecorator.ToastrErrorDecoratorHandler/toastr-ver-00B6B0A8284AF38B52631E3AF6FBBF54.css" />
+<script id="6cc076e6727a87d6" src="https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js" captchaType="esa"></script><script type="text/javascript" src="../../wicket/resource/org.apache.wicket.Application/js/jquery/3.6.1/jquery-ver-9C4C522636859B8A7284CCD5CAFD73D1.js"></script>
+<script type="text/javascript" src="../../wicket/resource/local.gcs.shareLib.wicket.errDecorator.ToastrErrorDecoratorHandler/toastr-ver-199B87B3C359B8DA31FDBB9A2E2F92C2.js"></script>
+<script type="text/javascript" src="../../wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax-jquery-ver-8CD946166F47E5DD4EADD165939FF57D.js"></script>
+
+	<style id="local-gcs-news-ui-component-PinnedSectionPanel-0">
+/*<![CDATA[*/
+
+.pinnedContainer {
+	width: 100%;
+	/*     background: #0181c8; */
+	padding: 1.2rem;
+	/*     border-bottom: 1px solid white; */
+}
+
+.pinnedSection {
+	color: white;
+	font-size: 1.5rem;
+	font-weight: bolder;
+	background: #ffd71b;
+	margin: 0;
+	will-change: filter;
+	/* -webkit-filter: drop-shadow(0px -6px 8px black); */
+	box-shadow: 0 5px 10px -6px black;
+}
+
+.urgesIcon, .urgesTitle, .pinnedSection {
+	/* 	text-align: center; */
+
+}
+
+.urgesTitle {
+	color: #ffd71b;
+	font-size: 1.5rem;
+	font-weight: bolder;
+}
+
+.urgesIcon {
+	color: #ffd71b;
+	font-size: 1.5rem;
+	font-weight: bolder;
+	margin-top: 1.2rem;
+	max-width: 57rem;
+	justify-content: space-evenly;
+}
+
+.urgesIcon img {
+	border-radius: 15%;
+}
+
+.urgesIcon a {
+	max-width: 11%;
+	margin-top: 0.5rem;
+}
+
+.urgesIcon legend {
+	width: 100%;
+	border-bottom: 1px solid #ffd71b;
+}
+
+.togglePinnedBtn {
+	color: black;
+	background-color: #ffd71b;
+	float: left;
+	font-size: 1rem;
+	padding: .4rem 1.5rem;
+	font-weight: bolder;
+	border-bottom-left-radius: 2rem;
+	border-bottom-right-radius: 2rem;
+    position: absolute;
+    bottom: -2rem;
+    box-shadow: 3px 5px 10px -6px black;
+}
+
+.closed .togglePinnedBtn{
+	box-shadow: unset;
+}
+
+.togglePinnedBtn img{
+	width: 1.3rem;
+    margin-right: 0.5rem;
+}
+
+.togglePinnedBtn img{
+    transform: rotate(180deg);
+
+}
+
+.closed .togglePinnedBtn img{
+    transform: unset;
+
+}
+
+.urgesClose, .urgesOpen {
+	margin-right: 0.3rem;
+}
+
+.togglePinnedBtn .fa-angle-double-up {
+	font-size: 1.5rem;
+}
+
+.pinnedCell {
+	position: absolute;
+	/* 	-webkit-filter: drop-shadow(-7px 7px 0.8rem #686868); */
+}
+
+.closed .fa-angle-double-up {
+	transform: rotate(180deg);
+}
+
+.closed .urgesClose {
+	display: none;
+}
+
+.urgesOpen {
+	display: none;
+}
+
+.closed .urgesOpen {
+	display: inline-block;
+}
+
+.closed.pinnedSection {
+	-webkit-filter: unset;
+	box-shadow: unset;
+}
+
+.textLinksContainer {
+    width: 100%;
+    margin: 0 auto 0 auto;
+    font-size: 1.15rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.textLinksContainer a {
+    color: #333136;
+    padding-left: 1.2rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    position: relative;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.textLinksContainer a:hover, .textLinksContainer a:focus {
+    color: black;
+}
+
+.textLinksContainer a:before {
+    content: '';
+    height: 9px;
+    width: 9px;
+    background-color: #333136;
+    display: flex;
+    position: absolute;
+    top: calc(50% - 5px);
+    left: 0;
+}
+
+.textLinksContainer a div {
+    text-decoration: underline;
+    text-decoration-color: #b1962b;
+    line-height: 1;
+}
+
+.urgeMsg {
+	font-weight:normal;
+	font-size: 1.8rem;
+	max-width: 100% /* line-heihgt:1.2; */
+}
+
+.pinnedTitle {
+	display: block;
+	font-size: 1.5rem;
+	font-weight: bolder;
+	padding:1rem 0;
+	min-height: 1rem;
+	background: linear-gradient(180deg, transparent calc(50% - 1px), black calc(50%), transparent calc(50% + 1px));
+}
+
+.pinnedTitle>* {
+	background-color: #ffd71b;
+	padding-left: 1rem;
+	padding-right: 1rem;
+}
+
+.pinnedTopicLink {
+	border: 2px black solid;
+    border-radius: 10px;
+    background:none;
+    max-height:5rem;
+    color:black;
+    overflow: hidden;
+    margin:0.8rem 0.3rem;
+    line-height: 1;
+    min-height: 3.8rem;
+}
+
+.pinnedInfoContainer a.bright.pinnedTopicLink {
+	background: #1882da;
+    border: none;
+    color: white;
+
+}
+
+.togglePinnedBtnContainer{
+	margin: auto;
+	max-width: 80rem;
+}
+
+.pinnedContainer {
+    background-color: #ffd71b;
+    color: black;
+    text-align: center;
+}
+
+.pinnedSlick {
+	position: relative;
+	max-width: 100%;
+}
+
+.pinnedLinkContainer {
+	padding-top: .5rem;
+    justify-content: space-evenly;
+}
+
+.pinnedContainer {
+	padding:2rem;
+}
+
+.pinnedTitle{color:black}
+.urgesIcon{color:black}
+.urgesIconTitle{color:black}
+
+@media screen and (max-width: 39.9375em) {
+	.urgesIcon a {
+		max-width: 22.5%;
+	}
+
+	.pinnedSection {
+		font-size: 1.3rem;
+	}
+
+	.pinnedSection {
+	    margin:0;
+	}
+}
+
+@media print, screen and (min-width: 40em){
+	.ncvTopic.grid-margin-x > .medium-4 {
+	    width: calc(33.33333% - 0.6rem);
+	}
+}
+
+
+/*]]>*/
+</style>
+
+		<style id="local-gcs-news-ui-component-FontSizeBtnPanel-0">
+/*<![CDATA[*/
+
+			.fontSize {
+			    display: flex;
+			    flex-wrap: nowrap;
+			    -webkit-box-align: stretch;
+			    -webkit-align-items: stretch;
+			    -ms-flex-align: stretch;
+			    align-items: stretch;
+			}
+			
+			.fontSize .a {
+				margin-right: 0.6rem;
+			}
+			
+			.SFont, .SFont:hover, .MFont, .LFont, .SFont:focus, .MFont:focus, .LFont:focus{
+				color: gray;
+				width: 2rem;
+				border-radius: 15%;
+			    padding: 0.15rem 0;
+			}
+			
+			 html.Medium .SFont:hover, html.Large .SFont:hover, .MFont:hover, .LFont:hover{
+				color: gray;
+			    border: 1px solid #facf04;
+			}
+			
+			.SFont:hover, html.Medium .MFont:hover, html.Large .LFont:hover{
+				border: unset;
+			}
+			
+			.MFont span{
+				font-size: 1.3rem;
+				line-height: 1;
+			}
+			
+			.SFont span{
+				font-size: 1.1rem;
+				line-height: 1;
+			}
+			
+			.LFont span{
+				font-size: 1.5rem;
+				line-height: 1;
+			}
+			
+		
+/*]]>*/
+</style>
+	<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.FontSizeBtnPanel/FontSizeBtnPanel-ver-61E0FE4AE7962D50382FAB7934E075DA.css" />
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.component.FontSizeBtnPanel/FontSizeBtnPanel-ver-C12C310FF12B95AF97D5DA5DF2482918.js"></script>
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.DropDownMenuPanel/DropDownMenuPanel-ver-B1DC3C4061B8156258D1B8FB8615EF0C.css" />
+
+		<script id="local-gcs-news-ui-component-HeaderPanel-0">
+/*<![CDATA[*/
+
+			function jumpToContentSection(_selector){
+				$('html, body').animate({scrollTop:$(_selector).offset().top}, 800);
+				$(_selector).find("a[href]:not([tabindex='-1']),area[href]:not([tabindex='-1']),input:not([disabled]):not([tabindex='-1']),select:not([disabled]):not([tabindex='-1']),textarea:not([disabled]):not([tabindex='-1']),button:not([disabled]):not([tabindex='-1']),iframe:not([tabindex='-1']),[tabindex]:not([tabindex='-1']),[contentEditable=true]:not([tabindex='-1'])").eq(0).focus();
+			}
+		
+/*]]>*/
+</script>
+	<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.HeaderPanel/HeaderPanel-ver-C2B4AD30BAB3EFEF50A311A71459F8B9.css" />
+<link rel="stylesheet" type="text/css" href="../../css/rainstorm_font/rainstorm.css" />
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.shareLib.wicket.locale.LocaleSelectionPanel/LocaleSelectionPanel-ver-47C1D0488F0B0A70BA93814AAECFCCC6.css" />
+<style type="text/css" id="severeWeather">
+@font-face { font-family: 'msar-typhoon-signal';src:url('../../wicket/resource/org.apache.wicket.Application/fonts/typhoon/msar-typhoon-signal-ver-2689C55CA8D469E021CC7DED059A7651.eot');src:url('../../wicket/resource/org.apache.wicket.Application/fonts/typhoon/msar-typhoon-signal-ver-2689C55CA8D469E021CC7DED059A7651.eot?#iefix') format('embedded-opentype'),url('../../wicket/resource/org.apache.wicket.Application/fonts/typhoon/msar-typhoon-signal-ver-275C9146AF49200DCA46C76CBEEA4C5B.woff') format('woff'),url('../../wicket/resource/org.apache.wicket.Application/fonts/typhoon/msar-typhoon-signal-ver-808F163E17664B4DB92975BBEABB8255.ttf') format('truetype'),url('../../wicket/resource/org.apache.wicket.Application/fonts/typhoon/msar-typhoon-signal-ver-473F3018D3D439EBD84DA8BADC106CF2.svg#msar-typhoon-signal') format('svg');font-weight: normal;font-style: normal;}@font-face {font-family:'msar-stormsurge';src:url('../../wicket/resource/org.apache.wicket.Application/fonts/stormsurge/msar-stormsurge-ver-766D97DE1782425F6322F529BF1E9043.eot');src:url('../../wicket/resource/org.apache.wicket.Application/fonts/stormsurge/msar-stormsurge-ver-766D97DE1782425F6322F529BF1E9043.eot?#iefix') format('embedded-opentype'),url('../../wicket/resource/org.apache.wicket.Application/fonts/stormsurge/msar-stormsurge-ver-09F21A046D0EC191F20A2C8013D18A5B.woff') format('woff'),url('../../wicket/resource/org.apache.wicket.Application/fonts/stormsurge/msar-stormsurge-ver-6B4F1C29E0F0E2AB99C6E0A2AC69B9E2.ttf') format('truetype'),url('../../wicket/resource/org.apache.wicket.Application/fonts/stormsurge/msar-stormsurge-ver-7BDE892848C1CBB25AC5240EEC6068DB.svg#msar-stormsurge') format('svg');font-weight: normal;font-style: normal;}</style>
+<script type="text/javascript" src="../../js/HeaderPanel.js"></script>
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.component.HeaderPanel/SevereWeatherRollPanel-ver-724C54B536A7C1BCEBEE2321DF1C191A.js"></script>
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.component.HeaderPanel/WCAGDisclosureNav-ver-5D7403CE59AFD24790039FBA6AAEDF89.js"></script>
+
+	<style id="local-gcs-news-ui-component-AppDownloadsPanel-0">
+/*<![CDATA[*/
+
+.iLink {
+	width: 20%;
+/* 	height: 30%; */
+	height: 100%;
+	position:absolute;
+	display: block;
+}
+
+.r1 {
+	top: 10%;
+	top: 0%;
+}
+.r2 {
+	top: 60%;
+}
+.c1 {
+	right: 53%;
+}
+.c2 {
+	right: 30%;
+}
+.c3 {
+	right: 5%;
+}
+
+
+/*]]>*/
+</style>
+
+		<style id="local-gcs-news-ui-component-FooterPanel-0">
+/*<![CDATA[*/
+
+
+
+
+/*]]>*/
+</style>
+	<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.FooterPanel/FooterPanel-ver-C23780B6F02D277F794FA8A04C13D036.css" />
+<script type="text/javascript" src="../../js/SubscriptionPanel.js"></script>
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.SubscriptionPanel/SubscriptionPanel-ver-7F2DF3442BA23244C19D02AC1090E137.css" />
+
+	<script id="local-gcs-news-ui-component-SharePanel-0">
+/*<![CDATA[*/
+
+		function fallbackCopyTextToClipboard(text) {
+			var textArea = document.createElement("textarea");
+			textArea.value = text;
+			document.body.appendChild(textArea);
+			textArea.focus();
+			textArea.select();
+
+			try {
+				var successful = document.execCommand("copy");
+				var msg = successful ? "successful" : "unsuccessful";
+				console.log("Fallback: Copying text command was " + msg);
+			} catch (err) {
+				console.error("Fallback: Oops, unable to copy", err);
+			}
+
+			document.body.removeChild(textArea);
+		}
+
+		function copyTextToClipboard(text) {
+			if (!navigator.clipboard) {
+				fallbackCopyTextToClipboard(text);
+				return;
+			}
+			navigator.clipboard.writeText(text).then(function() {
+				console.log("Async: Copying to clipboard was successful!");
+			}, function(err) {
+				console.error("Async: Could not copy text: ", err);
+			});
+		}
+
+		
+		function copyLink() {
+			copyTextToClipboard($('.a2a_kit.sharePanelShow').attr('data-a2a-url'));
+			setTimeout(function() {
+				$('#copyDone').foundation('close');
+			}, 2000);
+		};
+	
+/*]]>*/
+</script>
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.SharePanel/SharePanel-ver-EE0F4905B75B96405990C97159C9FA3A.css" />
+<script type="text/javascript" src="../../js/addtoany/page.js"></script>
+<script type="text/javascript" id="SharePanel">
+/*<![CDATA[*/
+function updateSharePanel(url, caption, shareLoggerUrl){$('.sharePanel .sharePanelShow').attr('data-a2a-url', url);$('.sharePanel .sharePanelShow').attr('data-a2a-title', caption);$('.sharePanel .sharePanelShow').attr('data-logurl', shareLoggerUrl);$('#shareModal').foundation('open');}
+/*]]>*/
+</script>
+<style type="text/css" id="SharePanel_tgcss">
+.a2a_s_telegram::before{content: url(../../img/icons22/SVG/icon_tg.svg);}</style>
+
+<style id="local-gcs-news-ui-component-JsonDepartmentsPanel-0">
+/*<![CDATA[*/
+
+.jsonDepartmentsPanel .accordion-menu a {
+	padding: 0.4rem .8rem;
+}
+
+.jsonDepartmentsPanel .is-accordion-submenu-parent{
+	border-left: 4px solid #f6c705;
+	margin-bottom: .5rem;
+}
+.jsonDepartmentsPanel .accordion-content{
+	border: unset;
+	margin: 0;
+	padding: 0 .8rem;
+}
+
+.jsonDepartmentsPanel li[aria-expanded=false] {
+  background: #f1f1f1;
+}
+
+.jsonDepartmentsPanel .accordion-menu .is-accordion-submenu a{
+	padding: 0;
+}
+.jsonDepartmentsPanel .fa:before {
+    color: #c0c0c0;
+	min-width: 1.1rem;
+	text-align: center;
+	margin-right: 0.3rem;
+}
+
+.jsonDepartmentsPanel .fa-link:before{
+	transform: scaleX(-1);
+}
+
+.jsonDepartmentsPanel .depInfo, .jsonDepartmentsPanel .depInfo a, 
+.jsonDepartmentsPanel .depInfo:hover, .jsonDepartmentsPanel .depInfo a:hover,
+.jsonDepartmentsPanel .depInfo:focus, .jsonDepartmentsPanel .depInfo a:focus{
+	color: black;
+}
+
+.jsonDepartmentsPanel .fa{
+	padding: .3rem 0;
+}
+
+.jsonDepartmentsPanel .depName{
+	color: #007893;
+    font-size: 1.15rem;
+    font-weight: bolder;
+}
+
+.jsonDepartmentsPanel .grid-x a.moreDepInfo{
+	font-size: .9rem;
+    color: #4b4b4b;
+    padding: 0.4rem 0;
+    text-decoration: underline;
+}
+
+
+.jsonDepartmentsPanel .accordion-menu .is-accordion-submenu-parent:not(.has-submenu-toggle) > a:after{
+	border: unset;
+    margin: unset;
+    font: normal normal normal 14px/1 FontAwesome;
+    position: relative;
+    content: "\f067";
+	height: auto;
+    width: auto;
+    line-height: 1;
+    right: unset;
+}
+
+.jsonDepartmentsPanel .accordion-menu .is-accordion-submenu-parent[aria-expanded='true'] > a:after{
+	content: "\f068";
+}
+.jsonDepartmentsPanel .grid-x{
+	display: flex;
+}
+
+.jsonDepartmentsPanel :last-child > .accordion-content:last-child{
+	border: unset;
+}
+
+.jsonDepartmentsPanel .depInfo{
+	font-weight: bold;
+	line-height: 22px;
+}
+
+
+/*]]>*/
+</style>
+	<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.JsonDepartmentsPanel/HotNewsPanel-ver-B0624A5073753B20DE05F7650E8EE9A1.css" />
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.component.JsonDepartmentsPanel/JsonDepartmentsPanel-ver-C523D43B3CBED5ADA9E3EFDF1AD22DEC.js"></script>
+
+<style id="local-gcs-news-ui-component-DeptNewsPanel-0">
+/*<![CDATA[*/
+
+
+
+/*]]>*/
+</style>
+	<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.DeptNewsPanel/DeptNewsPanel-ver-85674BC8928252C2E44DC63C2846C6A8.css" />
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.HotNewsPanel/HotNewsPanel-ver-B0624A5073753B20DE05F7650E8EE9A1.css" />
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.Navigator/Navigator-ver-9A470930E21C7390885B0AE426E8B741.css" />
+<script type="text/javascript" src="../../wicket/resource/local.gcs.shareLib.wicket.common.JQueryAutolinkerBehavior/Autolinker-ver-58456F71F73315B699435397FADDED32.js"></script>
+
+		<style id="local-gcs-news-ui-slider-PhotoOrbitFancyPanel-0">
+/*<![CDATA[*/
+
+.orbit-container *, li>a:ACTIVE, li>a:FOCUS {
+	outline: none;
+}
+
+.orbit-container {
+	background-color: rgba(245, 245, 245);
+}
+
+.photoContainer{
+	position: relative;
+}
+
+.photoContainer .orbit-caption {
+	position: relative;
+	text-align: center;
+	background: none;
+	color: black;
+	background-color: rgba(0, 0, 0, 0);
+}
+
+.photoContainer .orbit-caption p {
+	line-height: 1.2;
+}
+
+img.orbit-image {
+	object-fit: contain;
+	max-width:100%;
+	max-height:30rem;
+}
+
+/*]]>*/
+</style>
+<script type="text/javascript" src="../../wicket/resource/local.gcs.shareLib.wicket.fancybox.FancyGallery$FancyBehavior/res/jquery.mousewheel-3.0.6.pack-ver-12F84E70CF6DAA11D1C40D0A167733A3.js"></script>
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.slider.PhotoOrbitFancyPanel/fancybox.min-ver-49A6B4D019A934BCF83F0C397EBA82D8.js"></script>
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.slider.PhotoOrbitFancyPanel/fancybox.min-ver-A2D42584292F64C5827E8B67B1B38726.css" />
+
+	<style id="local-gcs-news-ui-component-FloatingButtonsPanel-0">
+/*<![CDATA[*/
+
+.float_h, .float_v {
+	display: none;
+}
+
+.float_h {
+	bottom: 0px;
+}
+
+.float_v {
+	left: calc(50vw - 41.4rem);
+/* 	top: 150px; */
+	bottom:20vh;
+}
+
+.show.float_v {
+	display: block;
+}
+
+@media screen and (max-width: 81.25em) {
+	.show.float_h {
+		display: block;
+	}
+	.show.float_v {
+		display: none;
+	}
+}
+
+/*]]>*/
+</style>
+
+	<style id="local-gcs-news-ui-component-ShareAndPlayPanel-0">
+/*<![CDATA[*/
+
+div.float_v, div.float_h {background: none}
+
+.float_h {left:0;margin-bottom: 1rem;}
+.float_v{margin-left:0.5rem}
+
+.circleBtn.icoShareWhite {
+	border: 2px solid white!important;
+	background-color: #3ba8ed;
+}
+
+.circleBtn .fa-repeat{color: #b0569e!important}
+.circleBtn.repeat{background-color:white;border-color:lightgray;}
+
+.circleBtn {
+	justify-content: center !important;
+	align-items: center !important;
+	width: 3rem !important;
+	height: 3rem !important;
+	color: white!important;
+	font-size: 1.5rem;
+	cursor: pointer;
+	background-color: #b0569e;
+	background-size: 50%;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+	transition: all 0.3s ease-out;
+	padding: 0.7rem;
+	margin: 0.5rem;
+	display: flex;
+	border-radius: 100px !important;
+	border: 2px solid white;
+}
+a.circleBtn:hover,a.circleBtn:focus{
+}
+
+.circleBtn.resume{	
+    padding-left: 0.85rem;
+    padding-right: 0.55rem;
+}
+
+@media screen and (max-width: 40em) {
+	.zh-hant a.circleBtn.icoShareWhite, .zh-hans a.circleBtn.icoShareWhite {
+		display: none;
+	}
+}
+
+
+/*]]>*/
+</style>
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.component.InfiniteDataView/jquery.waypoints-ver-79E006D0A91515A94802E45CC90466D4.js"></script>
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.component.AddToAnyPanel/inview-ver-44E55010479BA240F06D649C0A867DEE.js"></script>
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.ShareAndPlayPanel/ShareAndPlayPanel-ver-B0F450C064F5D67E4911DB67F3A504F5.css" />
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.component.ShareAndPlayPanel/AudioPlayControl-ver-09090796EDC22967F03E0F76D85426A5.js"></script>
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.LangAwareInfoPanel/LangAwareInfoPanel-ver-BF930F6EB8ECCA8AC6083E0A50B11AB9.css" />
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.component.LangAwareInfoPanel/BaseInfoPanel-ver-4C0DA2ABB9005F09587E121F3CD9253D.css" />
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.component.LangAwareInfoPanel/LangAwareInfoPanel-ver-9E0D284EF12FA801F2EF71AC02A68B20.js"></script>
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.component.LangAwareInfoPanel/texttospeech-ver-EA92F405AAB0B8013315C6674D4C51A1.js"></script>
+
+		<style id="local-gcs-news-ui-component-DataOrbitPanel-0">
+/*<![CDATA[*/
+
+a.nextBtn, a.prevBtn {
+	color:black;
+	padding: 0.5rem;
+}
+
+.btn i {
+	font-size: 1.3rem;
+	padding-right: 0.5rem;
+}
+
+a.prevBtn {
+	border-left: 4px solid lightgray;
+}
+
+a.nextBtn {
+	border-right: 4px solid lightgray;
+}
+
+.prevBtn i, .nextBtn i{
+	color:white;
+    border-radius: 100px !important;
+    background-color:#f4c904;
+    display: inline-grid;
+    align-items: center;
+    justify-items: center;
+    width:1.6rem;
+    height:1.6rem;
+    font-size:1rem;
+}
+.prevBtn i{margin-right:0.5rem}
+.nextBtn i{margin-left:0.5rem}
+
+/*]]>*/
+</style>
+	
+<meta name="apple-mobile-web-app-capable" content="no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>NEWS GOV-MO: 因台风关系　海上客运航班陆续停航</title>
+
+	<style id="local-gcs-news-ui-OrbitShowPage-0">
+/*<![CDATA[*/
+
+div.langBtnContainer, .naviBar ~.subTitle {display: none !important}
+div.telegram{
+	border:2px solid #b6edff;
+	border-radius:23px;
+	background: #ecfaff;
+ 	padding:0.5rem; 
+	margin:2rem 0;
+	color:black;
+	font-size:1rem;
+	font-weight:bold;
+}
+.telegram .telegramLabel>span{color:#008CBA}
+
+@media screen and (min-width:64em) {
+	.content iframe {
+		width: 100%;
+		height:400px;
+	}
+}
+
+@media screen and (max-width: 63.9375em) {
+	.content iframe {
+		width: 95vw;
+		height:53vw;
+	}
+}
+
+@media screen and (max-width: 39.9375em) {
+	.content.VIDEO{
+		margin:0 -1.25rem;
+		padding:0 1rem;
+		width:100vw;
+	}
+	.content.VIDEO>div[data-ytembed]{margin:0 -1.25rem}
+	.content.VIDEO>div[data-ytembed]>p{padding:0 1rem}
+	.content.VIDEO iframe {
+		width: 100vw;
+		height:56vw;
+	}
+}
+
+
+/*]]>*/
+</style>
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<link rel="stylesheet" type="text/css" href="../../css/font-awesome/css/font-awesome.min.css" />
+<link rel="stylesheet" type="text/css" href="../../css/foundation/6.7.5/foundation.css" />
+<link rel="stylesheet" type="text/css" href="../../css/foundicons/3.0.0/foundation-icons.css" />
+<link rel="stylesheet" type="text/css" href="../../css/motion-ui/1.2.2/motion-ui.css" />
+<link rel="stylesheet" type="text/css" href="../../css/weather-icons-master/css/weather-icons.min.css" />
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.BasePage/BaseStyle-ver-A1883211F9F43BA60A3DED10F3A75A24.css" />
+<script type="text/javascript" id="js.js-cookie" src="../../js/js-cookie/2.2.1/js.cookie.min.js"></script>
+<script type="text/javascript" id="js.foundation" src="../../js/foundation/6.7.5/foundation.min.js"></script>
+<script type="text/javascript" id="js.jquery-mark" src="../../js/mark.js/8.11.1/jquery.mark.min.js"></script>
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.BasePage/scrollTop-ver-0DB0BEEB4D555C3AA74A8B756A7E4522.js"></script>
+<meta property="og:title" content="NEWS GOV-MO: 因台风关系　海上客运航班陆续停航" />
+<meta itemprop="name" content="NEWS GOV-MO: 因台风关系　海上客运航班陆续停航" />
+<meta property="og:site_name" content="NEWS GOV-MO" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://www.gcs.gov.mo/fp/N17FLw4faG_f20190324022059ouuQ/m/" />
+<meta itemprop="image" content="https://www.gcs.gov.mo/fp/N17FLw4faG_f20190324022059ouuQ/m/" />
+<meta property="og:image:width" content="500" />
+<meta property="og:image:height" content="500" />
+<meta property="og:description" content="因应香港天文台将在17:30或之前改挂八号风球，本澳的对外海上客运航班将陆续停航。氹仔码头往香港的尾班船预计于17:00开出，而外港码头的航班暂时仍维持有限度服务。市民和旅客可向船公司查询最新的尾班船资讯。 海事及水务局呼吁计划使用海路出行的市民和旅客，应密切留意天气状况，并可透过“澳门海上航班”手机应用程式，随时了解本澳各航班讯息和海上交通实况，提前做好出行安排，避免行程受到影响。如需了解票务资讯，可向各船公司查询。 澳门海上客运公司票务查询电话： 公司名称 查询电话 喷射飞航 00800 3..." />
+<meta property="og:url" content="https://www.gcs.gov.mo/detail/zh-hans/N17FLw4faG" />
+<meta property="og:locale" content="zh_cn" />
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.HeaderFooterLayout/v22-ver-3B87830C74C6C76BDCDB5B01FB4EA504.css" />
+<script type="text/javascript" id="add_lang_function">
+/*<![CDATA[*/
+function addLangClass() {var lang='zh-hant'; var path = window.location.pathname; if (path.includes('/pt;') || path.includes('/pt/') || path.endsWith('/pt')) lang = 'pt'; else if (path.includes('/en;') || path.includes('/en/') || path.endsWith('/en')) lang='en'; else if (path.includes('/zh-hans;')||path.includes('/zh-hans/')||path.endsWith('/zh-hans')) lang='zh-hans';$('body').addClass(lang);}
+/*]]>*/
+</script>
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.AsideLayout/AsideLayout-ver-FEF36A6EEC28590DFD434AC9D5267816.css" />
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.BaseShowPage/BaseShowPage-ver-0258BED4C6859AC00B6881E1F9D27911.css" />
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.BaseShowPage/BaseShowPage-ver-4C2E910D8BB8B517F2A321447DD492BA.js"></script>
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.OrbitShowPage/ListPage-ver-A196715B496177CC3BCF1E5249F7E1BB.css" />
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.news.ui.OrbitShowPage/OrbitShowPage-ver-B8D487BAC7C651D5FDA217A47C8A1512.css" />
+<link rel="stylesheet" type="text/css" href="../../player/foundation-player.css" />
+<script type="text/javascript" src="../../player/foundation-player.js"></script>
+<meta name="apple-itunes-app" content="app-id=806002811" />
+<link rel="stylesheet" type="text/css" href="../../wicket/resource/local.gcs.nbs.ui.component.PNotifyWebSocketBehavior/pnotify.custom.min-ver-B6429C8A5A42C1C829232CD9BD8F00D1.css" />
+<script type="text/javascript" src="../../wicket/resource/local.gcs.nbs.ui.component.PNotifyWebSocketBehavior/pnotify.custom.min-ver-A44A20D89EE955AC4BB8D2FE48EC3039.js"></script>
+<script type="text/javascript" src="../../wicket/resource/local.gcs.news.ui.component.WSSBehavior/WSSBehavior-ver-F63CBD0F896AB7FC441C79C509D869F4.js"></script>
+<script type="text/javascript">
+/*<![CDATA[*/
+Wicket.Event.add(window, "domready", function(event) { 
+toastr.options = {'closeButton': true,'debug': false,'newestOnTop': false,'progressBar': false,'positionClass': 'toast-top-right','preventDuplicates': false,'onclick': null,'showDuration': '300','hideDuration': '1000','timeOut': '5000','extendedTimeOut': '1000','showEasing': 'swing','hideEasing': 'linear','showMethod': 'fadeIn','hideMethod': 'fadeOut'};
+updateFontSize(Cookies.get('fontSize'));;
+updateWeather('https://gcloud.gcs.gov.mo/meteo/live/weather.json','https://gcloud.gcs.gov.mo/meteo/live/schoolsuspension.json','zhhans','特别信息');;
+const hideWeatherWhenSmall = (changes, observer) => { changes.forEach(change => { if (change.intersectionRatio === 0 && window.screen.width <= 640) { hideSevereWeatherPanel();console.log('test');} });};const observerOpts = { root: null, rootMargin: '0px', threshold: [0, 1]};const observer = new IntersectionObserver(hideWeatherWhenSmall, observerOpts);const weatherContentElements = document.querySelectorAll('#severeWeatherPanelContainer');weatherContentElements.forEach(el => observer.observe(el));;
+new DisclosureNav(document.querySelectorAll('#main-menu')[0], '' ,'.dropdownArea');;
+setWebappURL('../../');
+showDepartments('id3','https://www.gcs.gov.mo/api/safp/zh-hans/apm-entity-page/js/?entity_id=905','+ 更多' ,function(){ Foundation.reInit($('#id3>ul')); });$(document).foundation();;
+Wicket.Event.add('id4', 'click', function(event) { var win = this.ownerDocument.defaultView || this.ownerDocument.parentWindow; if (win == window) { window.location.href='../../list/zh-hans/news/'; } ;return false;});;
+$('#id5 p, #id5 li').each(function(idx){$(this).html(Autolinker.link($(this).html(),{ "stripPrefix": false, "urls": true, "decodePercentEncoding": false, "newWindow": true, "phone": false, "stripTrailingSlash": false, "replaceFn": function(match){if(match.getType()==='email'){var tag=match.buildTag();tag.setAttr('target','_self');return tag;}}, "email": true, "mention": false, "hashtag": false }));});;
+jQuery('.fancyGallery').fancybox({ "helpers": { "overlay": { "locked": false } }, "loop": false });;
+;
+var inview = new Waypoint.Inview({element: $('#id6')[0],enter: function(direction){console.log('enter ' + direction);$('.float_h,.float_v').addClass('show');},exit: function(direction){console.log('exiting ' + direction);if('up'==direction) $('.float_h,.float_v').addClass('show');},exited: function(direction){console.log('exited ' + direction);if('down'==direction) $('.float_h,.float_v').removeClass('show');}});;
+showYtVideo(false);
+$(document).foundation();;
+if(('standalone' in window.navigator) && window.navigator.standalone){var noddy, remotes = false;document.addEventListener('click', function(event) {noddy = event.target;while(noddy.nodeName !== 'A' && noddy.nodeName !== 'HTML') { noddy = noddy.parentNode;}if('href' in noddy && noddy.href.indexOf('http') !== -1 && (noddy.href.indexOf(document.location.host) !== -1 || remotes)){event.preventDefault();document.location.href = noddy.href;}},false);};
+$('.ouroMask').hide();;
+addLangClass();;
+resizeDateRangeBar();
+initWSS('wss://www.gcs.gov.mo/news/wicket/websocket/zh-hans', { 'text_escape':false, 'delay':10000, 'styling':'brighttheme', 'min_height':'16px', 'width':'300px', 'icon':true, 'addclass':'', 'title_escape':false });
+Wicket.Event.publish(Wicket.Event.Topic.AJAX_HANDLERS_BOUND);
+;});
+/*]]>*/
+</script>
+</head>
+<body class="v22">
+ 		<div id="ptrhead">
+ 			<img alt="Loading" src="../../img/spinning.gif">
+        </div>
+        <div id="ptrcontent" style="position:relative;">
+        	
+		<div class="ouroMask">
+			<span class="ouro ouro3" style="top: 50vh;left:50vw"> <span class="ouroLeft"> <span class="anim"></span>
+			</span> <span class="ouroRight"> <span class="anim"></span>
+			</span>
+			</span>
+		</div>
+		<div id="severeWeatherPanelContainer">
+			<div class="baseSize severeWeatherPanel" id="severeWeatherPanel" title="实时天气"></div>
+		</div>
+		
+		<div style="position: absolute;z-index: 12;width: 100%;" id="id7" class="pinnedSection closed">
+	<div class="pinnedCell cell" style="padding:0 0 0.3rem 0;position:relative;">
+		
+	</div>
+	
+</div>
+		
+		<header class="pageHeader">
+			<div id="topBannerContainer" class="pageWidth topBannerContainer">
+				<div class="grid-container">
+					<div class="topBanner top-bar grid-x align-justify">
+						<div class="cell medium-auto align-center-middle grid-x hide-for-small-only">
+							<div class="bannerLogo cell grid-x align-center-middle show-for-small-only">
+									<a href="../../home/zh-hans"><img class="cell bannerIcon black" src="../../img/bannerIconCn.png" alt="澳门特别行政区政府新闻局"/></a>
+							</div>
+								<div class="bannerLogo cell grid-x align-center-middle hide-for-small-only">
+									<a href="../../home/zh-hans"><img class="cell bannerIcon black" src="../../img/bannerIconCn.png" alt="澳门特别行政区政府新闻局"/></a>
+							</div>
+						</div>
+						<div class="cell medium-shrink hide-for-small-only jumpToContent">
+							<a href="javascript:jumpToContentSection('section.mainBody');">跳至内容</a>
+						</div>
+						<div class="cell medium-shrink grid-x align-middle align-spaced" style="z-index:11">
+							<div class="fontSizeBtnContainer cell shrink">
+		<div class="fontSize">
+			<a class="SFont grid-x align-bottom align-center" href="javascript:updateFontSize(&#039;&#039;)"><span>A</span></a>
+			<a class="MFont grid-x align-bottom align-center" href="javascript:updateFontSize(&#039;Medium&#039;)"><span>A</span></a>
+			<a class="LFont grid-x align-bottom align-center" href="javascript:updateFontSize(&#039;Large&#039;)"><span>A</span></a>
+		</div>
+	</div>
+							<div class="cell shrink yDivider"></div>
+							<div id="weatherPanel" class="cell shrink toGray"></div>
+							<div class="langBtnContainer cell shrink grid-x align-center-middle">
+								<div class="cell shrink yDivider"></div>
+								<button class="grid-x cell shrink icoBtn" type="button" data-toggle="langDropdown">
+									<img class="cell shrink" alt="语言" src="../../img/langIcon.png">
+									<span class="cell shrink selectedLang">简</span>
+								</button>
+								<div class="langDropdown dropdown-pane" data-position="bottom" data-alignment="right" id="langDropdown" data-dropdown
+									data-auto-focus="true" style="width: 10rem !important; z-index: 11">
+									
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			<div data-sticky-container>
+				<div id="menuBar" class="sticky"  data-top-anchor="topBannerContainer:bottom" data-sticky data-margin-top="0" data-sticky-on="small">
+					<div style="padding:0" class="title-bar grid-y show-for-small-only">
+						<div class="grid-x align-middle cell">
+							<button class="main-menu-icon">
+								<span>
+									<i class="fa fa-bars fa-2x align-center" style="color: black;margin-left: 0.5rem" aria-hidden="true">
+									</i>
+									<span class="mobile-menu-arrow-up invisible" style="margin-left: 0.5rem;display: block;"></span>
+									<span class="show-for-sr">目录</span>
+								</span>
+
+							</button>
+							<div class="cell auto text-center ">
+								<a href="../../home/zh-hans"><img class="newsLogo" alt="澳门特别行政区政府新闻局" src="../../img/bannerIconCn.png"/></a>
+							</div>
+							<button style="display: none;" class="align-middle align-center cpShowBtn" onclick="cpShow();">
+								<img class="cpIcon" alt="民防快讯" src="../../img/icons22/SVG/icon_notice.svg"/>
+								<span class="cpBtnLabel">
+									民防快讯
+								</span>
+							</button>
+							<a href="../../search/zh-hans?t=news" class="cell shrink grid-x searchBtn">
+								<span>
+									<span class="show-for-sr">搜寻</span>
+									<i class="fa fa-search fa-lg" aria-hidden="true"></i>
+								</span>
+							</a>
+						</div>
+<!--						mobile main menu-->
+						<ul id="mobile-main-menu" class="cell grid-y">
+							<li class="cell grid-y">
+								<a class="mobile-menu-title menuSize" href="../../home/zh-hans" title="首页">首页</a>
+							</li>
+							
+    <li class="menuLinkContainer menuSize align-center">
+        <a class="show-for-medium dropdownButton align-center" href="../../list/zh-hans/news/" aria-haspopup="true" aria-expanded="false">
+            <div class="menuArrowUp align-center invisible"></div>
+            <span>新闻</span></a>
+
+        <div class="show-for-medium dropdownArea grid-x align-center invisible">
+            <div class="dropdownContent">
+                <div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E4%B8%AD%E5%A4%AE%E4%B8%8E%E7%89%B9%E5%8C%BA">
+                        <span>中央与特区</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E7%89%B9%E5%8C%BA%E6%94%BF%E5%8A%A1">
+                        <span>特区政务</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%8C%BA%E5%9F%9F%E5%90%88%E4%BD%9C">
+                        <span>区域合作</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%AF%B9%E5%A4%96%E5%85%B3%E7%B3%BB">
+                        <span>对外关系</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%94%BF%E5%BA%9C%E6%9C%8D%E5%8A%A1">
+                        <span>政府服务</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%B3%95%E5%BE%8B%E5%8F%B8%E6%B3%95">
+                        <span>法律司法</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%BB%89%E6%94%BF%E5%AE%A1%E8%AE%A1">
+                        <span>廉政审计</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E7%BB%8F%E6%B5%8E%E8%B4%A2%E6%94%BF">
+                        <span>经济财政</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%8A%B3%E5%B7%A5%E5%B0%B1%E4%B8%9A">
+                        <span>劳工就业</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%85%AC%E5%85%B1%E7%A7%A9%E5%BA%8F">
+                        <span>公共秩序</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%8C%BB%E7%96%97%E5%8D%AB%E7%94%9F">
+                        <span>医疗卫生</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%B0%91%E7%94%9F%E7%A6%8F%E5%88%A9">
+                        <span>民生福利</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%97%85%E6%B8%B8%E6%96%87%E5%8C%96">
+                        <span>旅游文化</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%95%99%E8%82%B2%E4%BD%93%E8%82%B2">
+                        <span>教育体育</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%9F%8E%E8%A7%84%E5%9F%BA%E5%BB%BA">
+                        <span>城规基建</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%B7%A5%E7%A8%8B%E6%88%BF%E5%B1%8B">
+                        <span>工程房屋</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E4%BA%A4%E9%80%9A%E8%83%BD%E6%BA%90">
+                        <span>交通能源</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E7%8E%AF%E5%A2%83%E6%B0%94%E8%B1%A1">
+                        <span>环境气象</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E7%A7%91%E6%8A%80%E9%80%9A%E8%AE%AF">
+                        <span>科技通讯</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%96%B0%E9%97%BB%E4%BC%A0%E6%92%AD">
+                        <span>新闻传播</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%85%B6%E4%BB%96">
+                        <span>其他</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!--        mobile menu title-->
+        <div class="show-for-small-only">
+            <ul class="accordion" data-accordion data-allow-all-closed="true">
+                <li class="accordion-item" data-accordion-item>
+                    <a href="#" class="accordion-title mobile-menu-title menuSize">
+                        <span>新闻</span>
+                    </a>
+                    <div style="padding: 0" class="accordion-content" data-tab-content>
+                        <ul class="accordion" data-accordion data-allow-all-closed="true">
+                            <li>
+                                <a href="../../list/zh-hans/news/" class="mobile-menu-item">
+                                    <span>全部</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../../list/zh-hans/news/%E4%B8%AD%E5%A4%AE%E4%B8%8E%E7%89%B9%E5%8C%BA" class="mobile-menu-item">
+                                    <span>中央与特区</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E7%89%B9%E5%8C%BA%E6%94%BF%E5%8A%A1" class="mobile-menu-item">
+                                    <span>特区政务</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%8C%BA%E5%9F%9F%E5%90%88%E4%BD%9C" class="mobile-menu-item">
+                                    <span>区域合作</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%AF%B9%E5%A4%96%E5%85%B3%E7%B3%BB" class="mobile-menu-item">
+                                    <span>对外关系</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%94%BF%E5%BA%9C%E6%9C%8D%E5%8A%A1" class="mobile-menu-item">
+                                    <span>政府服务</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%B3%95%E5%BE%8B%E5%8F%B8%E6%B3%95" class="mobile-menu-item">
+                                    <span>法律司法</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%BB%89%E6%94%BF%E5%AE%A1%E8%AE%A1" class="mobile-menu-item">
+                                    <span>廉政审计</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E7%BB%8F%E6%B5%8E%E8%B4%A2%E6%94%BF" class="mobile-menu-item">
+                                    <span>经济财政</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%8A%B3%E5%B7%A5%E5%B0%B1%E4%B8%9A" class="mobile-menu-item">
+                                    <span>劳工就业</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%85%AC%E5%85%B1%E7%A7%A9%E5%BA%8F" class="mobile-menu-item">
+                                    <span>公共秩序</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%8C%BB%E7%96%97%E5%8D%AB%E7%94%9F" class="mobile-menu-item">
+                                    <span>医疗卫生</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%B0%91%E7%94%9F%E7%A6%8F%E5%88%A9" class="mobile-menu-item">
+                                    <span>民生福利</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%97%85%E6%B8%B8%E6%96%87%E5%8C%96" class="mobile-menu-item">
+                                    <span>旅游文化</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%95%99%E8%82%B2%E4%BD%93%E8%82%B2" class="mobile-menu-item">
+                                    <span>教育体育</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%9F%8E%E8%A7%84%E5%9F%BA%E5%BB%BA" class="mobile-menu-item">
+                                    <span>城规基建</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%B7%A5%E7%A8%8B%E6%88%BF%E5%B1%8B" class="mobile-menu-item">
+                                    <span>工程房屋</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E4%BA%A4%E9%80%9A%E8%83%BD%E6%BA%90" class="mobile-menu-item">
+                                    <span>交通能源</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E7%8E%AF%E5%A2%83%E6%B0%94%E8%B1%A1" class="mobile-menu-item">
+                                    <span>环境气象</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E7%A7%91%E6%8A%80%E9%80%9A%E8%AE%AF" class="mobile-menu-item">
+                                    <span>科技通讯</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%96%B0%E9%97%BB%E4%BC%A0%E6%92%AD" class="mobile-menu-item">
+                                    <span>新闻传播</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%85%B6%E4%BB%96" class="mobile-menu-item">
+                                    <span>其他</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+
+							
+    <li class="menuLinkContainer menuSize align-center">
+        <a class="show-for-medium dropdownButton align-center" href="../../list/zh-hans/gallery/" aria-haspopup="true" aria-expanded="false">
+            <div class="menuArrowUp align-center invisible"></div>
+            <span>图片</span></a>
+
+        <div class="show-for-medium dropdownArea grid-x align-center invisible">
+            <div class="dropdownContent">
+                <div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/gallery/%E6%96%B0%E9%97%BB%E5%9B%BE%E7%89%87">
+                        <span>新闻图片</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/gallery/%E7%9B%B8%E8%81%9A%E6%AD%A4%E5%88%BB">
+                        <span>相聚此刻</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!--        mobile menu title-->
+        <div class="show-for-small-only">
+            <ul class="accordion" data-accordion data-allow-all-closed="true">
+                <li class="accordion-item" data-accordion-item>
+                    <a href="#" class="accordion-title mobile-menu-title menuSize">
+                        <span>图片</span>
+                    </a>
+                    <div style="padding: 0" class="accordion-content" data-tab-content>
+                        <ul class="accordion" data-accordion data-allow-all-closed="true">
+                            <li>
+                                <a href="../../list/zh-hans/gallery/" class="mobile-menu-item">
+                                    <span>全部</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../../list/zh-hans/gallery/%E6%96%B0%E9%97%BB%E5%9B%BE%E7%89%87" class="mobile-menu-item">
+                                    <span>新闻图片</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/gallery/%E7%9B%B8%E8%81%9A%E6%AD%A4%E5%88%BB" class="mobile-menu-item">
+                                    <span>相聚此刻</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+							<li class="cell grid-y">
+								<a class="mobile-menu-title menuSize" href="../../list/zh-hans/video/">视频</a>
+							</li>
+							<li id="id8" hidden="" data-wicket-placeholder=""></li>
+<!--							<li class="cell grid-y">-->
+<!--								<a class="mobile-menu-title menuSize" wicket:id="mobileCovid19Menu"><wicket:message key="covid19"></wicket:message></a>-->
+<!--							</li>-->
+							
+    <li class="menuLinkContainer menuSize align-center">
+        <a class="show-for-medium dropdownButton align-center" href="../../list/zh-hans/topics/" aria-haspopup="true" aria-expanded="false">
+            <div class="menuArrowUp align-center invisible"></div>
+            <span>专题新闻</span></a>
+
+        <div class="show-for-medium dropdownArea grid-x align-center invisible">
+            <div class="dropdownContent">
+                <div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E6%96%BD%E6%94%BF%E6%8A%A5%E5%91%8A">
+                        <span>施政报告</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E6%96%BD%E6%94%BF%E7%89%B9%E5%86%99">
+                        <span>施政特写</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E6%A8%AA%E7%90%B4%E7%B2%A4%E6%BE%B3%E6%B7%B1%E5%BA%A6%E5%90%88%E4%BD%9C%E5%8C%BA">
+                        <span>横琴粤澳深度合作区</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E3%80%8C%E4%B8%80%E5%B8%A6%E4%B8%80%E8%B7%AF%E3%80%8D">
+                        <span>「一带一路」</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E7%B2%A4%E6%B8%AF%E6%BE%B3%E5%A4%A7%E6%B9%BE%E5%8C%BA">
+                        <span>粤港澳大湾区</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E4%B8%80%E4%B8%AD%E5%BF%83%EF%BC%8C%E4%B8%80%E5%B9%B3%E5%8F%B0">
+                        <span>一中心，一平台</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!--        mobile menu title-->
+        <div class="show-for-small-only">
+            <ul class="accordion" data-accordion data-allow-all-closed="true">
+                <li class="accordion-item" data-accordion-item>
+                    <a href="#" class="accordion-title mobile-menu-title menuSize">
+                        <span>专题新闻</span>
+                    </a>
+                    <div style="padding: 0" class="accordion-content" data-tab-content>
+                        <ul class="accordion" data-accordion data-allow-all-closed="true">
+                            <li>
+                                <a href="../../list/zh-hans/topics/" class="mobile-menu-item">
+                                    <span>全部</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../../list/zh-hans/topics/%E6%96%BD%E6%94%BF%E6%8A%A5%E5%91%8A" class="mobile-menu-item">
+                                    <span>施政报告</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/topics/%E6%96%BD%E6%94%BF%E7%89%B9%E5%86%99" class="mobile-menu-item">
+                                    <span>施政特写</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/topics/%E6%A8%AA%E7%90%B4%E7%B2%A4%E6%BE%B3%E6%B7%B1%E5%BA%A6%E5%90%88%E4%BD%9C%E5%8C%BA" class="mobile-menu-item">
+                                    <span>横琴粤澳深度合作区</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/topics/%E3%80%8C%E4%B8%80%E5%B8%A6%E4%B8%80%E8%B7%AF%E3%80%8D" class="mobile-menu-item">
+                                    <span>「一带一路」</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/topics/%E7%B2%A4%E6%B8%AF%E6%BE%B3%E5%A4%A7%E6%B9%BE%E5%8C%BA" class="mobile-menu-item">
+                                    <span>粤港澳大湾区</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/topics/%E4%B8%80%E4%B8%AD%E5%BF%83%EF%BC%8C%E4%B8%80%E5%B9%B3%E5%8F%B0" class="mobile-menu-item">
+                                    <span>一中心，一平台</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+							<li class="cell grid-y">
+								<a class="mobile-menu-title menuSize" href="../../list/zh-hans/feature/">专题特写</a>
+							</li>
+							<li class="cell grid-y">
+								<ul class="accordion" data-accordion data-allow-all-closed="true">
+									<li class="accordion-item" data-accordion-item>
+										<a href="#" class="accordion-title mobile-menu-title menuSize">
+											<span>GOV.MO</span>
+										</a>
+										<div style="padding: 0" class="accordion-content" data-tab-content>
+											<ul class="accordion" data-accordion data-allow-all-closed="true">
+												<li><a target="_blank" class="mobile-menu-item" href="https://www.gov.mo/zh-hans/"><span title="政府入口网站">政府入口网站</span></a></li>
+												<li><a target="_blank" class="mobile-menu-item" href="https://www.mo.gov.mo/"><span title="一户通">一户通</span></a></li>
+												<li><a target="_blank" class="mobile-menu-item" href="https://www.gov.mo/zh-hans/about-government/departments-and-agencies/"><span title="部门网站">部门网站</span></a></li>
+												<li><a target="_blank" class="mobile-menu-item" href="https://www.gov.mo/zh-hans/directory/social-media/"><span title="部门社交媒体目录">部门社交媒体目录</span></a></li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</li>
+							<li class="cell grid-y">
+								<ul class="accordion" data-accordion data-allow-all-closed="true">
+									<li class="accordion-item" data-accordion-item>
+										<a href="#" class="accordion-title mobile-menu-title menuSize">
+											<span>+ 更多</span>
+										</a>
+										<div style="padding: 0" class="accordion-content" data-tab-content>
+											<ul class="accordion" data-accordion data-allow-all-closed="true">
+												<li class="accordion-item"><a class="mobile-menu-item" href="../../mediaInfo/zh-hans"><span title="传媒资料">传媒资料</span></a></li>
+												<li class="accordion-item"><a class="mobile-menu-item" href="../../functions/zh-hans"><span title="架构职能">架构职能</span></a></li>
+												<li class="accordion-item"><a class="mobile-menu-item" href="../../law/zh-hans"><span title="新闻法规">新闻法规</span></a></li>
+												<li class="accordion-item"><a class="mobile-menu-item" href="../../servicePledge/zh-hans"><span title="服务承诺">服务承诺</span></a></li>
+												<li class="accordion-item"><a class="mobile-menu-item" href="../../regStatusPage/zh-hans"><span title="刊物状况">刊物状况</span></a></li>
+												<li class="accordion-item">
+													<a target="_blank" rel="noreferrer noopener" class="mobile-menu-item" href="http://www.macauzine.net/">
+														<span>澳门杂志</span>
+													</a>
+												</li>
+												<li class="accordion-item">
+													<a target="_blank" rel="noreferrer noopener" class="mobile-menu-item" href="https://yearbook.gcs.gov.mo/?lang=zh-hant">
+														<span>澳门年鉴</span>
+													</a>
+												</li>
+												<li class="accordion-item">
+													<a target="_blank" rel="noreferrer noopener" class="mobile-menu-item" href="https://photo.gcs.gov.mo/zh/">
+														<span>澳门相簿</span>
+													</a>
+												</li>
+												<li class="accordion-item hideEn"><a class="mobile-menu-item" href="../../tender/zh-hans"><span title="采购资讯">采购资讯</span></a></li>
+												<li class="accordion-item"><a class="mobile-menu-item" href="../../factSheet/zh-hans"><span title="澳门概况">澳门概况</span></a></li>
+												<li class="accordion-item"><a class="mobile-menu-item" href="../../form/zh-hans"><span title="登记服务">登记服务</span></a></li>
+												<li class="accordion-item"><a class="mobile-menu-item" href="../../appointment/zh-hans"><span title="预约服务">预约服务</span></a></li>
+												<li class="accordion-item hideEn"><a class="mobile-menu-item" href="../../exam/zh-hans"><span title="开考通告">开考通告</span></a></li>
+												<li class="accordion-item"><a class="mobile-menu-item" href="../../advice/zh-hans"><span title="意见信箱">意见信箱</span></a></li>
+												<li class="accordion-item"><a class="mobile-menu-item" href="../../contactUs/zh-hans"><span title="联络我们">联络我们</span></a></li>
+											</ul>
+										</div>
+									</li>
+								</ul>
+							</li>
+							<li class="cell grid-x mobile-second-menu-title">
+								<a href="../../advice/zh-hans" class="feedbackBtn cell auto" title="意见信箱">
+									<img class="imgIcon" alt="意见信箱" src="../../img/icons22/SVG/icon_suggestions.svg"/>
+								</a>
+								<a href="../../subscribe/zh-hans?email" class="hide subscriptionBtn cell auto" title="订阅">
+									<img class="imgIcon" alt="订阅" src="../../img/icons22/SVG/icon_subscription.svg"/>
+								</a>
+								<a href="../../rss-feeds/zh-hans" class="hide cell auto rssBtn" title="聚合新闻服务">
+									<i class="fa fa-rss fa-lg" aria-hidden="true"></i>
+								</a>
+								<a href="../../search/zh-hans?t=news" class="cell hide auto searchBtn">
+									<span>
+										<span class="show-for-sr">搜寻</span>
+										<i class="fa fa-search fa-lg" aria-hidden="true"></i>
+									</span>
+								</a>
+								<button class="cell auto showHideGridBtn" onclick='gridListSwitch();'>
+									<span>
+										<i class="fa fa-window-maximize showHideGridIcon" aria-hidden="true"></i>
+										<span class="show-for-sr">新闻显示模式</span>
+									</span>
+								</button>
+							</li>
+						</ul>
+					</div>
+<!--					web main menu-->
+					<div class="pageWidth hideForPrint show-for-medium grid-container top-bar align-center" id="main-menu">
+						<div class="grid-x align-justify text-center">
+							<div class="widthAuto cell" style="max-width:100%;">
+								<ul class="menu vertical medium-horizontal menuUl" data-responsive-menu="drilldown medium-dropdown" data-auto-height="true" data-animate-height="false" data-back-button="&lt;li class=&quot;js-drilldown-back&quot;&gt;&lt;a tabindex=&quot;0&quot;&gt;返回&lt;/a&gt;&lt;/li&gt;">
+									<li class="hideForPrint">
+										<div class="homeBtnContainer grid-x">
+											<div class="cell shrink homeBtn">
+												<a class="menuSize homeBtn mainLink" href="../../home/zh-hans" title="首页">
+<!-- 												 <i	class="fa fa-home fa-lg"/> -->
+												 首页
+												</a>
+											</div>
+											<div class="show-for-small-only cell shrink"
+												id="subWeatherPanel"></div>
+										</div>
+									</li>
+									
+    <li class="menuLinkContainer menuSize align-center">
+        <a class="show-for-medium dropdownButton align-center" href="../../list/zh-hans/news/" aria-haspopup="true" aria-expanded="false">
+            <div class="menuArrowUp align-center invisible"></div>
+            <span>新闻</span></a>
+
+        <div class="show-for-medium dropdownArea grid-x align-center invisible">
+            <div class="dropdownContent">
+                <div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E4%B8%AD%E5%A4%AE%E4%B8%8E%E7%89%B9%E5%8C%BA">
+                        <span>中央与特区</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E7%89%B9%E5%8C%BA%E6%94%BF%E5%8A%A1">
+                        <span>特区政务</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%8C%BA%E5%9F%9F%E5%90%88%E4%BD%9C">
+                        <span>区域合作</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%AF%B9%E5%A4%96%E5%85%B3%E7%B3%BB">
+                        <span>对外关系</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%94%BF%E5%BA%9C%E6%9C%8D%E5%8A%A1">
+                        <span>政府服务</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%B3%95%E5%BE%8B%E5%8F%B8%E6%B3%95">
+                        <span>法律司法</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%BB%89%E6%94%BF%E5%AE%A1%E8%AE%A1">
+                        <span>廉政审计</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E7%BB%8F%E6%B5%8E%E8%B4%A2%E6%94%BF">
+                        <span>经济财政</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%8A%B3%E5%B7%A5%E5%B0%B1%E4%B8%9A">
+                        <span>劳工就业</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%85%AC%E5%85%B1%E7%A7%A9%E5%BA%8F">
+                        <span>公共秩序</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%8C%BB%E7%96%97%E5%8D%AB%E7%94%9F">
+                        <span>医疗卫生</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%B0%91%E7%94%9F%E7%A6%8F%E5%88%A9">
+                        <span>民生福利</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%97%85%E6%B8%B8%E6%96%87%E5%8C%96">
+                        <span>旅游文化</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%95%99%E8%82%B2%E4%BD%93%E8%82%B2">
+                        <span>教育体育</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%9F%8E%E8%A7%84%E5%9F%BA%E5%BB%BA">
+                        <span>城规基建</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%B7%A5%E7%A8%8B%E6%88%BF%E5%B1%8B">
+                        <span>工程房屋</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E4%BA%A4%E9%80%9A%E8%83%BD%E6%BA%90">
+                        <span>交通能源</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E7%8E%AF%E5%A2%83%E6%B0%94%E8%B1%A1">
+                        <span>环境气象</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E7%A7%91%E6%8A%80%E9%80%9A%E8%AE%AF">
+                        <span>科技通讯</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E6%96%B0%E9%97%BB%E4%BC%A0%E6%92%AD">
+                        <span>新闻传播</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/news/%E5%85%B6%E4%BB%96">
+                        <span>其他</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!--        mobile menu title-->
+        <div class="show-for-small-only">
+            <ul class="accordion" data-accordion data-allow-all-closed="true">
+                <li class="accordion-item" data-accordion-item>
+                    <a href="#" class="accordion-title mobile-menu-title menuSize">
+                        <span>新闻</span>
+                    </a>
+                    <div style="padding: 0" class="accordion-content" data-tab-content>
+                        <ul class="accordion" data-accordion data-allow-all-closed="true">
+                            <li>
+                                <a href="../../list/zh-hans/news/" class="mobile-menu-item">
+                                    <span>全部</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../../list/zh-hans/news/%E4%B8%AD%E5%A4%AE%E4%B8%8E%E7%89%B9%E5%8C%BA" class="mobile-menu-item">
+                                    <span>中央与特区</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E7%89%B9%E5%8C%BA%E6%94%BF%E5%8A%A1" class="mobile-menu-item">
+                                    <span>特区政务</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%8C%BA%E5%9F%9F%E5%90%88%E4%BD%9C" class="mobile-menu-item">
+                                    <span>区域合作</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%AF%B9%E5%A4%96%E5%85%B3%E7%B3%BB" class="mobile-menu-item">
+                                    <span>对外关系</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%94%BF%E5%BA%9C%E6%9C%8D%E5%8A%A1" class="mobile-menu-item">
+                                    <span>政府服务</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%B3%95%E5%BE%8B%E5%8F%B8%E6%B3%95" class="mobile-menu-item">
+                                    <span>法律司法</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%BB%89%E6%94%BF%E5%AE%A1%E8%AE%A1" class="mobile-menu-item">
+                                    <span>廉政审计</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E7%BB%8F%E6%B5%8E%E8%B4%A2%E6%94%BF" class="mobile-menu-item">
+                                    <span>经济财政</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%8A%B3%E5%B7%A5%E5%B0%B1%E4%B8%9A" class="mobile-menu-item">
+                                    <span>劳工就业</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%85%AC%E5%85%B1%E7%A7%A9%E5%BA%8F" class="mobile-menu-item">
+                                    <span>公共秩序</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%8C%BB%E7%96%97%E5%8D%AB%E7%94%9F" class="mobile-menu-item">
+                                    <span>医疗卫生</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%B0%91%E7%94%9F%E7%A6%8F%E5%88%A9" class="mobile-menu-item">
+                                    <span>民生福利</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%97%85%E6%B8%B8%E6%96%87%E5%8C%96" class="mobile-menu-item">
+                                    <span>旅游文化</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%95%99%E8%82%B2%E4%BD%93%E8%82%B2" class="mobile-menu-item">
+                                    <span>教育体育</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%9F%8E%E8%A7%84%E5%9F%BA%E5%BB%BA" class="mobile-menu-item">
+                                    <span>城规基建</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%B7%A5%E7%A8%8B%E6%88%BF%E5%B1%8B" class="mobile-menu-item">
+                                    <span>工程房屋</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E4%BA%A4%E9%80%9A%E8%83%BD%E6%BA%90" class="mobile-menu-item">
+                                    <span>交通能源</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E7%8E%AF%E5%A2%83%E6%B0%94%E8%B1%A1" class="mobile-menu-item">
+                                    <span>环境气象</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E7%A7%91%E6%8A%80%E9%80%9A%E8%AE%AF" class="mobile-menu-item">
+                                    <span>科技通讯</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E6%96%B0%E9%97%BB%E4%BC%A0%E6%92%AD" class="mobile-menu-item">
+                                    <span>新闻传播</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/news/%E5%85%B6%E4%BB%96" class="mobile-menu-item">
+                                    <span>其他</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+									
+    <li class="menuLinkContainer menuSize align-center">
+        <a class="show-for-medium dropdownButton align-center" href="../../list/zh-hans/gallery/" aria-haspopup="true" aria-expanded="false">
+            <div class="menuArrowUp align-center invisible"></div>
+            <span>图片</span></a>
+
+        <div class="show-for-medium dropdownArea grid-x align-center invisible">
+            <div class="dropdownContent">
+                <div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/gallery/%E6%96%B0%E9%97%BB%E5%9B%BE%E7%89%87">
+                        <span>新闻图片</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/gallery/%E7%9B%B8%E8%81%9A%E6%AD%A4%E5%88%BB">
+                        <span>相聚此刻</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!--        mobile menu title-->
+        <div class="show-for-small-only">
+            <ul class="accordion" data-accordion data-allow-all-closed="true">
+                <li class="accordion-item" data-accordion-item>
+                    <a href="#" class="accordion-title mobile-menu-title menuSize">
+                        <span>图片</span>
+                    </a>
+                    <div style="padding: 0" class="accordion-content" data-tab-content>
+                        <ul class="accordion" data-accordion data-allow-all-closed="true">
+                            <li>
+                                <a href="../../list/zh-hans/gallery/" class="mobile-menu-item">
+                                    <span>全部</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../../list/zh-hans/gallery/%E6%96%B0%E9%97%BB%E5%9B%BE%E7%89%87" class="mobile-menu-item">
+                                    <span>新闻图片</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/gallery/%E7%9B%B8%E8%81%9A%E6%AD%A4%E5%88%BB" class="mobile-menu-item">
+                                    <span>相聚此刻</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+									<!-- <li wicket:id="CCMenuVideo" /> -->
+									<li class="menuSize align-middle">
+										<a class="mainLink" href="../../list/zh-hans/video/">视频</a>
+									</li>
+									<li id="id9" hidden="" data-wicket-placeholder=""></li>
+									
+    <li class="menuLinkContainer menuSize align-center">
+        <a class="show-for-medium dropdownButton align-center" href="../../list/zh-hans/topics/" aria-haspopup="true" aria-expanded="false">
+            <div class="menuArrowUp align-center invisible"></div>
+            <span>专题新闻</span></a>
+
+        <div class="show-for-medium dropdownArea grid-x align-center invisible">
+            <div class="dropdownContent">
+                <div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E6%96%BD%E6%94%BF%E6%8A%A5%E5%91%8A">
+                        <span>施政报告</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E6%96%BD%E6%94%BF%E7%89%B9%E5%86%99">
+                        <span>施政特写</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E6%A8%AA%E7%90%B4%E7%B2%A4%E6%BE%B3%E6%B7%B1%E5%BA%A6%E5%90%88%E4%BD%9C%E5%8C%BA">
+                        <span>横琴粤澳深度合作区</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E3%80%8C%E4%B8%80%E5%B8%A6%E4%B8%80%E8%B7%AF%E3%80%8D">
+                        <span>「一带一路」</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E7%B2%A4%E6%B8%AF%E6%BE%B3%E5%A4%A7%E6%B9%BE%E5%8C%BA">
+                        <span>粤港澳大湾区</span>
+                    </a>
+                </div><div class="cell grid-y align-center">
+                    <a class="align-center" href="../../list/zh-hans/topics/%E4%B8%80%E4%B8%AD%E5%BF%83%EF%BC%8C%E4%B8%80%E5%B9%B3%E5%8F%B0">
+                        <span>一中心，一平台</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!--        mobile menu title-->
+        <div class="show-for-small-only">
+            <ul class="accordion" data-accordion data-allow-all-closed="true">
+                <li class="accordion-item" data-accordion-item>
+                    <a href="#" class="accordion-title mobile-menu-title menuSize">
+                        <span>专题新闻</span>
+                    </a>
+                    <div style="padding: 0" class="accordion-content" data-tab-content>
+                        <ul class="accordion" data-accordion data-allow-all-closed="true">
+                            <li>
+                                <a href="../../list/zh-hans/topics/" class="mobile-menu-item">
+                                    <span>全部</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="../../list/zh-hans/topics/%E6%96%BD%E6%94%BF%E6%8A%A5%E5%91%8A" class="mobile-menu-item">
+                                    <span>施政报告</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/topics/%E6%96%BD%E6%94%BF%E7%89%B9%E5%86%99" class="mobile-menu-item">
+                                    <span>施政特写</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/topics/%E6%A8%AA%E7%90%B4%E7%B2%A4%E6%BE%B3%E6%B7%B1%E5%BA%A6%E5%90%88%E4%BD%9C%E5%8C%BA" class="mobile-menu-item">
+                                    <span>横琴粤澳深度合作区</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/topics/%E3%80%8C%E4%B8%80%E5%B8%A6%E4%B8%80%E8%B7%AF%E3%80%8D" class="mobile-menu-item">
+                                    <span>「一带一路」</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/topics/%E7%B2%A4%E6%B8%AF%E6%BE%B3%E5%A4%A7%E6%B9%BE%E5%8C%BA" class="mobile-menu-item">
+                                    <span>粤港澳大湾区</span>
+                                </a>
+                            </li><li>
+                                <a href="../../list/zh-hans/topics/%E4%B8%80%E4%B8%AD%E5%BF%83%EF%BC%8C%E4%B8%80%E5%B9%B3%E5%8F%B0" class="mobile-menu-item">
+                                    <span>一中心，一平台</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+<!--									<span class="divider"/>-->
+<!--									<li class="menuSize grid-x align-middle"><a wicket:id="covid19Menu"-->
+<!--										class="covid19Menu cell"><wicket:message key="covid19"></wicket:message></a></li>-->
+									<li class="menuSize align-middle"><a class="mainLink" href="../../list/zh-hans/feature/">专题特写</a></li>
+									<li class="menuSize menuLinkContainer align-middle">
+										<a class="dropdownButton align-center" href="javascript:" aria-haspopup="true" aria-expanded="false">
+											<div class="menuArrowUp align-center invisible"></div>
+											<span>GOV.MO</span>
+										</a>
+										<div class="dropdownArea grid-x align-center invisible" role="menu">
+											<div class="dropdownContent">
+												<div class="cell"><a target="_blank" class="align-center hide-for-small" href="https://www.gov.mo/zh-hans/"><span title="政府入口网站">政府入口网站</span></a></div>
+												<div class="cell"><a target="_blank" class="align-center" href="https://www.mo.gov.mo/"><span title="一户通">一户通</span></a></div>
+												<div class="cell"><a target="_blank" class="align-center" href="https://www.gov.mo/zh-hans/about-government/departments-and-agencies/"><span title="部门网站">部门网站</span></a></div>
+												<div class="cell"><a target="_blank" class="align-center" href="https://www.gov.mo/zh-hans/directory/social-media/"><span title="部门社交媒体目录">部门社交媒体目录</span></a></div>
+											</div>
+										</div>
+									</li>
+									<li class="menuSize menuLinkContainer align-middle">
+										<a class="dropdownButton align-center" href="javascript:" aria-haspopup="true" aria-expanded="false">
+											<div class="menuArrowUp align-center invisible"></div>
+											<span>+ 更多</span>
+										</a>
+										<div class="dropdownArea grid-x align-center invisible" aria-haspopup="true" aria-expanded="false" role="menu">
+											<div class="dropdownContent">
+												<div class="cell"><a class="align-center" href="../../mediaInfo/zh-hans"><span title="传媒资料">传媒资料</span></a></div>
+												<div class="cell"><a class="align-center" href="../../functions/zh-hans"><span title="架构职能">架构职能</span></a></div>
+												<div class="cell"><a class="align-center" href="../../law/zh-hans"><span title="新闻法规">新闻法规</span></a></div>
+												<div class="cell"><a class="align-center" href="../../servicePledge/zh-hans"><span title="服务承诺">服务承诺</span></a></div>
+												<div class="cell"><a class="align-center" href="../../regStatusPage/zh-hans"><span title="刊物状况">刊物状况</span></a></div>
+												<div class="cell">
+													<a target="_blank" rel="noreferrer noopenner" class="align-center" href="http://www.macauzine.net/">
+														<span>澳门杂志</span>
+													</a>
+												</div>
+												<div class="cell">
+													<a target="_blank" rel="noreferrer noopenner" class="align-center" href="https://yearbook.gcs.gov.mo/?lang=zh-hant">
+														<span>澳门年鉴</span>
+													</a>
+												</div>
+												<div class="cell">
+													<a target="_blank" rel="noreferrer noopenner" class="align-center" href="https://photo.gcs.gov.mo/zh/">
+														<span>澳门相簿</span>
+													</a>
+												</div>
+												<div class="cell hideEn"><a class="align-center" href="../../tender/zh-hans"><span title="采购资讯">采购资讯</span></a></div>
+												<div class="cell"><a class="align-center" href="../../factSheet/zh-hans"><span title="澳门概况">澳门概况</span></a></div>
+												<div class="cell"><a class="align-center" href="../../form/zh-hans"><span title="登记服务">登记服务</span></a></div>
+												<div class="cell"><a class="align-center" href="../../appointment/zh-hans"><span title="预约服务">预约服务</span></a></div>
+												<div class="cell hideEn"><a class="align-center" href="../../exam/zh-hans"><span title="开考通告">开考通告</span></a></div>
+												<div class="cell"><a class="align-center" href="../../advice/zh-hans"><span title="意见信箱">意见信箱</span></a></div>
+												<div class="cell"><a class="align-center" href="../../contactUs/zh-hans"><span title="联络我们">联络我们</span></a></div>
+											</div>
+										</div>
+									</li>
+<!-- 									<li class="menuSize has-submenu show-for-small-only"><a
+										href="#"><wicket:message key="otherMenu"></wicket:message></a>
+										<ul class="submenu menu vertical" data-submenu> -->
+							<!-- 				<li><a wicket:id="subscriptionLink4"><wicket:message
+														key="subscription" /></a></li> -->
+									<!-- 		<li><a class="has-submenu" href="#"><wicket:message
+														key="publications"></wicket:message></a>
+												<ul class="submenu menu vertical" data-submenu>
+													<li><a target="_blank"
+														wicket:message="href:magazineURL"> <wicket:message
+																key="magazine" /></a></li>
+												</ul></li> -->
+								<!-- 			<li><a class="has-submenu" href="#"><wicket:message
+														key="newsLaw"></wicket:message></a>
+												<ul class="submenu menu vertical" data-submenu>
+													<li><a wicket:id="pressLaw4"></a></li>
+													<li><a wicket:id="pressReleaseNorm4"></a></li>
+													<li><a wicket:id="orgLaw4"></a></li>
+													<li><a wicket:id="broadcastLaw4"></a></li>
+												</ul></li>
+											<li><a wicket:id="contactUs"><wicket:message
+														key="contactUs"></wicket:message></a></li>
+										</ul></li> -->
+								</ul>
+							</div>
+							<div class="grid-x shrink cell">
+								<div class="show-for-medium shrink cell noRightMargin">
+									<ul class="dropdown menu" data-dropdown-menu>
+										<li class="">
+											<button style="display: none;" class="align-middle align-center cpShowBtn mainLink" onclick="cpShow();">
+												<img class="cpIcon" alt="民防快讯" src="../../img/icons22/SVG/icon_notice.svg"/>
+												<span>
+													民防快讯
+												</span>
+											</button>
+										</li>
+										<li><a class="feedbackBtn mainLink" href="../../advice/zh-hans" title="意见信箱"> <img class="imgIcon" alt="意见信箱" src="../../img/icons22/SVG/icon_suggestions.svg"/>
+										</a></li>
+										<li class="hide"><a class="subscriptionBtn" href="../../subscribe/zh-hans?email" title="订阅">  <img class="imgIcon" alt="订阅" src="../../img/icons22/SVG/icon_subscription.svg"/>
+										</a></li>
+										<li class="hide"><a class="rssBtn" href="../../rss-feeds/zh-hans" title="聚合新闻服务"> <i
+												class="fa fa-rss" aria-hidden="true"></i>
+										</a></li>
+										<li><a class="searchBtn mainLink" href="../../search/zh-hans?t=news" title="搜寻"> <i
+												class="fa fa-search" aria-hidden="true"></i>
+										</a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<div id="ida" hidden="" data-wicket-placeholder=""></div>
+		</header>
+		
+	
+		<section class="mainBody">
+				
+		<div class="grid-container">
+			<div class="grid-margin-x grid-padding-x grid-padding-y grid-x medium-padding-collapse">
+				<section class="large-8 cell grid-y asideContainer">
+					
+	<div class="cell grid-x" id="idb">
+		<div class="cell" id="idc">
+
+		<div class="cell zh-hans" id="id6">
+	<div class="cell grid-x">
+		<div>
+	<div class="cell grid-x  naviBar">
+		<a class="homeBtn cell shrink" href="../../home/zh-hans" title="首页">首页</a>
+
+		<a class="cell shrink mainTitleContainer pointerLink" id="id4">
+			<div class="mainTitleV22 sole underHiLine">新闻</div>
+		</a>
+		
+	</div>
+	<div class="grid-x cell align-middle noMarginBottom subTitle">
+		<h1 class="cell auto">新闻</h1>
+		<div class="cell shrink">
+			
+			
+		</div>
+	</div>
+
+</div>
+
+		<div class="btnGroup cell grid-x align-right">
+			<a class="warning icoBtn" href="../zh-hant/N17FLw4faG">繁</a> <a class="warning icoBtn hollow" href="./N17FLw4faG">简</a>
+			 
+		</div>
+
+		<div class="langInfo cell grid-x">
+				<h1 class="cell captionSize">
+					<span class="showPageCaption">因台风关系　海上客运航班陆续停航</span>
+				</h1>
+				<div class="cell dateNSourceContainer grid-x">
+					<div class="cell">海事及水务局</div>
+					<div class="cell bctDate">2017-06-12 16:33</div>
+				</div>
+				<div class="cell baseSize grid-x align-center" style="margin-bottom:1rem">
+					<div class="cell" id="idd">
+		
+</div>
+				</div>
+			<div class="cell baseContent baseSize text-justify content">
+</div>
+			<div id="loading-icon" class="cell align-center grid-x">
+				<i class="fa fa-spinner fa-spin fa-fw fa-5x cell"></i>
+			</div>
+			<div id="YTnoShowMessage" class="cell align-center grid-x">
+				<i class="fa fa-chain-broken fa-3x auto align-center" aria-hidden="true"></i>
+				<span class="auto align-center">未能播放Youtube视频</span>
+			</div>
+			<div class="cell baseContent baseSize text-justify content NEWS" id="id5"><p style="text-align:justify">因应香港天文台将在17:30或之前改挂八号风球，本澳的对外海上客运航班将陆续停航。氹仔码头往香港的尾班船预计于17:00开出，而外港码头的航班暂时仍维持有限度服务。市民和旅客可向船公司查询最新的尾班船资讯。</p>
+<p>海事及水务局呼吁计划使用海路出行的市民和旅客，应密切留意天气状况，并可透过“澳门海上航班”手机应用程式，随时了解本澳各航班讯息和海上交通实况，提前做好出行安排，避免行程受到影响。如需了解票务资讯，可向各船公司查询。</p>
+<p>澳门海上客运公司票务查询电话：</p>
+<table border="1" cellspacing="0">
+ <tbody>
+  <tr>
+   <td style="width:86.8pt"> <p style="text-align:justify"><strong>公司名称</strong></p> </td>
+   <td style="width:290.6pt"> <p style="text-align:justify"><strong>查询电话</strong></p> </td>
+  </tr>
+  <tr>
+   <td style="width:86.8pt"> <p style="text-align:justify">喷射飞航</p> </td>
+   <td style="width:290.6pt"> <p style="text-align:justify">00800 3628 3628 (国际免费电话)</p> </td>
+  </tr>
+  <tr>
+   <td style="width:86.8pt"> <p style="text-align:justify">金光渡轮</p> </td>
+   <td style="width:290.6pt"> <p style="text-align:justify">(853) 2885 0595</p> </td>
+  </tr>
+  <tr>
+   <td style="width:86.8pt"> <p style="text-align:justify">粤通船务</p> </td>
+   <td style="width:290.6pt"> <p style="text-align:justify">(853) 2885 0092</p> </td>
+  </tr>
+ </tbody>
+</table></div>
+			
+			
+		</div>
+		
+		<div class="foundationPlayerContainer grid-x align-center-middle" style="display:none;">
+			<div class='foundation-player align-middle cell grid-x noselect'>
+			    <div class='player-button play cell shrink'>
+					<em class='fi-play'></em>
+			    </div>
+			    <div class='player-button rewind cell shrink'>
+					<i class="fa fa-undo" aria-hidden="true"></i>
+			    </div>
+			    <div class='player-button volume cell shrink'>
+					<i class="fa fa-volume-up" aria-hidden="true"></i>
+			    </div>
+			    <div class='player-status time cell shrink'>
+					<span class='elapsed'>00:00</span>
+			    </div>
+			    <div class='player-progress cell auto' style="display:none;">
+					<div id='progress' class='progress round' role='progressbar'>
+						<div class='progress-meter played'></div>
+					</div>
+			    </div>
+			    <div class="slider cell auto" data-slider>
+					<span class="slider-handle"  data-slider-handle role="slider" tabindex="1" aria-valuenow="0"
+						  aria-valuemin="0"
+						  aria-valuemax="100"></span>
+					<span class="slider-fill" data-slider-fill></span>
+					<input type="hidden">
+				</div>
+			    <div class='player-status time cell shrink'>
+					<span class='remains'>−00:00</span>
+			    </div>
+				<button onclick="closePlayer()"></button>
+				<audio preload='none'>
+					<source src="../../">
+				</audio>
+			</div>
+		</div>
+	</div>
+
+	<div style="position: absolute;z-index: 10;" id="ide">
+	<div class="a2a_floating_style float_v show" style="padding:0">
+		<a class="circleBtn icoShareWhite" onclick="updateSharePanel(&#039;https://www.gcs.gov.mo/detail/zh-hans/N17FLw4faG&#039;, &#039;因台风关系　海上客运航班陆续停航&#039;, &#039;../../sharelogger/home/N17FLw4faG/zhCN&#039;)"></a>
+		
+		
+	</div>
+	<div class="a2a_floating_style float_h show" style="padding:0">
+		<div class="grid-container grid-x">
+			<div class="cell shrink grid-x">
+				<a class="circleBtn icoShareWhite" onclick="updateSharePanel(&#039;https://www.gcs.gov.mo/detail/zh-hans/N17FLw4faG&#039;, &#039;因台风关系　海上客运航班陆续停航&#039;, &#039;../../sharelogger/home/N17FLw4faG/zhCN&#039;)"></a> 
+				
+			</div>
+		</div>
+
+	</div>
+	
+	
+
+
+	
+
+</div>
+</div>
+		<img style="display: none; bottom: 0; position: absolute; z-index: -999;" class="access-counter" alt="" src="https://www.gcs.gov.mo/count/read/zh-hans/N17FLw4faG"/>
+		<hr>
+		<div class="cell grid-x">
+			<div class="cell">
+				<a class="prevBtn cell grid-x align-middle" href="./N17FLibiG0">
+					<div class="cell">
+						<i class="fi-arrow-left"></i><b>上一则新闻</b>
+					</div>
+					<div class="cell baseSize line1Truncate" style="color:gray">政府勒令检察院大楼工程承建商全面停工</div>
+				</a>
+			</div>
+			<br>
+			<div class="cell">
+				<a class="nextBtn cell grid-x align-middle" href="./N17FLoSJ3N">
+					<div class="cell text-right">
+						<b>下一则新闻</b><i class="fi-arrow-right"></i>
+					</div>
+					<div class="cell grid-x align-right">
+						<div class="cell shrink baseSize line1Truncate" style="color:gray;max-width:100%">谭俊荣：让文化遗产可以长远传承</div>
+					</div>
+				</a>
+			</div>
+		</div>
+		<span class="cell grid-x"></span>
+
+		
+
+
+		
+
+	</div>
+	</div>
+	<div class="cell grid-x telegram hide">
+		<i class="fa fa-telegram cell shrink" style="font-size:2rem;color:#008CBA;padding-right:0.7rem"></i>
+		<div class="	">
+			订阅新闻局<span>Telegram政府新闻频道：<a target=' ' href='https://t.me/macaogcs'>https://t.me/macaogcs</a></span>，即时接收最新消息。
+		</div>
+	</div>
+	
+
+	
+
+				</section>
+				
+				<section class="grid-x large-4 cell asidePromotions">
+					<aside class="cell">
+						<div></div>
+						<div class="promotions">
+							<div id="id3" class="baseSize jsonDepartmentsPanel" style="display:none">
+		<span class="infoLead">部门联络 </span>
+		<div class="contentDivider"></div>
+		<ul class="vertical menu accordion-menu" data-accordion-menu data-multi-open="false">
+			<!-- by javascript -->
+		</ul>
+	</div>
+						</div><div class="promotions">
+							
+						</div><div class="promotions">
+							<div class="deptNewsPanel">
+		<span class="departmentNewsLabel">部门新闻
+		</span>
+				<ul class="light">
+					<li class="cell"><a href="./N26LC7Ey8e">
+							<div class="deptNewsDateLabel">2026-12-03 10:00</div>
+							<div class="departmentNewsSubject baseSize" title="海事局发布2027年《潮汐表》　供公众免费下载查阅">海事局发布2027年《潮汐表》　供公众免费下载查阅</div>
+							
+					</a></li><li class="cell"><a href="./N26LAyRjO8">
+							<div class="deptNewsDateLabel">2026-12-01 11:06</div>
+							<div class="departmentNewsSubject baseSize" title="海事局推出“海域管理综合资讯平台”便利市民和业界掌握海域和海流资讯">海事局推出“海域管理综合资讯平台”便利市民和业界掌握海域和海流资讯</div>
+							
+					</a></li><li class="cell"><a href="./N26LAtNB0K">
+							<div class="deptNewsDateLabel">2026-12-01 11:00</div>
+							<div class="departmentNewsSubject baseSize" title="海事局办有奖问答普及供水设施知识">海事局办有奖问答普及供水设施知识</div>
+							
+					</a></li><li class="cell"><a href="./N26KZr98fN">
+							<div class="deptNewsDateLabel">2026-11-26 18:31</div>
+							<div class="departmentNewsSubject baseSize" title="内港客运码头明晚进行消防演习提升应变能力 航班服务不受影响">内港客运码头明晚进行消防演习提升应变能力 航班服务不受影响</div>
+							
+					</a></li><li class="cell"><a href="./N26KJPCohE">
+							<div class="deptNewsDateLabel">2026-11-10 16:16</div>
+							<div class="departmentNewsSubject baseSize" title="配合深圳水上交通管控　福永客船暂停六天">配合深圳水上交通管控　福永客船暂停六天</div>
+							
+					</a></li>
+				</ul>
+	</div>
+						</div><div class="promotions">
+							<div>
+	<div class="infoLead" style="color:#007795;padding-bottom:1rem"> 热点新闻</div>
+
+	<div style="">
+		<div class="hotNewsListView">
+			<a class="grid-x align-stretch" href="./N26LIa0rtC" title="“乐动濠江”音乐嘉年华加推门票　明（10日）中午1时开放网上登记　下午3时设社区派发点供访澳旅客领票">
+				<div class="grid-x shrink indexLabel center">
+					<div class="">1</div>
+				</div>
+				<div class="cell auto" style="padding:0.5rem 0.8375rem">
+					<div class="cell baseSize bctDate">2026-12-09 21:04</div>
+					<div class="cell baseSize line2Truncate">“乐动濠江”音乐嘉年华加推门票　明（10日）中午1时开放网上登记　下午3时设社区派发点供访澳旅客领票</div>
+				</div>
+			</a>
+		</div><div class="hotNewsListView">
+			<a class="grid-x align-stretch" href="./N26LJePM0z" title="12月13日公益金百万行临时交通及巴士安排">
+				<div class="grid-x shrink indexLabel center">
+					<div class="">2</div>
+				</div>
+				<div class="cell auto" style="padding:0.5rem 0.8375rem">
+					<div class="cell baseSize bctDate">2026-12-10 09:55</div>
+					<div class="cell baseSize line2Truncate">12月13日公益金百万行临时交通及巴士安排</div>
+				</div>
+			</a>
+		</div><div class="hotNewsListView">
+			<a class="grid-x align-stretch" href="./N26LKIa7bo" title="“跨境支付通”下周一推出 支持内地与澳门双向即时跨境转账">
+				<div class="grid-x shrink indexLabel center">
+					<div class="">3</div>
+				</div>
+				<div class="cell auto" style="padding:0.5rem 0.8375rem">
+					<div class="cell baseSize bctDate">2026-12-11 17:30</div>
+					<div class="cell baseSize line2Truncate">“跨境支付通”下周一推出 支持内地与澳门双向即时跨境转账</div>
+				</div>
+			</a>
+		</div><div class="hotNewsListView">
+			<a class="grid-x align-stretch" href="./N26LKSpZ53" title="中国人民银行、澳门金融管理局联合公告">
+				<div class="grid-x shrink indexLabel center">
+					<div class="">4</div>
+				</div>
+				<div class="cell auto" style="padding:0.5rem 0.8375rem">
+					<div class="cell baseSize bctDate">2026-12-11 17:10</div>
+					<div class="cell baseSize line2Truncate">中国人民银行、澳门金融管理局联合公告</div>
+				</div>
+			</a>
+		</div><div class="hotNewsListView">
+			<a class="grid-x align-stretch" href="./N26LIrOif5" title="【第36届澳门保安部队保安学员培训课程】招考270名 (警务课程195名，消防课程75名)">
+				<div class="grid-x shrink indexLabel center">
+					<div class="">5</div>
+				</div>
+				<div class="cell auto" style="padding:0.5rem 0.8375rem">
+					<div class="cell baseSize bctDate">2026-12-09 11:15</div>
+					<div class="cell baseSize line2Truncate">【第36届澳门保安部队保安学员培训课程】招考270名 (警务课程195名，消防课程75名)</div>
+				</div>
+			</a>
+		</div><div class="hotNewsListView">
+			<a class="grid-x align-stretch" href="./N26LIvZ2Bb" title="12月11日及12日户外表演区音乐会 周边道路实施临时交通措施">
+				<div class="grid-x shrink indexLabel center">
+					<div class="">6</div>
+				</div>
+				<div class="cell auto" style="padding:0.5rem 0.8375rem">
+					<div class="cell baseSize bctDate">2026-12-09 18:00</div>
+					<div class="cell baseSize line2Truncate">12月11日及12日户外表演区音乐会 周边道路实施临时交通措施</div>
+				</div>
+			</a>
+		</div><div class="hotNewsListView">
+			<a class="grid-x align-stretch" href="./N26LNXekDC" title="第四班“担任处长官职资格课程”结业典礼">
+				<div class="grid-x shrink indexLabel center">
+					<div class="">7</div>
+				</div>
+				<div class="cell auto" style="padding:0.5rem 0.8375rem">
+					<div class="cell baseSize bctDate">2026-12-14 19:29</div>
+					<div class="cell baseSize line2Truncate">第四班“担任处长官职资格课程”结业典礼</div>
+				</div>
+			</a>
+		</div><div class="hotNewsListView">
+			<a class="grid-x align-stretch" href="./N26LIzjGTR" title="特区政府将举办“中共二十届五中全会精神宣讲会”">
+				<div class="grid-x shrink indexLabel center">
+					<div class="">8</div>
+				</div>
+				<div class="cell auto" style="padding:0.5rem 0.8375rem">
+					<div class="cell baseSize bctDate">2026-12-09 16:20</div>
+					<div class="cell baseSize line2Truncate">特区政府将举办“中共二十届五中全会精神宣讲会”</div>
+				</div>
+			</a>
+		</div><div class="hotNewsListView">
+			<a class="grid-x align-stretch" href="./N26LKkkZbO" title="“过数易”下周一新增人民币服务 本澳快速支付系统迈入三币并行新阶段">
+				<div class="grid-x shrink indexLabel center">
+					<div class="">9</div>
+				</div>
+				<div class="cell auto" style="padding:0.5rem 0.8375rem">
+					<div class="cell baseSize bctDate">2026-12-11 17:33</div>
+					<div class="cell baseSize line2Truncate">“过数易”下周一新增人民币服务 本澳快速支付系统迈入三币并行新阶段</div>
+				</div>
+			</a>
+		</div><div class="hotNewsListView">
+			<a class="grid-x align-stretch" href="./N26LKXiOYO" title="印度特伦甘纳邦现尼帕病毒  卫生局吁居民外游注意防范">
+				<div class="grid-x shrink indexLabel center">
+					<div class="">10</div>
+				</div>
+				<div class="cell auto" style="padding:0.5rem 0.8375rem">
+					<div class="cell baseSize bctDate">2026-12-11 20:16</div>
+					<div class="cell baseSize line2Truncate">印度特伦甘纳邦现尼帕病毒  卫生局吁居民外游注意防范</div>
+				</div>
+			</a>
+		</div>
+	</div>
+
+</div>
+						</div>
+					</aside>
+				</section>
+			</div>
+		</div>
+
+		</section>
+		
+		
+    <div class="cell grid-x align-center">
+        <div class="cell grid-x align-center " style="background-color: #ffda4b;">
+            <div class="subscribeChannelBar">
+                <span class="subscribeChannelIcon" style="background-image:url(../../img/social_icons/icon_channel.png)"></span>
+                <span class="cell" style="font-size: 1.1rem;font-weight: bold;vertical-align: middle;">订阅频道</span>
+            </div>
+        </div>
+        <div class="grid-x align-center" style="background: #f7c705; width: 100%">
+            <div style="width: 75rem; margin-left: 1.2rem; margin-right: 1.2rem;">
+                <div class="subscribeIcons auto cell grid-x">
+                    <div class="auto cell multiFb fbIconContainer">
+                        <a class="center" href="javascript:">
+                            <span class="socialIcon fbIcon" style="background-image:url(../../img/social_icons/icon_social_fb.png)"></span>
+                            <span class="label show-for-large">Facebook</span>
+                        </a>
+                        <div class="arrowContainer">
+                            <div class="arrow-up hide" id="facebookArrowUp"></div>
+                        </div>
+                    </div>
+                    <div class="auto cell">
+                        <a class="center" target="_blank" href="https://youtube.com/macaogcs/">
+                            <span class="socialIcon youtubeIcon" style="background-image:url(../../img/social_icons/icon_social_youtube.png)"></span>
+                            <span class="label show-for-large">Youtube</span>
+                        </a>
+                    </div>
+                    <div class="auto cell">
+                        <a class="center weChatIconContainer" href="javascript:">
+                            <span class="socialIcon wechatIcon" style="background-image:url(../../img/social_icons/icon_social_wechat.png)"></span>
+                            <span class="label show-for-large">WeChat</span>
+                        </a>
+                        <div class="arrowContainer">
+                            <div class="arrow-up hide" id="wechatArrowUp"></div>
+                        </div>
+                    </div>
+                    <div class="auto cell">
+                        <a class="center telegramIconContainer" target="_blank" href="https://t.me/macaogcs">
+                            <span class="socialIcon tgIcon" style="background-image:url(../../img/social_icons/icon_social_telegram.png)"></span>
+                            <span class="label show-for-large">Telegram</span>
+                        </a>
+                        <div class="arrowContainer">
+                            <div class="arrow-up hide" id="telegramArrowUp"></div>
+                        </div>
+                    </div>
+					<div class="auto cell">
+                        <a class="center" target="_blank" href="https://www.weibo.com/u/6190786689?is_all=1">
+                            <span class="socialIcon weiboIcon" style="background-image:url(../../img/social_icons/icon_social_weibo.png)"></span>
+                            <span class="label show-for-large">Weibo</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+<!--        <div class="arrow-up hide" id="facebookArrowUp" style="margin-right: 64rem"></div>-->
+<!--        <div class="arrow-up hide" id="wechatArrowUp" style="margin-left: 44.5rem"></div>-->
+<!--        <div class="arrow-up hide" id="telegramArrowUp" style="margin-left: 65rem"></div>-->
+        <div class="subscribeContainer">
+            <div class="align-center" style="display: flex; background-color: #d6ac00;">
+                <div class="subscribePanel" id="fbPanel">
+                    <div class="grid-x grid-margin-x">
+                        <div class="cell grid-y large-4 medium-4 large-offset-1 hide-for-small-only subscribePanelLeft">
+                            <span class="cell">澳门特别行政区政府新闻局</span>
+                            <span class="cell">Facebook</span>
+                        </div>
+                        <div class="cell small-12 show-for-small-only subscribePanelTop">
+                            <span>澳门特别行政区政府新闻局</span>
+                            <span>Facebook</span>
+                        </div>
+                        <div class="cell large-5 medium-8 small-12 grid-x">
+                            <div class="cell auto grid-y center">
+                                <a target="_blank" href="https://fb.me/macaogcs">
+                                    <img src="../../img/social_icons/gcsFbIcon.png" alt="Facebook:澳门特别行政区政府新闻局专页">
+                                </a>
+                            </div>
+                            <div class="cell auto grid-y center hide">
+                                <a target="_blank" href="https://fb.me/NCV.Macao">
+                                    <img src="../../img/social_icons/ncvFbIcon.png" alt="">
+                                </a>
+                            </div>
+                            <div class="cell auto grid-y center">
+                                <a target="_blank" href="https://fb.me/CivilProtection.Macao">
+                                    <img src="../../img/social_icons/civilFbIcon.png" alt="Facebook:台风及民防讯息发布专页">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="align-center" style="display: flex; background-color: #d6ac00;">
+                <div class="subscribePanel" id="wechatPanel">
+                    <div class="grid-x grid-margin-x">
+                        <div class="cell grid-y large-4 medium-4 large-offset-1 hide-for-small-only subscribePanelLeft">
+                            <span class="cell">澳门特别行政区政府新闻局</span>
+                            <span class="cell">官方微信</span>
+                        </div>
+                        <div class="cell small-12 show-for-small-only subscribePanelTop">
+                            <span>澳门特别行政区政府新闻局</span>
+                            <span>官方微信</span>
+                        </div>
+                        <div class="cell large-5 medium-8 small-12 grid-x">
+                            <div class="cell grid-y subscribeQrCodeContainer">
+                                <img class="subscribeQrCode" src="../../img/social_icons/wechatqr_gcs.png" alt="微信订阅号:澳门政府信息"/>
+                                <span class="subscribeQrCodeText">
+                            澳门政府资讯
+                        </span>
+                            </div>
+                            <div class="cell grid-y subscribeQrCodeContainer">
+                                <img class="subscribeQrCode" src="../../img/social_icons/wechatqr_cn.png" alt="微信订阅号:澳门特区发布"/>
+                                <span class="subscribeQrCodeText">
+                            澳门特区发布
+                        </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="align-center" style="display: flex; background-color: #d6ac00;">
+                <div class="subscribePanel" id="tgPanel">
+                    <div class="grid-x grid-margin-x">
+                        <div class="cell grid-y large-4 medium-4 large-offset-1 hide-for-small-only subscribePanelLeft">
+                            <span class="cell">澳门特别行政区政府新闻局</span>
+                            <span class="cell">政府新闻频道</span>
+                        </div>
+                        <div class="cell small-12 show-for-small-only subscribePanelTop">
+                            <span>澳门特别行政区政府新闻局</span>
+                            <span>政府新闻频道</span>
+                        </div>
+                        <div class="cell large-5 medium-8 small-12 grid-x">
+                            <a class="cell grid-y subscribeQrCodeContainer" target="_blank" href="https://t.me/macaogcs">
+                                <img class="subscribeQrCode" alt="澳门特区政府新闻局--政府新闻频道" src="../../img/social_icons/t_gcs.svg"/>
+                                <span class="subscribeQrCodeText">
+                                    t.me/macaogcs
+                                </span>
+                            </a>
+                            <a class="cell grid-y subscribeQrCodeContainer" target="_blank" href="https://t.me/NCVMacao">
+                                <img class="subscribeQrCode" alt="" src="../../img/social_icons/t_ncv.svg"/>
+                                <span class="subscribeQrCodeText">
+                                    t.me/NCVMacao
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <div class="grid-x align-center" style="background: #f7c705; width: 100%">
+            <div style="width: 75rem; margin-left: 1.2rem; margin-right: 1.2rem;">
+                <div class="subscribeIcons auto cell grid-x">
+                	<div class="auto cell subscribeIconLeftBorder">
+                        <a class="center" target="_blank" href="https://v.douyin.com/kCmwPGm/">
+                            <span class="socialIcon douyinIcon" style="background-image:url(../../img/social_icons/icon_social_douyin.png)"></span>
+                            <span class="label show-for-large">抖音</span>
+                        </a>
+                    </div>
+                    <div class="auto cell">
+                        <a class="center" target="_blank" href="https://www.toutiao.com/c/user/59004827231/">
+                            <span class="socialIcon todaynewsIcon" style="background-image:url(../../img/social_icons/icon_social_todaynews.png)"></span>
+                            <span class="label show-for-large">今日头条</span>
+                        </a>
+                    </div>
+                    <div class="auto cell">
+                        <a class="center" target="_blank" href="https://instagram.com/macaogcs">
+                            <span class="socialIcon instagramIcon" style="background-image:url(../../img/social_icons/icon_social_instagram.png)"></span>
+                            <span class="label show-for-large">Instagram</span>
+                        </a>
+                    </div>
+                    <div class="auto cell">
+                        <a class="center" target="_blank" href="../../subscribe/zh-hans">
+                            <span class="socialIcon newsSubscribeIcon" style="background-image:url(../../img/social_icons/icon_social_subscribe.png)"></span>
+                            <span class="label show-for-large">电子报</span>
+                        </a>
+                    </div>
+                    <div class="auto cell">
+                        <a class="center" target="_blank" href="../../rss-feeds/zh-hans">
+                            <span class="socialIcon rssIcon" style="background-image:url(../../img/social_icons/icon_social_rss.png)"></span>
+                            <span class="label show-for-large">RSS</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+		
+		<div class="sharePanel">
+		<div class="reveal tiny grid-x" id="copyDone" data-reveal  data-overlay="false" data-animation-in="scale-in-up" data-animation-out="scale-out-down" data-append-to=".sharePanel">
+			<div class="msg">
+				<i class="fa fa-check fa-lg" style="padding-right:0.5rem"></i>已复制连结
+			</div>
+		</div>
+		
+		<div class="large reveal" id="shareModal" data-reveal data-animation-in="slide-in-up" data-animation-out="slide-out-down"
+				data-append-to=".sharePanel">
+				<div class="shareModal grid-container">
+					<div class="grid-x align-middle">
+						<script>
+/*<![CDATA[*/
+
+							function logShared(data){
+								$.ajax({url: $('.sharePanel .sharePanelShow').attr('data-logurl')});
+							}
+						
+/*]]>*/
+</script>
+						<div class="cell auto grid-x align-center a2a_kit a2a_kit_size_64 a2a_default_style sharePanelShow">
+							<a class="a2a_button_facebook" style="color:#007fff"></a>
+							<a class="a2a_button_x" style="padding:.5rem;"></a>
+							<a class="a2a_button_wechat" style="color:#2ec100"></a>
+							<a class="a2a_button_whatsapp" style="color:#0ade58"></a>
+							<a class="a2a_button_telegram" style="color:#30a4dd"></a>
+							<a class="a2a_button_sina_weibo" style="color:#e7162c"></a>
+							<a class="a2a_button_email" style="color:#f18229"></a>
+							<a class="copyLink" data-open="copyDone" style="color:#2ac0a7" onclick="copyLink()"><i class="fa fa-link"></i></a>
+						</div>
+						<div class="cell shrink yDivider"></div>
+						<script type="text/javascript">
+/*<![CDATA[*/
+
+								var a2a_config = a2a_config || {};
+								a2a_config.icon_color = "transparent,currentColor";
+								a2a_config.linkname = '澳門特別行政局政府新聞局NEWS GOV-MO';
+								a2a_config.linkurl = 'https://www.gcs.gov.mo/';
+								a2a_config.callbacks = a2a_config.callbacks || [];
+								a2a_config.callbacks.push({share:logShared});
+						
+/*]]>*/
+</script>
+						<div class="cell shrink">
+							<button class="close-button" data-close aria-label="Close reveal" type="button">
+								<img alt="" src="../../img/icons22/SVG/icon_close.svg">
+							</button>
+						</div>
+					</div>
+				</div>
+				
+			</div>
+		</div>
+
+		<footer>
+			<div class="grid-container">
+			<div class="grid-x align-middle grid-margin-x grid-margin-y grid-padding-x medium-padding-collapse">
+					<div class="cell small-12 medium-12 large-4 grid-x grid-margin-x grid-margin-y align-justify">
+						<div class="small-12 medium-6 large-12 align-self-middle center gcsLogoContainer hide-for-small-only">
+									<div class="box28 icoBorder">
+										<div class="pin fullSize bgImg gcsLogo shrink"></div>
+									</div>
+						</div>
+						
+						<div class="cell grid-margin-y grid-x large-12 medium-6 small-12 footerContactContainer">
+							<div class="cell grid-x fa fa-map-marker">
+								<div class="cell auto"><span>澳门南湾大马路762-804号中华广场15楼</span></div>
+							</div>
+							<div class="cell grid-x fa fa-link">
+								<a class="cell auto" href="https://www.gcs.gov.mo" title="网址： https://www.gcs.gov.mo" target="_blank">https://www.gcs.gov.mo</a>
+							</div>
+							<div class="cell grid-x fa fa-envelope">
+								<a class="cell auto" href="mailto:info@gcs.gov.mo" title="电邮 info@gcs.gov.mo">info@gcs.gov.mo</a>
+							</div>
+							<div class="cell grid-x">
+							<div class="cell shrink grid-x fa fa-phone" style="margin-right:1rem">
+								<a class="cell auto" href="tel:+85328332886" title="电话 (853)2833 2886">(853)2833 2886</a>
+							</div> 
+							<div class="cell auto grid-x fa fa-fax">
+								<a class="cell auto" href="tel:+85328355426" title="传真 (853)2835 5426">(853)2835 5426</a>
+							</div>
+							</div>
+						</div>
+				</div>
+
+					<div class="cell small-12 medium-6 large-4">
+					<div class="grid-x grid-margin-x auto footerLinkContainer">
+						<div class="cell auto">
+							<div><a target="_blank" href="https://www.gov.mo">GOV.MO</a></div>
+							<div><a target="_blank" href="http://www.macauzine.net/">澳门杂志</a></div>
+							<div><a target="_blank" href="https://yearbook.gcs.gov.mo/?lang=zh-hant">澳门年鉴</a></div>
+							<div><a target="_blank" href="https://photo.gcs.gov.mo/zh/">澳门相簿</a></div>
+						</div>
+						<div class="cell auto">
+							<div><a href="../../advice/zh-hans">意见信箱</a></div>
+							<div><a href="../../contactUs/zh-hans">联络我们</a></div>
+							<div><a href="../../privacy/zh-hans">私隐声明</a></div>
+							<div><a href="../../terms/zh-hans">使用条款</a></div>
+			
+						</div>
+					</div>
+				</div>
+					<div class="cell small-12 medium-6 large-4 appLogoContainer">
+<b class="appBoxHeader">下载手机应用程序</b>
+<div class="appBox" style="position:relative;padding:0">
+	<img class="appDownloadImg" style="width:100%" alt="下载" src="../../img/msarAppDownloads.png">
+	<a class="iLink r1 c1" target="_blank" href="https://itunes.apple.com/app/id806002811">
+		<span class="show-for-sr">
+			澳门政府新闻 APP - App Store 下载
+		</span>
+	</a>
+	<a class="iLink r1 c2" target="_blank" href="https://play.google.com/store/apps/details?id=com.gcs.news">
+		<span class="show-for-sr">
+			澳门政府新闻 APP - Google Play 下载
+		</span>
+	</a>
+	<a class="iLink r1 c3" target="_blank" href="https://www.gcs.gov.mo/msar/apk/newmsar.html">
+		<span class="show-for-sr">
+			澳门政府新闻 APP - APK 下载
+		</span>
+	</a>
+	<!--
+	<a class="iLink r2 c1" target="_blank" wicket:id="yearbookApple">
+		<span class="show-for-sr">
+			<wicket:message key="yearApp.appstore"></wicket:message>
+		</span>
+	</a>
+	<a class="iLink r2 c2" target="_blank" wicket:id="yearbookGoogle">
+		<span class="show-for-sr">
+			<wicket:message key="yearApp.googleplay"></wicket:message>
+		</span>
+	</a>
+	<a class="iLink r2 c3" target="_blank" wicket:id="yearbookApk">
+		<span class="show-for-sr">
+			<wicket:message key="yearApp.apk"></wicket:message>
+		</span>
+	</a> -->
+</div>
+
+
+</div>
+				
+			</div>
+			<div class="bottomBar align-left">
+				<span class="copyRight">
+					© 2022 澳门特别行政区政府新闻局版权所有
+				</span>
+				<span>
+					<a href="https://www.w3.org/WAI/WCAG2A-Conformance"
+					   title="Explanation of WCAG 2 Level A Conformance">
+					  <img height="32" width="88"
+						   src="https://www.w3.org/WAI/WCAG22/wcag2.2A"
+						   alt="Level A conformance,
+								W3C WAI Web Content Accessibility Guidelines 2.2">
+					</a>
+				</span>
+			</div>
+</div>
+		</footer>
+
+        </div>
+		<div id="iconScrollTop" class="show-for-small-only" style="opacity: 0;">
+			<img class="iconTop" alt="跳转到页面顶部" src="../../img/icon_top.svg"/>
+		</div>
+</body>
+</html>

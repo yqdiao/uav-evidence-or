@@ -27,7 +27,11 @@ python3 -m venv .venv
 git diff -- catalog
 ```
 
-## 通报
+## 扩展语料
+
+[扩展版](corpus/README.md)另有逐事件统计、时点分流、原文与风场索引。运行 `python3 corpus/check.py` 校验扩展版。下述 16 篇仅指早期归档。
+
+## 原开发通报
 
 [逐篇入口](catalog/REPORTS.md)和[机器可读索引](catalog/report_files.csv)给出来源网址、获取时刻、HTML 与正文路径、提取选择器、哈希和原清单。按 id 与 [时间筛选表](catalog/official_reports.csv) 关联。早期四份网页保留全页文字及 .article.txt 正文。后续十一份使用文章区块文本。新闻局苏拉预警在原实验返回 403，2026-12-15 重新取得 HTTP 200 并单列于 [recovered](catalog/recovered)。它不回填原实验。页面版本只能证明抓取时所见，不能独立证明决策时点所见。
 
