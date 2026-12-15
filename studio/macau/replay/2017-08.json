@@ -1,0 +1,3330 @@
+{
+  "event": {
+    "event_id": "2017-08",
+    "simplified": "卡努",
+    "traditional": "卡努",
+    "english": "KHANUN",
+    "start": "2017-10-13",
+    "end": "2017-10-16",
+    "storm_id": "2017284N15134",
+    "T0": "2017-10-16T12:00:00+08:00",
+    "cutoff_basis": "exploratory_end_day_noon",
+    "wind_start_utc": "2017-10-15 12:00:00+00:00",
+    "wind_end_utc": "2017-10-16 12:00:00+00:00",
+    "wind_rows": "25",
+    "unique_docs": "3",
+    "name_or_prior": "3",
+    "pre_candidates": "3",
+    "post": "0",
+    "status": "candidate"
+  },
+  "mode": "R",
+  "source": "archive",
+  "params": {
+    "n": 6,
+    "seed": 42,
+    "alpha": 0.9,
+    "lam": 0.5,
+    "battery": 90,
+    "p": 2
+  },
+  "stats": {
+    "total": 175,
+    "inside": 174,
+    "train_ids": [
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04",
+      "2017-05",
+      "2017-06",
+      "2017-07"
+    ],
+    "seed": 42
+  },
+  "winds": [
+    {
+      "u": -1.668807983398438,
+      "v": 3.467453002929687,
+      "p": 0.0848,
+      "index": 60,
+      "source": {
+        "catalog_event_id": "2017-07",
+        "storm_id": "2017267N18116",
+        "timestamp": "2017-09-24 23:00:00+00:00",
+        "wind_speed_ms": "3.848135966020492",
+        "wind_dir_deg": "154.29952307209638",
+        "source": "era5_10m",
+        "east_ms": "-1.668807983398438",
+        "north_ms": "3.467453002929687",
+        "in_archive_holdout": "False"
+      }
+    },
+    {
+      "u": -3.2390747070312504,
+      "v": -0.08799743652343811,
+      "p": 0.2688,
+      "index": 147,
+      "source": {
+        "catalog_event_id": "2017-02",
+        "storm_id": "2017202N19124",
+        "timestamp": "2017-07-24 00:00:00+00:00",
+        "wind_speed_ms": "3.240269820024912",
+        "wind_dir_deg": "88.44380191765865",
+        "source": "era5_10m",
+        "east_ms": "-3.2390747070312504",
+        "north_ms": "-0.08799743652343811",
+        "in_archive_holdout": "False"
+      }
+    },
+    {
+      "u": 1.6682586669921877,
+      "v": 3.9761962890625,
+      "p": 0.2624,
+      "index": 9,
+      "source": {
+        "catalog_event_id": "2017-01",
+        "storm_id": "2017161N13119",
+        "timestamp": "2017-06-13 10:00:00+00:00",
+        "wind_speed_ms": "4.311986074786066",
+        "wind_dir_deg": "202.76104293484158",
+        "source": "era5_10m",
+        "east_ms": "1.6682586669921877",
+        "north_ms": "3.9761962890625",
+        "in_archive_holdout": "False"
+      }
+    },
+    {
+      "u": -2.990509033203125,
+      "v": 7.199127197265625,
+      "p": 0.1312,
+      "index": 135,
+      "source": {
+        "catalog_event_id": "2017-03",
+        "storm_id": "2017232N19130",
+        "timestamp": "2017-08-23 12:00:00+00:00",
+        "wind_speed_ms": "7.7955485169472905",
+        "wind_dir_deg": "157.44205865375747",
+        "source": "era5_10m",
+        "east_ms": "-2.990509033203125",
+        "north_ms": "7.199127197265625",
+        "in_archive_holdout": "False"
+      }
+    },
+    {
+      "u": -3.211029052734374,
+      "v": 4.791076660156251,
+      "p": 0.1624,
+      "index": 64,
+      "source": {
+        "catalog_event_id": "2017-03",
+        "storm_id": "2017232N19130",
+        "timestamp": "2017-08-24 07:00:00+00:00",
+        "wind_speed_ms": "5.7675924908923815",
+        "wind_dir_deg": "146.16959837055276",
+        "source": "era5_10m",
+        "east_ms": "-3.211029052734374",
+        "north_ms": "4.791076660156251",
+        "in_archive_holdout": "False"
+      }
+    },
+    {
+      "u": -1.6316833496093757,
+      "v": 6.210708618164062,
+      "p": 0.0904,
+      "index": 16,
+      "source": {
+        "catalog_event_id": "2017-04",
+        "storm_id": "2017236N15129",
+        "timestamp": "2017-08-27 21:00:00+00:00",
+        "wind_speed_ms": "6.421471178252677",
+        "wind_dir_deg": "165.27985262469937",
+        "source": "era5_10m",
+        "east_ms": "-1.6316833496093757",
+        "north_ms": "6.210708618164062",
+        "in_archive_holdout": "False"
+      }
+    }
+  ],
+  "count": 2,
+  "records": [
+    {
+      "id": "gcs-zh-hans-N17JO5CXsS#0",
+      "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N17JO5CXsS",
+      "title": "民防行动中心消息﹕临时封路措施现实",
+      "match": "body_name",
+      "published": "2017-10-15T18:12:00+08:00",
+      "quote": "民防行动中心消息﹕因受台风「卡努」及海水倒灌影响，目前，巴素打尔古街由十六浦门口至栢港停车场一段，出现轻微水浸现象，水深约至小腿位置，现实施临时封路措施，请各位市民及驾驶者留意",
+      "sha": "6288c67ffd7b6ee507836a9831d41af4f4256817d53fbf12d194a6ea24d929ab",
+      "state": "水浸记录待核",
+      "reason": "street_vertex",
+      "place": "巴素打尔古街",
+      "verdict": "条件仿真",
+      "location": null
+    },
+    {
+      "id": "gcs-zh-hans-N17JO5CXsS#2",
+      "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N17JO5CXsS",
+      "title": "民防行动中心消息﹕临时封路措施现实",
+      "match": "body_name",
+      "published": "2017-10-15T18:12:00+08:00",
+      "quote": "另外，于十月初五街由康公庙至旧中国国货公司亦开始出现轻微水浸，水深至行人路高度",
+      "sha": "6288c67ffd7b6ee507836a9831d41af4f4256817d53fbf12d194a6ea24d929ab",
+      "state": "水浸记录待核",
+      "reason": "street_vertex",
+      "place": "十月初五街",
+      "verdict": "条件仿真",
+      "location": null
+    }
+  ],
+  "usage": [],
+  "places": [
+    "十月初五日街",
+    "巴素打爾古街"
+  ],
+  "result": {
+    "points": [
+      [
+        805.655,
+        1985.181
+      ],
+      [
+        704.253,
+        2046.807
+      ]
+    ],
+    "bases": [
+      [
+        0,
+        0
+      ],
+      [
+        2400,
+        600
+      ],
+      [
+        1100,
+        3000
+      ]
+    ],
+    "best": {
+      "z": [
+        2,
+        0
+      ],
+      "plans": [
+        {
+          "loss": 0.21953798761507237,
+          "finish": 2.582799854294969,
+          "late": 0.0,
+          "cost": 2.582799854294969,
+          "drones": [
+            {
+              "base": 2,
+              "arrivals": {
+                "1": 1.4145625104581345,
+                "0": 1.5846715233097084
+              },
+              "sorties": [
+                {
+                  "last": 0,
+                  "back": 2.5827998542949686,
+                  "wh": 12.913999271474843
+                }
+              ],
+              "finish": 2.5827998542949686
+            },
+            {
+              "base": 0,
+              "arrivals": {},
+              "sorties": [],
+              "finish": 0.0
+            }
+          ],
+          "routes": [
+            {
+              "drone": 0,
+              "kind": 0,
+              "slot": 0,
+              "home": 2,
+              "targets": [
+                1,
+                0
+              ],
+              "start_min": 0.0,
+              "finish_min": 2.5827998542949686
+            }
+          ]
+        },
+        {
+          "loss": 0.21435153255506323,
+          "finish": 2.5217827359419207,
+          "late": 0.0,
+          "cost": 2.5217827359419207,
+          "drones": [
+            {
+              "base": 2,
+              "arrivals": {
+                "1": 1.0731547890306945,
+                "0": 1.2355989956733116
+              },
+              "sorties": [
+                {
+                  "last": 0,
+                  "back": 2.5217827359419207,
+                  "wh": 12.608913679709604
+                }
+              ],
+              "finish": 2.5217827359419207
+            },
+            {
+              "base": 0,
+              "arrivals": {},
+              "sorties": [],
+              "finish": 0.0
+            }
+          ],
+          "routes": [
+            {
+              "drone": 0,
+              "kind": 0,
+              "slot": 0,
+              "home": 2,
+              "targets": [
+                1,
+                0
+              ],
+              "start_min": 0.0,
+              "finish_min": 2.5217827359419207
+            }
+          ]
+        },
+        {
+          "loss": 0.2266915788832337,
+          "finish": 2.6669597515674557,
+          "late": 0.0,
+          "cost": 2.6669597515674557,
+          "drones": [
+            {
+              "base": 2,
+              "arrivals": {
+                "1": 1.6094034819002263,
+                "0": 1.7533205848395856
+              },
+              "sorties": [
+                {
+                  "last": 0,
+                  "back": 2.6669597515674557,
+                  "wh": 13.334798757837278
+                }
+              ],
+              "finish": 2.6669597515674557
+            },
+            {
+              "base": 0,
+              "arrivals": {},
+              "sorties": [],
+              "finish": 0.0
+            }
+          ],
+          "routes": [
+            {
+              "drone": 0,
+              "kind": 0,
+              "slot": 0,
+              "home": 2,
+              "targets": [
+                1,
+                0
+              ],
+              "start_min": 0.0,
+              "finish_min": 2.6669597515674557
+            }
+          ]
+        },
+        {
+          "loss": 0.27933257019372915,
+          "finish": 3.1537538393028655,
+          "late": 0.16090705504265101,
+          "cost": 3.1537538393028655,
+          "drones": [
+            {
+              "base": 2,
+              "arrivals": {
+                "1": 2.0370421542243404,
+                "0": 2.2847719558609616
+              },
+              "sorties": [
+                {
+                  "last": 0,
+                  "back": 3.153753839302866,
+                  "wh": 15.76876919651433
+                }
+              ],
+              "finish": 3.153753839302866
+            },
+            {
+              "base": 0,
+              "arrivals": {},
+              "sorties": [],
+              "finish": 0.0
+            }
+          ],
+          "routes": [
+            {
+              "drone": 0,
+              "kind": 0,
+              "slot": 0,
+              "home": 2,
+              "targets": [
+                1,
+                0
+              ],
+              "start_min": 0.0,
+              "finish_min": 3.153753839302866
+            }
+          ]
+        },
+        {
+          "loss": 0.23325380174059562,
+          "finish": 2.7441623734187726,
+          "late": 0.0,
+          "cost": 2.7441623734187726,
+          "drones": [
+            {
+              "base": 2,
+              "arrivals": {
+                "1": 1.5613840190565267,
+                "0": 1.7680331055360938
+              },
+              "sorties": [
+                {
+                  "last": 0,
+                  "back": 2.7441623734187726,
+                  "wh": 13.720811867093863
+                }
+              ],
+              "finish": 2.7441623734187726
+            },
+            {
+              "base": 0,
+              "arrivals": {},
+              "sorties": [],
+              "finish": 0.0
+            }
+          ],
+          "routes": [
+            {
+              "drone": 0,
+              "kind": 0,
+              "slot": 0,
+              "home": 2,
+              "targets": [
+                1,
+                0
+              ],
+              "start_min": 0.0,
+              "finish_min": 2.7441623734187726
+            }
+          ]
+        },
+        {
+          "loss": 0.24878533969254968,
+          "finish": 2.912548981058472,
+          "late": 0.017409661465422666,
+          "cost": 2.912548981058472,
+          "drones": [
+            {
+              "base": 2,
+              "arrivals": {
+                "0": 1.9304104339185806,
+                "1": 2.0348193229308453
+              },
+              "sorties": [
+                {
+                  "last": 1,
+                  "back": 2.912548981058472,
+                  "wh": 14.56274490529236
+                }
+              ],
+              "finish": 2.912548981058472
+            },
+            {
+              "base": 0,
+              "arrivals": {},
+              "sorties": [],
+              "finish": 0.0
+            }
+          ],
+          "routes": [
+            {
+              "drone": 0,
+              "kind": 0,
+              "slot": 0,
+              "home": 2,
+              "targets": [
+                0,
+                1
+              ],
+              "start_min": 0.0,
+              "finish_min": 2.912548981058472
+            }
+          ]
+        }
+      ],
+      "mean": 0.23273742891981614,
+      "cvar": 0.27933257019372915,
+      "value": 0.3724037140166807
+    },
+    "trace": [
+      {
+        "z": [
+          2,
+          0
+        ],
+        "lb": 0.0,
+        "ub": 0.3724037140166807,
+        "cut": "LP + integer + neighborhood",
+        "iteration": 1,
+        "losses": [
+          0.21953798761507237,
+          0.21435153255506323,
+          0.2266915788832337,
+          0.27933257019372915,
+          0.23325380174059562,
+          0.24878533969254968
+        ]
+      },
+      {
+        "z": [
+          0,
+          2
+        ],
+        "lb": 0.0,
+        "ub": 0.3724037140166807,
+        "cut": "LP + integer + neighborhood",
+        "iteration": 2,
+        "losses": [
+          0.21953798761507237,
+          0.21435153255506323,
+          0.2266915788832337,
+          0.27933257019372915,
+          0.23325380174059562,
+          0.24878533969254968
+        ]
+      },
+      {
+        "z": [
+          1,
+          2
+        ],
+        "lb": 0.27564236571193973,
+        "ub": 0.3724037140166807,
+        "cut": "LP + integer + neighborhood",
+        "iteration": 3,
+        "losses": [
+          0.21953798761507237,
+          0.21435153255506323,
+          0.2266915788832337,
+          0.27933257019372915,
+          0.23325380174059562,
+          0.24878533969254968
+        ]
+      },
+      {
+        "z": [
+          2,
+          1
+        ],
+        "lb": 0.27564236571193973,
+        "ub": 0.3724037140166807,
+        "cut": "LP + integer + neighborhood",
+        "iteration": 4,
+        "losses": [
+          0.21953798761507237,
+          0.21435153255506323,
+          0.2266915788832337,
+          0.27933257019372915,
+          0.23325380174059562,
+          0.24878533969254968
+        ]
+      },
+      {
+        "z": [
+          0,
+          1
+        ],
+        "lb": 0.29037406784499425,
+        "ub": 0.3724037140166807,
+        "cut": "LP + integer + neighborhood",
+        "iteration": 5,
+        "losses": [
+          0.44797980455058434,
+          0.44413657667983075,
+          0.4550865995334922,
+          0.5355963256403087,
+          0.4731129450091207,
+          0.49569618823468886
+        ]
+      },
+      {
+        "z": [
+          1,
+          0
+        ],
+        "lb": 0.3495696447490503,
+        "ub": 0.3724037140166807,
+        "cut": "LP + integer + neighborhood",
+        "iteration": 6,
+        "losses": [
+          0.44797980455058434,
+          0.44413657667983075,
+          0.4550865995334922,
+          0.5355963256403087,
+          0.4731129450091207,
+          0.49569618823468886
+        ]
+      }
+    ],
+    "certificate": {
+      "status": "OPTIMAL_TOL",
+      "lb": 0.3724037125166621,
+      "ub": 0.3724037140166807,
+      "gap": 1.5000186093239165e-09,
+      "relative_gap": 4.0279367602030084e-09,
+      "abs_tol": 1e-06,
+      "seconds": 0.49913650000235066,
+      "workers": 2,
+      "instance_sha256": "f65aa5e4d4c9c2b4204502c3a8667df5476dea651408faa20708ba46469961ec",
+      "scenarios": 6,
+      "verified_scenarios": 6,
+      "patterns": 6,
+      "cuts": 120,
+      "evidence_sha256": "fba90d8f98ade5e486daa2c545b311ea9d7cd147cf3f8c5d0dd944c1d0ae0003"
+    },
+    "instance": {
+      "targets": [
+        [
+          805.655,
+          1985.181
+        ],
+        [
+          704.253,
+          2046.807
+        ]
+      ],
+      "bases": [
+        [
+          0,
+          0
+        ],
+        [
+          2400,
+          600
+        ],
+        [
+          1100,
+          3000
+        ]
+      ],
+      "p": 2,
+      "types": [
+        {
+          "count": 2,
+          "battery_wh": 90,
+          "air_cost_per_min": 1.0
+        }
+      ],
+      "speed_ms": 15,
+      "operating_wind_max_ms": 10,
+      "reserve": 0.2,
+      "cruise_w": 300,
+      "service_w": 0,
+      "service_min": [
+        0,
+        0
+      ],
+      "turn_min": 0,
+      "takeoff_min": 0,
+      "landing_min": 0,
+      "takeoff_wh": 0,
+      "landing_wh": 0,
+      "turn_cost": 0,
+      "launch_cost": 0,
+      "priority": [
+        1,
+        1
+      ],
+      "deadlines_min": [
+        2,
+        2
+      ],
+      "energy_cost_per_wh": 0,
+      "theta": 0.7,
+      "beta_l": 1,
+      "t_ref": 10,
+      "c_ref": 20,
+      "alpha": 0.9,
+      "risk_weight": 0.5,
+      "winds": [
+        {
+          "scenario_id": "W000",
+          "east_ms": -1.668807983398438,
+          "north_ms": 3.467453002929687,
+          "prob": 0.0848
+        },
+        {
+          "scenario_id": "W001",
+          "east_ms": -3.2390747070312504,
+          "north_ms": -0.08799743652343811,
+          "prob": 0.2688
+        },
+        {
+          "scenario_id": "W002",
+          "east_ms": 1.6682586669921877,
+          "north_ms": 3.9761962890625,
+          "prob": 0.2624
+        },
+        {
+          "scenario_id": "W003",
+          "east_ms": -2.990509033203125,
+          "north_ms": 7.199127197265625,
+          "prob": 0.1312
+        },
+        {
+          "scenario_id": "W004",
+          "east_ms": -3.211029052734374,
+          "north_ms": 4.791076660156251,
+          "prob": 0.1624
+        },
+        {
+          "scenario_id": "W005",
+          "east_ms": -1.6316833496093757,
+          "north_ms": 6.210708618164062,
+          "prob": 0.0904
+        }
+      ]
+    },
+    "cuts": [
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W000",
+        "target": 0,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W000",
+        "target": 1,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W001",
+        "target": 0,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W001",
+        "target": 1,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W002",
+        "target": 0,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W002",
+        "target": 1,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W003",
+        "target": 0,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W003",
+        "target": 1,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W004",
+        "target": 0,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W004",
+        "target": 1,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W005",
+        "target": 0,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "COVERAGE",
+        "sense": ">=",
+        "rhs": 1.0,
+        "constant": 0.0,
+        "scenario_id": "W005",
+        "target": 1,
+        "coefficients": {
+          "0,0": 1.0,
+          "0,1": 1.0,
+          "1,0": 1.0,
+          "1,1": 1.0,
+          "2,0": 1.0,
+          "2,1": 1.0
+        },
+        "gamma_size": 6,
+        "source": "exact_singleton_feasibility_characterization"
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.17227757390807671,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": 0.0,
+          "2,1": -0.5105423027827939
+        },
+        "source_value": 0.17227757390807671,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.21953798661507232,
+        "coefficients": {
+          "0,0": -0.21953798661507232,
+          "0,1": 0.21953798661507232,
+          "1,0": -0.21953798661507232,
+          "1,1": -0.21953798661507232,
+          "2,0": 0.21953798661507232,
+          "2,1": -0.21953798661507232
+        },
+        "source_value": 0.21953798661507232,
+        "global_lower_bound": 0,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08667380803363922,
+        "coefficients": {
+          "0,0": -0.04333690401681961,
+          "0,1": 0.04333690401681961,
+          "1,0": -0.04333690401681961,
+          "1,1": -0.04333690401681961,
+          "2,0": 0.04333690401681961,
+          "2,1": -0.04333690401681961
+        },
+        "scenario_id": "W000",
+        "scenario_index": 0,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17334761606727844,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.1682526484064179,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": 0.0,
+          "2,1": -0.4985083806409876
+        },
+        "source_value": 0.1682526484064179,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.21435153155506323,
+        "coefficients": {
+          "0,0": -0.21435153155506323,
+          "0,1": 0.21435153155506323,
+          "1,0": -0.21435153155506323,
+          "1,1": -0.21435153155506323,
+          "2,0": 0.21435153155506323,
+          "2,1": -0.21435153155506323
+        },
+        "source_value": 0.21435153155506323,
+        "global_lower_bound": 0,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08436159046102612,
+        "coefficients": {
+          "0,0": -0.04218079523051306,
+          "0,1": 0.04218079523051306,
+          "1,0": -0.04218079523051306,
+          "1,1": -0.04218079523051306,
+          "2,0": 0.04218079523051306,
+          "2,1": -0.04218079523051306
+        },
+        "scenario_id": "W001",
+        "scenario_index": 1,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.16872318092205224,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.1780194325450627,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": -0.03532169092428704,
+          "2,0": 0.0,
+          "2,1": -0.5287720545882968
+        },
+        "source_value": 0.1780194325450627,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.2266915778832337,
+        "coefficients": {
+          "0,0": -0.2266915778832337,
+          "0,1": 0.2266915778832337,
+          "1,0": -0.2266915778832337,
+          "1,1": -0.2266915778832337,
+          "2,0": 0.2266915778832337,
+          "2,1": -0.2266915778832337
+        },
+        "source_value": 0.2266915778832337,
+        "global_lower_bound": 0,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08953783425354456,
+        "coefficients": {
+          "0,0": -0.04476891712677228,
+          "0,1": 0.04476891712677228,
+          "1,0": -0.04476891712677228,
+          "1,1": -0.04476891712677228,
+          "2,0": 0.04476891712677228,
+          "2,1": -0.04476891712677228
+        },
+        "scenario_id": "W002",
+        "scenario_index": 2,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17907566850708911,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.21484353148057253,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": -0.006781090604949144,
+          "2,0": 0.0,
+          "2,1": -0.5357662165803976
+        },
+        "source_value": 0.21484353148057253,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.2793325691937291,
+        "coefficients": {
+          "0,0": -0.2793325691937291,
+          "0,1": 0.2793325691937291,
+          "1,0": -0.2793325691937291,
+          "1,1": -0.2793325691937291,
+          "2,0": 0.2793325691937291,
+          "2,1": -0.2793325691937291
+        },
+        "source_value": 0.2793325691937291,
+        "global_lower_bound": 0,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.1064752293478046,
+        "coefficients": {
+          "0,0": -0.0532376146739023,
+          "0,1": 0.0532376146739023,
+          "1,0": -0.0532376146739023,
+          "1,1": -0.0532376146739023,
+          "2,0": 0.0532376146739023,
+          "2,1": -0.0532376146739023
+        },
+        "scenario_id": "W003",
+        "scenario_index": 3,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.2129504586956092,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.18293367867427301,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": 0.0,
+          "2,1": -0.5413122959455221
+        },
+        "source_value": 0.18293367867427301,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.23325380074059562,
+        "coefficients": {
+          "0,0": -0.23325380074059562,
+          "0,1": 0.23325380074059562,
+          "1,0": -0.23325380074059562,
+          "1,1": -0.23325380074059562,
+          "2,0": 0.23325380074059562,
+          "2,1": -0.23325380074059562
+        },
+        "source_value": 0.23325380074059562,
+        "global_lower_bound": 0,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09216272071222333,
+        "coefficients": {
+          "0,0": -0.04608136035611166,
+          "0,1": 0.04608136035611166,
+          "1,0": -0.04608136035611166,
+          "1,1": -0.04608136035611166,
+          "2,0": 0.04608136035611166,
+          "2,1": -0.04608136035611166
+        },
+        "scenario_id": "W004",
+        "scenario_index": 4,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.18432544142444665,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.1942434530128498,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": -0.002588740023881475,
+          "2,0": 0.0,
+          "2,1": -0.5761895909277979
+        },
+        "source_value": 0.1942434530128498,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.24878533869254968,
+        "coefficients": {
+          "0,0": -0.24878533869254968,
+          "0,1": 0.24878533869254968,
+          "1,0": -0.24878533869254968,
+          "1,1": -0.24878533869254968,
+          "2,0": 0.24878533869254968,
+          "2,1": -0.24878533869254968
+        },
+        "source_value": 0.24878533869254968,
+        "global_lower_bound": 0,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09816364299010574,
+        "coefficients": {
+          "0,0": -0.04908182149505287,
+          "0,1": 0.04908182149505287,
+          "1,0": -0.04908182149505287,
+          "1,1": -0.04908182149505287,
+          "2,0": 0.04908182149505287,
+          "2,1": -0.04908182149505287
+        },
+        "scenario_id": "W005",
+        "scenario_index": 5,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.19632728598021149,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.17227757390807671,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.5105423027827939,
+          "2,1": 0.0
+        },
+        "source_value": 0.17227757390807671,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.21953798661507237,
+        "coefficients": {
+          "0,0": 0.21953798661507237,
+          "0,1": -0.21953798661507237,
+          "1,0": -0.21953798661507237,
+          "1,1": -0.21953798661507237,
+          "2,0": -0.21953798661507237,
+          "2,1": 0.21953798661507237
+        },
+        "source_value": 0.21953798661507237,
+        "global_lower_bound": 0,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08667380803363922,
+        "coefficients": {
+          "0,0": 0.04333690401681961,
+          "0,1": -0.04333690401681961,
+          "1,0": -0.04333690401681961,
+          "1,1": -0.04333690401681961,
+          "2,0": -0.04333690401681961,
+          "2,1": 0.04333690401681961
+        },
+        "scenario_id": "W000",
+        "scenario_index": 0,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17334761606727844,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.16825264840641793,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.4985083806409878,
+          "2,1": 0.0
+        },
+        "source_value": 0.16825264840641793,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.2143515315550632,
+        "coefficients": {
+          "0,0": 0.2143515315550632,
+          "0,1": -0.2143515315550632,
+          "1,0": -0.2143515315550632,
+          "1,1": -0.2143515315550632,
+          "2,0": -0.2143515315550632,
+          "2,1": 0.2143515315550632
+        },
+        "source_value": 0.2143515315550632,
+        "global_lower_bound": 0,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08436159046102612,
+        "coefficients": {
+          "0,0": 0.04218079523051306,
+          "0,1": -0.04218079523051306,
+          "1,0": -0.04218079523051306,
+          "1,1": -0.04218079523051306,
+          "2,0": -0.04218079523051306,
+          "2,1": 0.04218079523051306
+        },
+        "scenario_id": "W001",
+        "scenario_index": 1,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.16872318092205224,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.1780194325450627,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": -0.03532169092428704,
+          "1,1": 0.0,
+          "2,0": -0.5287720545882968,
+          "2,1": 0.0
+        },
+        "source_value": 0.1780194325450627,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.2266915778832337,
+        "coefficients": {
+          "0,0": 0.2266915778832337,
+          "0,1": -0.2266915778832337,
+          "1,0": -0.2266915778832337,
+          "1,1": -0.2266915778832337,
+          "2,0": -0.2266915778832337,
+          "2,1": 0.2266915778832337
+        },
+        "source_value": 0.2266915778832337,
+        "global_lower_bound": 0,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08953783425354456,
+        "coefficients": {
+          "0,0": 0.04476891712677228,
+          "0,1": -0.04476891712677228,
+          "1,0": -0.04476891712677228,
+          "1,1": -0.04476891712677228,
+          "2,0": -0.04476891712677228,
+          "2,1": 0.04476891712677228
+        },
+        "scenario_id": "W002",
+        "scenario_index": 2,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17907566850708911,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.21484353148057253,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": -0.006781090604949144,
+          "1,1": 0.0,
+          "2,0": -0.5357662165803976,
+          "2,1": 0.0
+        },
+        "source_value": 0.21484353148057253,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.2793325691937291,
+        "coefficients": {
+          "0,0": 0.2793325691937291,
+          "0,1": -0.2793325691937291,
+          "1,0": -0.2793325691937291,
+          "1,1": -0.2793325691937291,
+          "2,0": -0.2793325691937291,
+          "2,1": 0.2793325691937291
+        },
+        "source_value": 0.2793325691937291,
+        "global_lower_bound": 0,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.1064752293478046,
+        "coefficients": {
+          "0,0": 0.0532376146739023,
+          "0,1": -0.0532376146739023,
+          "1,0": -0.0532376146739023,
+          "1,1": -0.0532376146739023,
+          "2,0": -0.0532376146739023,
+          "2,1": 0.0532376146739023
+        },
+        "scenario_id": "W003",
+        "scenario_index": 3,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.2129504586956092,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.18293367867427304,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.5413122959455219,
+          "2,1": 0.0
+        },
+        "source_value": 0.18293367867427304,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.23325380074059562,
+        "coefficients": {
+          "0,0": 0.23325380074059562,
+          "0,1": -0.23325380074059562,
+          "1,0": -0.23325380074059562,
+          "1,1": -0.23325380074059562,
+          "2,0": -0.23325380074059562,
+          "2,1": 0.23325380074059562
+        },
+        "source_value": 0.23325380074059562,
+        "global_lower_bound": 0,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09216272071222333,
+        "coefficients": {
+          "0,0": 0.04608136035611166,
+          "0,1": -0.04608136035611166,
+          "1,0": -0.04608136035611166,
+          "1,1": -0.04608136035611166,
+          "2,0": -0.04608136035611166,
+          "2,1": 0.04608136035611166
+        },
+        "scenario_id": "W004",
+        "scenario_index": 4,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.18432544142444665,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.1942434530128498,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": -0.002588740023881475,
+          "1,1": 0.0,
+          "2,0": -0.5761895909277979,
+          "2,1": 0.0
+        },
+        "source_value": 0.1942434530128498,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.24878533869254932,
+        "coefficients": {
+          "0,0": 0.24878533869254932,
+          "0,1": -0.24878533869254932,
+          "1,0": -0.24878533869254932,
+          "1,1": -0.24878533869254932,
+          "2,0": -0.24878533869254932,
+          "2,1": 0.24878533869254932
+        },
+        "source_value": 0.24878533869254932,
+        "global_lower_bound": 0,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09816364299010574,
+        "coefficients": {
+          "0,0": 0.04908182149505287,
+          "0,1": -0.04908182149505287,
+          "1,0": -0.04908182149505287,
+          "1,1": -0.04908182149505287,
+          "2,0": -0.04908182149505287,
+          "2,1": 0.04908182149505287
+        },
+        "scenario_id": "W005",
+        "scenario_index": 5,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.19632728598021149,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.17339347970545396,
+        "coefficients": {
+          "0,0": -0.013405025649333104,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.519783937365363,
+          "2,1": 0.0
+        },
+        "source_value": 0.17339347970545396,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.21953798661507237,
+        "coefficients": {
+          "0,0": -0.21953798661507237,
+          "0,1": -0.21953798661507237,
+          "1,0": 0.21953798661507237,
+          "1,1": -0.21953798661507237,
+          "2,0": -0.21953798661507237,
+          "2,1": 0.21953798661507237
+        },
+        "source_value": 0.21953798661507237,
+        "global_lower_bound": 0,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08667380803363922,
+        "coefficients": {
+          "0,0": -0.04333690401681961,
+          "0,1": -0.04333690401681961,
+          "1,0": 0.04333690401681961,
+          "1,1": -0.04333690401681961,
+          "2,0": -0.04333690401681961,
+          "2,1": 0.04333690401681961
+        },
+        "scenario_id": "W000",
+        "scenario_index": 0,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17334761606727844,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.16921141713983645,
+        "coefficients": {
+          "0,0": -0.011523567131188558,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.506846950851324,
+          "2,1": 0.0
+        },
+        "source_value": 0.16921141713983645,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.21435153155506323,
+        "coefficients": {
+          "0,0": -0.21435153155506323,
+          "0,1": -0.21435153155506323,
+          "1,0": 0.21435153155506323,
+          "1,1": -0.21435153155506323,
+          "2,0": -0.21435153155506323,
+          "2,1": 0.21435153155506323
+        },
+        "source_value": 0.21435153155506323,
+        "global_lower_bound": 0,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08436159046102612,
+        "coefficients": {
+          "0,0": -0.04218079523051306,
+          "0,1": -0.04218079523051306,
+          "1,0": 0.04218079523051306,
+          "1,1": -0.04218079523051306,
+          "2,0": -0.04218079523051306,
+          "2,1": 0.04218079523051306
+        },
+        "scenario_id": "W001",
+        "scenario_index": 1,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.16872318092205224,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.17623035880628915,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.5034058610370344,
+          "2,1": 0.0
+        },
+        "source_value": 0.17623035880628915,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.2266915778832337,
+        "coefficients": {
+          "0,0": -0.2266915778832337,
+          "0,1": -0.2266915778832337,
+          "1,0": 0.2266915778832337,
+          "1,1": -0.2266915778832337,
+          "2,0": -0.2266915778832337,
+          "2,1": 0.2266915778832337
+        },
+        "source_value": 0.2266915778832337,
+        "global_lower_bound": 0,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08953783425354456,
+        "coefficients": {
+          "0,0": -0.04476891712677228,
+          "0,1": -0.04476891712677228,
+          "1,0": 0.04476891712677228,
+          "1,1": -0.04476891712677228,
+          "2,0": -0.04476891712677228,
+          "2,1": 0.04476891712677228
+        },
+        "scenario_id": "W002",
+        "scenario_index": 2,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17907566850708911,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.2148911058240939,
+        "coefficients": {
+          "0,0": -0.0002977922609309779,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.5527628120362007,
+          "2,1": 0.0
+        },
+        "source_value": 0.2148911058240939,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.2793325691937291,
+        "coefficients": {
+          "0,0": -0.2793325691937291,
+          "0,1": -0.2793325691937291,
+          "1,0": 0.2793325691937291,
+          "1,1": -0.2793325691937291,
+          "2,0": -0.2793325691937291,
+          "2,1": 0.2793325691937291
+        },
+        "source_value": 0.2793325691937291,
+        "global_lower_bound": 0,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.1064752293478046,
+        "coefficients": {
+          "0,0": -0.0532376146739023,
+          "0,1": -0.0532376146739023,
+          "1,0": 0.0532376146739023,
+          "1,1": -0.0532376146739023,
+          "2,0": -0.0532376146739023,
+          "2,1": 0.0532376146739023
+        },
+        "scenario_id": "W003",
+        "scenario_index": 3,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.2129504586956092,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.18610733390701356,
+        "coefficients": {
+          "0,0": -0.04989585227179845,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.5743949866837961,
+          "2,1": 0.0
+        },
+        "source_value": 0.18610733390701356,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.23325380074059562,
+        "coefficients": {
+          "0,0": -0.23325380074059562,
+          "0,1": -0.23325380074059562,
+          "1,0": 0.23325380074059562,
+          "1,1": -0.23325380074059562,
+          "2,0": -0.23325380074059562,
+          "2,1": 0.23325380074059562
+        },
+        "source_value": 0.23325380074059562,
+        "global_lower_bound": 0,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09216272071222333,
+        "coefficients": {
+          "0,0": -0.04608136035611166,
+          "0,1": -0.04608136035611166,
+          "1,0": 0.04608136035611166,
+          "1,1": -0.04608136035611166,
+          "2,0": -0.04608136035611166,
+          "2,1": 0.04608136035611166
+        },
+        "scenario_id": "W004",
+        "scenario_index": 4,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.18432544142444665,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.19481057208288374,
+        "coefficients": {
+          "0,0": -0.006810586392081999,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.5770582248907662,
+          "2,1": 0.0
+        },
+        "source_value": 0.19481057208288374,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.24878533869254957,
+        "coefficients": {
+          "0,0": -0.24878533869254957,
+          "0,1": -0.24878533869254957,
+          "1,0": 0.24878533869254957,
+          "1,1": -0.24878533869254957,
+          "2,0": -0.24878533869254957,
+          "2,1": 0.24878533869254957
+        },
+        "source_value": 0.24878533869254957,
+        "global_lower_bound": 0,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09816364299010574,
+        "coefficients": {
+          "0,0": -0.04908182149505287,
+          "0,1": -0.04908182149505287,
+          "1,0": 0.04908182149505287,
+          "1,1": -0.04908182149505287,
+          "2,0": -0.04908182149505287,
+          "2,1": 0.04908182149505287
+        },
+        "scenario_id": "W005",
+        "scenario_index": 5,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.19632728598021149,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.17339347970545396,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": -0.013405025649333104,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": 0.0,
+          "2,1": -0.519783937365363
+        },
+        "source_value": 0.17339347970545396,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.21953798661507232,
+        "coefficients": {
+          "0,0": -0.21953798661507232,
+          "0,1": -0.21953798661507232,
+          "1,0": -0.21953798661507232,
+          "1,1": 0.21953798661507232,
+          "2,0": 0.21953798661507232,
+          "2,1": -0.21953798661507232
+        },
+        "source_value": 0.21953798661507232,
+        "global_lower_bound": 0,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08667380803363922,
+        "coefficients": {
+          "0,0": -0.04333690401681961,
+          "0,1": -0.04333690401681961,
+          "1,0": -0.04333690401681961,
+          "1,1": 0.04333690401681961,
+          "2,0": 0.04333690401681961,
+          "2,1": -0.04333690401681961
+        },
+        "scenario_id": "W000",
+        "scenario_index": 0,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17334761606727844,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.16921141713983645,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": -0.011523567131188558,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": 0.0,
+          "2,1": -0.506846950851324
+        },
+        "source_value": 0.16921141713983645,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.21435153155506323,
+        "coefficients": {
+          "0,0": -0.21435153155506323,
+          "0,1": -0.21435153155506323,
+          "1,0": -0.21435153155506323,
+          "1,1": 0.21435153155506323,
+          "2,0": 0.21435153155506323,
+          "2,1": -0.21435153155506323
+        },
+        "source_value": 0.21435153155506323,
+        "global_lower_bound": 0,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08436159046102612,
+        "coefficients": {
+          "0,0": -0.04218079523051306,
+          "0,1": -0.04218079523051306,
+          "1,0": -0.04218079523051306,
+          "1,1": 0.04218079523051306,
+          "2,0": 0.04218079523051306,
+          "2,1": -0.04218079523051306
+        },
+        "scenario_id": "W001",
+        "scenario_index": 1,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.16872318092205224,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.17623035880628915,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": 0.0,
+          "2,1": -0.5034058610370344
+        },
+        "source_value": 0.17623035880628915,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.2266915778832337,
+        "coefficients": {
+          "0,0": -0.2266915778832337,
+          "0,1": -0.2266915778832337,
+          "1,0": -0.2266915778832337,
+          "1,1": 0.2266915778832337,
+          "2,0": 0.2266915778832337,
+          "2,1": -0.2266915778832337
+        },
+        "source_value": 0.2266915778832337,
+        "global_lower_bound": 0,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08953783425354456,
+        "coefficients": {
+          "0,0": -0.04476891712677228,
+          "0,1": -0.04476891712677228,
+          "1,0": -0.04476891712677228,
+          "1,1": 0.04476891712677228,
+          "2,0": 0.04476891712677228,
+          "2,1": -0.04476891712677228
+        },
+        "scenario_id": "W002",
+        "scenario_index": 2,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17907566850708911,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.2148911058240939,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": -0.0002977922609309779,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": 0.0,
+          "2,1": -0.5527628120362007
+        },
+        "source_value": 0.2148911058240939,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.2793325691937291,
+        "coefficients": {
+          "0,0": -0.2793325691937291,
+          "0,1": -0.2793325691937291,
+          "1,0": -0.2793325691937291,
+          "1,1": 0.2793325691937291,
+          "2,0": 0.2793325691937291,
+          "2,1": -0.2793325691937291
+        },
+        "source_value": 0.2793325691937291,
+        "global_lower_bound": 0,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.1064752293478046,
+        "coefficients": {
+          "0,0": -0.0532376146739023,
+          "0,1": -0.0532376146739023,
+          "1,0": -0.0532376146739023,
+          "1,1": 0.0532376146739023,
+          "2,0": 0.0532376146739023,
+          "2,1": -0.0532376146739023
+        },
+        "scenario_id": "W003",
+        "scenario_index": 3,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.2129504586956092,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.18610733390701356,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": -0.04989585227179845,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": 0.0,
+          "2,1": -0.5743949866837961
+        },
+        "source_value": 0.18610733390701356,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.2332538007405956,
+        "coefficients": {
+          "0,0": -0.2332538007405956,
+          "0,1": -0.2332538007405956,
+          "1,0": -0.2332538007405956,
+          "1,1": 0.2332538007405956,
+          "2,0": 0.2332538007405956,
+          "2,1": -0.2332538007405956
+        },
+        "source_value": 0.2332538007405956,
+        "global_lower_bound": 0,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09216272071222333,
+        "coefficients": {
+          "0,0": -0.04608136035611166,
+          "0,1": -0.04608136035611166,
+          "1,0": -0.04608136035611166,
+          "1,1": 0.04608136035611166,
+          "2,0": 0.04608136035611166,
+          "2,1": -0.04608136035611166
+        },
+        "scenario_id": "W004",
+        "scenario_index": 4,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.18432544142444665,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.19481057208288372,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": -0.006810586392081888,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": 0.0,
+          "2,1": -0.5770582248907661
+        },
+        "source_value": 0.19481057208288372,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.24878533869254957,
+        "coefficients": {
+          "0,0": -0.24878533869254957,
+          "0,1": -0.24878533869254957,
+          "1,0": -0.24878533869254957,
+          "1,1": 0.24878533869254957,
+          "2,0": 0.24878533869254957,
+          "2,1": -0.24878533869254957
+        },
+        "source_value": 0.24878533869254957,
+        "global_lower_bound": 0,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09816364299010574,
+        "coefficients": {
+          "0,0": -0.04908182149505287,
+          "0,1": -0.04908182149505287,
+          "1,0": -0.04908182149505287,
+          "1,1": 0.04908182149505287,
+          "2,0": 0.04908182149505287,
+          "2,1": -0.04908182149505287
+        },
+        "scenario_id": "W005",
+        "scenario_index": 5,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.19632728598021149,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.26421784903855605,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": -0.015047183761028702,
+          "1,1": 0.0,
+          "2,0": -0.9329260299675033,
+          "2,1": -0.9217334788765595
+        },
+        "source_value": 0.26421784903855605,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.44797980355058425,
+        "coefficients": {
+          "0,0": 0.44797980355058425,
+          "0,1": -0.44797980355058425,
+          "1,0": -0.44797980355058425,
+          "1,1": 0.44797980355058425,
+          "2,0": -0.44797980355058425,
+          "2,1": -0.44797980355058425
+        },
+        "source_value": 0.44797980355058425,
+        "global_lower_bound": 0,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08667380803363922,
+        "coefficients": {
+          "0,0": 0.04333690401681961,
+          "0,1": -0.04333690401681961,
+          "1,0": -0.04333690401681961,
+          "1,1": 0.04333690401681961,
+          "2,0": -0.04333690401681961,
+          "2,1": -0.04333690401681961
+        },
+        "scenario_id": "W000",
+        "scenario_index": 0,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17334761606727844,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.283823790243957,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": -0.18436119860294617,
+          "1,1": 0.0,
+          "2,0": -1.2399667284393168,
+          "2,1": -1.1257701772752684
+        },
+        "source_value": 0.283823790243957,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.4441365756798307,
+        "coefficients": {
+          "0,0": 0.4441365756798307,
+          "0,1": -0.4441365756798307,
+          "1,0": -0.4441365756798307,
+          "1,1": 0.4441365756798307,
+          "2,0": -0.4441365756798307,
+          "2,1": -0.4441365756798307
+        },
+        "source_value": 0.4441365756798307,
+        "global_lower_bound": 0,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08436159046102612,
+        "coefficients": {
+          "0,0": 0.04218079523051306,
+          "0,1": -0.04218079523051306,
+          "1,0": -0.04218079523051306,
+          "1,1": 0.04218079523051306,
+          "2,0": -0.04218079523051306,
+          "2,1": -0.04218079523051306
+        },
+        "scenario_id": "W001",
+        "scenario_index": 1,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.16872318092205224,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.2712793168380576,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": -0.07353699518145866,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.868595463758308,
+          "2,1": -0.9248626364923859
+        },
+        "source_value": 0.2712793168380576,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.45508659853349215,
+        "coefficients": {
+          "0,0": 0.45508659853349215,
+          "0,1": -0.45508659853349215,
+          "1,0": -0.45508659853349215,
+          "1,1": 0.45508659853349215,
+          "2,0": -0.45508659853349215,
+          "2,1": -0.45508659853349215
+        },
+        "source_value": 0.45508659853349215,
+        "global_lower_bound": 0,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08953783425354456,
+        "coefficients": {
+          "0,0": 0.04476891712677228,
+          "0,1": -0.04476891712677228,
+          "1,0": -0.04476891712677228,
+          "1,1": 0.04476891712677228,
+          "2,0": -0.04476891712677228,
+          "2,1": -0.04476891712677228
+        },
+        "scenario_id": "W002",
+        "scenario_index": 2,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17907566850708911,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.32228966734730874,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": -0.075768023958081,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.9439041165025503,
+          "2,1": -0.9868336123815762
+        },
+        "source_value": 0.32228966734730874,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.5355963246403088,
+        "coefficients": {
+          "0,0": 0.5355963246403088,
+          "0,1": -0.5355963246403088,
+          "1,0": -0.5355963246403088,
+          "1,1": 0.5355963246403088,
+          "2,0": -0.5355963246403088,
+          "2,1": -0.5355963246403088
+        },
+        "source_value": 0.5355963246403088,
+        "global_lower_bound": 0,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.1064752293478046,
+        "coefficients": {
+          "0,0": 0.0532376146739023,
+          "0,1": -0.0532376146739023,
+          "1,0": -0.0532376146739023,
+          "1,1": 0.0532376146739023,
+          "2,0": -0.0532376146739023,
+          "2,1": -0.0532376146739023
+        },
+        "scenario_id": "W003",
+        "scenario_index": 3,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.2129504586956092,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.281570620192199,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": -0.07548980351418179,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.8263951955743636,
+          "2,1": -0.8690294425294076
+        },
+        "source_value": 0.281570620192199,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.4731129440091206,
+        "coefficients": {
+          "0,0": 0.4731129440091206,
+          "0,1": -0.4731129440091206,
+          "1,0": -0.4731129440091206,
+          "1,1": 0.4731129440091206,
+          "2,0": -0.4731129440091206,
+          "2,1": -0.4731129440091206
+        },
+        "source_value": 0.4731129440091206,
+        "global_lower_bound": 0,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09216272071222333,
+        "coefficients": {
+          "0,0": 0.04608136035611166,
+          "0,1": -0.04608136035611166,
+          "1,0": -0.04608136035611166,
+          "1,1": 0.04608136035611166,
+          "2,0": -0.04608136035611166,
+          "2,1": -0.04608136035611166
+        },
+        "scenario_id": "W004",
+        "scenario_index": 4,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.18432544142444665,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.29286581835763037,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": -0.010238602227212963,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.8599370804435618,
+          "2,1": -0.8675126173374872
+        },
+        "source_value": 0.29286581835763037,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.49569618723468883,
+        "coefficients": {
+          "0,0": 0.49569618723468883,
+          "0,1": -0.49569618723468883,
+          "1,0": -0.49569618723468883,
+          "1,1": 0.49569618723468883,
+          "2,0": -0.49569618723468883,
+          "2,1": -0.49569618723468883
+        },
+        "source_value": 0.49569618723468883,
+        "global_lower_bound": 0,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09816364299010574,
+        "coefficients": {
+          "0,0": 0.04908182149505287,
+          "0,1": -0.04908182149505287,
+          "1,0": -0.04908182149505287,
+          "1,1": 0.04908182149505287,
+          "2,0": -0.04908182149505287,
+          "2,1": -0.04908182149505287
+        },
+        "scenario_id": "W005",
+        "scenario_index": 5,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.19632728598021149,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.26421784903855594,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": -0.015047183761028282,
+          "2,0": -0.9217334788765577,
+          "2,1": -0.9329260299675015
+        },
+        "source_value": 0.26421784903855594,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.44797980355058425,
+        "coefficients": {
+          "0,0": -0.44797980355058425,
+          "0,1": 0.44797980355058425,
+          "1,0": 0.44797980355058425,
+          "1,1": -0.44797980355058425,
+          "2,0": -0.44797980355058425,
+          "2,1": -0.44797980355058425
+        },
+        "source_value": 0.44797980355058425,
+        "global_lower_bound": 0,
+        "scenario_id": "W000"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08667380803363922,
+        "coefficients": {
+          "0,0": -0.04333690401681961,
+          "0,1": 0.04333690401681961,
+          "1,0": 0.04333690401681961,
+          "1,1": -0.04333690401681961,
+          "2,0": -0.04333690401681961,
+          "2,1": -0.04333690401681961
+        },
+        "scenario_id": "W000",
+        "scenario_index": 0,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17334761606727844,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.283823790243957,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": -0.18436119860294617,
+          "2,0": -1.1257701772752684,
+          "2,1": -1.2399667284393168
+        },
+        "source_value": 0.283823790243957,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.4441365756798307,
+        "coefficients": {
+          "0,0": -0.4441365756798307,
+          "0,1": 0.4441365756798307,
+          "1,0": 0.4441365756798307,
+          "1,1": -0.4441365756798307,
+          "2,0": -0.4441365756798307,
+          "2,1": -0.4441365756798307
+        },
+        "source_value": 0.4441365756798307,
+        "global_lower_bound": 0,
+        "scenario_id": "W001"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08436159046102612,
+        "coefficients": {
+          "0,0": -0.04218079523051306,
+          "0,1": 0.04218079523051306,
+          "1,0": 0.04218079523051306,
+          "1,1": -0.04218079523051306,
+          "2,0": -0.04218079523051306,
+          "2,1": -0.04218079523051306
+        },
+        "scenario_id": "W001",
+        "scenario_index": 1,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.16872318092205224,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.2712793168380576,
+        "coefficients": {
+          "0,0": -0.07353699518145866,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.9248626364923859,
+          "2,1": -0.868595463758308
+        },
+        "source_value": 0.2712793168380576,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.45508659853349215,
+        "coefficients": {
+          "0,0": -0.45508659853349215,
+          "0,1": 0.45508659853349215,
+          "1,0": 0.45508659853349215,
+          "1,1": -0.45508659853349215,
+          "2,0": -0.45508659853349215,
+          "2,1": -0.45508659853349215
+        },
+        "source_value": 0.45508659853349215,
+        "global_lower_bound": 0,
+        "scenario_id": "W002"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.08953783425354456,
+        "coefficients": {
+          "0,0": -0.04476891712677228,
+          "0,1": 0.04476891712677228,
+          "1,0": 0.04476891712677228,
+          "1,1": -0.04476891712677228,
+          "2,0": -0.04476891712677228,
+          "2,1": -0.04476891712677228
+        },
+        "scenario_id": "W002",
+        "scenario_index": 2,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.17907566850708911,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.32228966734730874,
+        "coefficients": {
+          "0,0": -0.07576802395808063,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.9868336123815757,
+          "2,1": -0.9439041165025501
+        },
+        "source_value": 0.32228966734730874,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.5355963246403088,
+        "coefficients": {
+          "0,0": -0.5355963246403088,
+          "0,1": 0.5355963246403088,
+          "1,0": 0.5355963246403088,
+          "1,1": -0.5355963246403088,
+          "2,0": -0.5355963246403088,
+          "2,1": -0.5355963246403088
+        },
+        "source_value": 0.5355963246403088,
+        "global_lower_bound": 0,
+        "scenario_id": "W003"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.1064752293478046,
+        "coefficients": {
+          "0,0": -0.0532376146739023,
+          "0,1": 0.0532376146739023,
+          "1,0": 0.0532376146739023,
+          "1,1": -0.0532376146739023,
+          "2,0": -0.0532376146739023,
+          "2,1": -0.0532376146739023
+        },
+        "scenario_id": "W003",
+        "scenario_index": 3,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.2129504586956092,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.281570620192199,
+        "coefficients": {
+          "0,0": -0.07548980351418166,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.8690294425294076,
+          "2,1": -0.8263951955743638
+        },
+        "source_value": 0.281570620192199,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.4731129440091204,
+        "coefficients": {
+          "0,0": -0.4731129440091204,
+          "0,1": 0.4731129440091204,
+          "1,0": 0.4731129440091204,
+          "1,1": -0.4731129440091204,
+          "2,0": -0.4731129440091204,
+          "2,1": -0.4731129440091204
+        },
+        "source_value": 0.4731129440091204,
+        "global_lower_bound": 0,
+        "scenario_id": "W004"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09216272071222333,
+        "coefficients": {
+          "0,0": -0.04608136035611166,
+          "0,1": 0.04608136035611166,
+          "1,0": 0.04608136035611166,
+          "1,1": -0.04608136035611166,
+          "2,0": -0.04608136035611166,
+          "2,1": -0.04608136035611166
+        },
+        "scenario_id": "W004",
+        "scenario_index": 4,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.18432544142444665,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.29286581835763037,
+        "coefficients": {
+          "0,0": -0.010238602227212963,
+          "0,1": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "2,0": -0.8675126173374872,
+          "2,1": -0.8599370804435618
+        },
+        "source_value": 0.29286581835763037,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "INTEGER_LSHAPED",
+        "sense": "theta>=",
+        "constant": -0.49569618723468883,
+        "coefficients": {
+          "0,0": -0.49569618723468883,
+          "0,1": 0.49569618723468883,
+          "1,0": 0.49569618723468883,
+          "1,1": -0.49569618723468883,
+          "2,0": -0.49569618723468883,
+          "2,1": -0.49569618723468883
+        },
+        "source_value": 0.49569618723468883,
+        "global_lower_bound": 0,
+        "scenario_id": "W005"
+      },
+      {
+        "kind": "NEIGHBORHOOD_LB",
+        "sense": "theta>=",
+        "constant": 0.09816364299010574,
+        "coefficients": {
+          "0,0": -0.04908182149505287,
+          "0,1": 0.04908182149505287,
+          "1,0": 0.04908182149505287,
+          "1,1": -0.04908182149505287,
+          "2,0": -0.04908182149505287,
+          "2,1": -0.04908182149505287
+        },
+        "scenario_id": "W005",
+        "scenario_index": 5,
+        "radius": 1,
+        "neighborhood_lower_bound": 0.19632728598021149,
+        "global_lower_bound": 0.0,
+        "source_center": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "weights": {
+          "0": 1,
+          "1": 1
+        }
+      }
+    ]
+  },
+  "created": "2026-12-15T12:17:23.169615+00:00",
+  "seconds": 0.5120079170010285,
+  "engine": "b5e9b102e2d5d85f122252193f1ac75dbb59ee22de5285559ed07bc952cf69c3",
+  "modules": {
+    "studio/research.py": "7cc66cd77bd2da29d605fdb0287338b3aa37f1053a39c8a4c20a392a1480118c",
+    "studio/engine.py": "9be0b7a71ca0e4ead909b7c1f15c52fd3c9058d40b6f927ee4f68724abdb7020",
+    "studio/compile_tasks.py": "dfe5fc9e9e258e50580160d217f1a9cf13c40201285a45d5a3fdf390732ff808",
+    "studio/paper_solver.py": "35e55d039ab9ff2cfdc4f3cebb90ad3041d6531ca46e0889b50e6ec6d5e94416",
+    "output/experiment_campaign_20261007/src/lbbd.py": "9edf62664eb085cc998d1911d7141fabecaf93650031a9daa6c0de6a6432939d",
+    "output/experiment_campaign_20261007/src/model.py": "82afaf9ae7ad5b4010fa31c459fa673d53d788e238c1cd293457df2c207a1789",
+    "output/experiment_campaign_20261007/src/structural_cuts.py": "591f530034e6328d5908aa7ca2bf02dd3d604b10ae27b45f6ecfba8500a3a451",
+    "output/experiment_campaign_20261007/src/p0_benders.py": "166730ae1999d03d418ec8dfbcb008bb4f55813f4323a2c8ad22bd64289b2b4a",
+    "output/experiment_campaign_20261007/src/check_solution.py": "656453e0b695b8c5190ec573aa7ba632385307b2c8454bb112dc6409a0311970"
+  },
+  "scope": "历史条件仿真，非完整需求，非实飞指令",
+  "audit": {
+    "event": "2017-08",
+    "cutoff": "2017-10-16T12:00:00+08:00",
+    "policy": "retrospective-flood-v1",
+    "geo": {
+      "url": "https://download.geofabrik.de/asia/china/macau-260101.osm.pbf",
+      "sha256": "3480980c41945d2646f76de3d2e28a9a8359e4d278c3c9370a38f4432d72544b",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+      "roads": 1421,
+      "poi": 9434,
+      "gazetteer_sha256": "7c613be62b1b831e4b6d3afb82c57f07088bf8391cf826157abba32b7032ddc2"
+    },
+    "scanned": 2,
+    "records": [
+      {
+        "id": "gcs-zh-hans-N17JO5CXsS#0",
+        "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N17JO5CXsS",
+        "title": "民防行动中心消息﹕临时封路措施现实",
+        "match": "body_name",
+        "published": "2017-10-15T18:12:00+08:00",
+        "quote": "民防行动中心消息﹕因受台风「卡努」及海水倒灌影响，目前，巴素打尔古街由十六浦门口至栢港停车场一段，出现轻微水浸现象，水深约至小腿位置，现实施临时封路措施，请各位市民及驾驶者留意",
+        "sha": "6288c67ffd7b6ee507836a9831d41af4f4256817d53fbf12d194a6ea24d929ab",
+        "state": "水浸记录待核",
+        "reason": "street_vertex",
+        "place": "巴素打尔古街",
+        "verdict": "条件仿真",
+        "location": null
+      },
+      {
+        "id": "gcs-zh-hans-N17JO5CXsS#2",
+        "url": "https://www.gcs.gov.mo/news/detail/zh-hans/N17JO5CXsS",
+        "title": "民防行动中心消息﹕临时封路措施现实",
+        "match": "body_name",
+        "published": "2017-10-15T18:12:00+08:00",
+        "quote": "另外，于十月初五街由康公庙至旧中国国货公司亦开始出现轻微水浸，水深至行人路高度",
+        "sha": "6288c67ffd7b6ee507836a9831d41af4f4256817d53fbf12d194a6ea24d929ab",
+        "state": "水浸记录待核",
+        "reason": "street_vertex",
+        "place": "十月初五街",
+        "verdict": "条件仿真",
+        "location": null
+      }
+    ],
+    "findings": [
+      {
+        "evidence": "gcs-zh-hans-N17JO5CXsS#0",
+        "mention": "巴素打尔古街",
+        "rule": "street_vertex",
+        "status": "proxy",
+        "reason": "",
+        "feature": {
+          "kind": "road",
+          "name": "巴素打爾古街",
+          "aliases": [
+            "Rua do Visconde Paço de Arcos",
+            "巴素打尔古街",
+            "巴素打爾古街"
+          ],
+          "lon": 113.5368319,
+          "lat": 22.1983867,
+          "radius_m": 214.9,
+          "osm": [
+            "w399013238",
+            "w399013239",
+            "w399238642",
+            "w490762209",
+            "w735262470",
+            "w735262474",
+            "w735262477",
+            "w735262479",
+            "w735262480",
+            "w735262481",
+            "w735262482",
+            "w735262483",
+            "w770883171",
+            "w770883174",
+            "w772605627",
+            "w772605628",
+            "w772605629",
+            "w772605631"
+          ]
+        }
+      },
+      {
+        "evidence": "gcs-zh-hans-N17JO5CXsS#2",
+        "mention": "十月初五街",
+        "rule": "street_vertex",
+        "status": "proxy",
+        "reason": "",
+        "feature": {
+          "kind": "road",
+          "name": "十月初五日街",
+          "aliases": [
+            "Rua de Cinco de Outubro",
+            "十月初五日街"
+          ],
+          "lon": 113.5378156,
+          "lat": 22.1978331,
+          "radius_m": 335.2,
+          "osm": [
+            "w168020941",
+            "w172295246",
+            "w206853607",
+            "w703917297",
+            "w770883168",
+            "w818848201",
+            "w971161369",
+            "w971703374"
+          ]
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "name": "十月初五日街",
+        "xy": [
+          805.655,
+          1985.181
+        ],
+        "feature": {
+          "kind": "road",
+          "name": "十月初五日街",
+          "aliases": [
+            "Rua de Cinco de Outubro",
+            "十月初五日街"
+          ],
+          "lon": 113.5378156,
+          "lat": 22.1978331,
+          "radius_m": 335.2,
+          "osm": [
+            "w168020941",
+            "w172295246",
+            "w206853607",
+            "w703917297",
+            "w770883168",
+            "w818848201",
+            "w971161369",
+            "w971703374"
+          ]
+        },
+        "rule": "street_vertex",
+        "evidence": [
+          "gcs-zh-hans-N17JO5CXsS#2"
+        ]
+      },
+      {
+        "name": "巴素打爾古街",
+        "xy": [
+          704.253,
+          2046.807
+        ],
+        "feature": {
+          "kind": "road",
+          "name": "巴素打爾古街",
+          "aliases": [
+            "Rua do Visconde Paço de Arcos",
+            "巴素打尔古街",
+            "巴素打爾古街"
+          ],
+          "lon": 113.5368319,
+          "lat": 22.1983867,
+          "radius_m": 214.9,
+          "osm": [
+            "w399013238",
+            "w399013239",
+            "w399238642",
+            "w490762209",
+            "w735262470",
+            "w735262474",
+            "w735262477",
+            "w735262479",
+            "w735262480",
+            "w735262481",
+            "w735262482",
+            "w735262483",
+            "w770883171",
+            "w770883174",
+            "w772605627",
+            "w772605628",
+            "w772605629",
+            "w772605631"
+          ]
+        },
+        "rule": "street_vertex",
+        "evidence": [
+          "gcs-zh-hans-N17JO5CXsS#0"
+        ]
+      }
+    ],
+    "unselected_ids": []
+  },
+  "status": "OPTIMAL_TOL"
+}

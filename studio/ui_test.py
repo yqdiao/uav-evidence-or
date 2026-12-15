@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import json, tempfile
+import json, tempfile, os
 out=Path(tempfile.gettempdir())/'wind-gis-review'
 out.mkdir(exist_ok=True)
 print(out)
@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     p.set_default_timeout(5000)
     errors=[]
     p.on('pageerror',lambda e:(errors.append(e),print(e)))
-    p.goto('http://127.0.0.1:8765',wait_until='domcontentloaded')
+    p.goto(os.environ.get('STUDIO_URL','http://127.0.0.1:8765/'),wait_until='domcontentloaded')
     p.wait_for_selector('#plans .routeCard')
     p.wait_for_timeout(1500)
     p.screenshot(path=out/'desktop.png')
@@ -67,5 +67,29 @@ with sync_playwright() as pw:
     p.fill('#battery','1')
     p.click('#run')
     p.wait_for_function("document.getElementById('warning').textContent.includes('不可行')")
+    p.set_viewport_size({'width':1440,'height':900})
+    p.click('#toggleleft')
+    p.select_option('#event','2017-08')
+    p.select_option('#source','roads')
+    p.fill('#battery','90')
+    p.select_option('#n','6')
+    p.click('#run')
+    p.wait_for_function("document.getElementById('warning').textContent.includes('容差内最优')",timeout=30000)
+    p.click('#locate')
+    assert '巴素打' in p.inner_text('#link')
+    p.fill('#query','十月初五')
+    p.click('#findForm button')
+    p.click('#hits button:first-of-type')
+    p.click('#fit')
+    p.click('#auditBtn')
+    assert '6 / 6' in p.inner_text('#audit')
+    p.click('#close')
+    p.wait_for_timeout(1100)
+    p.screenshot(path=out/'roads.png')
+    p.click('#toggleleft')
+    p.select_option('#event','2023-01')
+    p.click('#run')
+    p.wait_for_function("document.getElementById('warning').textContent.includes('没有通过筛查')")
+    assert p.is_disabled('#play')
     assert not errors,errors
     browser.close()

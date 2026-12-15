@@ -2,6 +2,8 @@ import json,sys,webbrowser,threading,urllib.error
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from engine import ROOT,events,geo,config,run
 from check_key import check
+from compile_tasks import index
+from urllib.parse import parse_qs,urlsplit
 STATIC=ROOT/'studio'
 files={'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/leaflet.js':('vendor/leaflet.js','text/javascript'),'/leaflet.css':('vendor/leaflet.css','text/css')}
 guard=threading.Lock()
@@ -22,6 +24,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in files:
             name,mime=files[self.path]
             return self.reply((STATIC/name).read_bytes(),200,mime)
+        if self.path.startswith('/places?'):
+            q=parse_qs(urlsplit(self.path).query).get('q',[''])[0].strip().casefold()
+            if not 2<=len(q)<=70:return self.reply([])
+            matches=[g for g in index() if any(q in a.casefold() for a in g['aliases'])]
+            matches.sort(key=lambda g:(q not in [a.casefold() for a in g['aliases']],g['kind']!='road',g['name']))
+            return self.reply(matches[:12])
         if self.path=='/meta':
             return self.reply(dict(events=list(events.values()),geo=geo,configured=bool(config()[0])))
         self.reply({},404)
@@ -36,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=='/link':
                 from engine import solve
                 data=self.server.last
-                if not data or data['created']!=args['created']:return self.reply({'error':'实验已切换，请重新运行'},409)
+                if not data or 'audit' in data or data['created']!=args['created']:return self.reply({'error':'实验已切换，请重新运行'},409)
                 pts=[args['mapping'][p] for p in data['places']]
                 if not 1<=len(pts)<=4 or any(len(p)!=2 or any(type(x) not in (int,float) or not -10000<=x<=10000 for x in p) for p in pts) or len(set(map(tuple,pts)))!=len(pts) or not data['winds']:raise ValueError()
                 pars=data['params']
@@ -49,7 +57,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as ex:self.reply({'error':'请检查输入、网络或返回格式 · '+type(ex).__name__},400)
         finally:guard.release()
 if __name__=='__main__':
-    port=8765
+    port=int(sys.argv[sys.argv.index('--port')+1]) if '--port' in sys.argv else 8765
     host='127.0.0.1:'+str(port)
     url='http://'+host
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)

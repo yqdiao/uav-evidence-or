@@ -124,6 +124,11 @@ body[data-tab=result] #results{display:flex!important;position:fixed;inset:var(-
 #feedback{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);padding:12px 18px;font-size:14px;color:white;background:#8c3823;border-radius:8px;z-index:90;max-width:88vw}
 @media(max-width:860px){.expanded #expand{display:none!important}#feedback{bottom:136px}}
 @media(max-width:550px){.legend{bottom:39px}#badge{bottom:82px}}
+#findForm{display:flex;gap:8px;margin-block:12px}#findForm input{min-width:0;flex:1;border:1px solid var(--line);padding:8px;border-radius:7px}#hits button{width:100%;justify-content:start;text-align:left;white-space:normal;border-bottom:1px solid var(--line)}#trace{overflow:auto}#trace td{font-size:12px}#trace p,#link p{margin:8px 0}#policy{color:#007666}#audit{white-space:pre-line}
+#bars.many{display:none}.routeCard.idle .route:before{display:none}
+#taskList{margin-top:8px}#taskList button{font-size:12px;width:100%;justify-content:start;padding:5px 2px;color:#096959}
+#taskList b{font-size:10px;padding:2px 5px;background:#dbf2ec;border-radius:4px}
+#taskList small{margin-left:auto;font-size:11px}
 </style>
 <body data-tab="map">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -151,7 +156,7 @@ body[data-tab=result] #results{display:flex!important;position:fixed;inset:var(-
 <div class="row chartHeading"><h3>情景损失</h3><small id="loss"></small></div>
 <div id="bars" aria-label="按损失比较并切换风情景"></div>
 <div class="row heading"><h3>飞行计划</h3><small id="fleetInfo"></small></div>
-<div id="plans"></div>
+<div id="plans"></div><div id="taskList"></div>
 <div id="warning"></div>
 </div>
 <footer><button id="toggleleft"><i data-icon="settings"></i>实验设置</button><button id="locate"><i data-icon="pin"></i>通报布点</button></footer>
@@ -191,12 +196,18 @@ body[data-tab=result] #results{display:flex!important;position:fixed;inset:var(-
 <button id="close" aria-label="关闭"><i data-icon="close"></i></button>
 <article id="evidence"><h2>通报证据</h2><p id="summary"></p><div id="records"></div></article>
 <article id="auditbox"><h2>风情景与求解审计</h2><p id="audit"></p><div id="trace"></div></article>
-<article id="locations"><h2>通报布点</h2><div id="link"></div></article>
+<article id="locations"><h2>通报布点</h2><div id="link"></div>
+<hr><h3>澳门地名检索</h3><p>道路与设施位置仅作研究代理，检索不会修改任务。</p>
+<form id="findForm"><input id="query" placeholder="街道、设施或葡文名称" minlength="2" maxlength="70" required><button>查找</button></form><div id="hits"></div>
+<small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · 2026-01 快照</small></article>
 <aside id="config"><h2>实验设置</h2><div class="sub">澳门案例 · 固定信息截止时点</div>
+<label>实例与解法<select id="source"><option value="demo">独立布局 · 快速演示</option><option value="roads">通报道路 · LBBD</option><option value="archive">通报道路与区域代理 · LBBD</option><option value="paper">固定四点 · LBBD</option></select></label>
+<label id="pField" hidden>开启基地数<select id="p"><option>1</option><option selected>2</option></select></label>
+<div class="sub" id="policy"></div>
 <label>历史影响时段<select id="event"></select></label><div class="sub" id="time"></div>
 <label>证据诊断<select id="mode"><option value="R">R　冻结规则 · 离线</option><option value="S">S　单角色 · DeepSeek</option><option value="M">M　抽取与独立核验 · DeepSeek</option></select></label>
 <button id="check">检查 DeepSeek 连接</button><div class="sub" id="key"></div><hr>
-<details open id="params"><summary>风情景与风险偏好</summary><div class="pair"><label>风情景数<select id="n"><option>3</option><option selected>6</option><option>12</option><option>30</option></select></label><label>随机种子<input id="seed" type="number" value="42"></label><label>置信水平 α<input id="alpha" type="number" value="0.90" step=".01"></label><label>风险权重 λ<input id="lam" type="number" value="0.50" step=".1"></label></div>
+<details open id="params"><summary>风情景与风险偏好</summary><div class="pair"><label>风情景数<select id="n"><option>3</option><option selected>6</option><option>12</option><option>30</option><option id="large" disabled hidden>150</option></select></label><label>随机种子<input id="seed" type="number" value="42"></label><label>置信水平 α<input id="alpha" type="number" value="0.90" step=".01"></label><label>风险权重 λ<input id="lam" type="number" value="0.50" step=".1"></label></div>
 <label>单架电池容量 · Wh<input id="battery" type="number" value="90"></label>
 </details><button class="go" id="run">运行实验</button><div id="status" role="status"></div>
 <details><summary>仿真假设</summary><p class="sub">2 架同型机，3 个假设基地，可同址。空速 15 m/s，风速上限 10 m/s，巡航 300 W，保留 20% 电量。起降、服务与换电耗时为零。到达期限 2 分钟。坐标仅用于算法演示。</p></details>

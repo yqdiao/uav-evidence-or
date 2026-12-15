@@ -8,6 +8,14 @@
 
 **这张图使用历史风样本和假设点位。** 通报来自政府公开网页，背景风来自 ERA5 再分析，目标与基地为仿真坐标。首屏的四个目标与通报抽取结果独立。结果用于算法与数据流程研究，不可作为真实飞行指令。
 
+## 通报驱动的 LBBD 实验
+
+在「实验设置」中选择「通报道路 · LBBD」与卡努 2017-08，查看两条街道的原句、OSM 代理位置和最优性间隙。若允许内港区域代理，另有 7 个窗口可以求解。默认首屏仍为独立演示，切换新模式后才会使用通报编译出的地点。
+
+[操作、来源、复现与限制](studio/macau/README.md) · [65 窗口筛查](studio/macau/replay/summary.csv) · [卡努 150 情景](studio/macau/replay/2017-08-150.json)
+
+![通报道路条件实验](docs/images/roads.png)
+
 ## 快速启动
 
 推荐 Python 3.13，已在 macOS、Python 3.13.4 和 NumPy 2.4.6 下测试。以下命令在 macOS 或 Linux 终端中执行。默认使用本地规则，**无需 DeepSeek 密钥**。
@@ -69,7 +77,7 @@ python -B studio/test_engine.py
 
 每次运行的生成时间和耗时会变化。比较数值字段即可。测试脚本检查 65 个窗口的时点条件，并用相同的二阶段求解函数、独立的一阶段枚举和加权尾部算法检查 4 组风险与电池设置。
 
-### 2. 复核全部窗口
+### 2. 复核独立演示布局的全部窗口
 
 ```bash
 python -B studio/replay_windows.py
@@ -128,9 +136,9 @@ DEEPSEEK_MODEL=deepseek-flash
 | --- | --- |
 | [政府通报](corpus/v1/README.md) | 2017–2025 年，65 个影响窗口，2,433 份网页快照，去重后 2,393 条。包含早期 16 条，不能重复相加。5 个沿用开发时点，60 个使用事后目录结束日中午作为探索时点。 |
 | [风场与时点](catalog/hourly_wind.csv) | 64 个 IBTrACS 编号，1,625 条逐小时区域 10 米风。排除同风暴、未结束窗口、截止后与留出记录。模型使用可作业风域内的静态情景，未将目标事件后续实况作为输入。 |
-| [地理登记](output/next_stage_campaign_v4_20261009/data/geography_registry.json) | 目前只有 3 个设施代理位置。区域性表述不能唯一确定现场坐标，未建立完整的历史必检清单。 |
+| [地理登记](output/next_stage_campaign_v4_20261009/data/geography_registry.json) | 原演示有 3 个设施代理位置。新增[地名索引](studio/macau/source.json)覆盖道路、设施与地名，供独立的通报模式与搜索使用。区域性表述不能唯一确定现场坐标，未建立完整的历史必检清单。 |
 | [网页求解器](studio/engine.py) | 固定两架同型机、三个假设基地，枚举 6 种驻机组合，按情景枚举访问顺序、两机任务分配与架次切分。使用有限组合上的点割与不可行排除割。任务增加后枚举量快速上升。 |
-| [论文模型](manuscript/sections/04_mathematical_model.tex)与[完整 LBBD 推导](manuscript/sections/05_lbbd_algorithm.tex) | 网页只实现小规模特例，详见[数值假设](studio/README.md)。[旧版开发实验](output/next_stage_campaign_v4_20261009/执行报告.md)另有 9 架机、4 个抽象基地的条件实验，配置不同，不能混用结果。 |
+| [论文模型](manuscript/sections/04_mathematical_model.tex)与[完整 LBBD 推导](manuscript/sections/05_lbbd_algorithm.tex) | 网页另有[固定基地数 LBBD 求解器](studio/paper_solver.py)，使用完整路线的小规模特例，详见[数值假设](studio/README.md)。[旧版开发实验](output/next_stage_campaign_v4_20261009/执行报告.md)另有 9 架机、4 个抽象基地的条件实验，配置不同，不能混用结果。 |
 
 后续需要扩充道路和设施名录，按事件核验实况、恢复、重复与坐标，冻结共同任务清单，再接入大规模求解与独立样本外评价。尚无人工参考集，不报告语义准确率或实际救灾成效。
 

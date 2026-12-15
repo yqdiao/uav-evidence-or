@@ -23,6 +23,8 @@ function chart(plans,index){
  const bars=$('bars')
  bars.replaceChildren()
  bars.classList.toggle('dense',plans.length>12)
+ bars.classList.toggle('many',plans.length>30)
+ if(plans.length>30)return
  const top=Math.max(...plans.map(p=>p.loss),.00001)
  plans.forEach((p,i)=>{
   const button=document.createElement('button')
@@ -100,6 +102,7 @@ new ResizeObserver(()=>{map.invalidateSize();fit()}).observe($('map'))
 const coord=p=>$('coords').textContent=p.lat.toFixed(5)+'° N   '+p.lng.toFixed(5)+'° E'
 map.on('mousemove',e=>coord(e.latlng)).on('moveend',()=>coord(map.getCenter()))
 function fit(){
+ map.stop();map.closePopup()
  const r=data?.result
  if(!r){map.setView([22.19,113.54],13);return}
  const narrow=$('map').clientWidth<550
@@ -160,7 +163,7 @@ function draw(){
  playState(false);timeline()
  $('seek').max=duration||1;$('play').disabled=$('seek').disabled=!duration
  update(0)
- $('badge').textContent=data.source==='demo'?'独立仿真 · 假设坐标':'通报联动 · 假设坐标'
+ $('badge').textContent=data.audit?(data.source==='paper'?'固定四点 · LBBD':'通报代理 · LBBD'):(data.source==='demo'?'独立仿真 · 假设坐标':'通报联动 · 假设坐标')
  $('weather').hidden=!w;$('weather').style.display=w?'flex':'none'
  if(w){
    const a=ll([1200,1650]),c=ll([1200+80*w.u,1650+80*w.v]),deg=(Math.atan2(w.u,w.v)*180/Math.PI+360)%360
@@ -184,11 +187,11 @@ function draw(){
  })
  r.points.forEach((p,j)=>{
    const k=plan?.drones.findIndex(d=>Object.hasOwn(d.arrivals,j)),t=plan?.drones[k]?.arrivals[j]
-   const name=data.source==='linked'?esc(data.places[j]):'巡检目标'
+   const name=['linked','archive','roads'].includes(data.source)?esc(data.places[j]):'巡检目标'
    const m=pin(p,'T'+(j+1),'target',t==null?'':'<div class="eta '+(t>2?'late':'')+'">'+clock(t)+'</div>',name+(t==null?'':'<br>机 '+(k+1)+' · 到达 '+clock(t)+' · 迟到 '+Math.max(0,t-2).toFixed(2)+' 分钟'))
    m.on('add',()=>m.getElement().style.setProperty('--route',colors[k]||'#5f7182'))
    m.getElement()?.style.setProperty('--route',colors[k]||'#5f7182')
-   feature('Point',ll(p).reverse(),{target:data.source==='linked'?data.places[j]:'T'+(j+1),arrival_min:t,drone:k==null?null:k+1})
+   feature('Point',ll(p).reverse(),{target:['linked','archive','roads'].includes(data.source)?data.places[j]:'T'+(j+1),rule:data.audit?.tasks[j]?.rule,evidence:data.audit?.tasks[j]?.evidence,osm:data.audit?.tasks[j]?.feature.osm,arrival_min:t,drone:k==null?null:k+1})
  })
  if(!plan)return
  plan.drones.forEach((d,k)=>{
@@ -200,7 +203,7 @@ function draw(){
      if(leg)nodes.push({p:base,t:leg.back,id:home})
    }
    const card=document.createElement('button')
-   card.className='routeCard';card.style.setProperty('--route',color);card.title='点击突出显示该航线'
+   card.className=nodes.length===1?'routeCard idle':'routeCard';card.style.setProperty('--route',color);card.title='点击突出显示该航线'
    card.innerHTML='<div class="row"><strong>'+icon('drone')+'无人机 0'+(k+1)+'</strong><small>'+d.sorties.length+' 架次 · '+d.sorties.reduce((s,l)=>s+l.wh,0).toFixed(1)+' Wh</small></div><div class="route">'+nodes.map(n=>'<span><b class="'+(n.id[0]==='B'?'home':'')+'">'+n.id+'</b><em class="'+(n.id[0]==='T'&&n.t>2?'late':'')+'">'+clock(n.t)+'</em></span>').join('')+'</div>'
    card.setAttribute('aria-pressed','false')
    card.onmouseenter=()=>preview(k);card.onmouseleave=()=>preview(focus);card.onclick=()=>highlight(k);$('plans').append(card)
@@ -230,6 +233,16 @@ function layout(){
  })
  for(const b of boxes){
   const badge=b.el.querySelector('.eta')
+  const near=boxes.find(o=>o!==b&&Math.hypot(o.x-b.x,o.y-b.y)<46)
+  const target=b.el.querySelector('.target')
+  if(target){
+   const shift=near?(near.x>b.x?-23:23):0
+   target.style.transform='translateX('+shift+'px)'
+   target.style.zIndex=1
+   target.style.position='relative'
+   b.el.style.background=near?'linear-gradient(#23475a,#23475a) '+(shift<0?'left':'right')+' center/50% 2px no-repeat':''
+   if(near&&badge){badge.hidden=true;continue}
+  }
   if(!badge)continue
   const clear=x=>x>23&&x<map.getSize().x-23&&!boxes.some(o=>Math.abs(o.x-x)<43&&Math.abs(o.y-b.y)<32)
   const right=clear(b.x+46),left=clear(b.x-46)
@@ -240,6 +253,7 @@ function layout(){
 map.on('moveend overlayadd layeradd',e=>{if(e.type==='moveend'||e.layer===points)layout()})
 function render(){
  const d=data,r=d.result,b=r?.best
+ $('taskList').replaceChildren()
  $('case').textContent=d.event.simplified+' · '+d.event.event_id
  $('warning').textContent=!d.winds.length?'截止前合格风样本不足，已停止求解。':(d.source==='demo'?'独立算例 · 4 个假设目标，与通报地点无关。':'通报联动 · 使用点选假设坐标，未核实真实位置。')+(b?' 仅供历史仿真。':' 当前配置不可行或缺少目标。')
  $('stats').innerHTML=[['风险目标值',fmt(b?.value)],['期望损失',fmt(b?.mean)],['CVaR · '+Math.round(d.params.alpha*100)+'%',fmt(b?.cvar)]].map(([s,v])=>'<div><small>'+s+'</small><b>'+v+'</b></div>').join('')
@@ -249,6 +263,7 @@ function render(){
  $('audit').textContent='截止 '+d.event.T0+' · '+d.event.cutoff_basis+'。域内 '+d.stats.inside+' / '+d.stats.total+' 小时。成对抽样 5000 次，800 条选择池。仿真点割主问题只覆盖 6 个驻机组合。'
  $('trace').innerHTML=r?'<table><tr><th>驻机</th><th>割</th><th>下界</th><th>上界</th></tr>'+r.trace.map(x=>'<tr><td>'+x.z.map(z=>'B'+(z+1)).join(' / ')+'</td><td>'+x.cut+'</td><td>'+fmt(x.lb)+'</td><td>'+fmt(x.ub)+'</td></tr>').join('')+'</table>':''
  $('link').innerHTML=d.places.length&&d.places.length<=4&&d.winds.length?'<hr><h3>将实况地名用于条件仿真</h3><p class="sub">按顺序点击地图指定位置。所有点仅代表研究假设，未定位记录不自动进入算例。</p><div id="chosen"></div><button id="place">地图选点</button><button id="clear">重置点位</button> <button id="apply">按点位重算 · 离线</button>':'<p class="sub">联动需要 1–4 个实况地名和可用训练风。</p>'
+ if(d.audit)researchView(d)
  mapping=Object.create(null);draft.clearLayers();setPlace(false)
  if($('clear')){
  $('place').onclick=()=>setPlace(!placing)
@@ -339,13 +354,13 @@ $('scenario').onchange=draw;$('fit').onclick=fit;$('check').onclick=()=>post('/c
 $('run').onclick=()=>{
  const mode=$('mode').value
  if(mode!=='R'&&!confirm('将向 DeepSeek 发送至多 6 条公开通报片段，产生至多 '+(mode==='S'?1:2)+' 次付费调用。继续？'))return
- post('/run',{mode,event:$('event').value,...Object.fromEntries(['n','seed','alpha','lam','battery'].map(k=>[k,Number($(k).value)]))})
+ post('/run',{mode,source:$('source').value,p:+$('p').value,event:$('event').value,...Object.fromEntries(['n','seed','alpha','lam','battery'].map(k=>[k,Number($(k).value)]))})
 }
 function save(g){
  if(!data)return
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([JSON.stringify(g?{type:'FeatureCollection',features}:data,null,2)],{type:'application/json'}))
- a.download=data.event.event_id+'-'+data.mode+(g?'-wind'+(+$('scenario').value+1)+'.geojson':'.json')
+ a.download=data.event.event_id+'-'+data.source+'-'+data.mode+(g?'-wind'+(+$('scenario').value+1)+'.geojson':'.json')
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 $('save').onclick=()=>save(false);$('gis').onclick=()=>save(true)
@@ -368,5 +383,55 @@ function preview(k){
   f.line?.setStyle({opacity:active?1:.21})
   f.halo?.setStyle({opacity:active?.95:.15})
   f.arrows.forEach(m=>m.setOpacity(active?1:.2))
+ }
+}
+
+const statusText={BOUND_CONFLICT:'上下界异常，需检查',SUBPROBLEM_LIMIT:'子问题未认证',NO_ADMITTED_TARGET:'没有通过筛查的目标，未求解',NO_TRAINING_WIND:'训练风不足',INFEASIBLE:'当前配置不可行',OPTIMAL_TOL:'容差内最优',TIME_LIMIT:'求解达到时限',NUMERICAL_LIMIT:'数值停止',SIZE_LIMIT:'超出当前路线规模限制'}
+function researchView(d){
+ const c=d.result?.certificate,a=d.audit,items=d.source==='paper'?[]:a.tasks
+ const display=t=>t.rule==='area_sentinel'?'区域设施代理':'道路代理'
+ const scope=d.source==='paper'?'固定四个假设点':items.length?items.map(display).filter((s,i,v)=>v.indexOf(s)===i).join('、'):'无准入点'
+ items.forEach((t,j)=>{
+  const button=document.createElement('button')
+  button.innerHTML='<b>T'+(j+1)+'</b>'+esc(t.name)+'<small>'+display(t)+'</small>'
+  button.onclick=()=>{tab('map');map.closePopup();map.setView(ll(t.xy),18,{animate:false})}
+  $('taskList').append(button)
+ })
+ $('warning').textContent='LBBD · '+statusText[d.status]+'。'+scope+'。基地为假设。'+(c?.ub!=null?' 绝对间隙 '+c.gap.toExponential(2):'')
+ $('summary').textContent='全量规则扫描 '+a.scanned+' 句 · 留下 '+d.records.length+' 句供核查。2026 年地图代理，不能推断完整需求。'
+ $('records').innerHTML=d.records.map(x=>'<div class="record"><b>'+esc(x.place)+'</b> · '+esc(x.state)+' · '+(items.some(t=>t.evidence.includes(x.id))?'关联代理任务':'未纳入')+'<br>'+esc(x.quote)+'<br><small>'+esc(x.id)+' · '+esc(x.published)+' · '+esc(x.match)+'</small><a target="_blank" rel="noopener" href="'+esc(x.url)+'">'+esc(x.title)+'</a></div>').join('')||'没有符合实况规则的记录。'
+ $('link').innerHTML='<p>'+esc(scope)+'。区域代理不代表设施发生水浸。请在实验设置中切换筛选政策。</p>'+items.map((t,j)=>'<div class="record"><b>T'+(j+1)+' · '+esc(t.name)+'</b><br>'+display(t)+' · '+t.feature.lat+', '+t.feature.lon+'<br><small>'+esc(t.evidence.join(' · '))+'</small></div>').join('')
+ $('audit').textContent='截止 '+d.event.T0+' · '+d.event.cutoff_basis+'。域内 '+d.stats.inside+' / '+d.stats.total+' 小时。'+statusText[d.status]
+ if(c){
+  $('audit').textContent+='\n开启 '+d.params.p+' 个基地 · '+c.workers+' 个进程 · '+c.cuts+' 条割\n已核可行 '+c.verified_scenarios+' / '+c.scenarios+' 个情景 · '+c.seconds.toFixed(2)+' 秒\n下界 '+fmt(c.lb)+' · 上界 '+fmt(c.ub)+' · 绝对间隙 '+(c.gap==null?'—':c.gap.toExponential(3))+'\n实例 '+c.instance_sha256.slice(0,16)+'…'
+  $('trace').insertAdjacentHTML('afterbegin','<p>下表为各轮求解记录，最终界见上方。完整实例、割与来源可从实验 JSON 导出。</p>')
+ }
+}
+$('source').onchange=()=>{
+ const s=$('source').value,active=s!=='demo'
+ const large=['roads','archive'].includes(s)
+ $('large').hidden=$('large').disabled=!large
+ if(!large&&$('n').value==='150')$('n').value='6'
+ $('pField').hidden=!active
+ if(active)$('mode').value='R'
+ $('mode').disabled=active
+ $('policy').textContent=({demo:'独立布局支持 R/S/M 与手动布点。',archive:'建议选泰利 2023-01。内港区域按泵站代理，非水浸实测点。',roads:'建议选卡努 2017-08。只取事件关联明确的道路代理。',paper:'按固定基地数求解四点算例。需等待情景整数求解。'})[s]
+}
+let searchMarker
+$('findForm').onsubmit=async e=>{
+ e.preventDefault()
+ const results=await fetch('/places?q='+encodeURIComponent($('query').value)).then(r=>r.json())
+ $('hits').textContent=results.length?'最多显示 12 条':'未找到记录'
+ for(const r of results){
+  const button=document.createElement('button')
+  button.textContent=r.name+' · '+(r.kind==='road'?'道路':'设施或地名')+' · '+r.lat.toFixed(5)+', '+r.lon.toFixed(5)
+  button.onclick=()=>{
+    drawer('');tab('map');searchMarker?.remove()
+    map.setView([r.lat,r.lon],16,{animate:false})
+    searchMarker=L.circleMarker([r.lat,r.lon],{color:'#7440a4',radius:9}).addTo(map)
+    searchMarker.bindPopup(esc(r.name)+' · 代理位置<br>© OpenStreetMap contributors').openPopup()
+    searchMarker.on('popupclose',()=>searchMarker.remove())
+  }
+  $('hits').append(button)
  }
 }

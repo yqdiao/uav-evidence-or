@@ -27,14 +27,14 @@ def validate(c):
     m = len(c['targets'])
     assert m > 0 and 1 <= c['p'] <= len(c['bases'])
     assert len(c['service_min']) == len(c['deadlines_min']) == len(c['priority']) == m
-    assert all(x > 0 for x in c['priority'] + c['service_min'])
+    assert all(x > 0 for x in c['priority']) and all(x >= 0 for x in c['service_min'])
     # The manuscript allows tasks already overdue at the common flight origin.
     assert all(math.isfinite(x) for x in c['deadlines_min'])
     assert 0 < c['theta'] < 1 and 0 <= c['alpha'] < 1
     assert c['risk_weight'] >= 0 and c['beta_l'] > 0
     assert c['t_ref'] > 0 and c['c_ref'] > 0 and c['turn_min'] >= 0
     assert 0 <= c['reserve'] < 1 and c['speed_ms'] > 0
-    assert c['cruise_w'] > 0 and c['service_w'] > 0
+    assert c['cruise_w'] > 0 and c['service_w'] >= 0
     assert all(c[k] >= 0 for k in ['energy_cost_per_wh', 'launch_cost', 'turn_cost',
                                   'takeoff_min', 'landing_min', 'takeoff_wh', 'landing_wh'])
     assert all(t['battery_wh'] > 0 and t['air_cost_per_min'] >= 0 and
