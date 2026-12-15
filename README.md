@@ -5,6 +5,14 @@
 
 ![从通报核验到部署评价](framework.svg)
 
+## 官方通报与历史方向风
+
+[合并通报目录](catalog/official_reports.csv)汇总五场开发事件的 16 条候选链接。早期 5 条中 4 条下载成功待复核，1 条失败。后续 11 条中 10 条符合时间筛选，1 条超出截止时点。历史版本均未独立确认。此目录只涵盖开发资料清单，不代表澳门全部通报。原文链接与本地归档摘要可用于核查。
+
+[逐小时方向风](catalog/hourly_wind.csv)保留 [ERA5 区域 10 米风处理表](typhoon_wind_pipeline/data/wind_observations.csv)的全部 1,625 行。气象来向从正北顺时针计度，东西与南北分量分别为负风速乘以来向角的正弦与余弦，向东、向北为正，单位 m/s。根据[事件表](typhoon_wind_pipeline/data/typhoon_events.csv)匹配登陆时刻（缺失时取最近接近时刻）后第 6 至 30 小时，每段 25 条。2018-02 和 2018-03 在归档中共享风暴编号 2018195N19138，故 65 个窗口对应 64 个编号。50 条归档留出记录已在全表标记，勿重复追加。单事件回放应重新按当时可得性筛选。
+
+运行 `python3 build_catalog.py` 可离线重建两表。原始 NetCDF、IBTrACS 全盆地大表和网页全文未打包。初始实验目录下的同名原始 CSV 与管道中三份事件和风记录表内容相同。
+
 ## 复核顺序
 
 在仓库根目录运行 `python3 verify.py`。只使用标准库，检查归档 SHA-256、通报编号、三个开发事件的风矢量、全部样本赋权与文稿交叉引用。进入 manuscript 后运行 `latexmk -xelatex main.tex` 或 `tectonic main.tex`。PDF 为本地 Tectonic 编译，字体和分页可能与 Overleaf 有差异。在线原稿第四、五节未改动。
