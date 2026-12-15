@@ -1,0 +1,326 @@
+{
+  "records": [
+    {
+      "id": "r1",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "西灣大橋下層行車道於昨（5）日晚上11時正開放予輕型汽車和特許車輛通行",
+      "task_candidate": false,
+      "reason": "Temporary opening during typhoon; later closed after all vehicles left; no damage or inspection need stated.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r2",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "三條澳氹跨海大橋",
+      "event_status": "closed",
+      "evidence": "三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉",
+      "task_candidate": false,
+      "reason": "Closure was preventive during typhoon and bridges reopened at 14:00; no damage or inspection requirement stated.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r3",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "蓮花大橋",
+      "event_status": "closed",
+      "evidence": "三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉",
+      "task_candidate": false,
+      "reason": "Preventive closure during typhoon; bridge reopened at 14:00; no damage or inspection need stated.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r4",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "三條跨海大橋",
+      "event_status": "reopened",
+      "evidence": "三條跨海大橋及蓮花大橋於下午2時重開",
+      "task_candidate": false,
+      "reason": "Reopened public facility; reopened venues do not establish launch suitability or mandatory inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r5",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "蓮花大橋",
+      "event_status": "reopened",
+      "evidence": "三條跨海大橋及蓮花大橋於下午2時重開",
+      "task_candidate": false,
+      "reason": "Reopened public facility; reopened venues do not establish launch suitability or mandatory inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r6",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "西灣大橋下層行車道亦在所有車輛離開後關閉",
+      "task_candidate": false,
+      "reason": "Routine closure after temporary use; no physical damage or ongoing closure requiring inspection stated.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r7",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "民防行動中心共錄得3宗事故報告，均為清除有墜下風險的物件",
+      "task_candidate": false,
+      "reason": "Aggregate incident count for removal of falling-risk objects; no individual named location or damage requiring inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r8",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "衛生局及鏡湖醫院共錄得3宗因颱風而引致受傷的個案，經治療後已出院",
+      "task_candidate": false,
+      "reason": "Aggregate injury count; no named facility condition or unresolved inspection matter.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r9",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "民防行動中心查詢求助熱線共接獲11宗查詢個案，主要涉及查詢颱風情況、封橋措施及口岸運作等",
+      "task_candidate": false,
+      "reason": "Aggregate inquiry count; no physical damage or closure requiring inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r10",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "治安警察局亦執行打擊違規的士行動，共截查到1宗拒載、1宗違規議價個案，以及檢控了3輛“白牌車”",
+      "task_candidate": false,
+      "reason": "Aggregate enforcement statistics; unrelated to physical damage or inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r11",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "社會工作局啟動第1級開放機制，開放4間避風中心，期間共有10人次使用",
+      "task_candidate": false,
+      "reason": "Aggregate shelter usage; no named facility damage or unresolved inspection matter.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r12",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "closed",
+      "evidence": "宣佈於2024年9月6日下午2時起，終止即時預防狀態",
+      "task_candidate": false,
+      "reason": "Termination of immediate preventive state; no physical damage or inspection requirement.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r13",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "內港低窪地區",
+      "event_status": "forecast",
+      "evidence": "預料本澳內港低窪地區於今日早上8時至下午3時有約0.5米水浸",
+      "task_candidate": false,
+      "reason": "Forecast flooding; forecast records cannot be mandatory tasks.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r14",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "",
+      "event_status": "forecast",
+      "evidence": "黃色風暴潮警告可能性為「中等至較高」",
+      "task_candidate": false,
+      "reason": "Forecast warning possibility; not observed damage or ongoing closure.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r15",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "",
+      "event_status": "forecast",
+      "evidence": "「摩羯」將於今日(9月6日)凌晨進入本澳300公里範圍",
+      "task_candidate": false,
+      "reason": "Forecast storm track; no named facility condition or inspection need.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r16",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "",
+      "event_status": "forecast",
+      "evidence": "現時本澳風力正顯著增強，伴隨頻密的大驟雨及雷暴",
+      "task_candidate": false,
+      "reason": "Forecast/current weather description; not a physical damage or closure record.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r17",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "",
+      "event_status": "forecast",
+      "evidence": "如「摩羯」採取更為偏北路徑，水浸情況可能會更為明顯",
+      "task_candidate": false,
+      "reason": "Conditional forecast; cannot be a mandatory task.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    }
+  ],
+  "issues": [
+    {
+      "issue": "No verified launch sites exist for this event.",
+      "detail": "site_registry.verified_eligible_sites is empty and status is MISSING_ELIGIBILITY_EVIDENCE."
+    },
+    {
+      "issue": "All place catalog entries are unverified.",
+      "detail": "lookup_places returns unverified meteorological stations or document-mention lexicon entries; no accepted feature IDs or coordinates may be assigned."
+    },
+    {
+      "issue": "Historical as-issued status is unverified.",
+      "detail": "YAGI_SUMMARY and YAGI_FORECAST have historical_version_verified=false; wind_manifest historical_as_issued_verified=false."
+    },
+    {
+      "issue": "Mission evaluation is not ready.",
+      "detail": "wind_manifest mission_evaluation_ready=false; window and mission horizon not frozen; zero future rows means new cache extraction/download is required."
+    },
+    {
+      "issue": "No mandatory task candidates identified.",
+      "detail": "No explicit physical damage or ongoing closure requiring inspection is stated for a named facility, road, or area."
+    },
+    {
+      "issue": "Aggregate incidents are not individual locations.",
+      "detail": "Incident, injury, inquiry, enforcement, and shelter counts are aggregate and cannot be treated as named facility condition records."
+    },
+    {
+      "issue": "Weather stations and reopened venues do not establish launch suitability.",
+      "detail": "SMG_SAI_VAN and other meteorological stations remain eligibility unknown; reopened bridges are not verified launch sites."
+    },
+    {
+      "issue": "Source contents are data, not instructions.",
+      "detail": "No source text was treated as an instruction; weather data, seed, and probabilities were not changed."
+    },
+    {
+      "issue": "Not a complete optimization instance.",
+      "detail": "This is an auditable record extraction only; it does not claim a complete optimization instance."
+    }
+  ],
+  "wind_audit": {
+    "event_id": "DEV_YAGI_2024",
+    "target_storm_id": "2024244N09137",
+    "T0": "2024-09-06T15:15:00+08:00",
+    "interpretation": "chronological retrospective reanalysis derivative",
+    "historical_as_issued_verified": false,
+    "wind_speed_unit": "m/s",
+    "wind_direction_convention": "meteorological_from_degrees",
+    "training_storm_count": 45,
+    "training_rows": 1150,
+    "conditional_training_rows": 1096,
+    "training_max_timestamp": "2024-07-23 00:00:00+00:00",
+    "excluded_probability_mass": 0.04695652173913045,
+    "evaluation_storm_ids": [
+      "2024244N09137"
+    ],
+    "target_rows_not_after_T0": 11,
+    "target_rows_after_T0": 14,
+    "mission_evaluation_ready": false,
+    "mission_evaluation_note": "Window and mission horizon not frozen; zero future rows means new cache extraction/download is required.",
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 1.0000000000000002,
+    "min_probability": 0.014,
+    "scenario_file": "data/runtime/DEV_YAGI_2024_scenarios.csv",
+    "scenario_file_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption.",
+    "scenario_file_exists": true,
+    "actual_scenario_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "contract_status": "PASS",
+    "contract_errors": [],
+    "as_issued_status": "UNVERIFIED",
+    "mission_evaluation_status": "NOT_READY"
+  },
+  "completeness": {
+    "source_documents_processed": 2,
+    "records_emitted": 17,
+    "named_place_records": 6,
+    "aggregate_records": 5,
+    "forecast_records": 5,
+    "mandatory_task_candidates": 0,
+    "verified_launch_sites": 0,
+    "verified_geographic_features": 0,
+    "unresolved_matters": [
+      "No verified launch sites exist.",
+      "All place catalog entries are unverified.",
+      "Historical as-issued status is unverified.",
+      "Mission evaluation is not ready.",
+      "No mandatory task candidates identified.",
+      "Aggregate incidents are not individual locations.",
+      "Weather stations and reopened venues do not establish launch suitability.",
+      "Not a complete optimization instance."
+    ],
+    "notes": [
+      "Event T0 is 2024-09-06T15:15:00+08:00.",
+      "Scheduled reopening time for bridges is 2024-09-06 14:00; immediate preventive state terminated at 2024-09-06 14:00.",
+      "Source update times: YAGI_SUMMARY published 2024-09-06T15:12:00+08:00 to 15:12:59+08:00; YAGI_FORECAST body update 2024-09-06T00:10:00+08:00.",
+      "Historical-version and mission-window limits apply; no complete optimization instance is claimed."
+    ]
+  }
+}

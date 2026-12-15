@@ -1,0 +1,28 @@
+{
+  "events": [
+    {
+      "event_id": "EXT_WIPHA_2019",
+      "storm_id": "2019210N16117",
+      "name": "韋帕",
+      "T0_proposed": "2019-08-01T02:54:00+08:00",
+      "anchor": "WIPHA_2019_SUMMARY"
+    },
+    {
+      "event_id": "EXT_KOINU_2023",
+      "storm_id": "2023271N14144",
+      "name": "小犬",
+      "T0_proposed": "2023-10-09T13:35:00+08:00",
+      "anchor": "KOINU_2023_SUMMARY"
+    },
+    {
+      "event_id": "EXT_RAGASA_2025",
+      "storm_id": "2025260N13138",
+      "name": "樺加沙",
+      "T0_proposed": "2025-09-25T00:45:00+08:00",
+      "anchor": "RAGASA_2025_SUMMARY"
+    }
+  ],
+  "cutoff_rule": "Publication of located official civil-protection summary; preceding 96h search window; bounded located corpus, not exhaustive",
+  "phase": "chronological_retrospective_development",
+  "not_formal_test_set": true
+}

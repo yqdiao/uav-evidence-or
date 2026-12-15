@@ -1,0 +1,119 @@
+{
+  "records": [
+    {
+      "id": "r1",
+      "source_id": "KOINU_2023_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "八號風球期間，西灣大橋下層行車道於昨（8）日下午5時30分開放予輕型汽車和特許車輛通行，三條澳氹跨海大橋及蓮花大橋於下午6時正封閉。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r2",
+      "source_id": "KOINU_2023_SUMMARY",
+      "place_text": "三條澳氹跨海大橋",
+      "event_status": "closed",
+      "evidence": "八號風球期間，西灣大橋下層行車道於昨（8）日下午5時30分開放予輕型汽車和特許車輛通行，三條澳氹跨海大橋及蓮花大橋於下午6時正封閉。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r3",
+      "source_id": "KOINU_2023_SUMMARY",
+      "place_text": "蓮花大橋",
+      "event_status": "closed",
+      "evidence": "八號風球期間，西灣大橋下層行車道於昨（8）日下午5時30分開放予輕型汽車和特許車輛通行，三條澳氹跨海大橋及蓮花大橋於下午6時正封閉。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r4",
+      "source_id": "KOINU_2023_SUMMARY",
+      "place_text": "蓮花大橋",
+      "event_status": "reopened",
+      "evidence": "而在蓮花大橋封閉期間，因澳門大學連接橫琴口岸通道橋已於9月26日開通啟用，橫琴口岸澳門口岸區出入境事務站首次在八號風球下維持正常的通關服務。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r5",
+      "source_id": "KOINU_2023_SUMMARY",
+      "place_text": "橫琴",
+      "event_status": "reopened",
+      "evidence": "而在蓮花大橋封閉期間，因澳門大學連接橫琴口岸通道橋已於9月26日開通啟用，橫琴口岸澳門口岸區出入境事務站首次在八號風球下維持正常的通關服務。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r6",
+      "source_id": "KOINU_2023_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "事故統計方面，民防行動中心共錄得13宗事故報告，主要包括：清除有墜下風險的物件、山泥傾瀉、塌樹以及拯救被困人士；",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r7",
+      "source_id": "KOINU_2023_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "reopened",
+      "evidence": "因應“小犬”逐漸遠離本澳，對本澳的影響已經降低，地球物理暨氣象局於今（9）日早上8時取消風暴潮警告，並於早上10時正改發三號風球，三條跨海大橋及蓮花大橋於早上10時正重開，西灣大橋下層行車道亦在所有車輛離開後關閉。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r8",
+      "source_id": "KOINU_2023_SUMMARY",
+      "place_text": "蓮花大橋",
+      "event_status": "reopened",
+      "evidence": "因應“小犬”逐漸遠離本澳，對本澳的影響已經降低，地球物理暨氣象局於今（9）日早上8時取消風暴潮警告，並於早上10時正改發三號風球，三條跨海大橋及蓮花大橋於早上10時正重開，西灣大橋下層行車道亦在所有車輛離開後關閉。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    }
+  ],
+  "issues": [
+    "Unverified geographical catalog",
+    "Shared idealized sites and equipment",
+    "Human reference pending"
+  ],
+  "wind_audit": {
+    "contract_errors": [],
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED"
+  },
+  "completeness": "needs_review"
+}

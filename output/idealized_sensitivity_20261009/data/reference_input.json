@@ -1,0 +1,464 @@
+{
+  "event_id": "DEV_SAOLA_2023",
+  "method": "R",
+  "mode": "development_assumed",
+  "status": "READY_DEVELOPMENT",
+  "numeric_instance": {
+    "p": 1,
+    "types": [
+      {
+        "name": "D1",
+        "battery_wh": 250,
+        "air_cost_per_min": 1,
+        "count": 1
+      },
+      {
+        "name": "D2",
+        "battery_wh": 350,
+        "air_cost_per_min": 1.4,
+        "count": 1
+      },
+      {
+        "name": "D3",
+        "battery_wh": 180,
+        "air_cost_per_min": 0.8,
+        "count": 1
+      }
+    ],
+    "speed_ms": 15,
+    "cruise_w": 600,
+    "service_w": 480,
+    "reserve": 0.2,
+    "turn_min": 5,
+    "takeoff_min": 0.5,
+    "landing_min": 0.5,
+    "takeoff_wh": 5,
+    "landing_wh": 5,
+    "energy_cost_per_wh": 0.002,
+    "launch_cost": 0,
+    "turn_cost": 0,
+    "theta": 0.5,
+    "beta_l": 1,
+    "t_ref": 60,
+    "c_ref": 100,
+    "alpha": 0.9,
+    "risk_weight": 0.5,
+    "operating_wind_max_ms": 10,
+    "bases": [
+      [
+        -254.31111028136272,
+        1010.7007259895139
+      ],
+      [
+        391.226400110363,
+        -451.6432134251375
+      ],
+      [
+        436.7639105020887,
+        -1913.987152839789
+      ]
+    ],
+    "base_ids": [
+      "DEV_B01",
+      "DEV_B02",
+      "DEV_B03"
+    ],
+    "targets": [
+      [
+        636.7639105020887,
+        -1913.987152839789
+      ],
+      [
+        -54.31111028136271,
+        1010.7007259895139
+      ]
+    ],
+    "target_ids": [
+      "COLOANE_KART",
+      "TAIPA_POOL"
+    ],
+    "service_min": [
+      2.0,
+      2.0
+    ],
+    "deadlines_min": [
+      30.0,
+      30.0
+    ],
+    "priority": [
+      1.0,
+      1.0
+    ],
+    "winds": [
+      {
+        "scenario_id": "D000",
+        "east_ms": -4.829086303710938,
+        "north_ms": 2.719757080078124,
+        "prob": 0.0426
+      },
+      {
+        "scenario_id": "D001",
+        "east_ms": -3.1114959716796875,
+        "north_ms": 1.4127044677734373,
+        "prob": 0.0214
+      },
+      {
+        "scenario_id": "D002",
+        "east_ms": -5.5980377197265625,
+        "north_ms": 5.933883666992188,
+        "prob": 0.0298
+      },
+      {
+        "scenario_id": "D003",
+        "east_ms": -4.6615447998046875,
+        "north_ms": 4.489089965820313,
+        "prob": 0.0292
+      },
+      {
+        "scenario_id": "D004",
+        "east_ms": -0.7286071777343729,
+        "north_ms": -4.571517944335938,
+        "prob": 0.0198
+      },
+      {
+        "scenario_id": "D005",
+        "east_ms": -8.802139282226562,
+        "north_ms": 3.185638427734376,
+        "prob": 0.0212
+      },
+      {
+        "scenario_id": "D006",
+        "east_ms": -1.9122924804687498,
+        "north_ms": 1.2197418212890627,
+        "prob": 0.0412
+      },
+      {
+        "scenario_id": "D007",
+        "east_ms": -2.710815429687501,
+        "north_ms": 3.7460174560546866,
+        "prob": 0.0424
+      },
+      {
+        "scenario_id": "D008",
+        "east_ms": -6.9817962646484375,
+        "north_ms": 1.9346923828124991,
+        "prob": 0.0738
+      },
+      {
+        "scenario_id": "D009",
+        "east_ms": 2.8004150390624996,
+        "north_ms": 2.3412322998046884,
+        "prob": 0.0252
+      },
+      {
+        "scenario_id": "D010",
+        "east_ms": -0.30786132812500056,
+        "north_ms": 5.6967926025390625,
+        "prob": 0.0428
+      },
+      {
+        "scenario_id": "D011",
+        "east_ms": -5.468780517578125,
+        "north_ms": -2.5776367187499996,
+        "prob": 0.0306
+      },
+      {
+        "scenario_id": "D012",
+        "east_ms": -0.7089385986328117,
+        "north_ms": -2.036178588867188,
+        "prob": 0.019
+      },
+      {
+        "scenario_id": "D013",
+        "east_ms": -3.7721099853515625,
+        "north_ms": 1.3133544921874991,
+        "prob": 0.0462
+      },
+      {
+        "scenario_id": "D014",
+        "east_ms": -2.557891845703127,
+        "north_ms": 6.893768310546875,
+        "prob": 0.0284
+      },
+      {
+        "scenario_id": "D015",
+        "east_ms": -7.6974029541015625,
+        "north_ms": -2.7990570068359384,
+        "prob": 0.0292
+      },
+      {
+        "scenario_id": "D016",
+        "east_ms": -1.0193023681640627,
+        "north_ms": 5.032958984375,
+        "prob": 0.0478
+      },
+      {
+        "scenario_id": "D017",
+        "east_ms": -5.0323638916015625,
+        "north_ms": -1.6764678955078118,
+        "prob": 0.0286
+      },
+      {
+        "scenario_id": "D018",
+        "east_ms": -3.8083496093750004,
+        "north_ms": 8.22576904296875,
+        "prob": 0.0366
+      },
+      {
+        "scenario_id": "D019",
+        "east_ms": 2.2651062011718754,
+        "north_ms": -1.0447235107421866,
+        "prob": 0.0264
+      },
+      {
+        "scenario_id": "D020",
+        "east_ms": -2.0243530273437496,
+        "north_ms": 3.260635375976563,
+        "prob": 0.0312
+      },
+      {
+        "scenario_id": "D021",
+        "east_ms": -0.805755615234375,
+        "north_ms": -0.25872802734375,
+        "prob": 0.0104
+      },
+      {
+        "scenario_id": "D022",
+        "east_ms": -4.5827178955078125,
+        "north_ms": 1.3911895751953127,
+        "prob": 0.0354
+      },
+      {
+        "scenario_id": "D023",
+        "east_ms": -1.676712036132812,
+        "north_ms": 2.5119018554687504,
+        "prob": 0.0316
+      },
+      {
+        "scenario_id": "D024",
+        "east_ms": -2.299621582031253,
+        "north_ms": 5.913818359374999,
+        "prob": 0.0492
+      },
+      {
+        "scenario_id": "D025",
+        "east_ms": -3.054718017578125,
+        "north_ms": -0.6490936279296882,
+        "prob": 0.043
+      },
+      {
+        "scenario_id": "D026",
+        "east_ms": -9.030792236328125,
+        "north_ms": -1.778991699218751,
+        "prob": 0.0232
+      },
+      {
+        "scenario_id": "D027",
+        "east_ms": 1.2033386230468763,
+        "north_ms": -5.0206451416015625,
+        "prob": 0.0252
+      },
+      {
+        "scenario_id": "D028",
+        "east_ms": -6.0800018310546875,
+        "north_ms": 1.3212585449218746,
+        "prob": 0.0434
+      },
+      {
+        "scenario_id": "D029",
+        "east_ms": -0.7250061035156247,
+        "north_ms": -4.1059722900390625,
+        "prob": 0.0252
+      }
+    ]
+  },
+  "numeric_hash": "65f0be4d01c6bf39b787ab27bb477e58723e3d85c212c42a9f67de2dc05cbbd8",
+  "input_hashes": {
+    "proposal": "9f94efeb98c0bc520cc7d5a8d891ceed0fe45a4f316319f9dfc381e9c9df800b",
+    "assumptions": "ac23963953957028bca180c1e15b3016a44c03151beead779116db9a80d07e9a",
+    "registry": "4ae8c21ca3a8a8f15f67b1c59681903bb4871b6fbd8445d6bc6b6c1c24752130",
+    "manifest": "37f4dc209da2b532b9db8da94b189cd8c2080ae8ecdf8ba8128e578ccdd976d5"
+  },
+  "lineage": [
+    {
+      "record_id": "r17",
+      "source_id": "SAOLA_SPORTS",
+      "source_article_sha256": "b373a9a39bc6ee8406f6e5c033e125ff6c44d91798bcab59fe2db8b6295e6112",
+      "evidence_quote": "氹仔中央公園泳池及路環小型賽車場需再作進一步檢查及維修工作，體育局爭取在短期內重新開放予公眾使用。",
+      "evidence_start": 200,
+      "evidence_end": 249,
+      "feature_id": "TAIPA_POOL",
+      "reported_status": "closed_pending_inspection",
+      "semantic_reference_status": "not_human_annotated",
+      "task_rule": "assumed conversion of admitted proposal",
+      "geometry_source_url": "https://www.openstreetmap.org/api/0.6/way/819665840/full.json",
+      "geometry_historical_validity": "unverified",
+      "point_representation": "assumed_bbox_midpoint",
+      "numeric_target_index": 1
+    },
+    {
+      "record_id": "r18",
+      "source_id": "SAOLA_SPORTS",
+      "source_article_sha256": "b373a9a39bc6ee8406f6e5c033e125ff6c44d91798bcab59fe2db8b6295e6112",
+      "evidence_quote": "氹仔中央公園泳池及路環小型賽車場需再作進一步檢查及維修工作，體育局爭取在短期內重新開放予公眾使用。",
+      "evidence_start": 200,
+      "evidence_end": 249,
+      "feature_id": "COLOANE_KART",
+      "reported_status": "closed_pending_inspection",
+      "semantic_reference_status": "not_human_annotated",
+      "task_rule": "assumed conversion of admitted proposal",
+      "geometry_source_url": "https://www.openstreetmap.org/api/0.6/way/192095904/full.json",
+      "geometry_historical_validity": "unverified",
+      "point_representation": "assumed_bbox_midpoint",
+      "numeric_target_index": 0
+    }
+  ],
+  "geographic_features": [
+    {
+      "feature_id": "COLOANE_KART",
+      "name": "路環小型賽車場",
+      "aliases": [
+        "路環小型賽車場"
+      ],
+      "latitude": 22.1327871,
+      "longitude": 113.56118285,
+      "crs": "WGS84",
+      "geometry_type": "representative_point_of_current_OSM_facility_boundary",
+      "representative_rule": "bounding_box_midpoint",
+      "bbox": {
+        "south": 22.1315921,
+        "north": 22.1339821,
+        "west": 113.5596715,
+        "east": 113.5626942
+      },
+      "geometry_status": "sourced_current_proxy",
+      "source_file": "data/raw/KART_OSM.response",
+      "source_sha256": "826a32bfd7e462c411d60e787bd8f9d77e3bfe62269fbdb7bfdd96a0af1a5b06",
+      "source_url": "https://www.openstreetmap.org/api/0.6/way/192095904/full.json",
+      "osm_way_id": 192095904,
+      "osm_way_version": 11,
+      "osm_way_timestamp": "2023-11-12T12:05:58Z",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "official_identity_evidence": "SAOLA_SPORTS archived official notice; names only, no coordinates",
+      "historical_geometry_verified": false,
+      "flight_target_point_verified": false,
+      "launch_eligibility": "unknown"
+    },
+    {
+      "feature_id": "TAIPA_POOL",
+      "name": "氹仔中央公園泳池",
+      "aliases": [
+        "氹仔中央公園泳池"
+      ],
+      "latitude": 22.15908945,
+      "longitude": 113.55447265000001,
+      "crs": "WGS84",
+      "geometry_type": "representative_point_of_current_OSM_facility_boundary",
+      "representative_rule": "bounding_box_midpoint",
+      "bbox": {
+        "south": 22.1587334,
+        "north": 22.1594455,
+        "west": 113.5540384,
+        "east": 113.5549069
+      },
+      "geometry_status": "sourced_current_proxy",
+      "source_file": "data/raw/POOL_OSM.response",
+      "source_sha256": "c1199dbdce8a20be5f376bcd3537e922c7a31bb41e0c3a505fcec861e6861e04",
+      "source_url": "https://www.openstreetmap.org/api/0.6/way/819665840/full.json",
+      "osm_way_id": 819665840,
+      "osm_way_version": 3,
+      "osm_way_timestamp": "2022-06-27T07:49:47Z",
+      "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "official_identity_evidence": "SAOLA_SPORTS archived official notice; names only, no coordinates",
+      "historical_geometry_verified": false,
+      "flight_target_point_verified": false,
+      "launch_eligibility": "unknown"
+    }
+  ],
+  "assumed_sites": [
+    {
+      "site_id": "DEV_B01",
+      "xy_m": [
+        -254.31111028136272,
+        1010.7007259895139
+      ],
+      "real_eligibility": "unknown"
+    },
+    {
+      "site_id": "DEV_B02",
+      "xy_m": [
+        391.226400110363,
+        -451.6432134251375
+      ],
+      "real_eligibility": "unknown"
+    },
+    {
+      "site_id": "DEV_B03",
+      "xy_m": [
+        436.7639105020887,
+        -1913.987152839789
+      ],
+      "real_eligibility": "unknown"
+    }
+  ],
+  "T0": "2023-09-03T08:00:00+08:00",
+  "evaluation_winds": [
+    {
+      "scenario_id": "E000",
+      "east_ms": -4.868255615234375,
+      "north_ms": -0.2156219482421875,
+      "prob": 0.16666666666666666
+    },
+    {
+      "scenario_id": "E001",
+      "east_ms": -4.8698272705078125,
+      "north_ms": -0.300079345703125,
+      "prob": 0.16666666666666666
+    },
+    {
+      "scenario_id": "E002",
+      "east_ms": -4.57965087890625,
+      "north_ms": -0.044921875,
+      "prob": 0.16666666666666666
+    },
+    {
+      "scenario_id": "E003",
+      "east_ms": -4.15264892578125,
+      "north_ms": 0.044921875,
+      "prob": 0.16666666666666666
+    },
+    {
+      "scenario_id": "E004",
+      "east_ms": -3.6283416748046875,
+      "north_ms": 0.031219482421875,
+      "prob": 0.16666666666666666
+    },
+    {
+      "scenario_id": "E005",
+      "east_ms": -3.373016357421875,
+      "north_ms": -0.0062103271484375,
+      "prob": 0.16666666666666666
+    }
+  ],
+  "wind_audit": {
+    "removed_training_zero_probability_ids": [],
+    "excluded_evaluation_ids": [],
+    "evaluation_excluded_probability_mass": 0.0
+  },
+  "original_input_blockers": [
+    "NO_VERIFIED_LAUNCH_SITES",
+    "FLEET_AND_TASK_PARAMETER_ADAPTER_NOT_FROZEN",
+    "UNRESOLVED_MANDATORY_TARGET_GEOMETRY"
+  ],
+  "remaining_real_world_limitations": [
+    "NO_HUMAN_REFERENCE",
+    "AS_ISSUED_VERSION_UNVERIFIED",
+    "HISTORICAL_GEOMETRY_UNVERIFIED",
+    "NO_ACTUAL_LAUNCH_ELIGIBILITY",
+    "HARDWARE_AND_SERVICE_PARAMETERS_ASSUMED",
+    "STRAIGHT_FLIGHT_ASSUMED"
+  ],
+  "semantic_accuracy": null,
+  "real_deployment_regret": null,
+  "compile_seconds": 0.005078792106360197
+}

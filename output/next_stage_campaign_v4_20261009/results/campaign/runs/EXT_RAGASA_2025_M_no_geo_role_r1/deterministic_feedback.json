@@ -1,0 +1,22 @@
+{
+  "status": "UNRESOLVED_INPUT",
+  "errors": [
+    "UNRESOLVED_TASK_GEOMETRY"
+  ],
+  "proposed_records": 15,
+  "accepted_record_count": 15,
+  "rejected_record_count": 0,
+  "exact_quote_supported_count": 15,
+  "mandatory_candidates": 2,
+  "or_dispatch": "SKIPPED_UNRESOLVED_INPUT",
+  "evaluation_limitations": [
+    "HUMAN_REFERENCE_MISSING",
+    "AS_ISSUED_VERSION_UNVERIFIED"
+  ],
+  "candidate_reachability": "NOT_EVALUABLE",
+  "joint_deployment_feasibility": "NOT_EVALUABLE",
+  "fixed_deployment_feasibility": "NOT_EVALUABLE",
+  "semantic_accuracy": null,
+  "regret": null,
+  "rejections": []
+}

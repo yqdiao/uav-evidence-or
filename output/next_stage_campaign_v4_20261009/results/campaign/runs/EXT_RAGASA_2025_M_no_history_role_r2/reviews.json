@@ -1,0 +1,98 @@
+[
+  {
+    "role": "semantics",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Closure was temporary during typhoon and reopened; not damage",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道則於下午6時開放予輕型客車和特許車輛通行，而在九號及十號風球期間，基於安全理由一度採取了封閉措施。",
+          "suggestion": "Keep as precautionary closure, not damage"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Bridge closure precautionary; reopened at 11pm, no damage stated",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "封閉四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+          "suggestion": "Keep as precautionary closure, not damage"
+        },
+        {
+          "record_id": "r15",
+          "field": "event_status",
+          "issue": "Closure pending assessment; damage not explicitly confirmed",
+          "evidence_source_id": "RAGASA_2025_IAM_RECOVERY",
+          "evidence": "市政署管轄的綠化及休憩設施暫停對外開放，仍須待人員分析評估",
+          "suggestion": "Mark damage as unknown pending inspection"
+        }
+      ],
+      "summary": "Precautionary closures and preventive tasks are not damage; r10 and r12 are supported damage/pending-inspection candidates, while r15 damage remains unconfirmed."
+    }
+  },
+  {
+    "role": "geography",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "place_text",
+          "issue": "Name mismatch: record names the lower deck roadway, not the bridge itself",
+          "evidence_source_id": "place_lookup",
+          "evidence": "西灣大橋下層行車道",
+          "suggestion": "Keep as distinct feature; do not join to SMG_SAI_VAN bridge station"
+        },
+        {
+          "record_id": "r2",
+          "field": "place_text",
+          "issue": "Aggregate of four bridges plus Lotus Bridge; not a single named place",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "封閉四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+          "suggestion": "Split into individual bridges or mark as aggregate; geometry unresolved"
+        },
+        {
+          "record_id": "r8",
+          "field": "place_text",
+          "issue": "Multiple district names in one record; region-level, not point geometry",
+          "evidence_source_id": "RAGASA_2025_IAM_PREVENTION",
+          "evidence": "新橋區、內港區、下環區、氹仔舊城區、路氹連貫公路、路環石排灣大馬路",
+          "suggestion": "Split per district; keep coordinates null; region vs point unresolved"
+        }
+      ],
+      "summary": "Three supported issues: r1 name mismatch with bridge station proxy, r2 aggregate bridge list, r8 multi-district region record. Real site eligibility remains unknown; study-site eligibility assumed. Geometry unresolved."
+    }
+  },
+  {
+    "role": "history",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Status 'closed' conflicts with evidence of reopening; final state at T0 is reopened/closed sequence",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道恢復開放",
+          "suggestion": "Set event_status to reopened or note closure was temporary and lifted before T0"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Status 'closed' conflicts with evidence of reopening at 11pm",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "四條跨海大橋及蓮花大橋於晚上11時重新開放",
+          "suggestion": "Set event_status to reopened; closure ended before T0"
+        },
+        {
+          "record_id": "r3",
+          "field": "event_status",
+          "issue": "Status 'closed' conflicts with evidence of normal service resumption at 00:00 on 25 Sep",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "港珠澳大橋口岸於9月25日凌晨零時恢復正常通行及通關服務",
+          "suggestion": "Set event_status to reopened; service restored at T0"
+        }
+      ],
+      "summary": "Three records (r1-r3) are marked closed but source text documents reopening before or at T0; statuses should reflect final reopened state. Other records' statuses and unresolved geometry/eligibility remain as stated."
+    }
+  }
+]

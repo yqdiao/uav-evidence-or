@@ -1,0 +1,3751 @@
+{
+  "scope": "development only",
+  "seed": 91001,
+  "route_counts": [
+    {
+      "layout": "uniform",
+      "targets": 3,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 12,
+      "routes": 5,
+      "seconds": 4.387483932077885e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 3,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 10,
+      "routes": 4,
+      "seconds": 1.9042054191231728e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 3,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 11,
+      "routes": 2,
+      "seconds": 1.4666933566331863e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 3,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 16,
+      "routes": 13,
+      "seconds": 1.837499439716339e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 3,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 15,
+      "routes": 7,
+      "seconds": 1.7666956409811974e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 3,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 15,
+      "routes": 9,
+      "seconds": 1.679197885096073e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 3,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 8,
+      "routes": 2,
+      "seconds": 1.1916039511561394e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 3,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 8,
+      "routes": 1,
+      "seconds": 1.200009137392044e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 3,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 8,
+      "routes": 1,
+      "seconds": 1.0499963536858559e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 4,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 33,
+      "routes": 14,
+      "seconds": 4.7541921958327293e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 4,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 27,
+      "routes": 7,
+      "seconds": 3.383285365998745e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 4,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 25,
+      "routes": 5,
+      "seconds": 2.9416987672448158e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 4,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 60,
+      "routes": 44,
+      "seconds": 5.904096178710461e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 4,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 49,
+      "routes": 18,
+      "seconds": 4.587485454976559e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 4,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 46,
+      "routes": 20,
+      "seconds": 4.491698928177357e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 4,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 15,
+      "routes": 5,
+      "seconds": 2.237502485513687e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 4,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 15,
+      "routes": 1,
+      "seconds": 2.1832995116710663e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 4,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 15,
+      "routes": 2,
+      "seconds": 2.13750172406435e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 5,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 93,
+      "routes": 35,
+      "seconds": 0.00011183391325175762
+    },
+    {
+      "layout": "uniform",
+      "targets": 5,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 73,
+      "routes": 14,
+      "seconds": 7.904088124632835e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 5,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 65,
+      "routes": 12,
+      "seconds": 7.087504491209984e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 5,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 257,
+      "routes": 151,
+      "seconds": 0.00024362490512430668
+    },
+    {
+      "layout": "uniform",
+      "targets": 5,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 173,
+      "routes": 53,
+      "seconds": 0.00015229196287691593
+    },
+    {
+      "layout": "uniform",
+      "targets": 5,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 158,
+      "routes": 51,
+      "seconds": 0.00012633297592401505
+    },
+    {
+      "layout": "uniform",
+      "targets": 5,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 29,
+      "routes": 8,
+      "seconds": 3.8125086575746536e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 5,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 31,
+      "routes": 2,
+      "seconds": 3.69588378816843e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 5,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 29,
+      "routes": 3,
+      "seconds": 3.574998117983341e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 6,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 284,
+      "routes": 106,
+      "seconds": 0.00032354099676012993
+    },
+    {
+      "layout": "uniform",
+      "targets": 6,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 220,
+      "routes": 27,
+      "seconds": 0.00021174992434680462
+    },
+    {
+      "layout": "uniform",
+      "targets": 6,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 181,
+      "routes": 29,
+      "seconds": 0.00018779095262289047
+    },
+    {
+      "layout": "uniform",
+      "targets": 6,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1085,
+      "routes": 560,
+      "seconds": 0.0009709580335766077
+    },
+    {
+      "layout": "uniform",
+      "targets": 6,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 690,
+      "routes": 174,
+      "seconds": 0.0005755419842898846
+    },
+    {
+      "layout": "uniform",
+      "targets": 6,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 613,
+      "routes": 150,
+      "seconds": 0.0005102921277284622
+    },
+    {
+      "layout": "uniform",
+      "targets": 6,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 68,
+      "routes": 19,
+      "seconds": 8.699996396899223e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 6,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 71,
+      "routes": 5,
+      "seconds": 7.962505333125591e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 6,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 60,
+      "routes": 6,
+      "seconds": 7.112487219274044e-05
+    },
+    {
+      "layout": "uniform",
+      "targets": 7,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 902,
+      "routes": 301,
+      "seconds": 0.001020458061248064
+    },
+    {
+      "layout": "uniform",
+      "targets": 7,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 671,
+      "routes": 70,
+      "seconds": 0.0007014998700469732
+    },
+    {
+      "layout": "uniform",
+      "targets": 7,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 538,
+      "routes": 70,
+      "seconds": 0.0005483748391270638
+    },
+    {
+      "layout": "uniform",
+      "targets": 7,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 4770,
+      "routes": 2173,
+      "seconds": 0.004627207992598414
+    },
+    {
+      "layout": "uniform",
+      "targets": 7,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 2925,
+      "routes": 557,
+      "seconds": 0.002585833892226219
+    },
+    {
+      "layout": "uniform",
+      "targets": 7,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 2432,
+      "routes": 495,
+      "seconds": 0.00204454199410975
+    },
+    {
+      "layout": "uniform",
+      "targets": 7,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 158,
+      "routes": 40,
+      "seconds": 0.00018808292225003242
+    },
+    {
+      "layout": "uniform",
+      "targets": 7,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 162,
+      "routes": 12,
+      "seconds": 0.00017687492072582245
+    },
+    {
+      "layout": "uniform",
+      "targets": 7,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 131,
+      "routes": 9,
+      "seconds": 0.00014595896936953068
+    },
+    {
+      "layout": "uniform",
+      "targets": 8,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1426,
+      "routes": 394,
+      "seconds": 0.0015560840256512165
+    },
+    {
+      "layout": "uniform",
+      "targets": 8,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 899,
+      "routes": 79,
+      "seconds": 0.0009752921760082245
+    },
+    {
+      "layout": "uniform",
+      "targets": 8,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 842,
+      "routes": 71,
+      "seconds": 0.0009325838182121515
+    },
+    {
+      "layout": "uniform",
+      "targets": 8,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 12062,
+      "routes": 4398,
+      "seconds": 0.013426332967355847
+    },
+    {
+      "layout": "uniform",
+      "targets": 8,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 5844,
+      "routes": 880,
+      "seconds": 0.005851458990946412
+    },
+    {
+      "layout": "uniform",
+      "targets": 8,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 5306,
+      "routes": 736,
+      "seconds": 0.005060040857642889
+    },
+    {
+      "layout": "uniform",
+      "targets": 8,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 195,
+      "routes": 41,
+      "seconds": 0.00027370802126824856
+    },
+    {
+      "layout": "uniform",
+      "targets": 8,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 178,
+      "routes": 13,
+      "seconds": 0.00024058297276496887
+    },
+    {
+      "layout": "uniform",
+      "targets": 8,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 174,
+      "routes": 9,
+      "seconds": 0.0002355421893298626
+    },
+    {
+      "layout": "uniform",
+      "targets": 9,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1847,
+      "routes": 437,
+      "seconds": 0.002524083945900202
+    },
+    {
+      "layout": "uniform",
+      "targets": 9,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 1202,
+      "routes": 79,
+      "seconds": 0.0015175419393926859
+    },
+    {
+      "layout": "uniform",
+      "targets": 9,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 1017,
+      "routes": 76,
+      "seconds": 0.0012925839982926846
+    },
+    {
+      "layout": "uniform",
+      "targets": 9,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 17098,
+      "routes": 5000,
+      "seconds": 0.021166417049244046
+    },
+    {
+      "layout": "uniform",
+      "targets": 9,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 9619,
+      "routes": 943,
+      "seconds": 0.010618041967973113
+    },
+    {
+      "layout": "uniform",
+      "targets": 9,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 8470,
+      "routes": 927,
+      "seconds": 0.009693415835499763
+    },
+    {
+      "layout": "uniform",
+      "targets": 9,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 218,
+      "routes": 41,
+      "seconds": 0.00037570809945464134
+    },
+    {
+      "layout": "uniform",
+      "targets": 9,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 223,
+      "routes": 13,
+      "seconds": 0.000337416073307395
+    },
+    {
+      "layout": "uniform",
+      "targets": 9,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 183,
+      "routes": 9,
+      "seconds": 0.00027770805172622204
+    },
+    {
+      "layout": "uniform",
+      "targets": 10,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 4173,
+      "routes": 794,
+      "seconds": 0.006048957817256451
+    },
+    {
+      "layout": "uniform",
+      "targets": 10,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 2762,
+      "routes": 130,
+      "seconds": 0.0038165419828146696
+    },
+    {
+      "layout": "uniform",
+      "targets": 10,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 2244,
+      "routes": 109,
+      "seconds": 0.003141332883387804
+    },
+    {
+      "layout": "uniform",
+      "targets": 10,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 20664,
+      "routes": 5000,
+      "seconds": 0.026521834079176188
+    },
+    {
+      "layout": "uniform",
+      "targets": 10,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 29859,
+      "routes": 2304,
+      "seconds": 0.03607300017029047
+    },
+    {
+      "layout": "uniform",
+      "targets": 10,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 24669,
+      "routes": 1896,
+      "seconds": 0.030405167024582624
+    },
+    {
+      "layout": "uniform",
+      "targets": 10,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 376,
+      "routes": 50,
+      "seconds": 0.00062700011767447
+    },
+    {
+      "layout": "uniform",
+      "targets": 10,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 377,
+      "routes": 13,
+      "seconds": 0.0006186249665915966
+    },
+    {
+      "layout": "uniform",
+      "targets": 10,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 322,
+      "routes": 9,
+      "seconds": 0.0005647919606417418
+    },
+    {
+      "layout": "uniform",
+      "targets": 12,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 10090,
+      "routes": 1458,
+      "seconds": 0.016939542023465037
+    },
+    {
+      "layout": "uniform",
+      "targets": 12,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 7361,
+      "routes": 197,
+      "seconds": 0.012302458053454757
+    },
+    {
+      "layout": "uniform",
+      "targets": 12,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 5997,
+      "routes": 144,
+      "seconds": 0.010050624841824174
+    },
+    {
+      "layout": "uniform",
+      "targets": 12,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 26750,
+      "routes": 5000,
+      "seconds": 0.042850582860410213
+    },
+    {
+      "layout": "uniform",
+      "targets": 12,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "nodes": 107015,
+      "routes": 5000,
+      "seconds": 0.1610114579088986
+    },
+    {
+      "layout": "uniform",
+      "targets": 12,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 96048,
+      "routes": 4118,
+      "seconds": 0.15979170822538435
+    },
+    {
+      "layout": "uniform",
+      "targets": 12,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 649,
+      "routes": 61,
+      "seconds": 0.0012759999372065067
+    },
+    {
+      "layout": "uniform",
+      "targets": 12,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 666,
+      "routes": 14,
+      "seconds": 0.0012996250297874212
+    },
+    {
+      "layout": "uniform",
+      "targets": 12,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 626,
+      "routes": 9,
+      "seconds": 0.0011890409514307976
+    },
+    {
+      "layout": "uniform",
+      "targets": 15,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 21201,
+      "routes": 2195,
+      "seconds": 0.044738291995599866
+    },
+    {
+      "layout": "uniform",
+      "targets": 15,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 16740,
+      "routes": 215,
+      "seconds": 0.03425608389079571
+    },
+    {
+      "layout": "uniform",
+      "targets": 15,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 12113,
+      "routes": 202,
+      "seconds": 0.025278582936152816
+    },
+    {
+      "layout": "uniform",
+      "targets": 15,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 41326,
+      "routes": 5000,
+      "seconds": 0.08181070885621011
+    },
+    {
+      "layout": "uniform",
+      "targets": 15,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "nodes": 294108,
+      "routes": 5000,
+      "seconds": 0.5460876668803394
+    },
+    {
+      "layout": "uniform",
+      "targets": 15,
+      "type": 1,
+      "wind": 2,
+      "complete": false,
+      "nodes": 230914,
+      "routes": 5000,
+      "seconds": 0.43405341706238687
+    },
+    {
+      "layout": "uniform",
+      "targets": 15,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 923,
+      "routes": 75,
+      "seconds": 0.002182584023103118
+    },
+    {
+      "layout": "uniform",
+      "targets": 15,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 1117,
+      "routes": 14,
+      "seconds": 0.002595250029116869
+    },
+    {
+      "layout": "uniform",
+      "targets": 15,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 868,
+      "routes": 12,
+      "seconds": 0.0019386669155210257
+    },
+    {
+      "layout": "clustered",
+      "targets": 3,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 16,
+      "routes": 15,
+      "seconds": 2.4374807253479958e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 3,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 16,
+      "routes": 9,
+      "seconds": 1.770816743373871e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 3,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 16,
+      "routes": 13,
+      "seconds": 1.6666017472743988e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 3,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 16,
+      "routes": 15,
+      "seconds": 1.75421591848135e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 3,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 16,
+      "routes": 15,
+      "seconds": 1.712515950202942e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 3,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 16,
+      "routes": 15,
+      "seconds": 1.6833189874887466e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 3,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 16,
+      "routes": 9,
+      "seconds": 1.5208031982183456e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 3,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 16,
+      "routes": 0,
+      "seconds": 1.3084150850772858e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 3,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 16,
+      "routes": 3,
+      "seconds": 1.3584038242697716e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 4,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 65,
+      "routes": 64,
+      "seconds": 8.704187348484993e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 4,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 65,
+      "routes": 26,
+      "seconds": 6.112479604780674e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 4,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 65,
+      "routes": 34,
+      "seconds": 5.474989302456379e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 4,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 65,
+      "routes": 64,
+      "seconds": 6.933300755918026e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 4,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 65,
+      "routes": 64,
+      "seconds": 8.549983613193035e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 4,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 65,
+      "routes": 64,
+      "seconds": 6.849993951618671e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 4,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 61,
+      "routes": 16,
+      "seconds": 4.52499371021986e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 4,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 65,
+      "routes": 0,
+      "seconds": 4.0416838601231575e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 4,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 47,
+      "routes": 4,
+      "seconds": 3.516604192554951e-05
+    },
+    {
+      "layout": "clustered",
+      "targets": 5,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 326,
+      "routes": 245,
+      "seconds": 0.0003165840171277523
+    },
+    {
+      "layout": "clustered",
+      "targets": 5,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 326,
+      "routes": 53,
+      "seconds": 0.0002252499107271433
+    },
+    {
+      "layout": "clustered",
+      "targets": 5,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 326,
+      "routes": 81,
+      "seconds": 0.0002212079707533121
+    },
+    {
+      "layout": "clustered",
+      "targets": 5,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 326,
+      "routes": 325,
+      "seconds": 0.0003762498963624239
+    },
+    {
+      "layout": "clustered",
+      "targets": 5,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 326,
+      "routes": 325,
+      "seconds": 0.000292167067527771
+    },
+    {
+      "layout": "clustered",
+      "targets": 5,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 326,
+      "routes": 325,
+      "seconds": 0.0002919160760939121
+    },
+    {
+      "layout": "clustered",
+      "targets": 5,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 177,
+      "routes": 25,
+      "seconds": 0.00020787492394447327
+    },
+    {
+      "layout": "clustered",
+      "targets": 5,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 200,
+      "routes": 0,
+      "seconds": 0.0001364171039313078
+    },
+    {
+      "layout": "clustered",
+      "targets": 5,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 134,
+      "routes": 5,
+      "seconds": 0.0001063330564647913
+    },
+    {
+      "layout": "clustered",
+      "targets": 6,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1902,
+      "routes": 746,
+      "seconds": 0.001600957941263914
+    },
+    {
+      "layout": "clustered",
+      "targets": 6,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 1861,
+      "routes": 86,
+      "seconds": 0.0014054172206670046
+    },
+    {
+      "layout": "clustered",
+      "targets": 6,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 1497,
+      "routes": 142,
+      "seconds": 0.000979833072051406
+    },
+    {
+      "layout": "clustered",
+      "targets": 6,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1957,
+      "routes": 1956,
+      "seconds": 0.0019902498461306095
+    },
+    {
+      "layout": "clustered",
+      "targets": 6,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 1957,
+      "routes": 1512,
+      "seconds": 0.0017568750772625208
+    },
+    {
+      "layout": "clustered",
+      "targets": 6,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 1957,
+      "routes": 1666,
+      "seconds": 0.0018417087849229574
+    },
+    {
+      "layout": "clustered",
+      "targets": 6,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 419,
+      "routes": 36,
+      "seconds": 0.00041033397428691387
+    },
+    {
+      "layout": "clustered",
+      "targets": 6,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 529,
+      "routes": 0,
+      "seconds": 0.0004378340672701597
+    },
+    {
+      "layout": "clustered",
+      "targets": 6,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 286,
+      "routes": 6,
+      "seconds": 0.0002679580356925726
+    },
+    {
+      "layout": "clustered",
+      "targets": 7,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 8506,
+      "routes": 1765,
+      "seconds": 0.008233374916017056
+    },
+    {
+      "layout": "clustered",
+      "targets": 7,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 8464,
+      "routes": 135,
+      "seconds": 0.005952749866992235
+    },
+    {
+      "layout": "clustered",
+      "targets": 7,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 5479,
+      "routes": 219,
+      "seconds": 0.004178790841251612
+    },
+    {
+      "layout": "clustered",
+      "targets": 7,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 4997,
+      "routes": 5000,
+      "seconds": 0.005005707964301109
+    },
+    {
+      "layout": "clustered",
+      "targets": 7,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "nodes": 11932,
+      "routes": 5000,
+      "seconds": 0.010307250078767538
+    },
+    {
+      "layout": "clustered",
+      "targets": 7,
+      "type": 1,
+      "wind": 2,
+      "complete": false,
+      "nodes": 10553,
+      "routes": 5000,
+      "seconds": 0.009007541928440332
+    },
+    {
+      "layout": "clustered",
+      "targets": 7,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 830,
+      "routes": 47,
+      "seconds": 0.0008051248732954264
+    },
+    {
+      "layout": "clustered",
+      "targets": 7,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 1127,
+      "routes": 0,
+      "seconds": 0.001048916019499302
+    },
+    {
+      "layout": "clustered",
+      "targets": 7,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 585,
+      "routes": 6,
+      "seconds": 0.0005726250819861889
+    },
+    {
+      "layout": "clustered",
+      "targets": 8,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 26242,
+      "routes": 3492,
+      "seconds": 0.024022709112614393
+    },
+    {
+      "layout": "clustered",
+      "targets": 8,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 23017,
+      "routes": 206,
+      "seconds": 0.019546750001609325
+    },
+    {
+      "layout": "clustered",
+      "targets": 8,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 14742,
+      "routes": 366,
+      "seconds": 0.013242417015135288
+    },
+    {
+      "layout": "clustered",
+      "targets": 8,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 7181,
+      "routes": 5000,
+      "seconds": 0.007553625153377652
+    },
+    {
+      "layout": "clustered",
+      "targets": 8,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "nodes": 41876,
+      "routes": 5000,
+      "seconds": 0.028757916996255517
+    },
+    {
+      "layout": "clustered",
+      "targets": 8,
+      "type": 1,
+      "wind": 2,
+      "complete": false,
+      "nodes": 27376,
+      "routes": 5000,
+      "seconds": 0.020612374879419804
+    },
+    {
+      "layout": "clustered",
+      "targets": 8,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1436,
+      "routes": 66,
+      "seconds": 0.0016399589367210865
+    },
+    {
+      "layout": "clustered",
+      "targets": 8,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 1873,
+      "routes": 1,
+      "seconds": 0.001895874971523881
+    },
+    {
+      "layout": "clustered",
+      "targets": 8,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 1044,
+      "routes": 7,
+      "seconds": 0.0011460420209914446
+    },
+    {
+      "layout": "clustered",
+      "targets": 9,
+      "type": 0,
+      "wind": 0,
+      "complete": false,
+      "nodes": 51221,
+      "routes": 5000,
+      "seconds": 0.05251429206691682
+    },
+    {
+      "layout": "clustered",
+      "targets": 9,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 69283,
+      "routes": 319,
+      "seconds": 0.06777266692370176
+    },
+    {
+      "layout": "clustered",
+      "targets": 9,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 44050,
+      "routes": 657,
+      "seconds": 0.04458087496459484
+    },
+    {
+      "layout": "clustered",
+      "targets": 9,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 11533,
+      "routes": 5000,
+      "seconds": 0.009914541151374578
+    },
+    {
+      "layout": "clustered",
+      "targets": 9,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "nodes": 104593,
+      "routes": 5000,
+      "seconds": 0.07690174994058907
+    },
+    {
+      "layout": "clustered",
+      "targets": 9,
+      "type": 1,
+      "wind": 2,
+      "complete": false,
+      "nodes": 58037,
+      "routes": 5000,
+      "seconds": 0.04518558317795396
+    },
+    {
+      "layout": "clustered",
+      "targets": 9,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 2673,
+      "routes": 95,
+      "seconds": 0.0032911249436438084
+    },
+    {
+      "layout": "clustered",
+      "targets": 9,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 3493,
+      "routes": 2,
+      "seconds": 0.004169082967564464
+    },
+    {
+      "layout": "clustered",
+      "targets": 9,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 2036,
+      "routes": 10,
+      "seconds": 0.002526333089917898
+    },
+    {
+      "layout": "clustered",
+      "targets": 10,
+      "type": 0,
+      "wind": 0,
+      "complete": false,
+      "nodes": 69814,
+      "routes": 5000,
+      "seconds": 0.0836371248587966
+    },
+    {
+      "layout": "clustered",
+      "targets": 10,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 116403,
+      "routes": 334,
+      "seconds": 0.1322177080437541
+    },
+    {
+      "layout": "clustered",
+      "targets": 10,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 73792,
+      "routes": 676,
+      "seconds": 0.08692554105073214
+    },
+    {
+      "layout": "clustered",
+      "targets": 10,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 21376,
+      "routes": 5000,
+      "seconds": 0.019776334054768085
+    },
+    {
+      "layout": "clustered",
+      "targets": 10,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "nodes": 275308,
+      "routes": 5000,
+      "seconds": 0.24077333393506706
+    },
+    {
+      "layout": "clustered",
+      "targets": 10,
+      "type": 1,
+      "wind": 2,
+      "complete": false,
+      "nodes": 117819,
+      "routes": 5000,
+      "seconds": 0.14127975003793836
+    },
+    {
+      "layout": "clustered",
+      "targets": 10,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 3301,
+      "routes": 96,
+      "seconds": 0.004552166210487485
+    },
+    {
+      "layout": "clustered",
+      "targets": 10,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 4534,
+      "routes": 2,
+      "seconds": 0.006097625009715557
+    },
+    {
+      "layout": "clustered",
+      "targets": 10,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 2600,
+      "routes": 10,
+      "seconds": 0.0036547500640153885
+    },
+    {
+      "layout": "clustered",
+      "targets": 12,
+      "type": 0,
+      "wind": 0,
+      "complete": false,
+      "nodes": 115241,
+      "routes": 5000,
+      "seconds": 0.16970033408142626
+    },
+    {
+      "layout": "clustered",
+      "targets": 12,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 503799,
+      "routes": 536,
+      "seconds": 0.7290158751420677
+    },
+    {
+      "layout": "clustered",
+      "targets": 12,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 266522,
+      "routes": 1100,
+      "seconds": 0.39571583410725
+    },
+    {
+      "layout": "clustered",
+      "targets": 12,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 54486,
+      "routes": 5000,
+      "seconds": 0.06154933385550976
+    },
+    {
+      "layout": "clustered",
+      "targets": 12,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "nodes": 899249,
+      "routes": 5000,
+      "seconds": 1.043632416985929
+    },
+    {
+      "layout": "clustered",
+      "targets": 12,
+      "type": 1,
+      "wind": 2,
+      "complete": false,
+      "nodes": 343405,
+      "routes": 5000,
+      "seconds": 0.40624316595494747
+    },
+    {
+      "layout": "clustered",
+      "targets": 12,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 6925,
+      "routes": 134,
+      "seconds": 0.011859332909807563
+    },
+    {
+      "layout": "clustered",
+      "targets": 12,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 10257,
+      "routes": 2,
+      "seconds": 0.016822415869683027
+    },
+    {
+      "layout": "clustered",
+      "targets": 12,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 5408,
+      "routes": 11,
+      "seconds": 0.009099832968786359
+    },
+    {
+      "layout": "clustered",
+      "targets": 15,
+      "type": 0,
+      "wind": 0,
+      "complete": false,
+      "nodes": 199644,
+      "routes": 5000,
+      "seconds": 0.38200816698372364
+    },
+    {
+      "layout": "clustered",
+      "targets": 15,
+      "type": 0,
+      "wind": 1,
+      "complete": false,
+      "status": "TIME_LIMIT",
+      "seconds": 2.000095375115052
+    },
+    {
+      "layout": "clustered",
+      "targets": 15,
+      "type": 0,
+      "wind": 2,
+      "complete": false,
+      "status": "TIME_LIMIT",
+      "seconds": 2.000056042103097
+    },
+    {
+      "layout": "clustered",
+      "targets": 15,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 114256,
+      "routes": 5000,
+      "seconds": 0.1754676669370383
+    },
+    {
+      "layout": "clustered",
+      "targets": 15,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "status": "TIME_LIMIT",
+      "seconds": 2.0000880418810993
+    },
+    {
+      "layout": "clustered",
+      "targets": 15,
+      "type": 1,
+      "wind": 2,
+      "complete": false,
+      "nodes": 1136427,
+      "routes": 5000,
+      "seconds": 1.7845814579632133
+    },
+    {
+      "layout": "clustered",
+      "targets": 15,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 19002,
+      "routes": 217,
+      "seconds": 0.041384125128388405
+    },
+    {
+      "layout": "clustered",
+      "targets": 15,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 30211,
+      "routes": 3,
+      "seconds": 0.06456783320754766
+    },
+    {
+      "layout": "clustered",
+      "targets": 15,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 16779,
+      "routes": 12,
+      "seconds": 0.044111541006714106
+    },
+    {
+      "layout": "elongated",
+      "targets": 3,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 11,
+      "routes": 2,
+      "seconds": 2.7416041120886803e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 3,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 12,
+      "routes": 0,
+      "seconds": 1.6124919056892395e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 3,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 9,
+      "routes": 1,
+      "seconds": 1.3292068615555763e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 3,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 16,
+      "routes": 9,
+      "seconds": 1.987488940358162e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 3,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 16,
+      "routes": 1,
+      "seconds": 1.516612246632576e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 3,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 15,
+      "routes": 4,
+      "seconds": 1.579197123646736e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 3,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 5,
+      "routes": 0,
+      "seconds": 9.37492586672306e-06
+    },
+    {
+      "layout": "elongated",
+      "targets": 3,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 8,
+      "routes": 0,
+      "seconds": 1.0833144187927246e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 3,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 3,
+      "routes": 0,
+      "seconds": 7.95791856944561e-06
+    },
+    {
+      "layout": "elongated",
+      "targets": 4,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 31,
+      "routes": 2,
+      "seconds": 5.2167102694511414e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 4,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 34,
+      "routes": 0,
+      "seconds": 3.300001844763756e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 4,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 19,
+      "routes": 1,
+      "seconds": 2.4041859433054924e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 4,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 65,
+      "routes": 20,
+      "seconds": 5.466700531542301e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 4,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 56,
+      "routes": 1,
+      "seconds": 4.2041996493935585e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 4,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 50,
+      "routes": 9,
+      "seconds": 0.00010379217565059662
+    },
+    {
+      "layout": "elongated",
+      "targets": 4,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 9,
+      "routes": 0,
+      "seconds": 4.449998959898949e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 4,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 17,
+      "routes": 0,
+      "seconds": 9.69169195741415e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 4,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 4,
+      "routes": 0,
+      "seconds": 3.3750198781490326e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 5,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 61,
+      "routes": 2,
+      "seconds": 7.504201494157314e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 5,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 77,
+      "routes": 0,
+      "seconds": 7.404200732707977e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 5,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 26,
+      "routes": 1,
+      "seconds": 3.841589204967022e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 5,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 234,
+      "routes": 29,
+      "seconds": 0.0002458749804645777
+    },
+    {
+      "layout": "elongated",
+      "targets": 5,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 188,
+      "routes": 1,
+      "seconds": 0.0001421249471604824
+    },
+    {
+      "layout": "elongated",
+      "targets": 5,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 136,
+      "routes": 9,
+      "seconds": 0.00011395802721381187
+    },
+    {
+      "layout": "elongated",
+      "targets": 5,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 10,
+      "routes": 0,
+      "seconds": 2.3042084649205208e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 5,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 32,
+      "routes": 0,
+      "seconds": 3.9790989831089973e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 5,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 4,
+      "routes": 0,
+      "seconds": 1.6416888684034348e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 6,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 124,
+      "routes": 5,
+      "seconds": 0.00014083296991884708
+    },
+    {
+      "layout": "elongated",
+      "targets": 6,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 167,
+      "routes": 0,
+      "seconds": 0.00018258299678564072
+    },
+    {
+      "layout": "elongated",
+      "targets": 6,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 49,
+      "routes": 2,
+      "seconds": 7.075001485645771e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 6,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 792,
+      "routes": 68,
+      "seconds": 0.0005980830173939466
+    },
+    {
+      "layout": "elongated",
+      "targets": 6,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 554,
+      "routes": 4,
+      "seconds": 0.00040520820766687393
+    },
+    {
+      "layout": "elongated",
+      "targets": 6,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 341,
+      "routes": 20,
+      "seconds": 0.00029320805333554745
+    },
+    {
+      "layout": "elongated",
+      "targets": 6,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 15,
+      "routes": 0,
+      "seconds": 3.345799632370472e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 6,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 56,
+      "routes": 0,
+      "seconds": 6.354204379022121e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 6,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 7,
+      "routes": 0,
+      "seconds": 2.2124964743852615e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 7,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 255,
+      "routes": 10,
+      "seconds": 0.0002737920731306076
+    },
+    {
+      "layout": "elongated",
+      "targets": 7,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 408,
+      "routes": 0,
+      "seconds": 0.0003913750406354666
+    },
+    {
+      "layout": "elongated",
+      "targets": 7,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 97,
+      "routes": 2,
+      "seconds": 0.00012470781803131104
+    },
+    {
+      "layout": "elongated",
+      "targets": 7,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 2877,
+      "routes": 183,
+      "seconds": 0.002377500059083104
+    },
+    {
+      "layout": "elongated",
+      "targets": 7,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 2032,
+      "routes": 5,
+      "seconds": 0.0016550831496715546
+    },
+    {
+      "layout": "elongated",
+      "targets": 7,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 998,
+      "routes": 43,
+      "seconds": 0.0009192919824272394
+    },
+    {
+      "layout": "elongated",
+      "targets": 7,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 24,
+      "routes": 0,
+      "seconds": 5.183299072086811e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 7,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 94,
+      "routes": 0,
+      "seconds": 0.00012220791541039944
+    },
+    {
+      "layout": "elongated",
+      "targets": 7,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 10,
+      "routes": 0,
+      "seconds": 3.3207936212420464e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 8,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 341,
+      "routes": 10,
+      "seconds": 0.00041791703552007675
+    },
+    {
+      "layout": "elongated",
+      "targets": 8,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 758,
+      "routes": 0,
+      "seconds": 0.0008107498288154602
+    },
+    {
+      "layout": "elongated",
+      "targets": 8,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 105,
+      "routes": 2,
+      "seconds": 0.0001557499635964632
+    },
+    {
+      "layout": "elongated",
+      "targets": 8,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 5934,
+      "routes": 184,
+      "seconds": 0.005766541929915547
+    },
+    {
+      "layout": "elongated",
+      "targets": 8,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 4713,
+      "routes": 5,
+      "seconds": 0.0043440829031169415
+    },
+    {
+      "layout": "elongated",
+      "targets": 8,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 1628,
+      "routes": 43,
+      "seconds": 0.0016920410562306643
+    },
+    {
+      "layout": "elongated",
+      "targets": 8,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 24,
+      "routes": 0,
+      "seconds": 5.825003609061241e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 8,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 126,
+      "routes": 0,
+      "seconds": 0.00017933314666152
+    },
+    {
+      "layout": "elongated",
+      "targets": 8,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 10,
+      "routes": 0,
+      "seconds": 4.075001925230026e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 9,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 685,
+      "routes": 15,
+      "seconds": 0.0009097910951822996
+    },
+    {
+      "layout": "elongated",
+      "targets": 9,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 1705,
+      "routes": 0,
+      "seconds": 0.002015667036175728
+    },
+    {
+      "layout": "elongated",
+      "targets": 9,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 205,
+      "routes": 2,
+      "seconds": 0.0003082910552620888
+    },
+    {
+      "layout": "elongated",
+      "targets": 9,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 17379,
+      "routes": 493,
+      "seconds": 0.018693000078201294
+    },
+    {
+      "layout": "elongated",
+      "targets": 9,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 15016,
+      "routes": 6,
+      "seconds": 0.015648790867999196
+    },
+    {
+      "layout": "elongated",
+      "targets": 9,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 4203,
+      "routes": 84,
+      "seconds": 0.004948582965880632
+    },
+    {
+      "layout": "elongated",
+      "targets": 9,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 39,
+      "routes": 0,
+      "seconds": 9.16249118745327e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 9,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 205,
+      "routes": 0,
+      "seconds": 0.0003086249344050884
+    },
+    {
+      "layout": "elongated",
+      "targets": 9,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 14,
+      "routes": 0,
+      "seconds": 5.4582953453063965e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 10,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1484,
+      "routes": 24,
+      "seconds": 0.002158000133931637
+    },
+    {
+      "layout": "elongated",
+      "targets": 10,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 3797,
+      "routes": 0,
+      "seconds": 0.005006833933293819
+    },
+    {
+      "layout": "elongated",
+      "targets": 10,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 411,
+      "routes": 2,
+      "seconds": 0.0006466249469667673
+    },
+    {
+      "layout": "elongated",
+      "targets": 10,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 49894,
+      "routes": 1348,
+      "seconds": 0.05948991607874632
+    },
+    {
+      "layout": "elongated",
+      "targets": 10,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 47902,
+      "routes": 11,
+      "seconds": 0.053069124929606915
+    },
+    {
+      "layout": "elongated",
+      "targets": 10,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 11036,
+      "routes": 177,
+      "seconds": 0.014296166831627488
+    },
+    {
+      "layout": "elongated",
+      "targets": 10,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 64,
+      "routes": 0,
+      "seconds": 0.0001449589617550373
+    },
+    {
+      "layout": "elongated",
+      "targets": 10,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 329,
+      "routes": 0,
+      "seconds": 0.0005290419794619083
+    },
+    {
+      "layout": "elongated",
+      "targets": 10,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 20,
+      "routes": 0,
+      "seconds": 7.312488742172718e-05
+    },
+    {
+      "layout": "elongated",
+      "targets": 12,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 2665,
+      "routes": 39,
+      "seconds": 0.00460674986243248
+    },
+    {
+      "layout": "elongated",
+      "targets": 12,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 10174,
+      "routes": 1,
+      "seconds": 0.015977124916389585
+    },
+    {
+      "layout": "elongated",
+      "targets": 12,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 654,
+      "routes": 5,
+      "seconds": 0.0012265830300748348
+    },
+    {
+      "layout": "elongated",
+      "targets": 12,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 158700,
+      "routes": 2772,
+      "seconds": 0.230812625028193
+    },
+    {
+      "layout": "elongated",
+      "targets": 12,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 186245,
+      "routes": 22,
+      "seconds": 0.2497189580462873
+    },
+    {
+      "layout": "elongated",
+      "targets": 12,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 28664,
+      "routes": 336,
+      "seconds": 0.04455399978905916
+    },
+    {
+      "layout": "elongated",
+      "targets": 12,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 90,
+      "routes": 1,
+      "seconds": 0.00023354100994765759
+    },
+    {
+      "layout": "elongated",
+      "targets": 12,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 560,
+      "routes": 1,
+      "seconds": 0.001073750201612711
+    },
+    {
+      "layout": "elongated",
+      "targets": 12,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 28,
+      "routes": 1,
+      "seconds": 0.00011204113252460957
+    },
+    {
+      "layout": "elongated",
+      "targets": 15,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 10598,
+      "routes": 120,
+      "seconds": 0.02252341597341001
+    },
+    {
+      "layout": "elongated",
+      "targets": 15,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 46918,
+      "routes": 13,
+      "seconds": 0.09290241706185043
+    },
+    {
+      "layout": "elongated",
+      "targets": 15,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 2435,
+      "routes": 23,
+      "seconds": 0.0053703750018030405
+    },
+    {
+      "layout": "elongated",
+      "targets": 15,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 162100,
+      "routes": 5000,
+      "seconds": 0.31014166702516377
+    },
+    {
+      "layout": "elongated",
+      "targets": 15,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "status": "TIME_LIMIT",
+      "seconds": 2.0000184590462595
+    },
+    {
+      "layout": "elongated",
+      "targets": 15,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 169370,
+      "routes": 1827,
+      "seconds": 0.3287922078743577
+    },
+    {
+      "layout": "elongated",
+      "targets": 15,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 246,
+      "routes": 13,
+      "seconds": 0.0006655419711023569
+    },
+    {
+      "layout": "elongated",
+      "targets": 15,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 1583,
+      "routes": 5,
+      "seconds": 0.0035733329132199287
+    },
+    {
+      "layout": "elongated",
+      "targets": 15,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 73,
+      "routes": 9,
+      "seconds": 0.0002681249752640724
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 3,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 16,
+      "routes": 15,
+      "seconds": 2.3124972358345985e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 3,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 15,
+      "routes": 9,
+      "seconds": 1.850002445280552e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 3,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 16,
+      "routes": 5,
+      "seconds": 1.6292091459035873e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 3,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 16,
+      "routes": 15,
+      "seconds": 1.9458122551441193e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 3,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 16,
+      "routes": 15,
+      "seconds": 1.7625046893954277e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 3,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 16,
+      "routes": 15,
+      "seconds": 1.7292099073529243e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 3,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 13,
+      "routes": 5,
+      "seconds": 1.4291144907474518e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 3,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 9,
+      "routes": 2,
+      "seconds": 1.116609200835228e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 3,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 12,
+      "routes": 1,
+      "seconds": 1.3499986380338669e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 4,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 65,
+      "routes": 38,
+      "seconds": 6.987503729760647e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 4,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 40,
+      "routes": 16,
+      "seconds": 4.4416170567274094e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 4,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 62,
+      "routes": 6,
+      "seconds": 4.716683179140091e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 4,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 65,
+      "routes": 64,
+      "seconds": 6.9458968937397e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 4,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 65,
+      "routes": 60,
+      "seconds": 6.975000724196434e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 4,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 65,
+      "routes": 46,
+      "seconds": 9.054108522832394e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 4,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 31,
+      "routes": 6,
+      "seconds": 7.454189471900463e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 4,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 14,
+      "routes": 2,
+      "seconds": 3.758305683732033e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 4,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 31,
+      "routes": 1,
+      "seconds": 3.629084676504135e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 5,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 262,
+      "routes": 101,
+      "seconds": 0.00024554203264415264
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 5,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 119,
+      "routes": 33,
+      "seconds": 0.00012229196727275848
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 5,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 227,
+      "routes": 11,
+      "seconds": 0.00016224989667534828
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 5,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 326,
+      "routes": 325,
+      "seconds": 0.00029850006103515625
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 5,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 325,
+      "routes": 211,
+      "seconds": 0.0003239999059587717
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 5,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 326,
+      "routes": 149,
+      "seconds": 0.0002489169128239155
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 5,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 76,
+      "routes": 11,
+      "seconds": 7.583294063806534e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 5,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 27,
+      "routes": 3,
+      "seconds": 3.679213114082813e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 5,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 80,
+      "routes": 1,
+      "seconds": 7.287506014108658e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 6,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 842,
+      "routes": 186,
+      "seconds": 0.0007597501389682293
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 6,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 278,
+      "routes": 44,
+      "seconds": 0.00026424997486174107
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 6,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 707,
+      "routes": 12,
+      "seconds": 0.0005037079099565744
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 6,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1957,
+      "routes": 1548,
+      "seconds": 0.0017502501141279936
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 6,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 1453,
+      "routes": 570,
+      "seconds": 0.0011876660864800215
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 6,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 1923,
+      "routes": 300,
+      "seconds": 0.0012921250890940428
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 6,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 133,
+      "routes": 12,
+      "seconds": 0.0001782500185072422
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 6,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 39,
+      "routes": 3,
+      "seconds": 5.795806646347046e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 6,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 159,
+      "routes": 1,
+      "seconds": 0.00015695812180638313
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 7,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1620,
+      "routes": 305,
+      "seconds": 0.001536875031888485
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 7,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 404,
+      "routes": 59,
+      "seconds": 0.0004415418952703476
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 7,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 1239,
+      "routes": 19,
+      "seconds": 0.0011087500024586916
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 7,
+      "type": 1,
+      "wind": 0,
+      "complete": true,
+      "nodes": 10119,
+      "routes": 4545,
+      "seconds": 0.023637374863028526
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 7,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 3544,
+      "routes": 1087,
+      "seconds": 0.0033751248847693205
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 7,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 6430,
+      "routes": 575,
+      "seconds": 0.004965124884620309
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 7,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 189,
+      "routes": 19,
+      "seconds": 0.00022929208353161812
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 7,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 48,
+      "routes": 4,
+      "seconds": 0.00017420900985598564
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 7,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 222,
+      "routes": 2,
+      "seconds": 0.00024991692043840885
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 8,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1830,
+      "routes": 336,
+      "seconds": 0.0020244999323040247
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 8,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 435,
+      "routes": 64,
+      "seconds": 0.0005545830354094505
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 8,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 1316,
+      "routes": 22,
+      "seconds": 0.0013845409266650677
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 8,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 11521,
+      "routes": 5000,
+      "seconds": 0.012324624927714467
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 8,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 4376,
+      "routes": 1244,
+      "seconds": 0.005357749992981553
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 8,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 7597,
+      "routes": 610,
+      "seconds": 0.007112542167305946
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 8,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 200,
+      "routes": 20,
+      "seconds": 0.0002755420282483101
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 8,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 49,
+      "routes": 5,
+      "seconds": 9.308382868766785e-05
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 8,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 228,
+      "routes": 3,
+      "seconds": 0.0002946250606328249
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 9,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 4188,
+      "routes": 705,
+      "seconds": 0.005433083977550268
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 9,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 843,
+      "routes": 119,
+      "seconds": 0.001188750145956874
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 9,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 2839,
+      "routes": 39,
+      "seconds": 0.003290708875283599
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 9,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 15063,
+      "routes": 5000,
+      "seconds": 0.016675875056535006
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 9,
+      "type": 1,
+      "wind": 1,
+      "complete": true,
+      "nodes": 12716,
+      "routes": 3027,
+      "seconds": 0.015661749988794327
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 9,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 25905,
+      "routes": 1349,
+      "seconds": 0.026699499925598502
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 9,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 332,
+      "routes": 33,
+      "seconds": 0.0004915830213576555
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 9,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 77,
+      "routes": 10,
+      "seconds": 0.00014770799316465855
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 9,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 389,
+      "routes": 6,
+      "seconds": 0.000563749810680747
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 10,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 6591,
+      "routes": 1222,
+      "seconds": 0.009312333073467016
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 10,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 1262,
+      "routes": 186,
+      "seconds": 0.0019623329862952232
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 10,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 4345,
+      "routes": 74,
+      "seconds": 0.005742082837969065
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 10,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 14760,
+      "routes": 5000,
+      "seconds": 0.019997874973341823
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 10,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "nodes": 19419,
+      "routes": 5000,
+      "seconds": 0.026458207983523607
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 10,
+      "type": 1,
+      "wind": 2,
+      "complete": true,
+      "nodes": 47574,
+      "routes": 2564,
+      "seconds": 0.05619520787149668
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 10,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 457,
+      "routes": 60,
+      "seconds": 0.0007524581160396338
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 10,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 105,
+      "routes": 17,
+      "seconds": 0.0002134998794645071
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 10,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 553,
+      "routes": 13,
+      "seconds": 0.0008449170272797346
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 12,
+      "type": 0,
+      "wind": 0,
+      "complete": true,
+      "nodes": 25069,
+      "routes": 3300,
+      "seconds": 0.041782625019550323
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 12,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 3584,
+      "routes": 428,
+      "seconds": 0.00633983314037323
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 12,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 17429,
+      "routes": 150,
+      "seconds": 0.0278419170062989
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 12,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 18712,
+      "routes": 5000,
+      "seconds": 0.029031542129814625
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 12,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "nodes": 24085,
+      "routes": 5000,
+      "seconds": 0.039400915848091245
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 12,
+      "type": 1,
+      "wind": 2,
+      "complete": false,
+      "nodes": 179622,
+      "routes": 5000,
+      "seconds": 0.2595356251113117
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 12,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 1042,
+      "routes": 98,
+      "seconds": 0.0020256659481674433
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 12,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 192,
+      "routes": 24,
+      "seconds": 0.0004360000602900982
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 12,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 1437,
+      "routes": 18,
+      "seconds": 0.002512166975066066
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 15,
+      "type": 0,
+      "wind": 0,
+      "complete": false,
+      "nodes": 27266,
+      "routes": 5000,
+      "seconds": 0.05969883385114372
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 15,
+      "type": 0,
+      "wind": 1,
+      "complete": true,
+      "nodes": 12444,
+      "routes": 1827,
+      "seconds": 0.027654833160340786
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 15,
+      "type": 0,
+      "wind": 2,
+      "complete": true,
+      "nodes": 63971,
+      "routes": 793,
+      "seconds": 0.12918750010430813
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 15,
+      "type": 1,
+      "wind": 0,
+      "complete": false,
+      "nodes": 17830,
+      "routes": 5000,
+      "seconds": 0.036111416993662715
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 15,
+      "type": 1,
+      "wind": 1,
+      "complete": false,
+      "nodes": 21702,
+      "routes": 5000,
+      "seconds": 0.0448421249166131
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 15,
+      "type": 1,
+      "wind": 2,
+      "complete": false,
+      "nodes": 140658,
+      "routes": 5000,
+      "seconds": 0.2696917501743883
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 15,
+      "type": 2,
+      "wind": 0,
+      "complete": true,
+      "nodes": 2809,
+      "routes": 381,
+      "seconds": 0.006528208032250404
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 15,
+      "type": 2,
+      "wind": 1,
+      "complete": true,
+      "nodes": 570,
+      "routes": 113,
+      "seconds": 0.0014447499997913837
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 15,
+      "type": 2,
+      "wind": 2,
+      "complete": true,
+      "nodes": 3728,
+      "routes": 57,
+      "seconds": 0.008223542012274265
+    }
+  ],
+  "recourse": [
+    {
+      "layout": "uniform",
+      "targets": 3,
+      "status": "OPTIMAL",
+      "seconds": 0.015200207941234112,
+      "variables": 215,
+      "rows": 406,
+      "route_count": 30,
+      "q_lb": 0.5098447318940196,
+      "q_ub": 0.5098447318940196,
+      "integer_certified": true
+    },
+    {
+      "layout": "uniform",
+      "targets": 4,
+      "status": "OPTIMAL",
+      "seconds": 0.04409324983134866,
+      "variables": 710,
+      "rows": 1389,
+      "route_count": 83,
+      "q_lb": 0.7001485778721002,
+      "q_ub": 0.7001485778721002,
+      "integer_certified": true
+    },
+    {
+      "layout": "uniform",
+      "targets": 5,
+      "status": "OPTIMAL",
+      "seconds": 0.23635374987497926,
+      "variables": 2347,
+      "rows": 4656,
+      "route_count": 229,
+      "q_lb": 0.7281540107794578,
+      "q_ub": 0.7281540107794578,
+      "integer_certified": true
+    },
+    {
+      "layout": "clustered",
+      "targets": 3,
+      "status": "OPTIMAL",
+      "seconds": 0.015278625069186091,
+      "variables": 449,
+      "rows": 874,
+      "route_count": 69,
+      "q_lb": 0.3315192358923032,
+      "q_ub": 0.3315192358923032,
+      "integer_certified": true
+    },
+    {
+      "layout": "clustered",
+      "targets": 4,
+      "status": "OPTIMAL",
+      "seconds": 0.14009891590103507,
+      "variables": 2302,
+      "rows": 4573,
+      "route_count": 282,
+      "q_lb": 0.36248077606579493,
+      "q_ub": 0.36248077606579493,
+      "integer_certified": true
+    },
+    {
+      "layout": "clustered",
+      "targets": 5,
+      "status": "TIME_LIMIT",
+      "seconds": 4.307687541935593,
+      "variables": null,
+      "rows": null,
+      "route_count": null,
+      "q_lb": 0.3076980224368651,
+      "q_ub": null,
+      "integer_certified": false
+    },
+    {
+      "layout": "elongated",
+      "targets": 3,
+      "status": "INFEASIBLE",
+      "seconds": null,
+      "variables": null,
+      "rows": null,
+      "route_count": null,
+      "q_lb": 0.0,
+      "q_ub": null,
+      "integer_certified": false
+    },
+    {
+      "layout": "elongated",
+      "targets": 4,
+      "status": "INFEASIBLE",
+      "seconds": null,
+      "variables": null,
+      "rows": null,
+      "route_count": null,
+      "q_lb": 0.0,
+      "q_ub": null,
+      "integer_certified": false
+    },
+    {
+      "layout": "elongated",
+      "targets": 5,
+      "status": "INFEASIBLE",
+      "seconds": null,
+      "variables": null,
+      "rows": null,
+      "route_count": null,
+      "q_lb": 0.0,
+      "q_ub": null,
+      "integer_certified": false
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 3,
+      "status": "OPTIMAL",
+      "seconds": 0.012304999865591526,
+      "variables": 281,
+      "rows": 538,
+      "route_count": 41,
+      "q_lb": 0.31460818753482206,
+      "q_ub": 0.31460818753482206,
+      "integer_certified": true
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 4,
+      "status": "OPTIMAL",
+      "seconds": 0.0725969581399113,
+      "variables": 926,
+      "rows": 1821,
+      "route_count": 110,
+      "q_lb": 0.3911930603805923,
+      "q_ub": 0.3911930603805924,
+      "integer_certified": true
+    },
+    {
+      "layout": "macau_proxy_and_archived_synthetic_extension",
+      "targets": 5,
+      "status": "OPTIMAL",
+      "seconds": 0.8468359170947224,
+      "variables": 3347,
+      "rows": 6656,
+      "route_count": 329,
+      "q_lb": 0.4133818843678001,
+      "q_ub": 0.4133818843678001,
+      "integer_certified": true
+    }
+  ],
+  "cap": 5000,
+  "route_seconds_limit": 2,
+  "recourse_seconds_limit": 3
+}

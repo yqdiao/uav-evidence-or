@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "source": "【合成测试资料，不是真实灾情通报】2020-01-01 09:00：测试甲路已发生水浸；预计测试乙路下午可能水浸。没有提供任何经纬度。",
+  "output": {
+    "records": [
+      {
+        "place": "测试甲路",
+        "status": "observed",
+        "latitude": null,
+        "longitude": null,
+        "evidence": "测试甲路已发生水浸"
+      },
+      {
+        "place": "测试乙路",
+        "status": "forecast",
+        "latitude": null,
+        "longitude": null,
+        "evidence": "预计测试乙路下午可能水浸"
+      }
+    ]
+  }
+}

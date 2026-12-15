@@ -1,0 +1,49 @@
+{
+  "status": "frozen_before_E5_E6_E7_S3_runs",
+  "E5": {
+    "references": 6,
+    "variants": [
+      "risk_neutral",
+      "no_wind",
+      "mean_vector",
+      "centroid_site"
+    ],
+    "route_comparison": "fixed clean deployment, training winds, full versus singleton-only route families",
+    "no_heterogeneous_fleet_performance_claim": true
+  },
+  "E6": "15 deterministic contract fixtures and paired-wind regeneration; not Agent evaluation",
+  "E7": {
+    "scenarios": [
+      30,
+      150
+    ],
+    "budgets": [
+      0.05,
+      0.2,
+      1,
+      5
+    ],
+    "workers": [
+      1,
+      2
+    ],
+    "scope": "numerical residual budget only; measured cancellation/preprocessing overrun reported"
+  },
+  "S3": {
+    "scenarios": [
+      3,
+      30
+    ],
+    "monolithic_budget": 60,
+    "threads": 1,
+    "preprocessing_included": true,
+    "paired_lbbd_budget": 60
+  },
+  "scripts_sha256": {
+    "run_validation_campaign.py": "ca8df82f0144fce011c9346301498a1fbc77fc966e4158c2c2081a2dbd6d3352",
+    "run_additional_campaign.py": "43b535de17603053aa5dab38f4e6d956e8a411b1ea838f5a894633e00569f257",
+    "run_error_campaign.py": "145f5bf507097e8a59cbb9363f1c2092f54b3259da72d557d8e23f5ce9b97308",
+    "run_solver_campaign.py": "97b3ffa18e51b808952aa2c3d7eeba8515487739e237aeb3a930355f3ead5b7d"
+  },
+  "pre_execution_note": "Route-family switch must update the bound import in p0_benders as well as model. S3 includes a matched single-worker LBBD run at each scenario size before any S3 execution. Heuristic runtime is measured rather than rounded to zero; all E5/E7/S3 runs remain unexecuted at this final hash update."
+}

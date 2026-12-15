@@ -1,0 +1,159 @@
+{
+  "patches": [
+    {
+      "id": "r1",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Bridge closure was a preventive traffic measure; the same source states the four cross-sea bridges reopened 9月2日下午3時, so the terminal state at source update is reopened, not closed."
+      }
+    },
+    {
+      "id": "r2",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Lower deck lane was temporarily closed during signals 9/10 and reopened 9月2日上午6時 after downgrade to signal 8; terminal state is reopened, not closed."
+      }
+    },
+    {
+      "id": "r3",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Hengqin port suspension was temporary; source states 橫琴口岸澳門口岸區 resumed at 下午3時, so the terminal state is reopened."
+      }
+    },
+    {
+      "id": "r4",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Source states 港珠澳大橋出入境邊檢站 reopened 9月2日下午2時; terminal state is reopened."
+      }
+    },
+    {
+      "id": "r5",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Source states 關閘出入境邊檢站 resumed service 9月2日早上9時; terminal state is reopened."
+      }
+    },
+    {
+      "id": "r6",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Source states 青茂出入境邊檢站 resumed service 9月2日早上9時; terminal state is reopened."
+      }
+    },
+    {
+      "id": "r7",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Source states 珠澳跨境工業區出入境邊檢站 resumed service 9月2日早上9時; terminal state is reopened."
+      }
+    },
+    {
+      "id": "r8",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Source states 橫琴口岸澳門口岸區出入境邊檢站 reopened 9月2日下午2時 (service from 下午3時); terminal state is reopened."
+      }
+    },
+    {
+      "id": "r9",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Source states gaming venues resumed operation 9月2日早上8時; terminal state is reopened."
+      }
+    },
+    {
+      "id": "r14",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Scheduled reopening 9月3日早上7時 is before the proposed T0 2023-09-03T08:00:00+08:00, so at T0 the facility is reopened; no damage or inspection need is stated."
+      }
+    },
+    {
+      "id": "r15",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Scheduled reopening 9月3日早上7時 precedes proposed T0 08:00; terminal state at T0 is reopened."
+      }
+    },
+    {
+      "id": "r16",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Scheduled reopening 9月3日早上7時 precedes proposed T0 08:00; terminal state at T0 is reopened."
+      }
+    },
+    {
+      "id": "r17",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Scheduled reopening 9月3日中午12時 is after proposed T0 08:00, so at T0 the facility remains closed; status corrected from closed to closed_pending_inspection is not supported, so keep closed but note scheduled reopening."
+      }
+    },
+    {
+      "id": "r18",
+      "set": {
+        "event_status": "closed",
+        "reason": "Scheduled reopening 9月3日中午12時 is after proposed T0 08:00; at T0 still closed, but no explicit damage or inspection requirement is stated, so not a mandatory task."
+      }
+    },
+    {
+      "id": "r19",
+      "set": {
+        "event_status": "aggregate",
+        "reason": "Aggregate statement about most sports facilities; no individual unresolved named location, so remains aggregate and non-mandatory."
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    "All place-catalog entries remain unverified; no accepted feature IDs or coordinates are assigned.",
+    "Weather stations and reopened public facilities do not establish launch suitability; no verified launch sites exist for this event.",
+    "SAOLA_SUMMARY and SAOLA_SPORTS are historical-version-unverified; T0 is proposed, not frozen.",
+    "Wind manifest mission_evaluation_ready is false: zero target rows after T0, window and mission horizon not frozen, and new cache extraction/download is required.",
+    "Wind contract check passes deterministically, but as-issued status is UNVERIFIED and mission evaluation status is NOT_READY.",
+    "Aggregate incident and casualty counts cannot be converted into individual mandatory tasks without named locations.",
+    "No complete optimization instance is claimed; this is an auditable record extraction only.",
+    "Temporal-state corrections applied: records whose source states reopening before proposed T0 are patched to reopened; records reopening after T0 remain closed.",
+    "r12 and r13 remain mandatory task candidates because the source explicitly states further inspection and repair are required and no reopening time is given."
+  ],
+  "wind_audit": {
+    "event_id": "DEV_SAOLA_2023",
+    "target_storm_id": "2023234N18128",
+    "T0": "2023-09-03T08:00:00+08:00",
+    "interpretation": "chronological retrospective reanalysis derivative",
+    "historical_as_issued_verified": false,
+    "wind_speed_unit": "m/s",
+    "wind_direction_convention": "meteorological_from_degrees",
+    "training_storm_count": 40,
+    "training_rows": 1025,
+    "conditional_training_rows": 978,
+    "training_max_timestamp": "2023-07-29 00:00:00+00:00",
+    "excluded_probability_mass": 0.04585365853658541,
+    "evaluation_storm_ids": [
+      "2023234N18128"
+    ],
+    "target_rows_not_after_T0": 25,
+    "target_rows_after_T0": 0,
+    "mission_evaluation_ready": false,
+    "mission_evaluation_note": "Window and mission horizon not frozen; zero future rows means new cache extraction/download is required.",
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 0.9999999999999999,
+    "min_probability": 0.0104,
+    "scenario_file": "data/runtime/DEV_SAOLA_2023_scenarios.csv",
+    "scenario_file_sha256": "ee12395cf8b1665448e9095ab4481e60440b202601a6c4cf42ee57fdd343dc14",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption.",
+    "scenario_file_exists": true,
+    "actual_scenario_sha256": "ee12395cf8b1665448e9095ab4481e60440b202601a6c4cf42ee57fdd343dc14",
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "mission_evaluation_status": "NOT_READY"
+  },
+  "completeness": "needs_review"
+}

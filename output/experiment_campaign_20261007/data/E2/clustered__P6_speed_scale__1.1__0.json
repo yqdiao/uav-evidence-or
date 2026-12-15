@@ -1,0 +1,201 @@
+{
+  "version": "controlled-reference-clustered-20261007",
+  "parameter_status": "Synthetic controlled experiment, not calibrated hardware or flight permission",
+  "bases": [
+    [
+      0,
+      0
+    ],
+    [
+      2000,
+      0
+    ],
+    [
+      4000,
+      0
+    ],
+    [
+      0,
+      3000
+    ],
+    [
+      2000,
+      3000
+    ],
+    [
+      4000,
+      3000
+    ]
+  ],
+  "targets": [
+    [
+      2536.6503095781677,
+      1683.3603723073063
+    ],
+    [
+      1841.5933144884254,
+      1496.3191396150387
+    ],
+    [
+      2547.2258202772596,
+      1427.4838468829364
+    ]
+  ],
+  "p": 1,
+  "types": [
+    {
+      "name": "D1",
+      "battery_wh": 250,
+      "air_cost_per_min": 1,
+      "count": 1
+    },
+    {
+      "name": "D2",
+      "battery_wh": 350,
+      "air_cost_per_min": 1.4,
+      "count": 1
+    },
+    {
+      "name": "D3",
+      "battery_wh": 180,
+      "air_cost_per_min": 0.8,
+      "count": 1
+    }
+  ],
+  "speed_ms": 15,
+  "cruise_w": 600,
+  "service_w": 480,
+  "reserve": 0.2,
+  "service_min": [
+    2,
+    2,
+    2
+  ],
+  "deadlines_min": [
+    12,
+    12,
+    12
+  ],
+  "priority": [
+    1,
+    1,
+    1
+  ],
+  "turn_min": 5,
+  "takeoff_min": 0.5,
+  "landing_min": 0.5,
+  "takeoff_wh": 5,
+  "landing_wh": 5,
+  "energy_cost_per_wh": 0.002,
+  "launch_cost": 0,
+  "turn_cost": 0,
+  "theta": 0.5,
+  "beta_l": 1,
+  "t_ref": 60,
+  "c_ref": 100,
+  "alpha": 0.9,
+  "risk_weight": 0.5,
+  "operating_wind_max_ms": 10,
+  "winds": [
+    {
+      "scenario_id": "W000",
+      "wind_speed_ms": 5.362412218454815,
+      "wind_dir_met_deg": 117.47779903040188,
+      "east_ms": -5.233224487304689,
+      "north_ms": 2.7216674804687497,
+      "prob": 0.3562127565658795,
+      "representative_training_row": 682,
+      "assigned_draws": 1614
+    },
+    {
+      "scenario_id": "W001",
+      "wind_speed_ms": 2.974385442878816,
+      "wind_dir_met_deg": 125.05927500948367,
+      "east_ms": -2.6781784057617193,
+      "north_ms": 1.8794128417968747,
+      "prob": 0.20988744206576915,
+      "representative_training_row": 449,
+      "assigned_draws": 951
+    },
+    {
+      "scenario_id": "W002",
+      "wind_speed_ms": 7.461704084402844,
+      "wind_dir_met_deg": 109.80357261241464,
+      "east_ms": -7.722457885742188,
+      "north_ms": 2.780799865722656,
+      "prob": 0.22158463915250498,
+      "representative_training_row": 523,
+      "assigned_draws": 1004
+    },
+    {
+      "scenario_id": "W004",
+      "wind_speed_ms": 4.6249484738384625,
+      "wind_dir_met_deg": 23.57028976270749,
+      "east_ms": -2.0343353271484386,
+      "north_ms": -4.6629989624023445,
+      "prob": 0.14036636504082983,
+      "representative_training_row": 1149,
+      "assigned_draws": 636
+    },
+    {
+      "scenario_id": "W005",
+      "wind_speed_ms": 1.3781183588946229,
+      "wind_dir_met_deg": 256.0905390255374,
+      "east_ms": 1.4714782714843748,
+      "north_ms": 0.36441192626953234,
+      "prob": 0.07194879717501655,
+      "representative_training_row": 1006,
+      "assigned_draws": 326
+    }
+  ],
+  "information": "Bases and individual homes fixed before revelation; all routes and schedules may be rebuilt after the entire stationary spatially uniform wind vector is revealed. No pre-revelation flight.",
+  "scenario_note": "Three winds here are a verification fixture ONLY. Formal historical run uses the separate wind-v2 conditional 150-scenario file, not these three winds.",
+  "experiment_grid": {
+    "p": [
+      1,
+      2,
+      3
+    ],
+    "targets": [
+      5,
+      9,
+      15
+    ],
+    "inventory_per_type": [
+      3,
+      4,
+      5
+    ],
+    "geographic_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "fixed_scenarios": 150
+  },
+  "wind_data_version": "paired-wind-v2-20260907-S6-config",
+  "base_ids": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5"
+  ],
+  "target_ids": [
+    "T0",
+    "T1",
+    "T2"
+  ],
+  "reference_id": "clustered",
+  "data_scope": "synthetic controlled geometry",
+  "site_eligibility_status": "assumed eligible for numerical benchmark",
+  "perturbation": {
+    "factor": "P6_speed_scale",
+    "level": 1.1,
+    "seed": 0,
+    "discarded_probability_mass": 0.0938
+  }
+}

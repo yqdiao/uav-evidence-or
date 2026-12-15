@@ -1,0 +1,98 @@
+[
+  {
+    "role": "semantics",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Closure was temporary during typhoon and reopened; status 'closed' may misrepresent current state",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道則於下午6時開放予輕型客車和特許車輛通行，而在九號及十號風球期間，基於安全理由一度採取了封閉措施。",
+          "suggestion": "Set event_status to reopened or clarify temporary closure"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Bridges were closed temporarily and reopened at 11pm; 'closed' may be stale",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "四條跨海大橋及蓮花大橋於晚上11時重新開放",
+          "suggestion": "Set event_status to reopened"
+        },
+        {
+          "record_id": "r3",
+          "field": "event_status",
+          "issue": "Port resumed normal operation at 00:00 on 25 Sep; 'closed' may be stale",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "港珠澳大橋口岸於9月25日凌晨零時恢復正常通行及通關服務。",
+          "suggestion": "Set event_status to reopened"
+        }
+      ],
+      "summary": "Three temporary closures appear reopened before T0; statuses may be stale. Other records not challenged."
+    }
+  },
+  {
+    "role": "geography",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "place_text",
+          "issue": "Name denotes lower deck of bridge, not the bridge; lookup only matches bridge or lexicon mention",
+          "evidence_source_id": "place_lookup",
+          "evidence": "西灣大橋下層行車道",
+          "suggestion": "Keep feature_id null; do not join to SMG_SAI_VAN meteorological station"
+        },
+        {
+          "record_id": "r2",
+          "field": "place_text",
+          "issue": "Aggregate of four bridges plus Lotus Bridge; no single feature; geometry unresolved",
+          "evidence_source_id": "place_lookup",
+          "evidence": "蓮花大橋",
+          "suggestion": "Split or retain as unresolved aggregate; no coordinates"
+        },
+        {
+          "record_id": "r10",
+          "field": "feature_id",
+          "issue": "OSM proxy exists but historical geometry and flight target point unverified",
+          "evidence_source_id": "place_lookup",
+          "evidence": "sourced_current_proxy",
+          "suggestion": "Keep feature_id null; compiler may join only under declared assumptions"
+        }
+      ],
+      "summary": "Named-place identities mostly unresolved; r1 lower-deck vs bridge conflation and r2 aggregate bridge group need separation; museum proxy unverified for historical use."
+    }
+  },
+  {
+    "role": "history",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Status 'closed' conflicts with evidence showing reopening at 6pm and later reopening after signal downgrade",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道則於下午6時開放予輕型客車和特許車輛通行",
+          "suggestion": "Set event_status to reopened or temporary_closure; closure was intermittent during No.9/10 signals"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Status 'closed' conflicts with evidence of reopening at 11pm when signal downgraded",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "四條跨海大橋及蓮花大橋於晚上11時重新開放",
+          "suggestion": "Set event_status to reopened or temporary_closure"
+        },
+        {
+          "record_id": "r10",
+          "field": "event_status",
+          "issue": "Status 'closed_pending_inspection' conflicts with evidence of scheduled reopening on Saturday 27th",
+          "evidence_source_id": "RAGASA_2025_MUSEUM",
+          "evidence": "將於週六（27日）重新開放",
+          "suggestion": "Set event_status to closed_temporarily or reopened_scheduled; closure is two days only"
+        }
+      ],
+      "summary": "Three status labels conflict with quoted evidence showing reopenings; geometry and eligibility remain unresolved."
+    }
+  }
+]

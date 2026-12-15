@@ -1,0 +1,79 @@
+{
+  "phase": "conditional_numerical_sensitivity",
+  "reference": "frozen Saola two-task proxy study instance; not a human reference",
+  "grid": {
+    "battery_scale": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1,
+      1.5
+    ],
+    "service_min": [
+      1,
+      2,
+      5,
+      15
+    ],
+    "p": [
+      1,
+      2,
+      3
+    ],
+    "alpha": [
+      0.5,
+      0.9,
+      0.95
+    ],
+    "risk_weight": [
+      0,
+      0.5,
+      1
+    ]
+  },
+  "design": "one factor at a time; identical numerical configurations deduplicated, reused baseline explicitly recorded",
+  "budget_seconds": 15,
+  "workers": 1,
+  "route_cap": 500,
+  "abs_tolerance": 1e-07,
+  "rel_tolerance": 1e-07,
+  "comparison_note": "Objectives across service/risk settings are not directly interchangeable; report deployment switches and feasibility. Different objective weights change the objective.",
+  "reference_input_sha256": "e23fa6774e1f561ba5155a9c967d822c9445d3b935055bb95a961ae8340aad01",
+  "solver_files": {
+    "output/development_integration_20261009/src/core/test_p0.py": "2b339ea47bc5e751c33b90c8ad1814e650695300283ec09f52db9395118136b5",
+    "output/development_integration_20261009/src/core/freeze_campaign.py": "39f6d493cb5fe757e42921dc02751c224b5c61e675663ff643b03bf0d2017e2e",
+    "output/development_integration_20261009/src/core/freeze_3000.py": "886cebed6b571b5412eafc78eafa2111dc90f513e407972312995b15b7d3a490",
+    "output/development_integration_20261009/src/core/adaptive_lbbd.py": "6883c81f90d0b5fd706b2892eaa6eea092093e4cb000c2e3fb1f2bc5707a5b49",
+    "output/development_integration_20261009/src/core/validate_structural_upgrade.py": "3f1a3e5a95ac27e27bf8691ac284e2792536bed078b72cd172bb930584e1bdbd",
+    "output/development_integration_20261009/src/core/run_development_checks.py": "570b21f777ffcddafdb132afc2e4065d32933a7b831d70ae9139677c53f71a44",
+    "output/development_integration_20261009/src/core/run_validation_campaign.py": "4fbb78d04df75073f551c56ec77e5414e479abda3323f1927092ac7708b8fb5f",
+    "output/development_integration_20261009/src/core/run_additional_campaign.py": "0673b0a2455c824f0a242a18cabccef477d10caae2e34aea7e11aa81cc2339f0",
+    "output/development_integration_20261009/src/core/scenario_cache.py": "4857c2b678100d53070b8a3ba477d926fb9c150a7a2a7645d6a70e2ed954a0ce",
+    "output/development_integration_20261009/src/core/label_pricing.py": "be16674698ba74dbe8842b00d7d87851d747a324f8d3544bc5aef687fddd1c99",
+    "output/development_integration_20261009/src/core/structural_cuts.py": "591f530034e6328d5908aa7ca2bf02dd3d604b10ae27b45f6ecfba8500a3a451",
+    "output/development_integration_20261009/src/core/campaign_solver.py": "71bb1872c3198542f369fe399152f4e7d379f3d9054595b5f58ec009bf8895ea",
+    "output/development_integration_20261009/src/core/neighborhood_oracle.py": "b37ee201e1c12e9c745c0273e1e25e02124ba4af1fbc75e1a0ae838df2916dff",
+    "output/development_integration_20261009/src/core/scenario_agents.py": "42710cbf7f269abf934ec9e7b10985ba528286d22e5c2326cbcbfb94e87d24b5",
+    "output/development_integration_20261009/src/core/p0_micro_truth.py": "0c94190ecc89d3e3181c542a3f2350040b6fbd629dd354a8f4ea36203d2dd679",
+    "output/development_integration_20261009/src/core/development_scale.py": "198b0c07e6ba09b4e60a13148548fc37a6cc25458e23757dc80ed997eb50ac34",
+    "output/development_integration_20261009/src/core/model.py": "528ed431db121aff0baee2e07206c8262716c91508cf317f6c1143d32786817b",
+    "output/development_integration_20261009/src/core/run_sparse_guard_checks.py": "8816a1c2ef47c70cc6edbe1558fefd290f9f987a545c99a1960394a0991461bd",
+    "output/development_integration_20261009/src/core/validate_p1_p3.py": "e21311ce4413e0609f2ed87e3af4e80c08570bd823a06b7d74ac909232d5e504",
+    "output/development_integration_20261009/src/core/finalize_p3_audit.py": "8dd7325e473eecc9c35271988696655e08f72c3a9fc9025b71df3b1dd1c782eb",
+    "output/development_integration_20261009/src/core/check_solution.py": "656453e0b695b8c5190ec573aa7ba632385307b2c8454bb112dc6409a0311970",
+    "output/development_integration_20261009/src/core/evidence_contract.py": "65837dbad6db46746a66e09d3467fb5a24c2ab8da2e85a970afe69e9315bec9d",
+    "output/development_integration_20261009/src/core/rebuild_wind.py": "c21dad7998db52300e87f64ef988d15299e09a7f82df637103fc0e3640655e06",
+    "output/development_integration_20261009/src/core/run_error_campaign.py": "145f5bf507097e8a59cbb9363f1c2092f54b3259da72d557d8e23f5ce9b97308",
+    "output/development_integration_20261009/src/core/audit_cached_era5.py": "ed900fd018a32e29dec5a798380a6f014adcb41fe670bae293f9acda5fddf4cd",
+    "output/development_integration_20261009/src/core/verify.py": "aab71c1681ccf169bc5ef6eae99e175fd5e2d7827defaa046556b34e634518d8",
+    "output/development_integration_20261009/src/core/branch_and_price.py": "615cb60fc8a626b73b5660a246e4e28ae2ffe23b2fc59c45fb49bd7d53870f23",
+    "output/development_integration_20261009/src/core/validate_farkas_copt.py": "e3f6f96a71de4c2170f40f8b926499ada045a9576d65439e6ea71c6e6f417b7e",
+    "output/development_integration_20261009/src/core/make_instances.py": "2a3464e96aeada512c00f4f952b0a65e5a24ec37136fe6e89a419a8a27cf3f07",
+    "output/development_integration_20261009/src/core/run_solver_campaign.py": "97b3ffa18e51b808952aa2c3d7eeba8515487739e237aeb3a930355f3ead5b7d",
+    "output/development_integration_20261009/src/core/lbbd.py": "9edf62664eb085cc998d1911d7141fabecaf93650031a9daa6c0de6a6432939d",
+    "output/development_integration_20261009/src/core/duty_column_generation.py": "11a0feb2499232c696ff06efc97ba2e54d6a74aecb203636e0a135d9d7b48139",
+    "output/development_integration_20261009/src/core/summarize_campaign.py": "72fb8f53c8fcdf896a738db74a1b92cc85b3db44b36600f204f6d56b29090616",
+    "output/development_integration_20261009/src/core/p0_benders.py": "166730ae1999d03d418ec8dfbcb008bb4f55813f4323a2c8ad22bd64289b2b4a"
+  }
+}

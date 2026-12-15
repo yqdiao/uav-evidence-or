@@ -1,0 +1,15 @@
+{
+  "finished_at": "2026-10-07T17:04:24.410510+00:00",
+  "python": "3.13.4",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "highspy": "1.15.1",
+    "pandas": "2.3.2",
+    "matplotlib": "3.10.6",
+    "xarray": "2026.7.0",
+    "netCDF4": "1.7.4"
+  },
+  "actual_llm_comparison": "unexecuted; required annotation/site register/interface unavailable"
+}

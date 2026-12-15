@@ -1,0 +1,123 @@
+{
+  "patches": [
+    {
+      "id": "r3",
+      "set": {
+        "event_status": "closed_pending_inspection",
+        "reason": "Opened then closed; status at T0 unresolved"
+      }
+    },
+    {
+      "id": "r4",
+      "set": {
+        "event_status": "closed_pending_inspection",
+        "reason": "Preventive closure; reopened later, status at T0"
+      }
+    },
+    {
+      "id": "r6",
+      "set": {
+        "event_status": "closed_pending_inspection",
+        "reason": "Closed after vehicles left; no damage stated"
+      }
+    },
+    {
+      "id": "r10",
+      "set": {
+        "event_status": "closed",
+        "reason": "Preventive state terminated; not a location"
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    {
+      "issue": "r3/r4/r6 event_status 'closed' conflates temporary typhoon-period closures with a post-event closure requiring inspection; the summary states bridges reopened at 14:00 and the lower deck closed after vehicles left, so the state at T0 is unresolved rather than a confirmed ongoing closure.",
+      "impact": "Patched to closed_pending_inspection to retain uncertainty; task_candidate remains false because no explicit damage is stated."
+    },
+    {
+      "issue": "r10 place_text is empty and the record describes termination of the preventive state, not a named place condition; event_status 'closed' is misleading.",
+      "impact": "Retained as a non-location preventive-state record with clarified reason; no task proposed."
+    },
+    {
+      "issue": "No explicit physical damage or ongoing closure requiring inspection is stated in the provided documents.",
+      "impact": "No mandatory task can be proposed; all task_candidate values remain false."
+    },
+    {
+      "issue": "All place catalog entries are unverified; no accepted feature IDs or coordinates exist.",
+      "impact": "Records retain null feature_id, latitude, longitude and site_eligibility unknown."
+    },
+    {
+      "issue": "Site registry status is MISSING_ELIGIBILITY_EVIDENCE with zero verified eligible sites.",
+      "impact": "No launch suitability can be established; weather stations and reopened venues do not qualify."
+    },
+    {
+      "issue": "Wind manifest is a retrospective reanalysis derivative; historical as-issued status is UNVERIFIED.",
+      "impact": "Mission evaluation is development-only and not a verified actual flight or as-issued forecast."
+    },
+    {
+      "issue": "Mission window is limited to (T0, T0+6h] with 6 evaluation rows and 5 in-domain rows.",
+      "impact": "Results are not a complete optimization instance and cannot be generalized beyond this window."
+    },
+    {
+      "issue": "Historical version verification is false for both source documents.",
+      "impact": "Source text may not reflect the exact as-issued historical version."
+    }
+  ],
+  "wind_audit": {
+    "event_id": "DEV_YAGI_2024",
+    "target_storm_id": "2024244N09137",
+    "T0": "2024-09-06T15:15:00+08:00",
+    "interpretation": "chronological retrospective reanalysis derivative",
+    "historical_as_issued_verified": false,
+    "wind_speed_unit": "m/s",
+    "wind_direction_convention": "meteorological_from_degrees",
+    "training_storm_count": 45,
+    "training_rows": 1150,
+    "conditional_training_rows": 1096,
+    "training_max_timestamp": "2024-07-23 00:00:00+00:00",
+    "excluded_probability_mass": 0.04695652173913045,
+    "evaluation_storm_ids": [
+      "2024244N09137"
+    ],
+    "target_rows_not_after_T0": 11,
+    "target_rows_after_T0": 14,
+    "mission_evaluation_ready": true,
+    "mission_evaluation_note": "Development assumption: hourly samples in (T0,T0+6h], conditioned on <=10 m/s; not a verified actual flight or as-issued forecast.",
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 1.0000000000000002,
+    "min_probability": 0.014,
+    "scenario_file": "data/runtime/DEV_YAGI_2024_scenarios.csv",
+    "scenario_file_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption.",
+    "evaluation_horizon_hours": 6,
+    "evaluation_rows": 6,
+    "evaluation_in_domain_rows": 5,
+    "evaluation_excluded_probability_mass": 0.16666666666666663,
+    "evaluation_file": "data/runtime/DEV_YAGI_2024_evaluation_6h.csv",
+    "evaluation_file_sha256": "da405e7c3a6f07e1fe2162913c40b4e9ec2d8a11b3dceb06a10ef4ee6dc33c3f",
+    "evaluation_raw_netcdf": "typhoon_wind_pipeline/data/raw/era5/era5_2024244N09137_2024090521_2024090621.nc",
+    "evaluation_raw_sha256": "a9ebe8857ab98a6ffb81966c777d51e64fa7557fbb722db7ea7e07ff102adca0",
+    "evaluation_grid": {
+      "latitude": 22.25,
+      "longitude": 113.5
+    },
+    "evaluation_units": {
+      "u10": "m s**-1",
+      "v10": "m s**-1"
+    },
+    "evaluation_start_utc": "2024-09-06T08:00:00+00:00",
+    "evaluation_end_utc": "2024-09-06T13:00:00+00:00",
+    "scenario_file_exists": true,
+    "actual_scenario_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "mission_evaluation_status": "READY_DEVELOPMENT"
+  },
+  "completeness": "needs_review"
+}

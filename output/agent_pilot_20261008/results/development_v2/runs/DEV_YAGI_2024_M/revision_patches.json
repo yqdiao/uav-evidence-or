@@ -1,0 +1,134 @@
+{
+  "patches": [
+    {
+      "id": "r1",
+      "set": {
+        "event_status": "closed_pending_inspection",
+        "reason": "Challenge accepted in part: r1 and r6 both concern 西灣大橋下層行車道. Retained as separate records because they describe distinct temporal events (opening at 23:00 on 5 Sep vs. closure after all vehicles left on 6 Sep). r1's status corrected from 'closed' to 'closed_pending_inspection' to reflect that the lane was opened then subsequently closed; no damage or inspection requirement is stated, so task_candidate remains false. Duplicate merge not applied because the two records capture different event times and the source does not state they are the same closure event."
+      }
+    },
+    {
+      "id": "r2",
+      "set": {
+        "reason": "Challenge noted: r2 (三條澳氹跨海大橋及蓮花大橋 closed at 23:30) and r4 (三條跨海大橋 reopened at 14:00) use different granularity. Retained as distinct records because the source text uses different referents and different event times. No feature_id or coordinates assigned; place_text unchanged because the source wording is the best available evidence and no verified referent exists."
+      }
+    },
+    {
+      "id": "r3",
+      "set": {
+        "reason": "Challenge accepted: r3 and r5 are not duplicates. r3 records the preventive closure at 23:30; r5 records the reopening at 14:00. Both retained as distinct event records. No field value changed; this patch documents the disposition."
+      }
+    },
+    {
+      "id": "r4",
+      "set": {
+        "task_candidate": false,
+        "reason": "Challenge accepted: reopened facility cannot be a mandatory task candidate. task_candidate already false; confirmed and retained. Reopening does not establish launch suitability."
+      }
+    },
+    {
+      "id": "r5",
+      "set": {
+        "task_candidate": false,
+        "reason": "Challenge accepted: reopened facility cannot be a mandatory task candidate. task_candidate already false; confirmed and retained. Reopening does not establish launch suitability."
+      }
+    },
+    {
+      "id": "r12",
+      "set": {
+        "site_eligibility": "unknown",
+        "reason": "Challenge accepted: forecast flood mention is not a verified launch site. site_eligibility already 'unknown'; confirmed and retained. No coordinates or feature_id assigned."
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    {
+      "issue": "Duplicate r1/r6 challenge disposition",
+      "detail": "Geography review suggested merging r1 and r6. Not merged: r1 records the 23:00 opening of 西灣大橋下層行車道 and r6 records its later closure after all vehicles left. These are distinct temporal events. r1 status corrected to closed_pending_inspection to reflect the subsequent closure; r6 remains closed. No damage or inspection requirement is stated in either, so task_candidate stays false for both."
+    },
+    {
+      "issue": "Granularity mismatch r2/r4 challenge disposition",
+      "detail": "Geography review noted r2 names 三條澳氹跨海大橋及蓮花大橋 while r4 says 三條跨海大橋. Retained as distinct records because the source uses different referents and different event times (closure vs reopening). No verified referent exists to reconcile them; place_text left as source wording."
+    },
+    {
+      "issue": "r3/r5 duplicate challenge disposition",
+      "detail": "Geography review correctly noted r3 and r5 are not duplicates: r3 is the preventive closure, r5 is the reopening. Both retained as distinct event records."
+    },
+    {
+      "issue": "Reopened bridge task_candidate challenge disposition",
+      "detail": "Candidate-site review challenged r4 and r5 event_status as potentially misread as actionable. task_candidate remains false for both; reopened facilities are not verified launch sites and reopening does not establish launch suitability."
+    },
+    {
+      "issue": "Forecast flood site_eligibility challenge disposition",
+      "detail": "Candidate-site review challenged r12 site_eligibility. Remains 'unknown'; forecast flood mention is not a verified launch site and no coordinates or feature_id may be assigned."
+    },
+    {
+      "issue": "Mission evaluation not ready",
+      "detail": "History review confirmed mission_evaluation_ready=false; window and mission horizon not frozen; zero future rows means new cache extraction/download is required. Unresolved."
+    },
+    {
+      "issue": "Historical as-issued status unverified",
+      "detail": "History review confirmed historical_as_issued_verified=false; wind manifest is a chronological retrospective reanalysis derivative, not confirmed as-issued. Unresolved."
+    },
+    {
+      "issue": "Excluded probability mass not reconciled",
+      "detail": "History review noted excluded_probability_mass 0.04695652173913045 is not reconciled to sum_probability 1.0. Unresolved; no weather data, seed, or probabilities modified."
+    },
+    {
+      "issue": "No verified launch sites exist",
+      "detail": "site_registry.verified_eligible_sites is empty; status MISSING_ELIGIBILITY_EVIDENCE. All candidate entries are meteorological stations with eligibility unknown. Weather stations and reopened venues do not establish launch suitability."
+    },
+    {
+      "issue": "Place catalog entries unverified",
+      "detail": "All matched place entries are unverified meteorological-station or document-mention lexicon entries. No accepted feature IDs or coordinates assigned; all feature_id, latitude, longitude remain null."
+    },
+    {
+      "issue": "No mandatory task candidates identified",
+      "detail": "No record contains explicit physical damage or ongoing closure requiring inspection. Forecast, preventive, aggregate, and reopened records cannot be mandatory. mandatory_candidates=0."
+    },
+    {
+      "issue": "Historical-version and mission-window limits",
+      "detail": "Both source documents have historical_version_verified=false. Mission window and horizon are not frozen. This is not a complete optimization instance."
+    }
+  ],
+  "wind_audit": {
+    "event_id": "DEV_YAGI_2024",
+    "target_storm_id": "2024244N09137",
+    "T0": "2024-09-06T15:15:00+08:00",
+    "interpretation": "chronological retrospective reanalysis derivative",
+    "historical_as_issued_verified": false,
+    "wind_speed_unit": "m/s",
+    "wind_direction_convention": "meteorological_from_degrees",
+    "training_storm_count": 45,
+    "training_rows": 1150,
+    "conditional_training_rows": 1096,
+    "training_max_timestamp": "2024-07-23 00:00:00+00:00",
+    "excluded_probability_mass": 0.04695652173913045,
+    "evaluation_storm_ids": [
+      "2024244N09137"
+    ],
+    "target_rows_not_after_T0": 11,
+    "target_rows_after_T0": 14,
+    "mission_evaluation_ready": false,
+    "mission_evaluation_note": "Window and mission horizon not frozen; zero future rows means new cache extraction/download is required.",
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 1.0000000000000002,
+    "min_probability": 0.014,
+    "scenario_file": "data/runtime/DEV_YAGI_2024_scenarios.csv",
+    "scenario_file_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption.",
+    "scenario_file_exists": true,
+    "actual_scenario_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "contract_status": "PASS",
+    "contract_errors": [],
+    "as_issued_status": "UNVERIFIED",
+    "mission_evaluation_status": "NOT_READY"
+  },
+  "completeness": "needs_review"
+}

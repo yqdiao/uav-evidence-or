@@ -1,0 +1,106 @@
+{
+  "records": [
+    {
+      "id": "r1",
+      "source_id": "WIPHA_2019_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "是次熱帶風暴「韋帕」襲澳期間，民防架構成員各司其職，緊密合作，採取各項應對措施，當中包括於31日下午3時25分封閉三條連接澳門和氹仔的跨海大橋及蓮花大橋，直至8月1日零晨1時30分改掛三號風球後重新開啟﹔而西灣大橋下層行車道則於31日下午2時55分開放予輕型客車和特許車輛通行，並直至車輛完全離開才於零晨1時40分關閉﹔在出入境方面，因應蓮花大橋封閉，路氹城邊檢站(蓮花口岸)亦於31日下午3時10分暫停通關服務，至8月1日零晨1時30分重啟。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r2",
+      "source_id": "WIPHA_2019_SUMMARY",
+      "place_text": "蓮花大橋",
+      "event_status": "closed",
+      "evidence": "是次熱帶風暴「韋帕」襲澳期間，民防架構成員各司其職，緊密合作，採取各項應對措施，當中包括於31日下午3時25分封閉三條連接澳門和氹仔的跨海大橋及蓮花大橋，直至8月1日零晨1時30分改掛三號風球後重新開啟﹔而西灣大橋下層行車道則於31日下午2時55分開放予輕型客車和特許車輛通行，並直至車輛完全離開才於零晨1時40分關閉﹔在出入境方面，因應蓮花大橋封閉，路氹城邊檢站(蓮花口岸)亦於31日下午3時10分暫停通關服務，至8月1日零晨1時30分重啟。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r3",
+      "source_id": "WIPHA_2019_SUMMARY",
+      "place_text": "港珠澳大橋口岸",
+      "event_status": "closed",
+      "evidence": "另外，於巴士暫停服務期間，關閘口岸及港珠澳大橋口岸出現人員滯留，交通事務局亦協調有關巴士公司派出特別車輛接載及疏散旅客。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r4",
+      "source_id": "WIPHA_2019_SUMMARY",
+      "place_text": "關閘口岸",
+      "event_status": "closed",
+      "evidence": "另外，於巴士暫停服務期間，關閘口岸及港珠澳大橋口岸出現人員滯留，交通事務局亦協調有關巴士公司派出特別車輛接載及疏散旅客。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r5",
+      "source_id": "WIPHA_2019_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "事故統計方面，是次八號風球吹襲期間，保安範疇各部門的55條求助熱線共接獲214宗相關查詢及緊急求助個案，而民防行動中心共錄得30宗事故報告，當中包括﹕\n1.建築物損毀、石屎脫落及墮下物: 1宗;\n2.樹木倒塌： 4宗;\n3.招牌廣告、簷篷、窗墜或其它懸掛物搖搖欲墜 / 倒塌: 1宗;\n4.棚架或其它地盤設施搖搖欲墜 / 倒塌: 1宗;\n5.海上事故: 2宗;\n6.火警: 1宗;\n7.其他公共道路事故: 1宗;\n8.其他事故: 19宗。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r6",
+      "source_id": "WIPHA_2019_SUMMARY",
+      "place_text": "氹仔及路環社會工作中心",
+      "event_status": "uncertain",
+      "evidence": "另外，衞生局共處理6名因颱風而受傷的人士，其中5名為本澳市民，1名為內地旅客﹔社工局兩個避風中心(青洲避風中心、氹仔及路環社會工作中心)共接收24名人士入住，其中12名為本澳市民、2名為內地旅客、5名為香港旅客、4名菲律賓籍外勞、1名為日本旅客﹔而治安警察局持續打擊的士違規及「白牌車」行動，期間檢控5宗的士違規個案及16宗非法經營「白牌車」。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r7",
+      "source_id": "WIPHA_2019_SUMMARY",
+      "place_text": "青洲避風中心",
+      "event_status": "uncertain",
+      "evidence": "另外，衞生局共處理6名因颱風而受傷的人士，其中5名為本澳市民，1名為內地旅客﹔社工局兩個避風中心(青洲避風中心、氹仔及路環社會工作中心)共接收24名人士入住，其中12名為本澳市民、2名為內地旅客、5名為香港旅客、4名菲律賓籍外勞、1名為日本旅客﹔而治安警察局持續打擊的士違規及「白牌車」行動，期間檢控5宗的士違規個案及16宗非法經營「白牌車」。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    }
+  ],
+  "issues": [
+    "Unverified geographical catalog",
+    "Shared idealized sites and equipment",
+    "Human reference pending"
+  ],
+  "wind_audit": {
+    "contract_errors": [],
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED"
+  },
+  "completeness": "needs_review"
+}

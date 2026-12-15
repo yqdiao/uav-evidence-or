@@ -1,0 +1,137 @@
+# Typhoon wind calibration pipeline — Macau SAR
+# Edit pass_radius_km / season.months / holdout before running Stages 2–5.
+# Provide real coordinates in data/stations.csv and data/targets.csv (templates only).
+
+region:
+  name: "Macau SAR, China"
+  center_lat: 22.1987
+  center_lon: 113.5439
+  # Approximate Macau land bounding box (used as optional bbox filter)
+  bbox:
+    lat_min: 22.1090
+    lat_max: 22.2170
+    lon_min: 113.5280
+    lon_max: 113.5980
+  # Legacy IBTrACS auto-filter radius (km). Catalog mode uses storm_inventory.match_radius_km.
+  pass_radius_km: 800
+  # Use radius around center (recommended). Set true to also require a point inside bbox.
+  require_bbox_hit: false
+
+season:
+  # Macau typhoon season (June–November)
+  months: [6, 7, 8, 9, 10, 11]
+  # Study period (Macau wind-signal catalog: 2017–2025)
+  year_min: 2017
+  year_max: 2025
+
+intensity:
+  # Tropical storm threshold (knots, 1-min or agency-reported max sustained wind)
+  min_max_wind_kt: 34
+  # Preferred IBTrACS wind column, with fallbacks tried in order
+  wind_columns:
+    - USA_WIND
+    - WMO_WIND
+    - TOKYO_WIND
+    - CMA_WIND
+
+response_window:
+  # Hours relative to landfall_time if available, else closest_approach_time
+  start_offset_hours: 6
+  end_offset_hours: 30
+
+wind:
+  # era5 (default for Macau) | local_csv
+  # local_csv: place a pre-downloaded long table at data/raw/local_wind.csv
+  source: era5
+  # ERA5 extract point: SMG Taipa Grande observatory (official AWS HQ)
+  extract_lat: 22.1600
+  extract_lon: 113.5650
+  era5:
+    dataset: reanalysis-era5-single-levels
+    # 10 m winds; set use_100m: true to also request 100 m components when available
+    use_100m: false
+    # Hourly product; cdsapi must be configured (~/.cdsapirc)
+    product_type: reanalysis
+  local_csv:
+    path: data/raw/local_wind.csv
+    # Expected columns if using local_csv: timestamp, wind_speed_ms, wind_dir_deg
+    # Optional: storm_id (if absent, rows are matched by time window only)
+
+drone:
+  # Default single fleet type (override via data/drones.csv for heterogeneous K)
+  default_id: D1
+  nominal_airspeed_ms: 15.0   # v_k  [m/s]
+  t_f_minutes: 2.0            # hovering / data-acquisition t_{f,k}
+  t_turn_minutes: 5.0         # turnaround t_{turn,k}
+  g_min_ms: 0.001             # eq.(3) feasibility floor on ground speed
+  # Legacy η-clip keys retained but unused under paper eqs.(1)–(6)
+  eta_clip_min: 0.0
+  eta_clip_max: 3.0
+  # Optional inline fleets (used if data/drones.csv is absent):
+  # fleets:
+  #   - id: D1
+  #     nominal_airspeed_ms: 15.0
+  #     t_f_minutes: 2.0
+  #     t_turn_minutes: 5.0
+  #   - id: D2
+  #     nominal_airspeed_ms: 12.0
+  #     t_f_minutes: 3.0
+  #     t_turn_minutes: 6.0
+
+monte_carlo:
+  n_candidates: 5000
+  n_reduced: 150
+  # parametric | bootstrap
+  sampling_mode: bootstrap
+  # forward_selection | kmeans
+  reduction_method: forward_selection
+  random_seed: 42
+
+distribution:
+  # Below this sample size, prefer documenting bootstrap alongside parametric fits
+  min_samples_parametric: 100
+
+holdout:
+  # Most recent matched events reserved for Stage 5 (excluded from Stage 3 fitting)
+  n_recent_events: 2
+
+storm_inventory:
+  # catalog = Macau 800 km wind-signal list (build_signal_events.py)
+  # ibtracs_filter = legacy auto-filter within pass_radius_km (fetch_tracks.py)
+  mode: catalog
+  catalog_path: data/macau_wind_signal_catalog.csv
+  match_radius_km: 800
+
+ibtracs:
+  # Western Pacific basin file (smaller than ALL). Cached under data/raw/
+  filename: ibtracs.WP.list.v04r01.csv
+  url: >-
+    https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.WP.list.v04r01.csv
+  # Fallback if v04r01 URL fails
+  fallback_url: >-
+    https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r00/access/csv/ibtracs.WP.list.v04r00.csv
+  fallback_filename: ibtracs.WP.list.v04r00.csv
+
+cma:
+  # Optional cross-check: place published CMA bulk best-track files under data/raw/cma/
+  # Do not scrape https://tcdata.typhoon.org.cn/ unless robots.txt / ToU permit it.
+  enabled: false
+  raw_dir: data/raw/cma
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  figures_dir: figures
+  typhoon_events: data/typhoon_events.csv
+  wind_observations: data/wind_observations.csv
+  wind_qc_report: data/wind_qc_report.csv
+  distribution_params: data/wind_distribution_params.json
+  reduced_scenarios: data/reduced_scenarios.csv
+  scenario_flight_times: data/scenario_flight_times.csv
+  stations: data/stations.csv
+  targets: data/targets.csv
+  drones: data/drones.csv
+  holdout_events: data/holdout_events.csv
+  holdout_wind: data/holdout_wind_observations.csv
+  holdout_scenarios: data/holdout_reduced_scenarios.csv
+  holdout_flight_times: data/holdout_scenario_flight_times.csv

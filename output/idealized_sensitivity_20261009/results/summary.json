@@ -1,0 +1,317 @@
+[
+  {
+    "factor": "battery_scale",
+    "value": 0.05,
+    "execution": "executed",
+    "status": "INFEASIBLE",
+    "LB": 0.0,
+    "UB": null,
+    "absolute_gap": null,
+    "tolerance_certified": false,
+    "certificate_valid": false,
+    "seconds": 0.01104424986988306,
+    "reused_from": null,
+    "selected_bases": null,
+    "new_dispatch_wall_seconds": 0.012256333138793707
+  },
+  {
+    "factor": "battery_scale",
+    "value": 0.1,
+    "execution": "executed",
+    "status": "INFEASIBLE",
+    "LB": 0.0,
+    "UB": null,
+    "absolute_gap": null,
+    "tolerance_certified": false,
+    "certificate_valid": false,
+    "seconds": 0.005716207902878523,
+    "reused_from": null,
+    "selected_bases": null,
+    "new_dispatch_wall_seconds": 0.00684416713193059
+  },
+  {
+    "factor": "battery_scale",
+    "value": 0.25,
+    "execution": "executed",
+    "status": "INFEASIBLE",
+    "LB": 0.0,
+    "UB": null,
+    "absolute_gap": null,
+    "tolerance_certified": false,
+    "certificate_valid": false,
+    "seconds": 0.015085292048752308,
+    "reused_from": null,
+    "selected_bases": null,
+    "new_dispatch_wall_seconds": 0.016301083844155073
+  },
+  {
+    "factor": "battery_scale",
+    "value": 0.5,
+    "execution": "executed",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.1943864250998421,
+    "UB": 0.1943864250998421,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 1.1867532499600202,
+    "reused_from": null,
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 1.193205416901037
+  },
+  {
+    "factor": "battery_scale",
+    "value": 1,
+    "execution": "reused_identical_instance",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.18891192115440883,
+    "UB": 0.1889119211544088,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 2.1970694581978023,
+    "reused_from": "./output/development_integration_20261009/results/integration/DEV_SAOLA_2023_R.json",
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 0.009288500063121319
+  },
+  {
+    "factor": "battery_scale",
+    "value": 1.5,
+    "execution": "executed",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.18891192115440883,
+    "UB": 0.1889119211544088,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 1.955517791910097,
+    "reused_from": null,
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 1.9619284579530358
+  },
+  {
+    "factor": "service_min",
+    "value": 1,
+    "execution": "executed",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.16267192115440882,
+    "UB": 0.16267192115440882,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 2.128084958065301,
+    "reused_from": null,
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 2.134594584116712
+  },
+  {
+    "factor": "service_min",
+    "value": 2,
+    "execution": "reused_identical_instance",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.18891192115440883,
+    "UB": 0.1889119211544088,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 2.1970694581978023,
+    "reused_from": "./output/development_integration_20261009/results/integration/DEV_SAOLA_2023_R.json",
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 0.009264917112886906
+  },
+  {
+    "factor": "service_min",
+    "value": 5,
+    "execution": "executed",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.2676319211544088,
+    "UB": 0.2676319211544088,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 1.5091487921308726,
+    "reused_from": null,
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 1.5154280001297593
+  },
+  {
+    "factor": "service_min",
+    "value": 15,
+    "execution": "executed",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.6205987363850755,
+    "UB": 0.6205987363850756,
+    "absolute_gap": 1.1102230246251565e-16,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 0.7577368339989334,
+    "reused_from": null,
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 0.7641804579179734
+  },
+  {
+    "factor": "p",
+    "value": 1,
+    "execution": "reused_identical_instance",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.18891192115440883,
+    "UB": 0.1889119211544088,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 2.1970694581978023,
+    "reused_from": "./output/development_integration_20261009/results/integration/DEV_SAOLA_2023_R.json",
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 0.00902999984100461
+  },
+  {
+    "factor": "p",
+    "value": 2,
+    "execution": "executed",
+    "status": "INFEASIBLE",
+    "LB": 0.0,
+    "UB": null,
+    "absolute_gap": null,
+    "tolerance_certified": false,
+    "certificate_valid": false,
+    "seconds": 0.01298445905558765,
+    "reused_from": null,
+    "selected_bases": null,
+    "new_dispatch_wall_seconds": 0.014071833109483123,
+    "infeasibility_explanation": "Each open base must host at least one drone of every type; current type counts are all 1, so p<=1 is necessary."
+  },
+  {
+    "factor": "p",
+    "value": 3,
+    "execution": "executed",
+    "status": "INFEASIBLE",
+    "LB": 0.0,
+    "UB": null,
+    "absolute_gap": null,
+    "tolerance_certified": false,
+    "certificate_valid": false,
+    "seconds": 0.004085832973942161,
+    "reused_from": null,
+    "selected_bases": null,
+    "new_dispatch_wall_seconds": 0.004924332955852151,
+    "infeasibility_explanation": "Each open base must host at least one drone of every type; current type counts are all 1, so p<=1 is necessary."
+  },
+  {
+    "factor": "alpha",
+    "value": 0.5,
+    "execution": "executed",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.18268379992282371,
+    "UB": 0.18268379992282371,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 1.970583583926782,
+    "reused_from": null,
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 1.976975791854784
+  },
+  {
+    "factor": "alpha",
+    "value": 0.9,
+    "execution": "reused_identical_instance",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.18891192115440883,
+    "UB": 0.1889119211544088,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 2.1970694581978023,
+    "reused_from": "./output/development_integration_20261009/results/integration/DEV_SAOLA_2023_R.json",
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 0.00898304209113121
+  },
+  {
+    "factor": "alpha",
+    "value": 0.95,
+    "execution": "executed",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.1912814141248756,
+    "UB": 0.1912814141248756,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 1.959869832964614,
+    "reused_from": null,
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 1.9668244579806924
+  },
+  {
+    "factor": "risk_weight",
+    "value": 0,
+    "execution": "executed",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.12006167874420202,
+    "UB": 0.12006167874420202,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 1.9664721661247313,
+    "reused_from": null,
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 1.972775666974485
+  },
+  {
+    "factor": "risk_weight",
+    "value": 0.5,
+    "execution": "reused_identical_instance",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.18891192115440883,
+    "UB": 0.1889119211544088,
+    "absolute_gap": 0.0,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 2.1970694581978023,
+    "reused_from": "./output/development_integration_20261009/results/integration/DEV_SAOLA_2023_R.json",
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 0.009509833063930273
+  },
+  {
+    "factor": "risk_weight",
+    "value": 1,
+    "execution": "executed",
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.2577621635646155,
+    "UB": 0.2577621635646156,
+    "absolute_gap": 1.1102230246251565e-16,
+    "tolerance_certified": true,
+    "certificate_valid": true,
+    "seconds": 1.9562724160496145,
+    "reused_from": null,
+    "selected_bases": [
+      "DEV_B02"
+    ],
+    "new_dispatch_wall_seconds": 1.9630399169400334
+  }
+]

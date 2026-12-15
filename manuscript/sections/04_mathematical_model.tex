@@ -1,0 +1,213 @@
+\section{模型构建}\label{sec:model}
+
+\subsection{Notations}
+
+模型先决定基地与驻机，再依据揭示的风情景安排巡检。原始地理、设备和气象数据统一转换为飞行时间、可用电量与路线费用；以下集中列出参与优化的符号，计算中间量在首次使用处定义。
+
+\noindent\textbf{Sets:}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item[] $I,J,K$：目标、候选基地和实体无人机集合，索引分别为 $i,j,k$；$n=|I|\ge1$。
+\item[] $H,K_h$：机型集合及机型 $h$ 的机体集合；$K=\bigcup_{h\in H}K_h$，各子集互不相交，$n_h=|K_h|\ge1$。
+\item[] $R=\{1,\ldots,n\},\Omega$：单机架次槽集合与风情景集合，索引分别为 $r,\omega$。
+\item[] $\mathcal R_k^\omega$：情景 $\omega$ 下无人机 $k$ 的电池可行闭合路线集；$\mathcal R_k^\omega(i)$ 为其中覆盖目标 $i$ 的路线。
+\end{itemize}
+
+\noindent\textbf{Parameters:}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item[] $p,B_k,t_i^{\mathrm{due}}$：开启基地数、无人机 $k$ 的可用电量（Wh）、目标 $i$ 的到达软截止（min，可为负）。
+\item[] $\mathbf w^\omega,\pi_\omega$：情景风矢量（m/s）及概率；$\pi_\omega>0$，$\sum_\omega\pi_\omega=1$。
+\item[] $t_q^\omega,e_q^\omega,t_{iq}^{\mathrm{pre},\omega},c_{kq}^\omega$：路线总飞行时间（min）、能耗（Wh）、到达目标 $i$ 的前缀时间（min）、无人机 $k$ 的路线费用（货币）。
+\item[] $\beta_T,\beta_C$：时间和费用折算系数，单位分别为min$^{-1}$和货币$^{-1}$；均严格为正。
+\item[] $\alpha\in(0,1),\lambda\ge0$：CVaR置信水平和尾部风险权重。
+\end{itemize}
+
+\noindent\textbf{Decision variables:}
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item[] $y_j,z_{jk}$：$y_j=1$ 表示开启基地 $j$，$z_{jk}=1$ 表示无人机 $k$ 驻于基地 $j$；否则取0，为所有情景共享。
+\item[] $x_{krq}^\omega,u_{kr}^\omega$：选择路线和启用架次槽的二元变量。
+\item[] $t_{kr}^\omega,t_{kr}^{\mathrm{ret},\omega}$：架次出发与返航时刻；$t_i^{\mathrm{arr},\omega},t_i^{\mathrm{late},\omega},t^{\mathrm{end},\omega}$：目标到达、迟到量与全机队最后返航时刻。
+\item[] $t_{krq}^{\mathrm{sel},\omega}$：乘积 $t_{kr}^\omega x_{krq}^\omega$ 的连续线性化变量。
+\item[] $\ell_\omega,\eta,\xi_\omega$：情景损失、共同CVaR阈值与非负超额损失；$\eta\in\R$。
+\end{itemize}
+所有调度时间以分钟计且非负。下文推导单情景约束时省略上标 $\omega$，在跨情景风险目标中恢复；部署变量 $(y,z)$ 始终不带情景索引。$X$ 为第一阶段部署集，$\mathcal Y_\omega(y,z)$ 为第二阶段可行集，$Q_\omega(y,z)$ 为最优补救值，$X_{\mathrm F}$ 为全情景可行部署集，其定义分别见后文公式。
+
+\subsection{数据到情景系数的转换}
+
+设节点 $a$ 的米制东、北坐标为 $\mathbf p_a$，航段位移为 $\mathbf s_{ab}=\mathbf p_b-\mathbf p_a$，距离为 $D_{ab}=\|\mathbf s_{ab}\|_2$。共同空速为 $V_a$。对 $D_{ab}>0$，令 $\hat{\mathbf s}_{ab}=\mathbf s_{ab}/D_{ab}$，则
+\begin{align}
+\mathbf w&=(u_w,v_w)^\top=-W(\sin\psi,\cos\psi)^\top,\label{eq:wind-vector}\\
+w_{\parallel,ab}&=\mathbf w^\top\hat{\mathbf s}_{ab},\qquad
+w_{\perp,ab}^2=\|\mathbf w\|_2^2-w_{\parallel,ab}^2,\label{eq:wind-components}\\
+V_{g,ab}&=w_{\parallel,ab}+\sqrt{V_a^2-w_{\perp,ab}^2},\qquad
+t_{ab}=\frac{D_{ab}}{60V_{g,ab}}.\label{eq:travel-time}
+\end{align}
+其中 $u_w,v_w$ 为风资料的东、北分量，$W=\|\mathbf w\|_2$ 为风速，$\psi$ 为从北顺时针计量的气象来向（计算三角函数前转换为弧度）；$w_{\parallel,ab}$ 为顺航向分量，$w_{\perp,ab}$ 为侧风大小，$V_{g,ab}$ 为地速。速度以m/s计，式中的60将秒换为分钟。零距离航段取 $t_{ab}=0$。风域条件保证正地速；不同方向的航段分别计算。原始风的高度、位置和版本随实例保存，区域代理风不作未经数据支持的航高或地形订正。
+
+由速度合成关系可得
+\begin{equation}
+\frac{D_{ab}}{60(V_a+W)}\le t_{ab}\le\frac{D_{ab}}{60(V_a-W)}.
+\label{eq:arc-time-bounds}
+\end{equation}
+此外，以下性质保证后续覆盖定理中的删点操作有效。
+\begin{lemma}[有向飞行时间的三角不等式]\label{lem:wind-triangle}
+在假设\ref{ass:wind-domain}与\ref{ass:physical}下，任意节点 $a,b,c$ 满足 $t_{ac}\le t_{ab}+t_{bc}$。
+\end{lemma}
+\begin{proof}
+由速度合成，$\|\mathbf s_{ab}-60t_{ab}\mathbf w\|_2\le60V_at_{ab}$，航段 $b\to c$ 同理。相加并用三角不等式，得 $\|\mathbf s_{ac}-60(t_{ab}+t_{bc})\mathbf w\|_2\le60V_a(t_{ab}+t_{bc})$。故以不超过 $V_a$ 的空速可在 $t_{ab}+t_{bc}$ 分钟内直达 $c$。当 $\|\mathbf w\|_2<V_a$ 时，最短直飞在空速为 $V_a$ 时取得，对应式\eqref{eq:travel-time}。假设\ref{ass:physical}保证该直飞弧允许执行，结论成立。
+\end{proof}
+
+对路线 $q=(j,i_1,\ldots,i_m,j)$，记 $j(q)=j$ 为基地，$I(q)$ 为目标集，$A(q)$ 为航段集。若 $i=i_{m_i}$ 且 $i_0=j$，则
+\begin{align}
+t_q&=\sum_{(a,b)\in A(q)}t_{ab},\label{eq:duration}\\
+e_q&=\frac{P_f}{60}t_q,\label{eq:energy}\\
+t_{iq}^{\mathrm{pre}}&=\sum_{v=1}^{m_i}t_{i_{v-1},i_v},\label{eq:arrival-offset}\\
+c_{kq}&=c_e e_q+\gamma_k t_q
+=\left(\frac{c_eP_f}{60}+\gamma_k\right)t_q.\label{eq:route-cost}
+\end{align}
+$P_f\ge0$ 为共同巡航功率（W），$c_e\ge0$ 为补能电价（货币/Wh），$\gamma_k\ge0$ 为非能源飞行占用费率（货币/min）。起降、拍照和换电采用零操作时间假设，路线仅累计飞行时间和能耗，迟到依据到达前缀计算。机型 $h$ 的标称电池容量 $B_h^0$ 与储备比例 $\rho_h\in[0,1)$ 转换为可用容量 $B_h=(1-\rho_h)B_h^0>0$；机体 $k\in K_h$ 继承 $B_k=B_h$、$\gamma_k=\gamma_h$。这些原始设备和费用数据均用于系数计算，优化阶段直接使用 $B_k,e_q,c_{kq}$。
+
+\begin{equation}
+\begin{aligned}
+\mathcal R_k&=\{q:q\text{ 为允许的非空基本闭合路线},\ e_q\le B_k\},\\
+\mathcal R_k(i)&=\{q\in\mathcal R_k:i\in I(q)\}.
+\end{aligned}
+\label{eq:route-set}
+\end{equation}
+非空基本闭合路线从某候选基地出发并返回，访问至少一个且不重复的目标。完整路线集覆盖所有候选基地，基地与目标即使同坐标仍是不同业务节点。其系数须包含基地—目标及目标—目标的全部有向航段。受限路线池的解可提供可行方案；全模型最优性认证须覆盖完整路线域，具体见第\ref{sec:lbbd}节。
+
+\subsection{部署与路径调度约束}
+
+配置须满足 $p\in\mathbb Z$、$1\le p\le\min\{|J|,\min_{h\in H}n_h\}$。第一阶段部署集 $X$ 定义为
+\begin{align}
+\sum_{j\in J}y_j&=p,\label{eq:open}\\
+\sum_{j\in J}z_{jk}&=1 && k\in K,\label{eq:station}\\
+y_j\le\sum_{k\in K_h}z_{jk}&\le n_h y_j
+&& j\in J,\ h\in H,\label{eq:typecomplete}\\
+y_j&\in\{0,1\},\quad z_{jk}\in\{0,1\}
+&& j\in J,\ k\in K.\label{eq:firstdomain}
+\end{align}
+
+式\eqref{eq:open}选择 $p$ 个基地，式\eqref{eq:station}为每架机体指定唯一驻地，式\eqref{eq:typecomplete}要求各开启基地至少配置每种机型一架，并禁止向关闭基地驻机。该政策使 $y$ 由 $z$ 唯一确定。满足上述配置条件可保证 $X\ne\varnothing$；目标能否覆盖还取决于各情景下的电池可达性。
+
+给定部署和一个风情景，第二阶段满足
+\begin{align}
+\sum_{q\in\mathcal R_k}x_{krq}&=u_{kr}
+&& k\in K,\ r\in R,\label{eq:route-select}\\
+u_{k,r+1}&\le u_{kr}
+&& k\in K,\ r=1,\ldots,n-1,\label{eq:slot-prefix}\\
+x_{krq}&\le z_{j(q),k}
+&& k\in K,\ r\in R,\ q\in\mathcal R_k,\label{eq:route-home}\\
+\sum_{k\in K}\sum_{r\in R}\sum_{q\in\mathcal R_k(i)}x_{krq}&=1
+&& i\in I,\label{eq:coverage}\\
+x_{krq}&\in\{0,1\},\quad u_{kr}\in\{0,1\}
+&& k\in K,\ r\in R,\ q\in\mathcal R_k.\label{eq:second-domain}
+\end{align}
+
+式\eqref{eq:route-select}使每个启用槽选择一条路线，式\eqref{eq:slot-prefix}使启用槽连续排列，式\eqref{eq:route-home}限定路线从驻机基地出发并返回，式\eqref{eq:coverage}保证每个目标恰好访问一次。无人机可以闲置。电池与无子环条件已包含在 $\mathcal R_k$ 中，无需重复设置。全机队非空路线数不超过 $n$，故每架机体使用 $n$ 个槽足够。
+
+令 $t_{\max}$ 为当前情景的最大航段时间，$D_{\max}$ 为节点间最大距离，定义
+\begin{equation}
+t^{\mathrm{ub}}=2nt_{\max}\le\frac{nD_{\max}}{30(1-\kappa)V_a}.
+\label{eq:time-bound}
+\end{equation}
+一条访问 $m$ 个目标的闭合路线有 $m+1$ 个航段，全部路线合计至多 $2n$ 个航段，因此 $t^{\mathrm{ub}}$ 是累计飞行时间和最早调度时刻的有效上界。静态风、无释放时刻和无共享资源冲突使等待没有收益，可以采用以下最早衔接调度：
+\begin{align}
+t_{k1}&=0 && k\in K,\label{eq:start}\\
+t_{kr}&=t_{k,r-1}^{\mathrm{ret}}
+&& k\in K,\ r=2,\ldots,n,\label{eq:turnaround}\\
+t_{kr}^{\mathrm{ret}}&=t_{kr}+\sum_{q\in\mathcal R_k}t_q x_{krq}
+&& k\in K,\ r\in R,\label{eq:finish}\\
+0\le t_{kr}&\le t_{kr}^{\mathrm{ret}}\le t^{\mathrm{ub}}
+&& k\in K,\ r\in R.\label{eq:bounds}
+\end{align}
+
+首架次在时刻0出发，后续架次在前一架次返航后立即出发。停用槽耗时为零并继承上一槽的返航时刻，故 $t_{kn}^{\mathrm{ret}}$ 为机体 $k$ 的最终返航时刻。瞬时换电消除了周转间隔，单机各架次仍须依次执行。
+
+为计算目标到达时刻，令 $t_{krq}^{\mathrm{sel}}=t_{kr}x_{krq}$，用如下约束精确线性化：
+\begin{align}
+0\le t_{krq}^{\mathrm{sel}}&\le t^{\mathrm{ub}} x_{krq},\label{eq:linear1}\\
+t_{krq}^{\mathrm{sel}}&\le t_{kr},\label{eq:linear2}\\
+t_{krq}^{\mathrm{sel}}&\ge t_{kr}-t^{\mathrm{ub}}(1-x_{krq}),
+\label{eq:linear3}
+\end{align}
+
+其中 $k\in K,r\in R,q\in\mathcal R_k$。当 $x_{krq}=0$ 时，辅助量为零；当 $x_{krq}=1$ 时，辅助量等于 $t_{kr}$。到达、迟到和全机队返航满足
+\begin{align}
+t_i^{\mathrm{arr}}&=\sum_{k\in K}\sum_{r\in R}
+\sum_{q\in\mathcal R_k(i)}
+\left(t_{krq}^{\mathrm{sel}}+t_{iq}^{\mathrm{pre}} x_{krq}\right)
+&& i\in I,\label{eq:arrival}\\
+t_i^{\mathrm{late}}&\ge t_i^{\mathrm{arr}}-t_i^{\mathrm{due}},\quad t_i^{\mathrm{late}}\ge0
+&& i\in I,\label{eq:late}\\
+t^{\mathrm{end}}&\ge t_{kn}^{\mathrm{ret}} && k\in K,\label{eq:lastreturn}\\
+0\le t^{\mathrm{end}}&\le t^{\mathrm{ub}}.\label{eq:Tbound}
+\end{align}
+
+式\eqref{eq:arrival}累加所选路线的出发时刻和到达前缀。式\eqref{eq:late}按到达软截止计量迟到；式\eqref{eq:lastreturn}--\eqref{eq:Tbound}描述最后返航。正的时间损失系数使最优解取 $t_i^{\mathrm{late}}=[t_i^{\mathrm{arr}}-t_i^{\mathrm{due}}]_+$、$t^{\mathrm{end}}=\max_k t_{kn}^{\mathrm{ret}}$；输出可行方案时也按这两个定义计算损失。
+
+\subsection{情景损失与风险规避两阶段模型}
+
+单情景费用和无量纲损失分别为
+\begin{align}
+C(x)&=\sum_{k\in K}\sum_{r\in R}\sum_{q\in\mathcal R_k}c_{kq}x_{krq},\label{eq:operatingcost}\\
+\ell&=\beta_T\left(t^{\mathrm{end}}+\frac1n\sum_{i\in I}t_i^{\mathrm{late}}\right)+\beta_C C(x).
+\label{eq:loss}
+\end{align}
+损失同时考虑最后返航、平均到达迟到和运行费用。时间与费用参考值 $t_{\mathrm{ref}}>0,C_{\mathrm{ref}}>0$ 及时间偏好 $\theta\in(0,1)$ 预先给定，并合并为两个优化系数：
+\begin{equation}
+\beta_T=\frac{\theta}{t_{\mathrm{ref}}},\qquad
+\beta_C=\frac{1-\theta}{C_{\mathrm{ref}}}.
+\label{eq:loss-weights}
+\end{equation}
+$\theta$ 调节时效与费用的权衡，$\lambda$ 调节跨情景尾部风险。各方法在共同参考任务集上使用相同的 $n,t_{\mathrm{ref}},C_{\mathrm{ref}}$ 评价，避免任务遗漏改变比较尺度。
+
+下文恢复情景索引。令 $\mathcal Y_\omega(y,z)$ 为式\eqref{eq:route-select}--\eqref{eq:loss}所定义的情景补救可行集，包含各式给出的变量域和按情景预计算的系数。最优补救值和全情景可行部署域定义为
+\begin{align}
+Q_\omega(y,z)&=\min\{\ell_\omega:\text{第二阶段变量}\in\mathcal Y_\omega(y,z)\},\label{eq:recourse}\\
+X_{\mathrm F}&=\{(y,z)\in X:\mathcal Y_\omega(y,z)\ne\varnothing,\ \forall\omega\in\Omega\}.
+\label{eq:feasible-deployments}
+\end{align}
+不可行时约定 $Q_\omega(y,z)=+\infty$。模型要求全部保留情景均有可行补救，软截止只增加损失。对可行部署，令 $\gamma_{\max}=\max_k\gamma_k$，由式\eqref{eq:time-bound}可得
+\begin{align}
+\overline C_\omega&=\left(\frac{c_eP_f}{60}+\gamma_{\max}\right)t^{\mathrm{ub},\omega},\label{eq:cost-bound}\\
+0\le Q_\omega(y,z)&\le\overline\ell_\omega
+=\beta_T\left(t^{\mathrm{ub},\omega}+\frac1n\sum_i[t^{\mathrm{ub},\omega}-t_i^{\mathrm{due}}]_+\right)
++\beta_C\overline C_\omega.
+\label{eq:loss-bound}
+\end{align}
+$\overline C_\omega$ 和 $\overline\ell_\omega$ 分别是紧凑最早调度的费用上界与最优补救损失上界，均由输入计算。
+
+对情景损失向量 $\ell=(\ell_\omega)_{\omega\in\Omega}$，采用共同阈值表示\citep{rockafellar2000,rockafellar2002,fabian2008}：
+\begin{equation}
+\CVaR_{\alpha,\pi}(\ell)=\min_{\eta\in\R}
+\left\{\eta+\frac1{1-\alpha}\sum_{\omega\in\Omega}\pi_\omega[\ell_\omega-\eta]_+\right\}.
+\label{eq:CVaR}
+\end{equation}
+$\eta$ 是所有情景共用的损失阈值，CVaR为最差 $1-\alpha$ 概率质量上的平均损失。引入超额变量可线性化正部算子：
+\begin{equation}
+\xi_\omega\ge\ell_\omega-\eta,\qquad\xi_\omega\ge0,
+\qquad\omega\in\Omega.
+\label{eq:excess}
+\end{equation}
+由此得到完整确定性等价模型（DE）：
+\begin{equation}
+\begin{aligned}
+\min\quad&\sum_{\omega\in\Omega}\pi_\omega\ell_\omega+
+\lambda\left(\eta+\frac1{1-\alpha}\sum_{\omega\in\Omega}\pi_\omega\xi_\omega\right)\\
+\mathrm{s.t.}\quad&(y,z)\in X,\\
+&\text{每个 }\omega\in\Omega\text{ 分别满足式 }\eqref{eq:route-select}\text{--}\eqref{eq:loss},\\
+&\xi_\omega\ge\ell_\omega-\eta,\quad\xi_\omega\ge0\quad(\omega\in\Omega),\quad\eta\in\R.
+\end{aligned}
+\label{eq:DE}
+\end{equation}
+第一阶段 $(y,z)$ 在风揭示前确定，对所有情景相同；第二阶段路线和调度随情景调整。系数由风情景预计算，因而式\eqref{eq:DE}为MILP。记其风险泛函为 $\mathfrak R(\ell)=\E_\pi[\ell]+\lambda\CVaR_{\alpha,\pi}(\ell)$。当 $\lambda=0$ 时删除风险辅助变量，得到风险中性模型；目标整体除以 $1+\lambda$ 可转为期望与CVaR的凸组合，最优部署不变。
+
+为支持后续分解，保留CVaR的尾部质量表示：
+\begin{align}
+\mathcal K_{\alpha,\pi}&=\left\{\varpi:0\le\varpi_\omega\le\pi_\omega,\ 
+\sum_{\omega\in\Omega}\varpi_\omega=1-\alpha\right\},\label{eq:tail-set}\\
+\CVaR_{\alpha,\pi}(\ell)&=\max_{\varpi\in\mathcal K_{\alpha,\pi}}
+\frac1{1-\alpha}\sum_{\omega\in\Omega}\varpi_\omega\ell_\omega.
+\label{eq:tail-dual}
+\end{align}
+$\varpi_\omega$ 是情景 $\omega$ 纳入尾部的概率质量；$\tau_\omega^{\mathrm{tail}}=\varpi_\omega/\pi_\omega\in[0,1]$ 为纳入比例。尾部按损失从高到低吸收概率，分位边界允许仅吸收部分质量，并列按固定规则处理。尾部随部署改变，由损失排序确定。对偶权重非负，故 $\mathfrak R$ 对各情景损失单调不减，这一性质支持第\ref{sec:lbbd}节的独立情景求解和上下界聚合。

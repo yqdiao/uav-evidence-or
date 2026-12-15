@@ -1,0 +1,116 @@
+{
+  "version": "synthetic-v1-20260907",
+  "parameter_status": "Synthetic controlled experiment, not calibrated hardware or flight permission",
+  "bases": [
+    [
+      1945.2058025490069,
+      2030.457300055767
+    ],
+    [
+      208.95035841322508,
+      4530.634016665229
+    ]
+  ],
+  "targets": [
+    [
+      3404.9339268241174,
+      2418.6274146415803
+    ],
+    [
+      2942.0348447727074,
+      2203.899471193117
+    ],
+    [
+      5914.09708914147,
+      558.395880634196
+    ]
+  ],
+  "p": 1,
+  "types": [
+    {
+      "name": "D1",
+      "battery_wh": 137.65437937452316,
+      "air_cost_per_min": 1,
+      "count": 1
+    },
+    {
+      "name": "D2",
+      "battery_wh": 276.5829932454571,
+      "air_cost_per_min": 1.4,
+      "count": 1
+    }
+  ],
+  "speed_ms": 15,
+  "cruise_w": 600,
+  "service_w": 480,
+  "reserve": 0.2,
+  "service_min": [
+    2,
+    2,
+    2
+  ],
+  "deadlines_min": [
+    0.9024434797465197,
+    12.65442259581809,
+    10.30118036930041
+  ],
+  "priority": [
+    1.9807909896022933,
+    1.6197449061542037,
+    0.9098152323535769
+  ],
+  "turn_min": 5,
+  "takeoff_min": 0.5,
+  "landing_min": 0.5,
+  "takeoff_wh": 5,
+  "landing_wh": 5,
+  "energy_cost_per_wh": 0.002,
+  "launch_cost": 0,
+  "turn_cost": 0,
+  "theta": 0.5,
+  "beta_l": 1,
+  "t_ref": 60,
+  "c_ref": 100,
+  "alpha": 0.9,
+  "risk_weight": 0.5,
+  "operating_wind_max_ms": 10,
+  "winds": [
+    {
+      "east_ms": -1.2387007186507257,
+      "north_ms": -4.023619391577813,
+      "prob": 0.2175327354767295
+    },
+    {
+      "east_ms": 6.78943383958415,
+      "north_ms": -6.881986755074585,
+      "prob": 0.7824672645232705
+    }
+  ],
+  "information": "Bases and individual homes fixed before revelation; all routes and schedules may be rebuilt after the entire stationary spatially uniform wind vector is revealed. No pre-revelation flight.",
+  "scenario_note": "Three winds here are a verification fixture ONLY. Formal historical run uses the separate wind-v2 conditional 150-scenario file, not these three winds.",
+  "experiment_grid": {
+    "p": [
+      1,
+      2,
+      3
+    ],
+    "targets": [
+      5,
+      9,
+      15
+    ],
+    "inventory_per_type": [
+      3,
+      4,
+      5
+    ],
+    "geographic_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "fixed_scenarios": 150
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "event_id": "DEV_SAOLA_2023",
+  "method": "M",
+  "phase": "development_only",
+  "repetition": 1,
+  "status": "UNFINISHED",
+  "human_reference_available": false,
+  "semantic_accuracy": null,
+  "regret": null,
+  "failure": "OUTPUT_TRUNCATED",
+  "or_dispatch": "SKIPPED_NO_ACCEPTED_INSTANCE",
+  "wall_seconds": 12.810710583114997,
+  "llm_calls": 1,
+  "tokens": 9212,
+  "model_requested_tool_calls": 0,
+  "shared_prefetch_tools": [
+    "event_bundle",
+    "lookup_places",
+    "site_registry",
+    "wind_manifest",
+    "audit_wind"
+  ],
+  "deadline_seconds": 180,
+  "token_limit_overshoot": 0,
+  "deadline_overshoot_seconds": 0
+}

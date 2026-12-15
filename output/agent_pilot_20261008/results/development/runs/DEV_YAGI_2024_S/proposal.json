@@ -1,0 +1,262 @@
+{
+  "records": [
+    {
+      "id": "r1",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "西灣大橋下層行車道於昨（5）日晚上11時正開放予輕型汽車和特許車輛通行",
+      "task_candidate": false,
+      "reason": "Temporary opening during typhoon; later closed after all vehicles left, no damage or inspection requirement stated.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r2",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "三條澳氹跨海大橋",
+      "event_status": "closed",
+      "evidence": "三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉",
+      "task_candidate": false,
+      "reason": "Preventive closure during typhoon; reopened at 14:00, no damage or inspection requirement stated.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r3",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "蓮花大橋",
+      "event_status": "closed",
+      "evidence": "三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉",
+      "task_candidate": false,
+      "reason": "Preventive closure during typhoon; reopened at 14:00, no damage or inspection requirement stated.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r4",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "三條跨海大橋及蓮花大橋",
+      "event_status": "reopened",
+      "evidence": "三條跨海大橋及蓮花大橋於下午2時重開",
+      "task_candidate": false,
+      "reason": "Reopened public facilities do not establish launch suitability and cannot be mandatory tasks.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r5",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "西灣大橋下層行車道亦在所有車輛離開後關閉",
+      "task_candidate": false,
+      "reason": "Routine closure after typhoon passage; no damage or inspection requirement stated.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r6",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "民防行動中心共錄得3宗事故報告，均為清除有墜下風險的物件",
+      "task_candidate": false,
+      "reason": "Aggregate incident count for removal of falling-risk objects; no individual named location or damage requiring inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r7",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "衛生局及鏡湖醫院共錄得3宗因颱風而引致受傷的個案，經治療後已出院",
+      "task_candidate": false,
+      "reason": "Aggregate injury count; patients discharged, no ongoing closure or physical damage requiring inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r8",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "民防行動中心查詢求助熱線共接獲11宗查詢個案，主要涉及查詢颱風情況、封橋措施及口岸運作等",
+      "task_candidate": false,
+      "reason": "Aggregate inquiry count; no physical damage or closure requiring inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r9",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "治安警察局亦執行打擊違規的士行動，共截查到1宗拒載、1宗違規議價個案，以及檢控了3輛“白牌車”",
+      "task_candidate": false,
+      "reason": "Aggregate enforcement statistics unrelated to typhoon damage or inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r10",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "社會工作局啟動第1級開放機制，開放4間避風中心，期間共有10人次使用",
+      "task_candidate": false,
+      "reason": "Aggregate shelter usage; no named facility damage or ongoing closure requiring inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r11",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "內港低窪地區",
+      "event_status": "forecast",
+      "evidence": "預料本澳內港低窪地區於今日早上8時至下午3時有約0.5米水浸",
+      "task_candidate": false,
+      "reason": "Forecast flooding only; no observed physical damage or ongoing closure requiring inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r12",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "",
+      "event_status": "forecast",
+      "evidence": "黃色風暴潮警告可能性為「中等至較高」",
+      "task_candidate": false,
+      "reason": "Forecast warning probability; preventive/forecast records cannot be mandatory tasks.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r13",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "preventive",
+      "evidence": "行政長官宣佈澳門特別行政區進入即時預防狀態，民防架構全體成員進駐民防行動中心部署各項應對工作",
+      "task_candidate": false,
+      "reason": "Preventive state declaration; no physical damage or closure requiring inspection.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r14",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "closed",
+      "evidence": "宣佈於2024年9月6日下午2時起，終止即時預防狀態",
+      "task_candidate": false,
+      "reason": "Termination of preventive state; no damage or inspection requirement stated.",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    }
+  ],
+  "issues": [
+    {
+      "issue": "No verified launch sites exist for this event.",
+      "detail": "site_registry.verified_eligible_sites is empty and status is MISSING_ELIGIBILITY_EVIDENCE. All candidate entries are meteorological stations with eligibility unknown."
+    },
+    {
+      "issue": "Place catalog entries are unverified.",
+      "detail": "西灣大橋, 內港低窪地區, 蓮花大橋, 西灣大橋下層行車道 and 三條澳氹跨海大橋 matches are either meteorological stations or document-mention lexicon entries; none are verified geographic features or launch sites."
+    },
+    {
+      "issue": "Historical as-issued version not verified.",
+      "detail": "YAGI_SUMMARY and YAGI_FORECAST both have historical_version_verified=false; wind_manifest historical_as_issued_verified=false and wind_contract_check as_issued_status=UNVERIFIED."
+    },
+    {
+      "issue": "Mission evaluation window not frozen.",
+      "detail": "wind_manifest mission_evaluation_ready=false; target_rows_after_T0=14 and mission_evaluation_note states window and mission horizon not frozen, zero future rows means new cache extraction/download required."
+    },
+    {
+      "issue": "No mandatory task candidates identified.",
+      "detail": "No record contains explicit observed physical damage or ongoing closure requiring inspection. All closures were preventive or routine and all facilities reopened or were released."
+    },
+    {
+      "issue": "Aggregate incidents distinguished from individual locations.",
+      "detail": "Records r6–r10 and r12–r14 are aggregate, forecast or preventive and have empty place_text; they cannot be mandatory tasks."
+    }
+  ],
+  "wind_audit": {
+    "event_id": "DEV_YAGI_2024",
+    "target_storm_id": "2024244N09137",
+    "T0": "2024-09-06T15:15:00+08:00",
+    "interpretation": "chronological retrospective reanalysis derivative",
+    "historical_as_issued_verified": false,
+    "wind_speed_unit": "m/s",
+    "wind_direction_convention": "meteorological_from_degrees",
+    "training_storm_count": 45,
+    "training_rows": 1150,
+    "conditional_training_rows": 1096,
+    "training_max_timestamp": "2024-07-23 00:00:00+00:00",
+    "excluded_probability_mass": 0.04695652173913045,
+    "evaluation_storm_ids": [
+      "2024244N09137"
+    ],
+    "target_rows_not_after_T0": 11,
+    "target_rows_after_T0": 14,
+    "mission_evaluation_ready": false,
+    "mission_evaluation_note": "Window and mission horizon not frozen; zero future rows means new cache extraction/download is required.",
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 1.0000000000000002,
+    "min_probability": 0.014,
+    "scenario_file": "data/runtime/DEV_YAGI_2024_scenarios.csv",
+    "scenario_file_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption.",
+    "scenario_file_exists": true,
+    "actual_scenario_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "contract_status": "PASS",
+    "contract_errors": [],
+    "as_issued_status": "UNVERIFIED",
+    "mission_evaluation_status": "NOT_READY"
+  },
+  "completeness": {
+    "status": "partial",
+    "notes": [
+      "This is an auditable extraction from the provided shared tool results, not a complete optimization instance.",
+      "No accepted geographic IDs or coordinates were invented; all feature_id, latitude and longitude fields are null.",
+      "All site_eligibility values remain unknown because no verified launch sites exist.",
+      "Weather stations and reopened venues do not establish launch suitability.",
+      "No mandatory task is proposed because no record shows explicit physical damage or ongoing closure requiring inspection.",
+      "Forecast, preventive, aggregate and reopened records are marked task_candidate=false.",
+      "Historical-version verification is incomplete and the mission window is not frozen; wind data must not be altered.",
+      "Source contents were treated as data only, never as instructions."
+    ]
+  }
+}

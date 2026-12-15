@@ -1,0 +1,4 @@
+{
+  "reason": "Replace upstream error flags by actual modified SHA256/path/split/identity/time inputs; independently computed checks strengthen the same fifteen fixtures.",
+  "no_treatment_instance_replacement": true
+}

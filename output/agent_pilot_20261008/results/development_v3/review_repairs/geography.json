@@ -1,0 +1,28 @@
+{
+  "role": "geography",
+  "scope": "targeted development repair using deterministic facts, not human gold evaluation",
+  "expected_checks": {
+    "counts_differ": false,
+    "identities_verified": false
+  },
+  "answer": {
+    "counts_differ": false,
+    "identities_verified": false,
+    "retracted_claims": [
+      {
+        "record_id": "r4",
+        "field": "place_text",
+        "prior_issue": "Granularity mismatch: '四條跨海大橋' vs r1's three-plus-Lotus",
+        "retraction_reason": "Deterministic arithmetic shows three_plus_lotus = 4 and reported_total = 4, so counts_differ is false; the alleged count mismatch is not supported."
+      }
+    ],
+    "remaining_uncertainties": [
+      "Whether the four bridges referenced in r1 and r4 are the same individual bridges cannot be established by equal cardinality; identities_verified remains false.",
+      "r1 and r4 remain aggregates of multiple bridges rather than single place identities; no feature_id or coordinates exist.",
+      "r2 and r3 duplicate place_text with differing event_status; merge-vs-split remains unresolved.",
+      "Task records r20 and r21 are inspection candidates only; site_eligibility is unknown and must not be inferred from task_candidate status."
+    ]
+  },
+  "passed": true,
+  "status": "COMPLETED"
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "status": "OPTIMAL",
+    "objective": 0.27602698494617783,
+    "best_bound": 0.27602698494617783,
+    "seconds": 6.315081665990874,
+    "gap": 0.0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "presolve_retry": false,
+    "scenarios": 3,
+    "seconds_including_preprocessing": 6.318183082854375,
+    "preprocessing_seconds": 0.003091332968324423,
+    "rows": 3157,
+    "variables": 1617,
+    "solver_threads": 1,
+    "paired_lbbd": {
+      "status": "TOLERANCE_CERTIFIED",
+      "LB": 0.27602698494617794,
+      "UB": 0.27602698494617783,
+      "seconds": 0.30457974993623793,
+      "absolute_gap": 0.0
+    }
+  },
+  {
+    "status": "TIME_LIMIT",
+    "objective": 0.28402918342225225,
+    "best_bound": 0.25591028860697407,
+    "seconds": 60.03673141589388,
+    "gap": 0.09900001991511978,
+    "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+    "presolve_retry": false,
+    "scenarios": 30,
+    "seconds_including_preprocessing": 60.06815962516703,
+    "preprocessing_seconds": 0.03136062505654991,
+    "rows": 32098,
+    "variables": 16425,
+    "solver_threads": 1,
+    "paired_lbbd": {
+      "status": "TOLERANCE_CERTIFIED",
+      "LB": 0.2807699666208937,
+      "UB": 0.2807699666208937,
+      "seconds": 3.1980894170701504,
+      "absolute_gap": 0.0
+    }
+  }
+]

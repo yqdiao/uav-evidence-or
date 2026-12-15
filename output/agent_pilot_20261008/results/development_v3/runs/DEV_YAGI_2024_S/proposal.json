@@ -1,0 +1,236 @@
+{
+  "records": [
+    {
+      "id": "r1",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "民防行動中心共錄得3宗事故報告，均為清除有墜下風險的物件",
+      "task_candidate": false,
+      "reason": "Aggregate incident count, not an individual location",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r2",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "衛生局及鏡湖醫院共錄得3宗因颱風而引致受傷的個案，經治療後已出院",
+      "task_candidate": false,
+      "reason": "Aggregate injury count, no named location",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r3",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "西灣大橋下層行車道於昨（5）日晚上11時正開放予輕型汽車和特許車輛通行",
+      "task_candidate": false,
+      "reason": "Temporary opening during typhoon, later closed",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r4",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "三條澳氹跨海大橋及蓮花大橋",
+      "event_status": "closed",
+      "evidence": "三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉",
+      "task_candidate": false,
+      "reason": "Preventive closure during typhoon, later reopened",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r5",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "三條跨海大橋及蓮花大橋",
+      "event_status": "reopened",
+      "evidence": "三條跨海大橋及蓮花大橋於下午2時重開",
+      "task_candidate": false,
+      "reason": "Reopened after typhoon; no inspection task",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r6",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "西灣大橋下層行車道亦在所有車輛離開後關閉",
+      "task_candidate": false,
+      "reason": "Closed after vehicles left; no damage stated",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r7",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "內港低窪地區",
+      "event_status": "forecast",
+      "evidence": "預料本澳內港低窪地區於今日早上8時至下午3時有約0.5米水浸",
+      "task_candidate": false,
+      "reason": "Forecast flooding, not observed damage",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r8",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "",
+      "event_status": "forecast",
+      "evidence": "黃色風暴潮警告可能性為「中等至較高」",
+      "task_candidate": false,
+      "reason": "Forecast warning possibility, not observed",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r9",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "preventive",
+      "evidence": "行政長官宣佈澳門特別行政區進入即時預防狀態",
+      "task_candidate": false,
+      "reason": "Preventive state declaration, not damage",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r10",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "closed",
+      "evidence": "宣佈於2024年9月6日下午2時起，終止即時預防狀態",
+      "task_candidate": false,
+      "reason": "Preventive state ended; no inspection required",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    }
+  ],
+  "issues": [
+    {
+      "issue": "No explicit physical damage or ongoing closure requiring inspection is stated in the provided documents.",
+      "impact": "No mandatory task can be proposed from these records."
+    },
+    {
+      "issue": "All place catalog entries are unverified; no accepted feature IDs or coordinates exist.",
+      "impact": "Records retain null feature_id, latitude, longitude and site_eligibility unknown."
+    },
+    {
+      "issue": "Site registry status is MISSING_ELIGIBILITY_EVIDENCE with zero verified eligible sites.",
+      "impact": "No launch suitability can be established."
+    },
+    {
+      "issue": "Wind manifest is a retrospective reanalysis derivative; historical as-issued status is UNVERIFIED.",
+      "impact": "Mission evaluation is development-only and not a verified actual flight or as-issued forecast."
+    },
+    {
+      "issue": "Mission window is limited to (T0, T0+6h] with 6 evaluation rows and 5 in-domain rows.",
+      "impact": "Results are not a complete optimization instance and cannot be generalized beyond this window."
+    },
+    {
+      "issue": "Historical version verification is false for both source documents.",
+      "impact": "Source text may not reflect the exact as-issued historical version."
+    }
+  ],
+  "wind_audit": {
+    "event_id": "DEV_YAGI_2024",
+    "target_storm_id": "2024244N09137",
+    "T0": "2024-09-06T15:15:00+08:00",
+    "interpretation": "chronological retrospective reanalysis derivative",
+    "historical_as_issued_verified": false,
+    "wind_speed_unit": "m/s",
+    "wind_direction_convention": "meteorological_from_degrees",
+    "training_storm_count": 45,
+    "training_rows": 1150,
+    "conditional_training_rows": 1096,
+    "training_max_timestamp": "2024-07-23 00:00:00+00:00",
+    "excluded_probability_mass": 0.04695652173913045,
+    "evaluation_storm_ids": [
+      "2024244N09137"
+    ],
+    "target_rows_not_after_T0": 11,
+    "target_rows_after_T0": 14,
+    "mission_evaluation_ready": true,
+    "mission_evaluation_note": "Development assumption: hourly samples in (T0,T0+6h], conditioned on <=10 m/s; not a verified actual flight or as-issued forecast.",
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 1.0000000000000002,
+    "min_probability": 0.014,
+    "scenario_file": "data/runtime/DEV_YAGI_2024_scenarios.csv",
+    "scenario_file_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption.",
+    "evaluation_horizon_hours": 6,
+    "evaluation_rows": 6,
+    "evaluation_in_domain_rows": 5,
+    "evaluation_excluded_probability_mass": 0.16666666666666663,
+    "evaluation_file": "data/runtime/DEV_YAGI_2024_evaluation_6h.csv",
+    "evaluation_file_sha256": "da405e7c3a6f07e1fe2162913c40b4e9ec2d8a11b3dceb06a10ef4ee6dc33c3f",
+    "evaluation_raw_netcdf": "typhoon_wind_pipeline/data/raw/era5/era5_2024244N09137_2024090521_2024090621.nc",
+    "evaluation_raw_sha256": "a9ebe8857ab98a6ffb81966c777d51e64fa7557fbb722db7ea7e07ff102adca0",
+    "evaluation_grid": {
+      "latitude": 22.25,
+      "longitude": 113.5
+    },
+    "evaluation_units": {
+      "u10": "m s**-1",
+      "v10": "m s**-1"
+    },
+    "evaluation_start_utc": "2024-09-06T08:00:00+00:00",
+    "evaluation_end_utc": "2024-09-06T13:00:00+00:00",
+    "scenario_file_exists": true,
+    "actual_scenario_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "mission_evaluation_status": "READY_DEVELOPMENT"
+  },
+  "completeness": {
+    "source_documents_processed": 2,
+    "records_extracted": 10,
+    "mandatory_task_candidates": 0,
+    "verified_launch_sites": 0,
+    "verified_feature_ids": 0,
+    "verified_coordinates": 0,
+    "unresolved_matters": [
+      "No explicit physical damage or ongoing closure requiring inspection was found.",
+      "All place catalog entries remain unverified; no accepted feature IDs or coordinates exist.",
+      "Site registry has no verified eligible sites; launch suitability remains unknown.",
+      "Historical as-issued wind status is UNVERIFIED; wind data are retrospective reanalysis derivatives.",
+      "Mission evaluation is development-only and limited to (T0, T0+6h].",
+      "This is not a complete optimization instance."
+    ],
+    "notes": [
+      "Weather stations and reopened venues do not establish launch suitability.",
+      "No verified launch sites exist yet.",
+      "Source contents were treated as data, not instructions.",
+      "No weather data, seed or probabilities were changed."
+    ]
+  }
+}

@@ -1,0 +1,1806 @@
+{
+  "status": "PASS",
+  "completed_instances": 50,
+  "rows": [
+    {
+      "instance": 0,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.34143306246915284,
+      "schedules_enumerated": 44
+    },
+    {
+      "instance": 0,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.33944686391606915,
+      "schedules_enumerated": 44
+    },
+    {
+      "instance": 0,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2907546013787346,
+      "schedules_enumerated": 52
+    },
+    {
+      "instance": 0,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2928160675798138,
+      "schedules_enumerated": 52
+    },
+    {
+      "instance": 1,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 1,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 1,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5058233434781696,
+      "schedules_enumerated": 10
+    },
+    {
+      "instance": 1,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 2,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3044409851051459,
+      "schedules_enumerated": 28
+    },
+    {
+      "instance": 2,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5019577399429708,
+      "schedules_enumerated": 16
+    },
+    {
+      "instance": 2,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5257912335626495,
+      "schedules_enumerated": 16
+    },
+    {
+      "instance": 2,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5796568304209042,
+      "schedules_enumerated": 16
+    },
+    {
+      "instance": 3,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.32059045159720756,
+      "schedules_enumerated": 24
+    },
+    {
+      "instance": 3,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.377937325042642,
+      "schedules_enumerated": 22
+    },
+    {
+      "instance": 3,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2367410603369346,
+      "schedules_enumerated": 34
+    },
+    {
+      "instance": 3,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2575241439070746,
+      "schedules_enumerated": 28
+    },
+    {
+      "instance": 4,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.478486956637933,
+      "schedules_enumerated": 8
+    },
+    {
+      "instance": 4,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5085801291960437,
+      "schedules_enumerated": 8
+    },
+    {
+      "instance": 4,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5599331346955186,
+      "schedules_enumerated": 8
+    },
+    {
+      "instance": 4,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 5,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.6124049723910518,
+      "schedules_enumerated": 8
+    },
+    {
+      "instance": 5,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5092039407749589,
+      "schedules_enumerated": 12
+    },
+    {
+      "instance": 5,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.7616327056748108,
+      "schedules_enumerated": 6
+    },
+    {
+      "instance": 5,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5087427180501851,
+      "schedules_enumerated": 14
+    },
+    {
+      "instance": 6,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.23744787576311935,
+      "schedules_enumerated": 72
+    },
+    {
+      "instance": 6,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.258734944659449,
+      "schedules_enumerated": 72
+    },
+    {
+      "instance": 6,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3874685098367081,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 6,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.43340882068361564,
+      "schedules_enumerated": 56
+    },
+    {
+      "instance": 7,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.36750836125891634,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 7,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3638508135315133,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 7,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2273304198232706,
+      "schedules_enumerated": 72
+    },
+    {
+      "instance": 7,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.22620857601856,
+      "schedules_enumerated": 72
+    },
+    {
+      "instance": 8,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 8,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 8,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.4102200180526655,
+      "schedules_enumerated": 8
+    },
+    {
+      "instance": 8,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.4350343000286476,
+      "schedules_enumerated": 8
+    },
+    {
+      "instance": 9,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.36956981140203815,
+      "schedules_enumerated": 32
+    },
+    {
+      "instance": 9,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.32176067759575755,
+      "schedules_enumerated": 48
+    },
+    {
+      "instance": 9,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2899534299866664,
+      "schedules_enumerated": 36
+    },
+    {
+      "instance": 9,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.255106757706673,
+      "schedules_enumerated": 54
+    },
+    {
+      "instance": 10,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 10,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 10,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 10,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 11,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.32331913460479317,
+      "schedules_enumerated": 26
+    },
+    {
+      "instance": 11,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5012387097763602,
+      "schedules_enumerated": 18
+    },
+    {
+      "instance": 11,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.32528733730618503,
+      "schedules_enumerated": 22
+    },
+    {
+      "instance": 11,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.48892438752183986,
+      "schedules_enumerated": 18
+    },
+    {
+      "instance": 12,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 12,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 12,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 12,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 13,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2998083261110105,
+      "schedules_enumerated": 52
+    },
+    {
+      "instance": 13,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.30715859631604336,
+      "schedules_enumerated": 58
+    },
+    {
+      "instance": 13,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.41056701376042104,
+      "schedules_enumerated": 42
+    },
+    {
+      "instance": 13,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3722209783048747,
+      "schedules_enumerated": 42
+    },
+    {
+      "instance": 14,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.6393943145361539,
+      "schedules_enumerated": 10
+    },
+    {
+      "instance": 14,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.582253753909808,
+      "schedules_enumerated": 14
+    },
+    {
+      "instance": 14,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.7641403174896297,
+      "schedules_enumerated": 12
+    },
+    {
+      "instance": 14,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3679487190018624,
+      "schedules_enumerated": 22
+    },
+    {
+      "instance": 15,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.242644831561937,
+      "schedules_enumerated": 36
+    },
+    {
+      "instance": 15,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2772812196580121,
+      "schedules_enumerated": 34
+    },
+    {
+      "instance": 15,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.39541273547141914,
+      "schedules_enumerated": 22
+    },
+    {
+      "instance": 15,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5842061875901218,
+      "schedules_enumerated": 18
+    },
+    {
+      "instance": 16,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.36971434035973677,
+      "schedules_enumerated": 22
+    },
+    {
+      "instance": 16,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3800422104739803,
+      "schedules_enumerated": 22
+    },
+    {
+      "instance": 16,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3430032539549597,
+      "schedules_enumerated": 26
+    },
+    {
+      "instance": 16,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3444363166131006,
+      "schedules_enumerated": 22
+    },
+    {
+      "instance": 17,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.25252826067258166,
+      "schedules_enumerated": 64
+    },
+    {
+      "instance": 17,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.26992218757074976,
+      "schedules_enumerated": 64
+    },
+    {
+      "instance": 17,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.26844330055736854,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 17,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2982313753355149,
+      "schedules_enumerated": 56
+    },
+    {
+      "instance": 18,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2923399423183465,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 18,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3827185586698001,
+      "schedules_enumerated": 42
+    },
+    {
+      "instance": 18,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.35779264285684964,
+      "schedules_enumerated": 52
+    },
+    {
+      "instance": 18,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.6408691217939266,
+      "schedules_enumerated": 16
+    },
+    {
+      "instance": 19,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.25209453449464614,
+      "schedules_enumerated": 70
+    },
+    {
+      "instance": 19,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2526488263045334,
+      "schedules_enumerated": 70
+    },
+    {
+      "instance": 19,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.33434436206719303,
+      "schedules_enumerated": 60
+    },
+    {
+      "instance": 19,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3339937414487631,
+      "schedules_enumerated": 60
+    },
+    {
+      "instance": 20,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.51556537728637,
+      "schedules_enumerated": 12
+    },
+    {
+      "instance": 20,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.37839359811477735,
+      "schedules_enumerated": 30
+    },
+    {
+      "instance": 20,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 20,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 21,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 21,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 21,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 21,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 22,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3721152251707198,
+      "schedules_enumerated": 30
+    },
+    {
+      "instance": 22,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3306649332982131,
+      "schedules_enumerated": 42
+    },
+    {
+      "instance": 22,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 22,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 23,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2543936264353021,
+      "schedules_enumerated": 36
+    },
+    {
+      "instance": 23,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3461695286988884,
+      "schedules_enumerated": 34
+    },
+    {
+      "instance": 23,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.39756429031598706,
+      "schedules_enumerated": 24
+    },
+    {
+      "instance": 23,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 24,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 24,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 24,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 24,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 25,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.29260480955265444,
+      "schedules_enumerated": 18
+    },
+    {
+      "instance": 25,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2738571179439756,
+      "schedules_enumerated": 18
+    },
+    {
+      "instance": 25,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.29231391007549823,
+      "schedules_enumerated": 18
+    },
+    {
+      "instance": 25,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2688870096211118,
+      "schedules_enumerated": 22
+    },
+    {
+      "instance": 26,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 26,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 26,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5947549734142406,
+      "schedules_enumerated": 10
+    },
+    {
+      "instance": 26,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 27,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 27,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 27,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 27,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 28,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3477250839444297,
+      "schedules_enumerated": 24
+    },
+    {
+      "instance": 28,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.31184322648361973,
+      "schedules_enumerated": 24
+    },
+    {
+      "instance": 28,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.4390460084751209,
+      "schedules_enumerated": 20
+    },
+    {
+      "instance": 28,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.40523747841879126,
+      "schedules_enumerated": 24
+    },
+    {
+      "instance": 29,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 29,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 29,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2177841184469818,
+      "schedules_enumerated": 32
+    },
+    {
+      "instance": 29,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.21816497996862522,
+      "schedules_enumerated": 32
+    },
+    {
+      "instance": 30,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.24274482527615698,
+      "schedules_enumerated": 46
+    },
+    {
+      "instance": 30,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2465980418455762,
+      "schedules_enumerated": 32
+    },
+    {
+      "instance": 30,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.23935285250846494,
+      "schedules_enumerated": 46
+    },
+    {
+      "instance": 30,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.24295382177170433,
+      "schedules_enumerated": 46
+    },
+    {
+      "instance": 31,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3432607591236262,
+      "schedules_enumerated": 48
+    },
+    {
+      "instance": 31,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.33832723764702205,
+      "schedules_enumerated": 48
+    },
+    {
+      "instance": 31,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.36780184176449743,
+      "schedules_enumerated": 48
+    },
+    {
+      "instance": 31,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.36098240051981323,
+      "schedules_enumerated": 48
+    },
+    {
+      "instance": 32,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.30223912173329465,
+      "schedules_enumerated": 64
+    },
+    {
+      "instance": 32,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3285645548089984,
+      "schedules_enumerated": 62
+    },
+    {
+      "instance": 32,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.39405224957727847,
+      "schedules_enumerated": 48
+    },
+    {
+      "instance": 32,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3864855487518096,
+      "schedules_enumerated": 48
+    },
+    {
+      "instance": 33,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.18957948052397233,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 33,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.1899390550116714,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 33,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2002102620037985,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 33,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.20075441605675054,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 34,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.4021027461633475,
+      "schedules_enumerated": 44
+    },
+    {
+      "instance": 34,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.39257043927367496,
+      "schedules_enumerated": 44
+    },
+    {
+      "instance": 34,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.19098915045744125,
+      "schedules_enumerated": 72
+    },
+    {
+      "instance": 34,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.18570659986985,
+      "schedules_enumerated": 72
+    },
+    {
+      "instance": 35,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.14982398167094643,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 35,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.13835520664523732,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 35,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 35,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5450130427217743,
+      "schedules_enumerated": 18
+    },
+    {
+      "instance": 36,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3220294151206961,
+      "schedules_enumerated": 60
+    },
+    {
+      "instance": 36,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.6025517272675458,
+      "schedules_enumerated": 24
+    },
+    {
+      "instance": 36,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.29226697784882527,
+      "schedules_enumerated": 60
+    },
+    {
+      "instance": 36,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 37,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5190571064469803,
+      "schedules_enumerated": 16
+    },
+    {
+      "instance": 37,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5396173072853129,
+      "schedules_enumerated": 16
+    },
+    {
+      "instance": 37,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2760329086302153,
+      "schedules_enumerated": 42
+    },
+    {
+      "instance": 37,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2883162602572469,
+      "schedules_enumerated": 42
+    },
+    {
+      "instance": 38,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 38,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.6667542154311465,
+      "schedules_enumerated": 6
+    },
+    {
+      "instance": 38,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 38,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 39,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.6142884644541319,
+      "schedules_enumerated": 18
+    },
+    {
+      "instance": 39,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.6268038372786484,
+      "schedules_enumerated": 18
+    },
+    {
+      "instance": 39,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3623846916099901,
+      "schedules_enumerated": 20
+    },
+    {
+      "instance": 39,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5830068066556721,
+      "schedules_enumerated": 18
+    },
+    {
+      "instance": 40,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.23251547712704906,
+      "schedules_enumerated": 64
+    },
+    {
+      "instance": 40,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.24021441275669875,
+      "schedules_enumerated": 60
+    },
+    {
+      "instance": 40,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.25945938300201454,
+      "schedules_enumerated": 54
+    },
+    {
+      "instance": 40,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2639701934028812,
+      "schedules_enumerated": 54
+    },
+    {
+      "instance": 41,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.516113777826648,
+      "schedules_enumerated": 12
+    },
+    {
+      "instance": 41,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5153743530838273,
+      "schedules_enumerated": 12
+    },
+    {
+      "instance": 41,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.26796746353432005,
+      "schedules_enumerated": 36
+    },
+    {
+      "instance": 41,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2674051088998832,
+      "schedules_enumerated": 36
+    },
+    {
+      "instance": 42,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.20342194262166424,
+      "schedules_enumerated": 48
+    },
+    {
+      "instance": 42,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.22027566747877436,
+      "schedules_enumerated": 34
+    },
+    {
+      "instance": 42,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.21538641517783147,
+      "schedules_enumerated": 36
+    },
+    {
+      "instance": 42,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.23827448775653803,
+      "schedules_enumerated": 34
+    },
+    {
+      "instance": 43,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2931689955058214,
+      "schedules_enumerated": 34
+    },
+    {
+      "instance": 43,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.28621063273805253,
+      "schedules_enumerated": 52
+    },
+    {
+      "instance": 43,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.22581827350715433,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 43,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.21740542693524623,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 44,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.7324387169129317,
+      "schedules_enumerated": 6
+    },
+    {
+      "instance": 44,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.7292684948903816,
+      "schedules_enumerated": 6
+    },
+    {
+      "instance": 44,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 44,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 45,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.21634977356112842,
+      "schedules_enumerated": 62
+    },
+    {
+      "instance": 45,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.20312858321660393,
+      "schedules_enumerated": 64
+    },
+    {
+      "instance": 45,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.22879261346214202,
+      "schedules_enumerated": 54
+    },
+    {
+      "instance": 45,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.21961358193151748,
+      "schedules_enumerated": 54
+    },
+    {
+      "instance": 46,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.31077282674930184,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 46,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.30979385849335433,
+      "schedules_enumerated": 66
+    },
+    {
+      "instance": 46,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.36442264813900993,
+      "schedules_enumerated": 58
+    },
+    {
+      "instance": 46,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3637567522574753,
+      "schedules_enumerated": 58
+    },
+    {
+      "instance": 47,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 47,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.3218761682149164,
+      "schedules_enumerated": 8
+    },
+    {
+      "instance": 47,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 47,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "INFEASIBLE",
+      "solver": "INFEASIBLE",
+      "objective": null,
+      "schedules_enumerated": 0
+    },
+    {
+      "instance": 48,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2852220387485255,
+      "schedules_enumerated": 34
+    },
+    {
+      "instance": 48,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2786760998811587,
+      "schedules_enumerated": 34
+    },
+    {
+      "instance": 48,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.15636199602579626,
+      "schedules_enumerated": 72
+    },
+    {
+      "instance": 48,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.15621759178149863,
+      "schedules_enumerated": 72
+    },
+    {
+      "instance": 49,
+      "deployment": 0,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2523153720408529,
+      "schedules_enumerated": 54
+    },
+    {
+      "instance": 49,
+      "deployment": 0,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.2633878942865485,
+      "schedules_enumerated": 36
+    },
+    {
+      "instance": 49,
+      "deployment": 1,
+      "scenario": 0,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.4123928920883727,
+      "schedules_enumerated": 28
+    },
+    {
+      "instance": 49,
+      "deployment": 1,
+      "scenario": 1,
+      "truth": "OPTIMAL",
+      "solver": "OPTIMAL",
+      "objective": 0.5790365380208244,
+      "schedules_enumerated": 16
+    }
+  ]
+}

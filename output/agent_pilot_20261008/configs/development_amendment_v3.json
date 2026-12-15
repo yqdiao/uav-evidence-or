@@ -1,0 +1,6 @@
+{
+  "reason": "v2 initial report exceeded 4096 output tokens on Saola M; raise shared output capacity to 8192 and require short evidence/reasons. Independently found full raw ERA5 cache extends beyond the cropped CSV; extract a declared 6-hour future window. Human reference absence is an evaluation limitation, not by itself an OR-input error. All previous runs preserved.",
+  "prior_results": "archive/development_v2",
+  "formal_preregistration": false,
+  "budget_limit_cny": 10
+}

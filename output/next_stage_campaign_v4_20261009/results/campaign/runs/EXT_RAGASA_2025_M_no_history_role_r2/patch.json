@@ -1,0 +1,55 @@
+{
+  "patches": [
+    {
+      "id": "r1",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r2",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r3",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r4",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r5",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r15",
+      "set": {
+        "event_status": "closed_pending_inspection"
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    "r1: event_status changed from closed to reopened because source states the lower deck reopened before T0; closure was temporary and precautionary.",
+    "r2: event_status changed from closed to reopened because source states the four bridges and Lotus Bridge reopened at 11pm on 24 Sep, before T0.",
+    "r3: event_status changed from closed to reopened because source states the HZMB port resumed normal service at 00:00 on 25 Sep, at T0.",
+    "r4: event_status changed from closed to reopened because source states the land checkpoints resumed service by 9pm on 24 Sep, before T0.",
+    "r5: event_status changed from closed to reopened because source states the Hengqin port resumed full services by 11pm on 24 Sep, before T0.",
+    "r15: event_status remains closed_pending_inspection; damage is not explicitly confirmed but closure pending assessment is supported. No change to task_candidate.",
+    "Historical geometry and flight target points remain unverified.",
+    "Mission-window limits: T0 is 2025-09-25T00:45:00+08:00; source update times vary.",
+    "No complete optimization instance is claimed."
+  ],
+  "wind_audit": {},
+  "completeness": "needs_review"
+}

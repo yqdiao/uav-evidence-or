@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "shared_tool_contexts_checked_in_actual_requests": 50,
+  "paid_requests_checked": 50,
+  "target_future_fields_absent": true,
+  "decision_compiler_runs_with_future_file_access_forbidden": true
+}

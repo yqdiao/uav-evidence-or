@@ -1,0 +1,9 @@
+{
+  "conservative_accounted_cny": 8.552508,
+  "stage_accounted_cny": 1.47362,
+  "authorized_limit_cny": 10,
+  "new_requests": 50,
+  "new_tokens": 614059,
+  "pending_or_unknown_billed_calls": 0,
+  "provider_invoice_cost_cny": null
+}

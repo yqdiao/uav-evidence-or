@@ -1,0 +1,86 @@
+{
+  "patches": [
+    {
+      "id": "r10",
+      "set": {
+        "event_status": "closed_pending_inspection",
+        "reason": "Flood damage; closed for cleanup and repair"
+      }
+    },
+    {
+      "id": "r12",
+      "set": {
+        "place_text": "其餘的體育設施",
+        "reason": "Damaged, pending further inspection"
+      }
+    },
+    {
+      "id": "r1",
+      "set": {
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      }
+    },
+    {
+      "id": "r2",
+      "set": {
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      }
+    },
+    {
+      "id": "r8",
+      "set": {
+        "task_candidate": false
+      }
+    },
+    {
+      "id": "r9",
+      "set": {
+        "task_candidate": false
+      }
+    },
+    {
+      "id": "r15",
+      "set": {
+        "task_candidate": false
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    "r10 event_status retained as closed_pending_inspection because flood cleanup and repair imply inspection; reason clarified to avoid implying structural damage.",
+    "r12 place_text kept as aggregate '其餘的體育設施' because no specific facility names are provided; geometry remains unresolved.",
+    "r1 and r2 coordinates and feature_id kept null because only current geometry proxies or mention lexicons exist; historical geometry and flight target points unverified.",
+    "r8, r9, r15 task_candidate set false because preventive maintenance lacks explicit damage or pending inspection.",
+    "Wind manifest: historical_as_issued_verified false; retrospective reanalysis not an as-issued forecast; post-T0 rows isolated for offline evaluation.",
+    "Shared exogenous study sites assumed eligible; real eligibility unknown; not report targets.",
+    "No accepted geographic IDs or coordinates invented; deterministic compiler to assign.",
+    "Historical-version and mission-window limits apply; no complete optimization instance claimed."
+  ],
+  "wind_audit": {
+    "event_id": "EXT_RAGASA_2025",
+    "T0": "2025-09-25T00:45:00+08:00",
+    "historical_as_issued_verified": false,
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "target_rows_not_after_T0": 8,
+    "target_rows_after_T0": 17,
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 0.9999999999999998,
+    "min_probability": 0.013,
+    "scenario_file_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "actual_scenario_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption."
+  },
+  "completeness": "needs_review"
+}

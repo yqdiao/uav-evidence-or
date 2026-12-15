@@ -1,0 +1,199 @@
+{
+  "records": [
+    {
+      "id": "r1",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "民防行動中心共錄得3宗事故報告，均為清除有墜下風險的物件",
+      "task_candidate": false,
+      "reason": "Aggregate incident count, not an individual location",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r2",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "衛生局及鏡湖醫院共錄得3宗因颱風而引致受傷的個案，經治療後已出院",
+      "task_candidate": false,
+      "reason": "Aggregate injury count, no named location",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r3",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "西灣大橋下層行車道於昨（5）日晚上11時正開放予輕型汽車和特許車輛通行",
+      "task_candidate": false,
+      "reason": "Opened for passage, not damage or inspection closure",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r4",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "三條澳氹跨海大橋及蓮花大橋",
+      "event_status": "closed",
+      "evidence": "三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉",
+      "task_candidate": false,
+      "reason": "Preventive storm closure, later reopened",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r5",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "三條跨海大橋及蓮花大橋",
+      "event_status": "reopened",
+      "evidence": "三條跨海大橋及蓮花大橋於下午2時重開",
+      "task_candidate": false,
+      "reason": "Reopened; reopened venues do not establish launch suitability",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r6",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "西灣大橋下層行車道亦在所有車輛離開後關閉",
+      "task_candidate": false,
+      "reason": "Routine post-storm closure, no inspection requirement stated",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r7",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "內港低窪地區",
+      "event_status": "forecast",
+      "evidence": "預料本澳內港低窪地區於今日早上8時至下午3時有約0.5米水浸",
+      "task_candidate": false,
+      "reason": "Forecast flooding, not observed damage",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r8",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "",
+      "event_status": "forecast",
+      "evidence": "黃色風暴潮警告可能性為「中等至較高」",
+      "task_candidate": false,
+      "reason": "Forecast warning possibility, no physical damage",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r9",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "closed_pending_inspection",
+      "evidence": "民防行動中心共錄得3宗事故報告，均為清除有墜下風險的物件",
+      "task_candidate": false,
+      "reason": "Aggregate hazard-removal reports; no named site to inspect",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    }
+  ],
+  "issues": [
+    {
+      "issue": "No verified launch sites exist; site registry status is MISSING_ELIGIBILITY_EVIDENCE.",
+      "severity": "blocking",
+      "detail": "All candidate entries are meteorological stations with eligibility unknown."
+    },
+    {
+      "issue": "Place catalog entries are unverified and must not become accepted feature IDs or coordinates.",
+      "severity": "blocking",
+      "detail": "西灣大橋, 內港低窪地區, 蓮花大橋, 三條澳氹跨海大橋, and 西灣大橋下層行車道 are unverified or document-mention lexicon entries."
+    },
+    {
+      "issue": "Historical version and mission-window limits apply.",
+      "severity": "warning",
+      "detail": "historical_version_verified is false; wind manifest is a retrospective reanalysis derivative, not as-issued forecast."
+    },
+    {
+      "issue": "Mission evaluation is development-only.",
+      "severity": "warning",
+      "detail": "mission_evaluation_note states it is not a verified actual flight or as-issued forecast."
+    },
+    {
+      "issue": "No complete optimization instance can be claimed.",
+      "severity": "warning",
+      "detail": "No verified launch sites, no accepted geographic IDs, and no coordinates may be invented."
+    }
+  ],
+  "wind_audit": {
+    "event_id": "DEV_YAGI_2024",
+    "target_storm_id": "2024244N09137",
+    "T0": "2024-09-06T15:15:00+08:00",
+    "contract_status": "PASS",
+    "contract_errors": [],
+    "as_issued_status": "UNVERIFIED",
+    "mission_evaluation_status": "READY_DEVELOPMENT",
+    "historical_as_issued_verified": false,
+    "target_rows_not_after_T0": 11,
+    "target_rows_after_T0": 14,
+    "evaluation_horizon_hours": 6,
+    "evaluation_rows": 6,
+    "evaluation_in_domain_rows": 5,
+    "evaluation_excluded_probability_mass": 0.16666666666666663,
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 1.0000000000000002,
+    "min_probability": 0.014,
+    "scenario_file_sha256": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "evaluation_file_sha256": "da405e7c3a6f07e1fe2162913c40b4e9ec2d8a11b3dceb06a10ef4ee6dc33c3f",
+    "evaluation_raw_sha256": "a9ebe8857ab98a6ffb81966c777d51e64fa7557fbb722db7ea7e07ff102adca0",
+    "evaluation_grid": {
+      "latitude": 22.25,
+      "longitude": 113.5
+    },
+    "evaluation_start_utc": "2024-09-06T08:00:00+00:00",
+    "evaluation_end_utc": "2024-09-06T13:00:00+00:00",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption.",
+    "weather_data_unchanged": true,
+    "seed_unchanged": true,
+    "probabilities_unchanged": true
+  },
+  "completeness": {
+    "status": "partial",
+    "named_condition_records": 6,
+    "aggregate_records": 3,
+    "mandatory_task_candidates": 0,
+    "verified_launch_sites": 0,
+    "accepted_geographic_ids": 0,
+    "coordinates_invented": false,
+    "notes": [
+      "No explicit physical damage or ongoing inspection-required closure was found for a named location.",
+      "Forecast, preventive, aggregate, and reopened records cannot be mandatory tasks.",
+      "Weather stations and reopened venues do not establish launch suitability.",
+      "Unresolved matters retained: unverified place identities, missing site eligibility, historical-version limits, and mission-window limits."
+    ]
+  }
+}

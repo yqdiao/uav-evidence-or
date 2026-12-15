@@ -1,0 +1,179 @@
+{
+  "version": "researcher-authorized-idealization-20261009-v1",
+  "mode": "assumption_only_not_operational",
+  "parameter_basis": "Inherited synthetic numerical configuration; not calibrated aircraft or inferred report fields",
+  "units": {
+    "coordinates": "m",
+    "time": "min",
+    "power": "W",
+    "energy": "Wh",
+    "wind": "m/s",
+    "cost": "arbitrary_cost_unit"
+  },
+  "projection": {
+    "method": "local_equirectangular",
+    "origin_lat_lon": [
+      22.15,
+      113.555
+    ],
+    "earth_radius_m": 6371000.0,
+    "crs": "local_metric"
+  },
+  "model_parameters": {
+    "p": 1,
+    "types": [
+      {
+        "name": "D1",
+        "battery_wh": 250,
+        "air_cost_per_min": 1,
+        "count": 1
+      },
+      {
+        "name": "D2",
+        "battery_wh": 350,
+        "air_cost_per_min": 1.4,
+        "count": 1
+      },
+      {
+        "name": "D3",
+        "battery_wh": 180,
+        "air_cost_per_min": 0.8,
+        "count": 1
+      }
+    ],
+    "speed_ms": 15,
+    "cruise_w": 600,
+    "service_w": 480,
+    "reserve": 0.2,
+    "turn_min": 5,
+    "takeoff_min": 0.5,
+    "landing_min": 0.5,
+    "takeoff_wh": 5,
+    "landing_wh": 5,
+    "energy_cost_per_wh": 0.002,
+    "launch_cost": 0,
+    "turn_cost": 0,
+    "theta": 0.5,
+    "beta_l": 1,
+    "t_ref": 60,
+    "c_ref": 100,
+    "alpha": 0.9,
+    "risk_weight": 0.5,
+    "operating_wind_max_ms": 10
+  },
+  "task_defaults": {
+    "service_min": 2.0,
+    "deadline_min": 30.0,
+    "priority": 1.0
+  },
+  "sites": [
+    {
+      "site_id": "DEV_B01",
+      "xy_m": [
+        -254.31111028136272,
+        1010.7007259895139
+      ],
+      "real_eligibility": "unknown",
+      "study_eligibility": "assumed_eligible",
+      "study_available_at_T0": true,
+      "study_capacity": "sufficient_for_declared_fleet"
+    },
+    {
+      "site_id": "DEV_B02",
+      "xy_m": [
+        391.226400110363,
+        -451.6432134251375
+      ],
+      "real_eligibility": "unknown",
+      "study_eligibility": "assumed_eligible",
+      "study_available_at_T0": true,
+      "study_capacity": "sufficient_for_declared_fleet"
+    },
+    {
+      "site_id": "DEV_B03",
+      "xy_m": [
+        436.7639105020887,
+        -1913.987152839789
+      ],
+      "real_eligibility": "unknown",
+      "study_eligibility": "assumed_eligible",
+      "study_available_at_T0": true,
+      "study_capacity": "sufficient_for_declared_fleet"
+    },
+    {
+      "site_id": "DEV_B04",
+      "xy_m": [
+        -2717.904680099783,
+        3997.7633989201445
+      ],
+      "real_eligibility": "unknown",
+      "study_eligible": true,
+      "study_available": true,
+      "study_eligibility": "assumed_eligible",
+      "study_available_at_T0": true,
+      "study_capacity": "sufficient_for_declared_fleet"
+    }
+  ],
+  "site_assumption": "Three abstract experiment depots defined by offsets from two proxy points. Locations/availability are assumed, not actual eligible sites.",
+  "site_generation_rule": "B01 200m west of pool proxy; B02 100m east of midpoint; B03 200m west of kart proxy; B04 200m west of museum current proxy; identical for every arm, fixed before calls",
+  "structure": {
+    "uniform_stationary_wind": true,
+    "straight_flight_all_pairs": true,
+    "heading_independent_safety": true,
+    "no_mandatory_detours": true,
+    "soft_deadlines_only": true,
+    "no_hard_mission_horizon": true
+  },
+  "allow_current_geometry_proxy_for_retrospective_development": true,
+  "historical_as_issued_claim": false,
+  "zero_probability_policy": "Remove zero-probability input scenarios before model creation; reject negative probability or nonunit total; no silent renormalization",
+  "empty_task_policy": "NO_TASKS_PROPOSED, core not called, no optimization certificate",
+  "evaluation": "Each retained future hourly vector is an equally weighted static wind scenario. This is not a time-varying flight simulation.",
+  "per_parameter_provenance": {
+    "p": "assumed_from_existing_synthetic_config",
+    "types": "assumed_from_existing_synthetic_config",
+    "speed_ms": "assumed_from_existing_synthetic_config",
+    "cruise_w": "assumed_from_existing_synthetic_config",
+    "service_w": "assumed_from_existing_synthetic_config",
+    "reserve": "assumed_from_existing_synthetic_config",
+    "turn_min": "assumed_from_existing_synthetic_config",
+    "takeoff_min": "assumed_from_existing_synthetic_config",
+    "landing_min": "assumed_from_existing_synthetic_config",
+    "takeoff_wh": "assumed_from_existing_synthetic_config",
+    "landing_wh": "assumed_from_existing_synthetic_config",
+    "energy_cost_per_wh": "assumed_from_existing_synthetic_config",
+    "launch_cost": "assumed_from_existing_synthetic_config",
+    "turn_cost": "assumed_from_existing_synthetic_config",
+    "theta": "assumed_from_existing_synthetic_config",
+    "beta_l": "assumed_from_existing_synthetic_config",
+    "t_ref": "assumed_from_existing_synthetic_config",
+    "c_ref": "assumed_from_existing_synthetic_config",
+    "alpha": "assumed_from_existing_synthetic_config",
+    "risk_weight": "assumed_from_existing_synthetic_config",
+    "operating_wind_max_ms": "assumed_from_existing_synthetic_config"
+  },
+  "research_setting": "retrospective_fixed_T0_idealized_deployment",
+  "authorization_basis": "Researcher requested idealized candidate-site eligibility and equipment parameters on 2026-10-09.",
+  "study_scope": {
+    "candidate_site_eligibility": "Every supplied study depot is assumed eligible and available at T0.",
+    "candidate_site_capacity": "Every supplied depot can accommodate the stated fleet; no additional ground-capacity constraint is introduced.",
+    "equipment": "All declared fleet units are available and satisfy the fixed model parameters; no unmodeled performance uncertainty or failure is introduced.",
+    "battery_cycles": "Each sortie has the declared usable battery budget. Fixed turnaround represents an idealized readiness operation, not measured recharge performance.",
+    "study_eligibility_is_observed_fact": false,
+    "real_eligibility_verification_required_for_current_study": false,
+    "measured_aircraft_calibration_required_for_current_study": false,
+    "facts_still_requiring_sources": [
+      "official report content",
+      "publication time",
+      "place identity and geometry",
+      "historical wind records"
+    ],
+    "shared_across_methods": [
+      "site coordinates and study eligibility",
+      "fleet and physical parameters",
+      "task conversion policy",
+      "wind pipeline",
+      "risk objective and solver settings"
+    ]
+  }
+}

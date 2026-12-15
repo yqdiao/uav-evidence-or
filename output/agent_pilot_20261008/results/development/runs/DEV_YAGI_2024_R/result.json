@@ -1,0 +1,38 @@
+{
+  "event_id": "DEV_YAGI_2024",
+  "method": "R",
+  "phase": "development_only",
+  "repetition": 1,
+  "status": "COMPLETED_INCOMPLETE_INPUT",
+  "human_reference_available": false,
+  "semantic_accuracy": null,
+  "regret": null,
+  "instance_status": "INCOMPLETE_REPRESENTATION",
+  "proposed_records": 7,
+  "accepted_record_count": 7,
+  "rejected_record_count": 0,
+  "exact_quote_supported_count": 7,
+  "mandatory_candidates": 0,
+  "or_dispatch": "SKIPPED_INCOMPLETE_INPUT",
+  "LB": null,
+  "UB": null,
+  "gap": null,
+  "or_seconds": 0,
+  "data_issues": [
+    "NO_VERIFIED_LAUNCH_SITES",
+    "HUMAN_REFERENCE_MISSING",
+    "MISSION_WIND_EVALUATION_NOT_READY"
+  ],
+  "wall_seconds": 0.0032813330180943012,
+  "llm_calls": 0,
+  "tokens": 0,
+  "model_requested_tool_calls": 0,
+  "shared_prefetch_tools": [
+    "event_bundle",
+    "lookup_places",
+    "site_registry",
+    "wind_manifest",
+    "audit_wind"
+  ],
+  "deadline_seconds": 180
+}

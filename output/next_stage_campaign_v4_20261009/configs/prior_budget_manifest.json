@@ -1,0 +1,9 @@
+{
+  "prior_accounted_cny": 0.891866,
+  "ledger_sha256": {
+    "output/agent_pilot_20261008/results/request_ledger.jsonl": "b34b926f205be23e16fe36e89cc271630b840723c91a38cc586ef7e642005a84",
+    "output/agent_pilot_20261008/results/development/api_ledger.jsonl": "c550487026b4d1cc02f2028b15994370d55b44c15c49d1dbdf3e865333bc1a50",
+    "output/agent_pilot_20261008/results/development_v3/api_ledger.jsonl": "7a16fac5b7bdd633a58e33030c14627bb3d75fa72f697e6077fb8eba3dc0e128",
+    "output/agent_pilot_20261008/results/development_v2/api_ledger.jsonl": "48784aa2ea5648d7abd38b99174d9eea2ce358950be191fcc41295d65582fcfc"
+  }
+}

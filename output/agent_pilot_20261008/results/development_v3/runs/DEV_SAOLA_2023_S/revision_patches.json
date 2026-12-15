@@ -1,0 +1,193 @@
+{
+  "patches": [
+    {
+      "id": "r3",
+      "set": {
+        "event_status": "closed",
+        "reason": "Operational storm closure, not damage"
+      }
+    },
+    {
+      "id": "r4",
+      "set": {
+        "event_status": "preventive",
+        "reason": "Preventive storm closure, later reopened"
+      }
+    },
+    {
+      "id": "r6",
+      "set": {
+        "event_status": "closed",
+        "reason": "Operational closure, later reopened"
+      }
+    },
+    {
+      "id": "r7",
+      "set": {
+        "event_status": "closed",
+        "reason": "Operational closure, later reopened"
+      }
+    },
+    {
+      "id": "r13",
+      "set": {
+        "place_text": "獲許可經營幸運博彩業務的地方及場所",
+        "reason": "Reopened; no inspection task proposed"
+      }
+    },
+    {
+      "id": "r17",
+      "set": {
+        "reason": "Further inspection and repair required"
+      }
+    },
+    {
+      "id": "r18",
+      "set": {
+        "reason": "Further inspection and repair required"
+      }
+    },
+    {
+      "id": "r19",
+      "set": {
+        "event_status": "forecast",
+        "reason": "Scheduled 9/3 07:00 reopening, not yet open"
+      }
+    },
+    {
+      "id": "r20",
+      "set": {
+        "event_status": "forecast",
+        "reason": "Scheduled 9/3 07:00 reopening, not yet open"
+      }
+    },
+    {
+      "id": "r21",
+      "set": {
+        "event_status": "forecast",
+        "reason": "Scheduled 9/3 07:00 reopening, not yet open"
+      }
+    },
+    {
+      "id": "r22",
+      "set": {
+        "event_status": "forecast",
+        "reason": "Scheduled 9/3 12:00 reopening, not yet open"
+      }
+    },
+    {
+      "id": "r23",
+      "set": {
+        "event_status": "forecast",
+        "reason": "Scheduled 9/3 12:00 reopening, not yet open"
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    {
+      "issue": "r4 was labeled closed but the source describes a preventive storm closure of bridges, not damage; corrected to preventive.",
+      "severity": "temporal_state_correction"
+    },
+    {
+      "issue": "r19-r23 were labeled reopened but the source states scheduled reopenings on 9/3, after the 9/2 publication; corrected to forecast.",
+      "severity": "temporal_state_correction"
+    },
+    {
+      "issue": "r13 place_text was a generic category, not an exact named place; corrected to the source phrase.",
+      "severity": "quote_span_correction"
+    },
+    {
+      "issue": "r17/r18 task admission retained: explicit further inspection and repair required; geometry remains unresolved.",
+      "severity": "blocking_for_task_geometry"
+    },
+    {
+      "issue": "No verified launch sites exist; site registry status is MISSING_ELIGIBILITY_EVIDENCE.",
+      "severity": "blocking_for_launch_suitability"
+    },
+    {
+      "issue": "All place catalog entries are unverified; no accepted feature IDs or coordinates may be assigned.",
+      "severity": "blocking_for_geographic_qualification"
+    },
+    {
+      "issue": "Weather stations and reopened venues do not establish launch suitability.",
+      "severity": "informational"
+    },
+    {
+      "issue": "Historical-version verification is false for both source documents.",
+      "severity": "provenance_limit"
+    },
+    {
+      "issue": "Wind manifest is a retrospective reanalysis derivative; as-issued status is UNVERIFIED.",
+      "severity": "provenance_limit"
+    },
+    {
+      "issue": "Mission evaluation is READY_DEVELOPMENT only, not a verified actual flight or as-issued forecast.",
+      "severity": "provenance_limit"
+    },
+    {
+      "issue": "Mission window is limited to (T0, T0+6h] with 6 evaluation rows.",
+      "severity": "scope_limit"
+    },
+    {
+      "issue": "This is not a complete optimization instance.",
+      "severity": "scope_limit"
+    }
+  ],
+  "wind_audit": {
+    "event_id": "DEV_SAOLA_2023",
+    "target_storm_id": "2023234N18128",
+    "T0": "2023-09-03T08:00:00+08:00",
+    "interpretation": "chronological retrospective reanalysis derivative",
+    "historical_as_issued_verified": false,
+    "wind_speed_unit": "m/s",
+    "wind_direction_convention": "meteorological_from_degrees",
+    "training_storm_count": 40,
+    "training_rows": 1025,
+    "conditional_training_rows": 978,
+    "training_max_timestamp": "2023-07-29 00:00:00+00:00",
+    "excluded_probability_mass": 0.04585365853658541,
+    "evaluation_storm_ids": [
+      "2023234N18128"
+    ],
+    "target_rows_not_after_T0": 25,
+    "target_rows_after_T0": 0,
+    "mission_evaluation_ready": true,
+    "mission_evaluation_note": "Development assumption: hourly samples in (T0,T0+6h], conditioned on <=10 m/s; not a verified actual flight or as-issued forecast.",
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 0.9999999999999999,
+    "min_probability": 0.0104,
+    "scenario_file": "data/runtime/DEV_SAOLA_2023_scenarios.csv",
+    "scenario_file_sha256": "ee12395cf8b1665448e9095ab4481e60440b202601a6c4cf42ee57fdd343dc14",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption.",
+    "evaluation_horizon_hours": 6,
+    "evaluation_rows": 6,
+    "evaluation_in_domain_rows": 6,
+    "evaluation_excluded_probability_mass": 0.0,
+    "evaluation_file": "data/runtime/DEV_SAOLA_2023_evaluation_6h.csv",
+    "evaluation_file_sha256": "1ff6fde3e5a949c590a22940635114f7d8c28e6aa317b6372af54bde42c5ae6d",
+    "evaluation_raw_netcdf": "typhoon_wind_pipeline/data/raw/era5/era5_2023234N18128_2023090122_2023090222.nc",
+    "evaluation_raw_sha256": "44f80c045e0f547a7c08a8c2ce5c8066e04a511842b0273cd067b875c5ca3758",
+    "evaluation_grid": {
+      "latitude": 22.25,
+      "longitude": 113.5
+    },
+    "evaluation_units": {
+      "u10": "m s**-1",
+      "v10": "m s**-1"
+    },
+    "evaluation_start_utc": "2023-09-03T01:00:00+00:00",
+    "evaluation_end_utc": "2023-09-03T06:00:00+00:00",
+    "scenario_file_exists": true,
+    "actual_scenario_sha256": "ee12395cf8b1665448e9095ab4481e60440b202601a6c4cf42ee57fdd343dc14",
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "mission_evaluation_status": "READY_DEVELOPMENT"
+  },
+  "completeness": "needs_review"
+}

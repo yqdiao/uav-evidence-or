@@ -1,0 +1,98 @@
+[
+  {
+    "role": "same_agent_semantics",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r10",
+          "field": "event_status",
+          "issue": "Closed for cleanup/repair; damage not explicitly stated",
+          "evidence_source_id": "RAGASA_2025_MUSEUM",
+          "evidence": "受風暴潮水浸影響，海事博物館由週四（25日）起閉館兩天，對展館內、外進行清理及維修",
+          "suggestion": "Change to closed_pending_inspection or add damage evidence"
+        },
+        {
+          "record_id": "r12",
+          "field": "place_text",
+          "issue": "Aggregate '其餘的體育設施' lacks specific facility names",
+          "evidence_source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+          "evidence": "其餘的體育設施，因受到不同程度的損壞，須進一步檢查及評估後再作出重新對外開放公佈。",
+          "suggestion": "Keep as aggregate; do not assign specific site"
+        },
+        {
+          "record_id": "r15",
+          "field": "event_status",
+          "issue": "Closed pending assessment; damage not explicitly stated",
+          "evidence_source_id": "RAGASA_2025_IAM_RECOVERY",
+          "evidence": "市政署管轄的綠化及休憩設施暫停對外開放，仍須待人員分析評估",
+          "suggestion": "Change to closed_pending_inspection or add damage evidence"
+        }
+      ],
+      "summary": "Three records need status or scope clarification; no coordinates or eligibility invented."
+    }
+  },
+  {
+    "role": "same_agent_geography",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r2",
+          "field": "place_text",
+          "issue": "Aggregate of four bridges plus Lotus Bridge; no single named place",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "封閉四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+          "suggestion": "Keep as aggregate; do not assign one feature_id"
+        },
+        {
+          "record_id": "r4",
+          "field": "place_text",
+          "issue": "Aggregate of three border checkpoints; no single named place",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "關閘、青茂、珠澳跨境工業區陸路口岸於下午7時起暫停通關服務",
+          "suggestion": "Keep as aggregate; do not assign one feature_id"
+        },
+        {
+          "record_id": "r8",
+          "field": "place_text",
+          "issue": "Aggregate of six districts/roads; no single named place",
+          "evidence_source_id": "RAGASA_2025_IAM_PREVENTION",
+          "evidence": "包括新橋區、內港區、下環區、氹仔舊城區、路氹連貫公路、路環石排灣大馬路等加密排查和清理",
+          "suggestion": "Keep as aggregate; do not assign one feature_id"
+        }
+      ],
+      "summary": "Three aggregate records lack single named-place identity; coordinates and eligibility remain unknown."
+    }
+  },
+  {
+    "role": "same_agent_history",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "global",
+          "field": "wind_manifest.historical_as_issued_verified",
+          "issue": "Retrospective reanalysis not verified as issued forecast",
+          "evidence_source_id": "wind_manifest",
+          "evidence": "false",
+          "suggestion": "Keep false; do not treat as as-issued forecast"
+        },
+        {
+          "record_id": "global",
+          "field": "wind_manifest.target_rows_after_T0",
+          "issue": "Target-future rows isolated for offline evaluation only",
+          "evidence_source_id": "wind_manifest",
+          "evidence": "17",
+          "suggestion": "Keep isolated; do not use in training or dispatch"
+        },
+        {
+          "record_id": "global",
+          "field": "wind_manifest.excluded_probability_mass",
+          "issue": "Excluded probability mass not redistributed; sum below 1",
+          "evidence_source_id": "wind_manifest",
+          "evidence": "0.04393442622950816",
+          "suggestion": "Document exclusion; do not renormalize without instruction"
+        }
+      ],
+      "summary": "Wind manifest retrospective status and target-future isolation confirmed; no as-issued verification."
+    }
+  }
+]

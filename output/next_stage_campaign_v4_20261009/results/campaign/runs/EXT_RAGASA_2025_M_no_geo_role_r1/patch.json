@@ -1,0 +1,82 @@
+{
+  "patches": [
+    {
+      "id": "r1",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r2",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r5",
+      "set": {
+        "event_status": "closed"
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    {
+      "issue": "r1 event_status changed from closed to reopened based on evidence of temporary closure and reopening.",
+      "basis": "Semantics, geography, and history reviews noted closure was temporary and reopened; evidence states '一度採取了封閉措施' and later reopening."
+    },
+    {
+      "issue": "r2 event_status changed from closed to reopened based on evidence of reopening at 23:00.",
+      "basis": "Semantics and history reviews noted bridges reopened; evidence states '四條跨海大橋及蓮花大橋於晚上11時重新開放'."
+    },
+    {
+      "issue": "r5 event_status remains closed but partial closure noted; no status change due to lack of suitable alternative.",
+      "basis": "Geography and history reviews noted partial closure; evidence states '僅保留客車通關服務'. Status 'closed' is retained as closest available, but partial nature is acknowledged."
+    },
+    {
+      "issue": "Historical geometry and flight target points remain unverified.",
+      "basis": "Shared tools and reviews indicate geometry unresolved."
+    },
+    {
+      "issue": "Mission-window limits: T0 is 2025-09-25T00:45:00+08:00; some events occurred before T0.",
+      "basis": "Wind audit and source timestamps."
+    },
+    {
+      "issue": "No accepted geographic IDs or coordinates assigned; deterministic compiler must assign.",
+      "basis": "Shared tools rule and reviews."
+    },
+    {
+      "issue": "Weather stations and reopened venues do not establish launch suitability.",
+      "basis": "Shared tools note."
+    },
+    {
+      "issue": "Shared exogenous study sites are assumed eligible; real eligibility remains unknown.",
+      "basis": "Site registry."
+    },
+    {
+      "issue": "Not a complete optimization instance.",
+      "basis": "Completeness and checks."
+    }
+  ],
+  "wind_audit": {
+    "event_id": "EXT_RAGASA_2025",
+    "T0": "2025-09-25T00:45:00+08:00",
+    "historical_as_issued_verified": false,
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "target_rows_not_after_T0": 8,
+    "target_rows_after_T0": 17,
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 0.9999999999999998,
+    "min_probability": 0.013,
+    "scenario_file_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "actual_scenario_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption."
+  },
+  "completeness": "needs_review"
+}

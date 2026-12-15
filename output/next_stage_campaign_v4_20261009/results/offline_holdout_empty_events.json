@@ -1,0 +1,14 @@
+[
+  {
+    "event_id": "EXT_WIPHA_2019",
+    "status": "NO_TASKS_PROPOSED",
+    "decision_evaluated": false,
+    "future_coverage_hours": 6
+  },
+  {
+    "event_id": "EXT_KOINU_2023",
+    "status": "NO_TASKS_PROPOSED",
+    "decision_evaluated": false,
+    "future_coverage_hours": 6
+  }
+]

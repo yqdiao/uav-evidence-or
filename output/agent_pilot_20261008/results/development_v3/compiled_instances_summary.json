@@ -1,0 +1,65 @@
+[
+  {
+    "event_id": "DEV_SAOLA_2023",
+    "method": "M",
+    "input_blockers": [
+      "NO_VERIFIED_LAUNCH_SITES",
+      "FLEET_AND_TASK_PARAMETER_ADAPTER_NOT_FROZEN",
+      "UNRESOLVED_MANDATORY_TARGET_GEOMETRY"
+    ],
+    "numerical_checks_passed": true,
+    "solver_dispatched": false
+  },
+  {
+    "event_id": "DEV_SAOLA_2023",
+    "method": "R",
+    "input_blockers": [
+      "NO_VERIFIED_LAUNCH_SITES",
+      "FLEET_AND_TASK_PARAMETER_ADAPTER_NOT_FROZEN",
+      "UNRESOLVED_MANDATORY_TARGET_GEOMETRY"
+    ],
+    "numerical_checks_passed": true,
+    "solver_dispatched": false
+  },
+  {
+    "event_id": "DEV_SAOLA_2023",
+    "method": "S",
+    "input_blockers": [
+      "NO_VERIFIED_LAUNCH_SITES",
+      "FLEET_AND_TASK_PARAMETER_ADAPTER_NOT_FROZEN",
+      "UNRESOLVED_MANDATORY_TARGET_GEOMETRY"
+    ],
+    "numerical_checks_passed": true,
+    "solver_dispatched": false
+  },
+  {
+    "event_id": "DEV_YAGI_2024",
+    "method": "M",
+    "input_blockers": [
+      "NO_VERIFIED_LAUNCH_SITES",
+      "FLEET_AND_TASK_PARAMETER_ADAPTER_NOT_FROZEN"
+    ],
+    "numerical_checks_passed": true,
+    "solver_dispatched": false
+  },
+  {
+    "event_id": "DEV_YAGI_2024",
+    "method": "R",
+    "input_blockers": [
+      "NO_VERIFIED_LAUNCH_SITES",
+      "FLEET_AND_TASK_PARAMETER_ADAPTER_NOT_FROZEN"
+    ],
+    "numerical_checks_passed": true,
+    "solver_dispatched": false
+  },
+  {
+    "event_id": "DEV_YAGI_2024",
+    "method": "S",
+    "input_blockers": [
+      "NO_VERIFIED_LAUNCH_SITES",
+      "FLEET_AND_TASK_PARAMETER_ADAPTER_NOT_FROZEN"
+    ],
+    "numerical_checks_passed": true,
+    "solver_dispatched": false
+  }
+]

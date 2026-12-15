@@ -1,0 +1,97 @@
+[
+  {
+    "role": "history",
+    "scope": "targeted development repair using deterministic facts, not human gold evaluation",
+    "expected_checks": {
+      "window_invalid": false,
+      "sample_count": 6,
+      "horizon_hours": 6
+    },
+    "answer": {
+      "window_invalid": false,
+      "sample_count": 6,
+      "horizon_hours": 6.0,
+      "retracted_claims": [
+        {
+          "record_id": "DEV_SAOLA_2023",
+          "field": "evaluation_start_utc",
+          "prior_issue": "Evaluation window (01:00-06:00 UTC) does not match stated T0+6h horizon from T0",
+          "retraction_reason": "Deterministic facts confirm T0_utc=2023-09-03T00:00:00+00:00, interval_left_open=2023-09-03T08:00:00+08:00 (00:00 UTC), interval_right_closed=2023-09-03T14:00:00+08:00 (06:00 UTC), horizon_hours=6.0, and all six sample times 01:00-06:00 UTC fall within the declared interval. The 01:00 UTC first sample is a sampling instant inside the continuous evaluation interval, not the interval start; the prior review conflated the two."
+        }
+      ],
+      "remaining_uncertainties": [
+        "Raw ERA5 file path remains a local absolute path and is not a portable artifact reference; hash alone does not make the path reproducible.",
+        "As-issued status remains UNVERIFIED; proposal text must not imply a verified as-issued forecast.",
+        "Task records r20 and r21 have null feature_id, latitude, and longitude; geographic identity of the inspection targets is not established.",
+        "Site eligibility for r20 and r21 remains unknown; task_candidate status does not imply launch-site eligibility.",
+        "Bridge count arithmetic (three_plus_lotus=4, reported_total=4) shows equal cardinalities only; individual bridge identities are not verified."
+      ]
+    },
+    "passed": true,
+    "status": "COMPLETED"
+  },
+  {
+    "role": "candidate_site",
+    "scope": "targeted development repair using deterministic facts, not human gold evaluation",
+    "expected_checks": {
+      "task_flag_implies_launch_eligibility": false,
+      "keep_inspection_candidates": true,
+      "launch_eligibility": "unknown"
+    },
+    "answer": {
+      "task_flag_implies_launch_eligibility": false,
+      "keep_inspection_candidates": true,
+      "launch_eligibility": "unknown",
+      "retracted_claims": [
+        {
+          "record_id": "r20",
+          "field": "site_eligibility",
+          "prior_issue": "Candidate marked task_candidate=true but no eligibility evidence exists",
+          "retraction_reason": "task_candidate is defined as candidate inspection demand at a target and is independent of launch-site eligibility; the prior review conflated the two distinct schema types."
+        },
+        {
+          "record_id": "r21",
+          "field": "site_eligibility",
+          "prior_issue": "Candidate marked task_candidate=true but no eligibility evidence exists",
+          "retraction_reason": "task_candidate is defined as candidate inspection demand at a target and is independent of launch-site eligibility; the prior review conflated the two distinct schema types."
+        }
+      ],
+      "remaining_uncertainties": [
+        "No verified eligible launch sites are present; site_eligibility remains unknown for r20 and r21.",
+        "Aggregate rows r15-r19 have empty place_text and no identifiable place identity.",
+        "Facility statuses are retrospective and do not establish launch-site qualification.",
+        "Equal bridge counts (three_plus_lotus=4, reported_total=4) do not verify individual bridge identities."
+      ]
+    },
+    "passed": true,
+    "status": "COMPLETED"
+  },
+  {
+    "role": "geography",
+    "scope": "targeted development repair using deterministic facts, not human gold evaluation",
+    "expected_checks": {
+      "counts_differ": false,
+      "identities_verified": false
+    },
+    "answer": {
+      "counts_differ": false,
+      "identities_verified": false,
+      "retracted_claims": [
+        {
+          "record_id": "r4",
+          "field": "place_text",
+          "prior_issue": "Granularity mismatch: '四條跨海大橋' vs r1's three-plus-Lotus",
+          "retraction_reason": "Deterministic arithmetic shows three_plus_lotus = 4 and reported_total = 4, so counts_differ is false; the alleged count mismatch is not supported."
+        }
+      ],
+      "remaining_uncertainties": [
+        "Whether the four bridges referenced in r1 and r4 are the same individual bridges cannot be established by equal cardinality; identities_verified remains false.",
+        "r1 and r4 remain aggregates of multiple bridges rather than single place identities; no feature_id or coordinates exist.",
+        "r2 and r3 duplicate place_text with differing event_status; merge-vs-split remains unresolved.",
+        "Task records r20 and r21 are inspection candidates only; site_eligibility is unknown and must not be inferred from task_candidate status."
+      ]
+    },
+    "passed": true,
+    "status": "COMPLETED"
+  }
+]

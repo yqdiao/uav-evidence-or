@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "agent_future_metadata_excluded": true,
+  "decision_compiler_reads_future_file": false,
+  "same_decision_numeric_hash": "675873c5de252570658bbf264530cc5270f407b37254f8260f62c4b36f5a8350"
+}

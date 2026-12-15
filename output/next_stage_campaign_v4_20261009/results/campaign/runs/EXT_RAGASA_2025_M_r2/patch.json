@@ -1,0 +1,130 @@
+{
+  "patches": [
+    {
+      "id": "r1",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r2",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r3",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r4",
+      "set": {
+        "event_status": "reopened"
+      }
+    },
+    {
+      "id": "r5",
+      "set": {
+        "event_status": "reopened"
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    {
+      "id": "r1",
+      "field": "event_status",
+      "issue": "Closure was temporary during typhoon and reopened; status 'closed' may misrepresent current state at T0",
+      "evidence_source_id": "RAGASA_2025_SUMMARY",
+      "evidence": "西灣大橋下層行車道則於下午6時開放予輕型客車和特許車輛通行，而在九號及十號風球期間，基於安全理由一度採取了封閉措施。",
+      "suggestion": "Set event_status to reopened or clarify temporary closure"
+    },
+    {
+      "id": "r2",
+      "field": "event_status",
+      "issue": "Bridges reopened at 11pm; 'closed' status may be stale relative to T0",
+      "evidence_source_id": "RAGASA_2025_SUMMARY",
+      "evidence": "四條跨海大橋及蓮花大橋於晚上11時重新開放",
+      "suggestion": "Set event_status to reopened"
+    },
+    {
+      "id": "r3",
+      "field": "event_status",
+      "issue": "Status 'closed' conflicts with evidence of reopening at midnight",
+      "evidence_source_id": "RAGASA_2025_SUMMARY",
+      "evidence": "港珠澳大橋口岸於9月25日凌晨零時恢復正常通行及通關服務",
+      "suggestion": "Set event_status to reopened or clarify closure window"
+    },
+    {
+      "id": "r4",
+      "field": "event_status",
+      "issue": "Status 'closed' conflicts with evidence of reopening at 9pm",
+      "evidence_source_id": "RAGASA_2025_SUMMARY",
+      "evidence": "關閘、青茂、珠澳跨境工業區陸路口岸已恢復通關服務",
+      "suggestion": "Set event_status to reopened or clarify closure window"
+    },
+    {
+      "id": "r5",
+      "field": "event_status",
+      "issue": "Status 'closed' conflicts with evidence of reopening at 11pm",
+      "evidence_source_id": "RAGASA_2025_SUMMARY",
+      "evidence": "橫琴口岸旅檢大廳亦於晚上11時恢復通關服務",
+      "suggestion": "Set event_status to reopened or clarify closure window"
+    },
+    {
+      "id": "r12",
+      "field": "task_candidate",
+      "issue": "Damage stated but no specific facility named; geometry unresolved",
+      "evidence_source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+      "evidence": "其餘的體育設施，因受到不同程度的損壞，須進一步檢查及評估後再作出重新對外開放公佈",
+      "suggestion": "Keep task_candidate true but flag unresolved geometry"
+    },
+    {
+      "id": "r1",
+      "field": "place_text",
+      "issue": "Name denotes lower deck of bridge, not the bridge; lookup only matches bridge or lexicon mention",
+      "evidence_source_id": "place_lookup",
+      "evidence": "西灣大橋下層行車道",
+      "suggestion": "Keep feature_id null; do not join to SMG_SAI_VAN meteorological station"
+    },
+    {
+      "id": "r2",
+      "field": "place_text",
+      "issue": "Aggregate of four bridges plus Lotus Bridge; no single feature; geometry unresolved",
+      "evidence_source_id": "place_lookup",
+      "evidence": "蓮花大橋",
+      "suggestion": "Split into individual bridges or keep unresolved aggregate"
+    },
+    {
+      "id": "r10",
+      "field": "feature_id",
+      "issue": "Museum has sourced_current_proxy geometry but historical geometry and flight target point unverified",
+      "evidence_source_id": "place_lookup",
+      "evidence": "sourced_current_proxy",
+      "suggestion": "Keep feature_id and coordinates null; compiler may join under declared assumptions"
+    }
+  ],
+  "wind_audit": {
+    "event_id": "EXT_RAGASA_2025",
+    "T0": "2025-09-25T00:45:00+08:00",
+    "historical_as_issued_verified": false,
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "target_rows_not_after_T0": 8,
+    "target_rows_after_T0": 17,
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 0.9999999999999998,
+    "min_probability": 0.013,
+    "scenario_file_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "actual_scenario_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption."
+  },
+  "completeness": "needs_review"
+}

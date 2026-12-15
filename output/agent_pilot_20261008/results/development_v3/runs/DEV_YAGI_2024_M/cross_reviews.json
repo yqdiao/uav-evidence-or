@@ -1,0 +1,89 @@
+{
+  "geography": {
+    "challenges": [
+      {
+        "record_id": "r3",
+        "field": "place_text",
+        "issue": "Duplicate of r6; same place_text and event_status, no distinguishing evidence",
+        "evidence_source_id": "YAGI_SUMMARY",
+        "evidence": "西灣大橋下層行車道於昨（5）日晚上11時正開放",
+        "suggestion": "Merge r3 and r6 into one record or add distinguishing evidence"
+      },
+      {
+        "record_id": "r4",
+        "field": "place_text",
+        "issue": "Near-duplicate of r5; wording differs (三條澳氹 vs 三條) but both refer to same bridges",
+        "evidence_source_id": "YAGI_SUMMARY",
+        "evidence": "三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉",
+        "suggestion": "Reconcile r4/r5 as same referent; keep distinct statuses only if sourced"
+      },
+      {
+        "record_id": "r7",
+        "field": "place_text",
+        "issue": "Only a document-mention lexicon entry; not a verified feature, no coordinates admissible",
+        "evidence_source_id": "MENTION_07",
+        "evidence": "Shared development lexicon; mention is not a verified geographic feature",
+        "suggestion": "Keep feature_id/lat/lon null; do not promote to accepted place"
+      }
+    ],
+    "summary": "Place texts are unverified lexicon mentions or duplicates; no coordinates or feature IDs are admissible, and r3/r6 plus r4/r5 need deduplication. Site eligibility remains unknown, so no launch site can be claimed."
+  },
+  "candidate_site": {
+    "challenges": [
+      {
+        "record_id": "r5",
+        "field": "event_status",
+        "issue": "Reopened bridge is not a qualified launch site; eligibility stays unknown",
+        "evidence_source_id": "site_registry",
+        "evidence": "Weather stations and reopened public facilities are not verified launch sites.",
+        "suggestion": "Keep site_eligibility unknown; do not treat reopened status as eligibility."
+      },
+      {
+        "record_id": "r3",
+        "field": "place_text",
+        "issue": "西灣大橋下層行車道 is an unverified document-mention lexicon entry, not a feature ID",
+        "evidence_source_id": "site_registry",
+        "evidence": "西灣大橋下層行車道 are unverified or document-mention lexicon entries.",
+        "suggestion": "Do not assign feature_id or coordinates; qualification remains unknown."
+      },
+      {
+        "record_id": "r7",
+        "field": "place_text",
+        "issue": "內港低窪地區 is a forecast flood-area mention, not a verified site",
+        "evidence_source_id": "YAGI_FORECAST",
+        "evidence": "預料本澳內港低窪地區於今日早上8時至下午3時有約0.5米水浸",
+        "suggestion": "Keep eligibility unknown; no coordinates or feature ID may be inferred."
+      }
+    ],
+    "summary": "No verified eligible launch sites exist (registry MISSING_ELIGIBILITY_EVIDENCE); all proposed records correctly stay unknown, but bridge/facility status must not be read as site qualification."
+  },
+  "history": {
+    "challenges": [
+      {
+        "record_id": "DEV_YAGI_2024",
+        "field": "as_issued_status",
+        "issue": "As-issued forecast status is UNVERIFIED; proposal must not imply verified as-issued limits",
+        "evidence_source_id": "wind_manifest",
+        "evidence": "historical_as_issued_verified:false",
+        "suggestion": "Keep labeled UNVERIFIED/development; do not claim as-issued verification"
+      },
+      {
+        "record_id": "DEV_YAGI_2024",
+        "field": "evaluation_excluded_probability_mass",
+        "issue": "Excluded mass differs between training (0.04696) and evaluation (0.16667); not interchangeable",
+        "evidence_source_id": "wind_manifest",
+        "evidence": "excluded_probability_mass:0.04695652173913045",
+        "suggestion": "Report both separately with their own denominators"
+      },
+      {
+        "record_id": "DEV_YAGI_2024",
+        "field": "fleet_note",
+        "issue": "Common-speed assumption conflicts with original drones.csv per-type airspeeds; fleet limits unresolved",
+        "evidence_source_id": "wind_manifest",
+        "evidence": "Do not import original drones.csv",
+        "suggestion": "State common-speed assumption explicitly; fleet limits remain unverified"
+      }
+    ],
+    "summary": "Contract PASS and hashes match manifest; as-issued status UNVERIFIED and fleet/units assumptions are development-only, not verified flight limits."
+  }
+}

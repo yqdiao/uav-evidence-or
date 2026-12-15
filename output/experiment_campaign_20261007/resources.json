@@ -1,0 +1,9 @@
+{
+  "python": "3.13.4",
+  "system": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "logical_cpus": 10,
+  "memory_total_gb": 16.0,
+  "memory_available_gb": 3.79,
+  "disk_free_gb": 139.01,
+  "swap": "unavailable in sandbox"
+}

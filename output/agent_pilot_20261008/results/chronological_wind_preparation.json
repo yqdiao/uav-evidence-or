@@ -1,0 +1,18 @@
+[
+  {
+    "event_id": "DEV_SAOLA_2023",
+    "training_storm_count": 40,
+    "training_rows": 1025,
+    "conditional_training_rows": 978,
+    "target_rows_after_T0": 0,
+    "representatives": 30
+  },
+  {
+    "event_id": "DEV_YAGI_2024",
+    "training_storm_count": 45,
+    "training_rows": 1150,
+    "conditional_training_rows": 1096,
+    "target_rows_after_T0": 14,
+    "representatives": 30
+  }
+]

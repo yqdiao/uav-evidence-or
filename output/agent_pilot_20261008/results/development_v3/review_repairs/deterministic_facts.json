@@ -1,0 +1,53 @@
+{
+  "T0_utc": "2023-09-03T00:00:00+00:00",
+  "interval_left_open": "2023-09-03T08:00:00+08:00",
+  "interval_right_closed": "2023-09-03T14:00:00+08:00",
+  "horizon_hours": 6.0,
+  "sample_count": 6,
+  "sample_times_utc": [
+    "2023-09-03T01:00:00+00:00",
+    "2023-09-03T02:00:00+00:00",
+    "2023-09-03T03:00:00+00:00",
+    "2023-09-03T04:00:00+00:00",
+    "2023-09-03T05:00:00+00:00",
+    "2023-09-03T06:00:00+00:00"
+  ],
+  "all_samples_in_declared_interval": true,
+  "first_to_last_sample_hours": 5.0,
+  "task_candidate_definition": "Candidate inspection demand at a target; independent of launch-site eligibility.",
+  "site_eligibility_definition": "Eligibility for launch operations at a proposed base, with yes/no/unknown evidence.",
+  "task_records": [
+    {
+      "id": "r20",
+      "source_id": "SAOLA_SPORTS",
+      "place_text": "氹仔中央公園泳池",
+      "event_status": "closed_pending_inspection",
+      "evidence": "氹仔中央公園泳池及路環小型賽車場需再作進一步檢查及維修工作",
+      "task_candidate": true,
+      "reason": "Explicit further inspection and repair required",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r21",
+      "source_id": "SAOLA_SPORTS",
+      "place_text": "路環小型賽車場",
+      "event_status": "closed_pending_inspection",
+      "evidence": "氹仔中央公園泳池及路環小型賽車場需再作進一步檢查及維修工作",
+      "task_candidate": true,
+      "reason": "Explicit further inspection and repair required",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    }
+  ],
+  "bridge_count_arithmetic": {
+    "three_plus_lotus": 4,
+    "reported_total": 4,
+    "counts_differ": false,
+    "identity_note": "Equal cardinalities alone do not verify individual bridge identities."
+  }
+}

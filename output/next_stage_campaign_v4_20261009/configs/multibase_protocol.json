@@ -1,0 +1,174 @@
+{
+  "phase": "conditional_idealized_development",
+  "source_scenario_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+  "wind_reduction": "Deterministic first/stride medoids at indices 0,5,10,15,20,25 of the frozen chronological 30-scenario Ragasa training set. Assign all 30 weights by nearest u/v; counts still sum5000. Six positive scenarios, not the original150.",
+  "wind_mapping": [
+    {
+      "source_scenario_id": "D000",
+      "representative": "D000",
+      "assigned_count_5000": 280
+    },
+    {
+      "source_scenario_id": "D001",
+      "representative": "D000",
+      "assigned_count_5000": 156
+    },
+    {
+      "source_scenario_id": "D002",
+      "representative": "D000",
+      "assigned_count_5000": 212
+    },
+    {
+      "source_scenario_id": "D003",
+      "representative": "D000",
+      "assigned_count_5000": 74
+    },
+    {
+      "source_scenario_id": "D004",
+      "representative": "D000",
+      "assigned_count_5000": 280
+    },
+    {
+      "source_scenario_id": "D005",
+      "representative": "D005",
+      "assigned_count_5000": 76
+    },
+    {
+      "source_scenario_id": "D006",
+      "representative": "D010",
+      "assigned_count_5000": 145
+    },
+    {
+      "source_scenario_id": "D007",
+      "representative": "D005",
+      "assigned_count_5000": 265
+    },
+    {
+      "source_scenario_id": "D008",
+      "representative": "D005",
+      "assigned_count_5000": 158
+    },
+    {
+      "source_scenario_id": "D009",
+      "representative": "D020",
+      "assigned_count_5000": 127
+    },
+    {
+      "source_scenario_id": "D010",
+      "representative": "D010",
+      "assigned_count_5000": 200
+    },
+    {
+      "source_scenario_id": "D011",
+      "representative": "D005",
+      "assigned_count_5000": 223
+    },
+    {
+      "source_scenario_id": "D012",
+      "representative": "D020",
+      "assigned_count_5000": 99
+    },
+    {
+      "source_scenario_id": "D013",
+      "representative": "D000",
+      "assigned_count_5000": 208
+    },
+    {
+      "source_scenario_id": "D014",
+      "representative": "D000",
+      "assigned_count_5000": 195
+    },
+    {
+      "source_scenario_id": "D015",
+      "representative": "D015",
+      "assigned_count_5000": 168
+    },
+    {
+      "source_scenario_id": "D016",
+      "representative": "D000",
+      "assigned_count_5000": 238
+    },
+    {
+      "source_scenario_id": "D017",
+      "representative": "D000",
+      "assigned_count_5000": 233
+    },
+    {
+      "source_scenario_id": "D018",
+      "representative": "D000",
+      "assigned_count_5000": 197
+    },
+    {
+      "source_scenario_id": "D019",
+      "representative": "D000",
+      "assigned_count_5000": 184
+    },
+    {
+      "source_scenario_id": "D020",
+      "representative": "D020",
+      "assigned_count_5000": 134
+    },
+    {
+      "source_scenario_id": "D021",
+      "representative": "D005",
+      "assigned_count_5000": 125
+    },
+    {
+      "source_scenario_id": "D022",
+      "representative": "D005",
+      "assigned_count_5000": 105
+    },
+    {
+      "source_scenario_id": "D023",
+      "representative": "D005",
+      "assigned_count_5000": 65
+    },
+    {
+      "source_scenario_id": "D024",
+      "representative": "D005",
+      "assigned_count_5000": 87
+    },
+    {
+      "source_scenario_id": "D025",
+      "representative": "D025",
+      "assigned_count_5000": 72
+    },
+    {
+      "source_scenario_id": "D026",
+      "representative": "D015",
+      "assigned_count_5000": 143
+    },
+    {
+      "source_scenario_id": "D027",
+      "representative": "D000",
+      "assigned_count_5000": 227
+    },
+    {
+      "source_scenario_id": "D028",
+      "representative": "D000",
+      "assigned_count_5000": 148
+    },
+    {
+      "source_scenario_id": "D029",
+      "representative": "D010",
+      "assigned_count_5000": 176
+    }
+  ],
+  "common_fleet_per_type": 3,
+  "total_drones": 9,
+  "p_values": [
+    1,
+    2,
+    3
+  ],
+  "repetitions": 2,
+  "budgets_seconds": 30,
+  "workers": 2,
+  "threads_per_worker": 1,
+  "task_scope": "Synthetic three-location stress instance using sourced proxy geometries from different report events. Only museum was a Ragasa named damage task; do not claim all three were Ragasa damage locations.",
+  "comparison": "Same fleet, targets, geometry, scenario probabilities, aircraft, task parameters and objective across p. Only number of bases changes. Zero idle/opening costs are inherited; unused aircraft create no cost.",
+  "formal_test": false,
+  "semantic_accuracy": null,
+  "real_eligibility": "unknown",
+  "p2_p3_structural_fleet_requirement_satisfied": true
+}

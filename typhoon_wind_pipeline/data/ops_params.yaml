@@ -1,0 +1,76 @@
+# Operational parameters for D-FLAS-SEC (Macau typhoon case)
+# Complements stations/targets/drones/scenario CSVs from the wind pipeline.
+
+instance_name: Macau_N11_M9_K3_S150
+
+# First-stage resource limits
+p: 5                 # max activated bases
+R_max: 3             # planned sortie slots per drone
+H: 180.0             # response window length (minutes)
+
+# Default base capacity C_j (override per station below if needed)
+default_C_j: 2
+
+# Per-station capacity overrides (optional)
+# station_capacity:
+#   SMG_TAIPA_GRANDE: 3
+
+# Target priorities h_i and deadlines l_i (minutes from window start)
+# Defaults apply to any target not listed
+default_h_i: 100.0
+default_l_i: 120.0
+
+target_priority:
+  T_INNER_HARBOUR: 150.0
+  T_AREIA_PRETA: 140.0
+  T_FAI_CHI_KEI: 130.0
+  T_ILHA_VERDE: 130.0
+  T_HORTA_E_COSTA: 120.0
+  T_PORTAS_DO_CERCO: 110.0
+  T_BARRA: 120.0
+  T_OLD_TAIPA: 100.0
+  T_PRAIA_GRANDE: 100.0
+
+target_deadline:
+  T_INNER_HARBOUR: 90.0
+  T_AREIA_PRETA: 100.0
+  T_FAI_CHI_KEI: 100.0
+  T_ILHA_VERDE: 110.0
+  T_HORTA_E_COSTA: 110.0
+  T_PORTAS_DO_CERCO: 120.0
+  T_BARRA: 100.0
+  T_OLD_TAIPA: 130.0
+  T_PRAIA_GRANDE: 120.0
+
+# Drone energy / duty parameters (keyed by drones.csv id)
+# bar_E_ij^k = 2 * beta_k * d_ij  (d_ij in metres); B_k in same energy units
+drone_ops:
+  D1:
+    B_k: 25000.0       # per-sortie battery capacity (approx energy units)
+    beta_k: 1.0        # energy per metre (nominal)
+    T_k: 150.0         # cumulative duty-time budget (minutes)
+    p_k_O: 80.0        # fixed overrun penalty
+    p_k_D: 2.0         # per-minute overrun penalty
+  D2:
+    B_k: 35000.0
+    beta_k: 1.2
+    T_k: 180.0
+    p_k_O: 100.0
+    p_k_D: 2.5
+  D3:
+    B_k: 18000.0
+    beta_k: 0.8
+    T_k: 120.0
+    p_k_O: 60.0
+    p_k_D: 1.5
+
+# Recourse / risk parameters
+kappa_C: 0.5         # cancellation cost multiplier on h_i
+eta_L: 1.0           # deadline-miss penalty multiplier on h_i
+alpha: 0.9           # CVaR confidence level
+lambda_risk: 0.5     # CVaR weight in objective (16)
+
+# Solver defaults (CLI can override)
+S_use: 75
+time_limit_sec: 600
+mip_gap: 0.02

@@ -1,0 +1,24 @@
+[
+  {
+    "event_id": "DEV_SAOLA_2023",
+    "evaluation_rows": 6,
+    "evaluation_in_domain_rows": 6,
+    "evaluation_start_utc": "2023-09-03T01:00:00+00:00",
+    "evaluation_end_utc": "2023-09-03T06:00:00+00:00",
+    "evaluation_grid": {
+      "latitude": 22.25,
+      "longitude": 113.5
+    }
+  },
+  {
+    "event_id": "DEV_YAGI_2024",
+    "evaluation_rows": 6,
+    "evaluation_in_domain_rows": 5,
+    "evaluation_start_utc": "2024-09-06T08:00:00+00:00",
+    "evaluation_end_utc": "2024-09-06T13:00:00+00:00",
+    "evaluation_grid": {
+      "latitude": 22.25,
+      "longitude": 113.5
+    }
+  }
+]

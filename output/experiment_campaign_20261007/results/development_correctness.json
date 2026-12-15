@@ -1,0 +1,143 @@
+{
+  "scope": "Development correctness checks, not held-out experiments",
+  "new_independent_oracle": true,
+  "singleton_feasibility_theorem": {
+    "rows": 22,
+    "feasible": 19,
+    "infeasible": 3,
+    "equivalence_with_independent_integer_enumeration": true,
+    "constructive_schedules_checked": 19,
+    "wind_gauge_triangle_tests": 375
+  },
+  "neighborhood_cut": {
+    "patterns": 18,
+    "radius": 1,
+    "patterns_inside": 4,
+    "neighborhood_lb": 0.22564099214058947,
+    "globally_valid": true,
+    "nontrivial_patterns": 4,
+    "point_cut_nontrivial_patterns": 1
+  },
+  "duty_column_generation_highs": {
+    "rows": [
+      {
+        "z": 0,
+        "scenario": 0,
+        "cg_lp": 0.9419383344301453,
+        "integer": 0.9419383344301454,
+        "iterations": 2,
+        "initial": 14,
+        "final": 16,
+        "universe": 69
+      },
+      {
+        "z": 0,
+        "scenario": 1,
+        "cg_lp": 1.0241694869565474,
+        "integer": 1.024898687439489,
+        "iterations": 2,
+        "initial": 14,
+        "final": 17,
+        "universe": 45
+      },
+      {
+        "z": 0,
+        "scenario": 2,
+        "cg_lp": 1.1142264855407655,
+        "integer": 1.1142264855407658,
+        "iterations": 2,
+        "initial": 14,
+        "final": 16,
+        "universe": 39
+      },
+      {
+        "z": 1,
+        "scenario": 0,
+        "cg_lp": 0.514153223851095,
+        "integer": 0.5255897444434137,
+        "iterations": 3,
+        "initial": 14,
+        "final": 25,
+        "universe": 69
+      },
+      {
+        "z": 1,
+        "scenario": 1,
+        "cg_lp": 0.7032564870094754,
+        "integer": 0.810893691700342,
+        "iterations": 2,
+        "initial": 14,
+        "final": 21,
+        "universe": 45
+      },
+      {
+        "z": 1,
+        "scenario": 2,
+        "cg_lp": 0.7779319891248316,
+        "integer": 0.8612065723522709,
+        "iterations": 2,
+        "initial": 14,
+        "final": 21,
+        "universe": 39
+      }
+    ],
+    "pricing_closed_all": true,
+    "complete_pool_integer_matches_route_MILP": true,
+    "integer_matches_independent_enumeration": true
+  },
+  "new_driver": [
+    {
+      "master_resolve_policy": "after_full_certification",
+      "workers": 1,
+      "UB": 1.108907580378399,
+      "LB": 1.108907580378399,
+      "master_calls": 3,
+      "certified_pairs": 6,
+      "seconds": 0.0447377918753773
+    },
+    {
+      "master_resolve_policy": "after_full_certification",
+      "workers": 2,
+      "UB": 1.108907580378399,
+      "LB": 1.108907580378399,
+      "master_calls": 3,
+      "certified_pairs": 6,
+      "seconds": 0.34777820901945233
+    },
+    {
+      "master_resolve_policy": "after_each_batch",
+      "workers": 1,
+      "UB": 1.108907580378399,
+      "LB": 1.108907580378399,
+      "master_calls": 5,
+      "certified_pairs": 6,
+      "seconds": 0.049166582990437746
+    },
+    {
+      "master_resolve_policy": "after_each_batch",
+      "workers": 2,
+      "UB": 1.108907580378399,
+      "LB": 1.108907580378399,
+      "master_calls": 5,
+      "certified_pairs": 6,
+      "seconds": 0.3356652909424156
+    }
+  ],
+  "negative_deadlines": {
+    "status": "OPTIMAL",
+    "objective": 23.541938334430146,
+    "enumeration": 23.54193833443015
+  },
+  "individually_reachable_but_joint_infeasible": {
+    "status": "INFEASIBLE",
+    "seconds": 0.006416624877601862
+  },
+  "deadline": {
+    "status": "TIME_LIMIT",
+    "LB": 0.0,
+    "UB": 1.5583973133254554,
+    "seconds": 0.020309875020757318,
+    "deadline_overrun_seconds": 0.0003098750207573171
+  },
+  "status": "PASS"
+}

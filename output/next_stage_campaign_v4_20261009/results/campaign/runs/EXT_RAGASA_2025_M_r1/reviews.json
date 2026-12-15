@@ -1,0 +1,98 @@
+[
+  {
+    "role": "semantics",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Closure was temporary during typhoon and reopened; status 'closed' may misrepresent post-T0 state",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道則於下午6時開放予輕型客車和特許車輛通行，而在九號及十號風球期間，基於安全理由一度採取了封閉措施。",
+          "suggestion": "Mark as reopened/temporary closure, not damage"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Bridge closures were precautionary and reopened at 11pm; not damage",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "封閉四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+          "suggestion": "Reclassify as preventive closure, reopened"
+        },
+        {
+          "record_id": "r12",
+          "field": "task_candidate",
+          "issue": "Damaged sports facilities pending inspection; task candidate supported but geometry unresolved",
+          "evidence_source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+          "evidence": "其餘的體育設施，因受到不同程度的損壞，須進一步檢查及評估後再作出重新對外開放公佈",
+          "suggestion": "Keep as candidate; geometry remains unknown"
+        }
+      ],
+      "summary": "Most records are temporary closures or preventive actions, not damage. Only r10 and r12 have explicit damage/pending inspection. Geometry and eligibility unresolved."
+    }
+  },
+  {
+    "role": "geography",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "place_text",
+          "issue": "Name denotes a bridge deck/lower carriageway, not the meteorological station of the same name; joining to SMG_SAI_VAN would be a false identity.",
+          "evidence_source_id": "place_lookup",
+          "evidence": "西灣大橋下層行車道",
+          "suggestion": "Keep feature_id and coordinates null; do not join to SMG_SAI_VAN."
+        },
+        {
+          "record_id": "r2",
+          "field": "place_text",
+          "issue": "Aggregate of four bridges plus Lotus Bridge; not a single point geometry, so no one feature can represent it.",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "封閉四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+          "suggestion": "Treat as multi-feature aggregate; leave geometry null."
+        },
+        {
+          "record_id": "r8",
+          "field": "place_text",
+          "issue": "Six distinct districts/roads listed as one record; conflates separate places and mixes region-level with road-level extents.",
+          "evidence_source_id": "RAGASA_2025_IAM_PREVENTION",
+          "evidence": "新橋區、內港區、下環區、氹仔舊城區、路氹連貫公路、路環石排灣大馬路等加密排查和清理",
+          "suggestion": "Split into separate records or mark as aggregate; geometry unresolved."
+        }
+      ],
+      "summary": "Three supported issues: false identity risk for 西灣大橋下層行車道 versus the same-named station, an unsplittable multi-bridge aggregate, and a six-place conflation. All coordinates and feature IDs correctly remain null; real site eligibility is unknown, study-site eligibility assumed."
+    }
+  },
+  {
+    "role": "history",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Closure was temporary and later reopened; status 'closed' may misrepresent final state",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道恢復開放",
+          "suggestion": "Use 'reopened' or note temporary closure"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Bridges reopened at 23:00; 'closed' may misrepresent final state",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "四條跨海大橋及蓮花大橋於晚上11時重新開放",
+          "suggestion": "Use 'reopened' or note temporary closure"
+        },
+        {
+          "record_id": "r10",
+          "field": "site_eligibility",
+          "issue": "Museum has sourced geometry but launch eligibility remains unknown",
+          "evidence_source_id": "MARITIME_MUSEUM",
+          "evidence": "unknown",
+          "suggestion": "Keep eligibility unknown; do not infer launch suitability"
+        }
+      ],
+      "summary": "Wind manifest contract passes; target geometry unresolved and as-issued version unverified. Several closure statuses are temporary and later reopened."
+    }
+  }
+]

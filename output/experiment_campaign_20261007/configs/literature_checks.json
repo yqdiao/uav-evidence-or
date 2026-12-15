@@ -1,0 +1,37 @@
+[
+  {
+    "title": "OR-LLM-Agent",
+    "url": "https://arxiv.org/abs/2503.10009v3",
+    "scope": "Verified title, five authors, sequential modeling/code/debugging roles; fixed-optimization input construction is a distinct task."
+  },
+  {
+    "title": "OptimAI",
+    "url": "https://arxiv.org/abs/2504.16918v3",
+    "scope": "Verified four roles and explicit ablations; use as closely related multi-agent OR formulation work."
+  },
+  {
+    "title": "DisasTeller",
+    "url": "https://www.nature.com/articles/s41467-025-68216-z",
+    "scope": "Verified 2026 publication, four specialized agents and reported upstream error propagation."
+  },
+  {
+    "title": "AutoGen",
+    "url": "https://arxiv.org/abs/2308.08155v2",
+    "scope": "Verified conversational framework integrating tools and humans; generic infrastructure."
+  },
+  {
+    "title": "Smart Predict then Optimize",
+    "url": "https://pubsonline.informs.org/doi/10.1287/mnsc.2020.3922",
+    "scope": "Verified 2022 volume68(1),9-26; downstream decision loss, not evidence extraction."
+  },
+  {
+    "title": "Two-stage SPO",
+    "url": "https://pubsonline.informs.org/doi/10.1287/ijoo.2023.0088",
+    "scope": "Verified Estes and Richard 2023,5(3),295-320; two-stage LP with side information."
+  },
+  {
+    "title": "Logic-based Benders",
+    "url": "https://link.springer.com/article/10.1007/s10107-003-0375-9",
+    "scope": "Verified inference-dual decomposition; claim at general methodological level only."
+  }
+]

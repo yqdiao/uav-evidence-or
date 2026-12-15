@@ -1,0 +1,209 @@
+{
+  "status": "PASS",
+  "scope": "deterministic actual contract fixtures; no semantic or Agent comparison",
+  "diagnostic_manifest": {
+    "wind_unit": "m/s",
+    "coordinate_system": "local_metric",
+    "reference_origin": "2026-01-01T00:00:00+00:00",
+    "source_files": [
+      {
+        "path": "raw/wind_observations.csv",
+        "sha256": "cbe913ce557d0c94b75d695d79b2be479b298cf081d829ea51f9b2a16215b727"
+      },
+      {
+        "path": "raw/typhoon_events.csv",
+        "sha256": "dd64eaf21bec2e6239c1d8a39c2a4e22393afd7a6f2c6279e06f8bbdc5ac4271"
+      },
+      {
+        "path": "raw/holdout_events.csv",
+        "sha256": "72b421d02a61d8d02661eae7580310752ac871341275bfeb470a3fd7225064a6"
+      }
+    ],
+    "training_sids": [
+      "2017161N13119",
+      "2017202N19124",
+      "2017232N19130",
+      "2017236N15129",
+      "2017242N19122",
+      "2017253N14130",
+      "2017267N18116",
+      "2017284N15134",
+      "2018153N12113",
+      "2018195N19138",
+      "2018221N17112",
+      "2018250N12170",
+      "2018251N20122",
+      "2018294N08161",
+      "2019182N18114",
+      "2019210N16117",
+      "2019231N13135",
+      "2019236N08143",
+      "2019242N18126",
+      "2020160N10133",
+      "2020211N14124",
+      "2020229N18123",
+      "2020285N17120",
+      "2020291N06141",
+      "2021161N18115",
+      "2021185N13121",
+      "2021198N19117",
+      "2021214N21110",
+      "2021248N11131",
+      "2021276N07131",
+      "2021280N14137",
+      "2021346N05145",
+      "2022180N15117",
+      "2022215N21118",
+      "2022220N16110",
+      "2022232N18131",
+      "2022285N17140",
+      "2022299N11134",
+      "2023194N16123",
+      "2023201N13134",
+      "2023234N18128",
+      "2023239N18144",
+      "2023271N14144",
+      "2024151N18113",
+      "2024198N08130",
+      "2024244N09137",
+      "2024293N13141",
+      "2024307N06143",
+      "2024312N14145",
+      "2024313N10169",
+      "2025161N15114",
+      "2025175N16117",
+      "2025184N20122",
+      "2025197N14131",
+      "2025218N19149",
+      "2025229N17111",
+      "2025233N15126",
+      "2025240N15117",
+      "2025248N18120",
+      "2025259N13126",
+      "2025260N13138",
+      "2025274N14133"
+    ],
+    "holdout_sids": [
+      "2025289N13140",
+      "2025308N09144"
+    ]
+  },
+  "wind_regeneration": {
+    "source_hashes": {
+      "wind_observations.csv": "cbe913ce557d0c94b75d695d79b2be479b298cf081d829ea51f9b2a16215b727",
+      "typhoon_events.csv": "dd64eaf21bec2e6239c1d8a39c2a4e22393afd7a6f2c6279e06f8bbdc5ac4271",
+      "holdout_events.csv": "72b421d02a61d8d02661eae7580310752ac871341275bfeb470a3fd7225064a6"
+    },
+    "observations": 1625,
+    "train": 1575,
+    "train_retained": 1492,
+    "train_outside_mass": 0.05269841269841269,
+    "holdout": 50,
+    "holdout_storms": [
+      "2025289N13140",
+      "2025308N09144"
+    ],
+    "scenario150_max_error_against_archive": 8.881784197001252e-16,
+    "scenario_generation": "condition first, paired PCG64 bootstrap 5000, selection pool 800, forward selection, assign all 5000",
+    "sampling_seed": 42,
+    "scenario_sizes": [
+      6,
+      30,
+      150
+    ],
+    "scope": "aggregate historical benchmark; not event-specific T0 reconstruction"
+  },
+  "fixtures": [
+    {
+      "fixture": "canonical",
+      "expected_rejection": false,
+      "rejected": false,
+      "reason": null
+    },
+    {
+      "fixture": "unit_knot",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "normalize wind unit before admission"
+    },
+    {
+      "fixture": "unit_kmh",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "normalize wind unit before admission"
+    },
+    {
+      "fixture": "geographic_unprojected",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "project geographic coordinates before optimization"
+    },
+    {
+      "fixture": "manifest_checksum",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "source checksum mismatch"
+    },
+    {
+      "fixture": "missing_file",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "required source file missing"
+    },
+    {
+      "fixture": "storm_split_overlap",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "whole-storm train/evaluation overlap"
+    },
+    {
+      "fixture": "unresolved_storm",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "unresolved storm identifier"
+    },
+    {
+      "fixture": "missing_time",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "Invalid isoformat string: ''"
+    },
+    {
+      "fixture": "mandatory_task_unresolved",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "incomplete_representation"
+    },
+    {
+      "fixture": "wind_domain",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "the structural certificate requires operating wind < airspeed"
+    },
+    {
+      "fixture": "negative_deadline_valid",
+      "expected_rejection": false,
+      "rejected": false,
+      "reason": null
+    },
+    {
+      "fixture": "zero_probability",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "fixture": "duplicate_scenario",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "scenario identifiers must be unique"
+    },
+    {
+      "fixture": "wind_above_domain",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "retained scenario outside the declared operating domain"
+    }
+  ],
+  "unit_roundtrip_passed": true
+}

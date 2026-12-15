@@ -1,0 +1,168 @@
+[
+  {
+    "p": 2,
+    "monolithic": {
+      "status": "TIME_LIMIT",
+      "objective": 0.2598814020811449,
+      "best_bound": 0.10981795420520542,
+      "seconds": 30.04666454088874,
+      "gap": 0.5774304997365066,
+      "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+      "presolve_retry": false
+    },
+    "independent_audit": {
+      "passed": true,
+      "expectation": 0.16808369604587245,
+      "cvar": 0.1835954120705609,
+      "objective": 0.2598814020811529,
+      "scenarios": [
+        {
+          "finish_min": 12.7025566590145,
+          "cost": 13.264218838440836,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.17217573301732503,
+          "routes": 2
+        },
+        {
+          "finish_min": 9.943816804926684,
+          "cost": 14.477741938666997,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.15525384973439066,
+          "routes": 3
+        },
+        {
+          "finish_min": 10.976154404290348,
+          "cost": 15.384763917291092,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.1683917729555417,
+          "routes": 3
+        },
+        {
+          "finish_min": 11.842184763552758,
+          "cost": 15.442044156623627,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.17589509381272445,
+          "routes": 3
+        },
+        {
+          "finish_min": 10.333614331479277,
+          "cost": 14.147554913592806,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.15685122733029133,
+          "routes": 3
+        },
+        {
+          "finish_min": 16.442339563405078,
+          "cost": 19.678798217925195,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.23541348745133495,
+          "routes": 2
+        }
+      ],
+      "checks": [
+        "exact_p",
+        "every_type_each_base",
+        "fixed_individual_home",
+        "full_coverage_once",
+        "elementary_closed_routes",
+        "independent_wind_physics",
+        "battery_with_service",
+        "no_overlap",
+        "turn_between_only",
+        "completion",
+        "soft_lateness",
+        "actual_return",
+        "cost",
+        "weighted_tail_CVaR",
+        "objective"
+      ]
+    },
+    "complete_routes": true,
+    "rows": 20476,
+    "variables": 10445,
+    "seconds_including_build_and_audit": 30.0868081250228
+  },
+  {
+    "p": 3,
+    "monolithic": {
+      "status": "OPTIMAL",
+      "objective": 0.1080825317767603,
+      "best_bound": 0.1080825317767603,
+      "seconds": 7.535225750179961,
+      "gap": 0.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "presolve_retry": false
+    },
+    "independent_audit": {
+      "passed": true,
+      "expectation": 0.07185586455499605,
+      "cvar": 0.07245333444352883,
+      "objective": 0.10808253177676047,
+      "scenarios": [
+        {
+          "finish_min": 3.5025882659133463,
+          "cost": 8.592367134146834,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07215007122001205,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.449897912297346,
+          "cost": 8.462748864251472,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07106289359040191,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.482781144441852,
+          "cost": 8.543641615326957,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07174138428031689,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.509422347872174,
+          "cost": 8.609178975765548,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07229108111109586,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.4743848547437803,
+          "cost": 8.522986742669701,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07156814083621334,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.575136418600019,
+          "cost": 8.770835589756047,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07364698143711373,
+          "routes": 3
+        }
+      ],
+      "checks": [
+        "exact_p",
+        "every_type_each_base",
+        "fixed_individual_home",
+        "full_coverage_once",
+        "elementary_closed_routes",
+        "independent_wind_physics",
+        "battery_with_service",
+        "no_overlap",
+        "turn_between_only",
+        "completion",
+        "soft_lateness",
+        "actual_return",
+        "cost",
+        "weighted_tail_CVaR",
+        "objective"
+      ]
+    },
+    "complete_routes": true,
+    "rows": 20476,
+    "variables": 10445,
+    "seconds_including_build_and_audit": 7.579082958865911
+  }
+]

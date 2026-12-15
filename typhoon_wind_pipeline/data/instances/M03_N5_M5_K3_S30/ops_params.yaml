@@ -1,0 +1,45 @@
+instance_name: M03_N5_M5_K3_S30
+p: 3
+R_max: 3
+H: 180.0
+default_C_j: 2
+default_h_i: 100.0
+default_l_i: 120.0
+target_priority:
+  T_INNER_HARBOUR: 150.0
+  T_AREIA_PRETA: 140.0
+  T_FAI_CHI_KEI: 130.0
+  T_ILHA_VERDE: 130.0
+  T_HORTA_E_COSTA: 120.0
+target_deadline:
+  T_INNER_HARBOUR: 90.0
+  T_AREIA_PRETA: 100.0
+  T_FAI_CHI_KEI: 100.0
+  T_ILHA_VERDE: 110.0
+  T_HORTA_E_COSTA: 110.0
+drone_ops:
+  D1:
+    B_k: 25000.0
+    beta_k: 1.0
+    T_k: 150.0
+    p_k_O: 80.0
+    p_k_D: 2.0
+  D2:
+    B_k: 35000.0
+    beta_k: 1.2
+    T_k: 180.0
+    p_k_O: 100.0
+    p_k_D: 2.5
+  D3:
+    B_k: 18000.0
+    beta_k: 0.8
+    T_k: 120.0
+    p_k_O: 60.0
+    p_k_D: 1.5
+kappa_C: 0.5
+eta_L: 1.0
+alpha: 0.9
+lambda_risk: 0.5
+S_use: 30
+time_limit_sec: 300
+mip_gap: 0.01

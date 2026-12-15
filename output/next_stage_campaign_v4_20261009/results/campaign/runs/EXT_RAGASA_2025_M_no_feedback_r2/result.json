@@ -1,0 +1,528 @@
+{
+  "event_id": "EXT_RAGASA_2025",
+  "method": "M_no_feedback",
+  "repetition": 2,
+  "phase": "development_only",
+  "status": "SCOPED_TOLERANCE_CERTIFIED",
+  "semantic_accuracy": null,
+  "regret": null,
+  "archive_and_tools_seconds": 0.0018239167984575033,
+  "frontend_status": "COMPLETED",
+  "validation": {
+    "status": "UNRESOLVED_INPUT",
+    "errors": [
+      "UNRESOLVED_TASK_GEOMETRY"
+    ],
+    "accepted": [
+      {
+        "id": "r1",
+        "source_id": "RAGASA_2025_SUMMARY",
+        "place_text": "西灣大橋下層行車道",
+        "event_status": "reopened",
+        "evidence": "西灣大橋下層行車道則於下午6時開放予輕型客車和特許車輛通行，而在九號及十號風球期間，基於安全理由一度採取了封閉措施。",
+        "task_candidate": false,
+        "reason": "Closed during typhoon, reopened after",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r2",
+        "source_id": "RAGASA_2025_SUMMARY",
+        "place_text": "四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+        "event_status": "reopened",
+        "evidence": "封閉四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+        "task_candidate": false,
+        "reason": "Closed during typhoon, reopened after",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r3",
+        "source_id": "RAGASA_2025_SUMMARY",
+        "place_text": "港珠澳大橋口岸",
+        "event_status": "reopened",
+        "evidence": "港珠澳大橋口岸於9月23日下午3時暫停通關服務",
+        "task_candidate": false,
+        "reason": "Closed during typhoon, reopened after",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r4",
+        "source_id": "RAGASA_2025_SUMMARY",
+        "place_text": "關閘、青茂、珠澳跨境工業區陸路口岸",
+        "event_status": "reopened",
+        "evidence": "關閘、青茂、珠澳跨境工業區陸路口岸於下午7時起暫停通關服務",
+        "task_candidate": false,
+        "reason": "Closed during typhoon, reopened after",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r5",
+        "source_id": "RAGASA_2025_SUMMARY",
+        "place_text": "橫琴口岸",
+        "event_status": "reopened",
+        "evidence": "橫琴口岸亦於下午7時起關閉旅檢大廳，僅保留客車通關服務",
+        "task_candidate": false,
+        "reason": "Closed during typhoon, reopened after",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r6",
+        "source_id": "RAGASA_2025_SUMMARY",
+        "place_text": "低窪地區",
+        "event_status": "aggregate",
+        "evidence": "開始對部分低窪地區實施暫停供電措施，期間約有16,000戶受影響",
+        "task_candidate": false,
+        "reason": "Aggregate power outage, no specific location",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r7",
+        "source_id": "RAGASA_2025_SUMMARY",
+        "place_text": "",
+        "event_status": "aggregate",
+        "evidence": "民防行動中心共錄得259宗事故報告",
+        "task_candidate": false,
+        "reason": "Aggregate incident count, no specific location",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r8",
+        "source_id": "RAGASA_2025_IAM_PREVENTION",
+        "place_text": "新橋區、內港區、下環區、氹仔舊城區、路氹連貫公路、路環石排灣大馬路",
+        "event_status": "preventive",
+        "evidence": "針對低窪及個別水浸易發點，包括新橋區、內港區、下環區、氹仔舊城區、路氹連貫公路、路環石排灣大馬路等加密排查和清理",
+        "task_candidate": false,
+        "reason": "Preventive drainage inspection, no damage",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r9",
+        "source_id": "RAGASA_2025_IAM_PREVENTION",
+        "place_text": "",
+        "event_status": "preventive",
+        "evidence": "已移除危樹4株，修剪潛在危險樹木40株，加固支撐樹木超過100株",
+        "task_candidate": false,
+        "reason": "Preventive tree maintenance, no damage",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r10",
+        "source_id": "RAGASA_2025_MUSEUM",
+        "place_text": "海事博物館",
+        "event_status": "closed_pending_inspection",
+        "evidence": "受風暴潮水浸影響，海事博物館由週四（25日）起閉館兩天，對展館內、外進行清理及維修",
+        "task_candidate": true,
+        "reason": "Flood damage, closed for cleanup and repair",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r11",
+        "source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+        "place_text": "體育局轄下體育設施",
+        "event_status": "reopened",
+        "evidence": "大部份的室內體育設施可於 9月25日(星期四)起重新對外開放",
+        "task_candidate": false,
+        "reason": "Reopened after inspection, no damage",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r12",
+        "source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+        "place_text": "其餘的體育設施",
+        "event_status": "closed_pending_inspection",
+        "evidence": "其餘的體育設施，因受到不同程度的損壞，須進一步檢查及評估後再作出重新對外開放公佈",
+        "task_candidate": true,
+        "reason": "Damaged, pending further inspection",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r13",
+        "source_id": "RAGASA_2025_SCHOOLS",
+        "place_text": "個別學校",
+        "event_status": "observed_damage",
+        "evidence": "颱風期間除個別學校出現水浸及設備受損",
+        "task_candidate": false,
+        "reason": "Some schools flooded and equipment damaged",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r14",
+        "source_id": "RAGASA_2025_IAM_RECOVERY",
+        "place_text": "",
+        "event_status": "aggregate",
+        "evidence": "市政署接獲樹木受損及倒塌報告",
+        "task_candidate": false,
+        "reason": "Aggregate tree damage reports, no specific location",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      {
+        "id": "r15",
+        "source_id": "RAGASA_2025_IAM_RECOVERY",
+        "place_text": "主幹道及全澳校區周邊",
+        "event_status": "preventive",
+        "evidence": "將主力排查主幹道及全澳校區周邊樹木受損情況",
+        "task_candidate": false,
+        "reason": "Post-typhoon tree inspection, preventive",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      }
+    ],
+    "rejected": [],
+    "proposed_records": 15,
+    "accepted_record_count": 15,
+    "rejected_record_count": 0,
+    "exact_quote_supported_count": 15,
+    "mandatory_candidates": 2,
+    "or_dispatch": "SKIPPED_UNRESOLVED_INPUT",
+    "evaluation_limitations": [
+      "HUMAN_REFERENCE_MISSING",
+      "AS_ISSUED_VERSION_UNVERIFIED"
+    ],
+    "candidate_reachability": "NOT_EVALUABLE",
+    "joint_deployment_feasibility": "NOT_EVALUABLE",
+    "fixed_deployment_feasibility": "NOT_EVALUABLE",
+    "semantic_accuracy": null,
+    "regret": null
+  },
+  "revision": {
+    "removed_ids": [],
+    "added_ids": [],
+    "changed_ids": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+    ],
+    "note": "ID-based trace, not an accuracy improvement score; renumbering can change IDs."
+  },
+  "frontend_seconds": 12.406175334006548,
+  "frontend_end_to_end_seconds": 12.408978499937803,
+  "logical_stages": 5,
+  "peak_review_http_concurrency": 3,
+  "review_network_sum_seconds": 7.099642958957702,
+  "review_network_span_seconds": 2.5891725840047,
+  "network_sum_over_span": 2.742050878654296,
+  "complete_input_gate": "BLOCKED",
+  "complete_input_error": "ContractError: UNRESOLVED_MANDATORY_GEOMETRY: 其餘的體育設施",
+  "compile_seconds": 0.006178832845762372,
+  "certificate_scope": "ONLY_ACCEPTED_NAMED_POINT_TASKS",
+  "excluded_record_count": 1,
+  "solver_residual_budget_seconds": 47.58480791701004,
+  "audit_seconds": 0.00034829205833375454,
+  "solver_dispatched": true,
+  "numeric_hash": "675873c5de252570658bbf264530cc5270f407b37254f8260f62c4b36f5a8350",
+  "target_ids": [
+    "MARITIME_MUSEUM"
+  ],
+  "independent_audit": {
+    "checked": true,
+    "passed": true,
+    "expectation": 0.04356155236704078,
+    "cvar": 0.0452694150511341,
+    "objective": 0.06619625989260783,
+    "scenarios": [
+      {
+        "finish_min": 3.5025882659133463,
+        "cost": 2.864122378048944,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04350884743952261,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.465206746037954,
+        "cost": 2.8334695317511227,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04304407054240523,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.5918116840305068,
+        "cost": 2.937285580905016,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04461819193811263,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.6331682628189528,
+        "cost": 2.971197975511542,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.045132392067715646,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.5142018671006663,
+        "cost": 2.8736455310225466,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04365324321428495,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.449897912297346,
+        "cost": 2.820916288083824,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04285373070956367,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.468109087949322,
+        "cost": 2.8358494521184445,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04308015632683657,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4711147661482777,
+        "cost": 2.8383141082415877,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04311752692577692,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.514642233423135,
+        "cost": 2.8740066314069708,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.043658718435560975,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4481302984010522,
+        "cost": 2.819466844688863,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04283175337678642,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.482781144441852,
+        "cost": 2.8478805384423187,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.043262578895893695,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4671246261543773,
+        "cost": 2.8350421934465895,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.043067916185186086,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.469351481625837,
+        "cost": 2.8368682149331867,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04309560342154791,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.514730250123831,
+        "cost": 2.874078805101542,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04365981277653963,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.712042659677846,
+        "cost": 3.0358749809358336,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.046113063735327885,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.509422347872174,
+        "cost": 2.869726325255183,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.043593817858544034,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4864181321122247,
+        "cost": 2.8508628683320247,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04330779877592866,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.5570040523133084,
+        "cost": 2.908743322896913,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.044185417050428805,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4662993374017925,
+        "cost": 2.83436545666947,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04305765509502895,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4566812495988413,
+        "cost": 2.82647862467105,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04293807020334559,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4743848547437803,
+        "cost": 2.8409955808899,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04315818502731433,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.453922543699511,
+        "cost": 2.8242164858335994,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04290377029333059,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4584401062513686,
+        "cost": 2.827920887126122,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.042959938654392016,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.5404838551638846,
+        "cost": 2.8951967612343856,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.043980015932537635,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4468659449856305,
+        "cost": 2.818430074888217,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04281603324932134,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.575136418600019,
+        "cost": 2.923611863252016,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.044410862804593575,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.566974325665582,
+        "cost": 2.9169189470457773,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04430938078244207,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.525433757684569,
+        "cost": 2.8828556813013466,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04379289305387814,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4816647532686624,
+        "cost": 2.8469650976803034,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04324869843230704,
+        "routes": 1
+      },
+      {
+        "finish_min": 3.4760180890628813,
+        "cost": 2.842334833031563,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04317849157401516,
+        "routes": 1
+      }
+    ],
+    "checks": [
+      "exact_p",
+      "every_type_each_base",
+      "fixed_individual_home",
+      "full_coverage_once",
+      "elementary_closed_routes",
+      "independent_wind_physics",
+      "battery_with_service",
+      "no_overlap",
+      "turn_between_only",
+      "completion",
+      "soft_lateness",
+      "actual_return",
+      "cost",
+      "weighted_tail_CVaR",
+      "objective"
+    ],
+    "selected_base_ids": [
+      "DEV_B04"
+    ]
+  },
+  "LB": 0.06619625989260783,
+  "UB": 0.06619625989260783,
+  "absolute_gap": 0.0,
+  "relative_gap": 0.0,
+  "certificate_valid": true,
+  "tolerance_certified": true,
+  "seconds": 1.0765719581395388,
+  "scenario_calls": 60,
+  "master_calls": 3,
+  "certified_pairs": 60,
+  "scoped_solver_status": "TOLERANCE_CERTIFIED",
+  "full_input_certificate_valid": false,
+  "full_pipeline_seconds": 13.495447542052716,
+  "certificate_returned_within_60s": true,
+  "observed_certificate_returned_within_30s": true,
+  "timing_scope": "Cold archive hash/read + read-only tools + fresh front end + compiler + residual 60s LBBD + independent audit + intermediate writes; excludes final result JSON write. Source network archive preparation measured separately. 30s is observed latency, not a separate constrained solver run.",
+  "calls": 5,
+  "tokens": 57765,
+  "actual_conservative_call_cost_cny": 0.137274,
+  "api_budget": {
+    "conservative_accounted_cny": 7.952506,
+    "stage_accounted_cny": 0.873618,
+    "authorized_limit_cny": 10,
+    "new_requests": 30,
+    "new_tokens": 365079,
+    "pending_or_unknown_billed_calls": 0,
+    "provider_invoice_cost_cny": null
+  }
+}

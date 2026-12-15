@@ -1,0 +1,28 @@
+{
+  "phase": "development_only",
+  "human_annotation_available": false,
+  "main_version": "v3",
+  "RSM_runs": 6,
+  "RSM_output_completed": 6,
+  "certified_real_optimization_instances": 0,
+  "real_deployment_solver_runs": 0,
+  "controlled_gate_cases": 8,
+  "controlled_gate_passed": 8,
+  "controlled_wind_manifest_cases": 7,
+  "wind_exact_error_set_matches": 7,
+  "targeted_review_replays": 3,
+  "targeted_review_replays_passed": 3,
+  "all_generation_calls_including_initial_probe_and_failed_versions": 46,
+  "all_usage": {
+    "prompt_tokens": 184977,
+    "completion_tokens": 65239,
+    "total_tokens": 250216
+  },
+  "conservative_peak_uncached_cost_cny": 0.891866,
+  "provider_invoice_cost_cny": null,
+  "authorized_limit_cny": 10,
+  "formal_accuracy": null,
+  "regret": null,
+  "formal_multiagent_ablation_run": false,
+  "end_to_end_optimization_certificate_run": false
+}

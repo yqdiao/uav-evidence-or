@@ -1,0 +1,6 @@
+﻿event_id,source_id,reviewer_id,article_start,article_end,published_time_verified,body_update_time_verified,historical_version_evidence,admission_decision,notes
+DEV_SAOLA_2023,SAOLA_SUMMARY,,,,,,,,
+DEV_SAOLA_2023,SAOLA_FORECAST,,,,,,,,
+DEV_SAOLA_2023,SAOLA_SPORTS,,,,,,,,
+DEV_YAGI_2024,YAGI_SUMMARY,,,,,,,,
+DEV_YAGI_2024,YAGI_FORECAST,,,,,,,,

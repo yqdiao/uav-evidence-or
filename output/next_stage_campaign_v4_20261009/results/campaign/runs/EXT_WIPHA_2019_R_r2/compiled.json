@@ -1,0 +1,276 @@
+{
+  "status": "NO_TASKS_PROPOSED",
+  "event_id": "EXT_WIPHA_2019",
+  "numeric_instance": {
+    "p": 1,
+    "types": [
+      {
+        "name": "D1",
+        "battery_wh": 250,
+        "air_cost_per_min": 1,
+        "count": 1
+      },
+      {
+        "name": "D2",
+        "battery_wh": 350,
+        "air_cost_per_min": 1.4,
+        "count": 1
+      },
+      {
+        "name": "D3",
+        "battery_wh": 180,
+        "air_cost_per_min": 0.8,
+        "count": 1
+      }
+    ],
+    "speed_ms": 15,
+    "cruise_w": 600,
+    "service_w": 480,
+    "reserve": 0.2,
+    "turn_min": 5,
+    "takeoff_min": 0.5,
+    "landing_min": 0.5,
+    "takeoff_wh": 5,
+    "landing_wh": 5,
+    "energy_cost_per_wh": 0.002,
+    "launch_cost": 0,
+    "turn_cost": 0,
+    "theta": 0.5,
+    "beta_l": 1,
+    "t_ref": 60,
+    "c_ref": 100,
+    "alpha": 0.9,
+    "risk_weight": 0.5,
+    "operating_wind_max_ms": 10,
+    "bases": [
+      [
+        -254.31111028136272,
+        1010.7007259895139
+      ],
+      [
+        391.226400110363,
+        -451.6432134251375
+      ],
+      [
+        436.7639105020887,
+        -1913.987152839789
+      ],
+      [
+        -2717.904680099783,
+        3997.7633989201445
+      ]
+    ],
+    "base_ids": [
+      "DEV_B01",
+      "DEV_B02",
+      "DEV_B03",
+      "DEV_B04"
+    ],
+    "targets": [],
+    "target_ids": [],
+    "service_min": [],
+    "deadlines_min": [],
+    "priority": [],
+    "winds": [
+      {
+        "scenario_id": "D000",
+        "east_ms": -3.771392822265625,
+        "north_ms": 3.2587738037109375,
+        "prob": 0.053
+      },
+      {
+        "scenario_id": "D001",
+        "east_ms": -4.9190826416015625,
+        "north_ms": 4.721435546875001,
+        "prob": 0.0334
+      },
+      {
+        "scenario_id": "D002",
+        "east_ms": -3.1114959716796875,
+        "north_ms": 1.4127044677734373,
+        "prob": 0.0254
+      },
+      {
+        "scenario_id": "D003",
+        "east_ms": -3.7352600097656232,
+        "north_ms": 7.695663452148439,
+        "prob": 0.028
+      },
+      {
+        "scenario_id": "D004",
+        "east_ms": 0.850921630859375,
+        "north_ms": -1.98272705078125,
+        "prob": 0.0248
+      },
+      {
+        "scenario_id": "D005",
+        "east_ms": 1.495742797851563,
+        "north_ms": 3.4484405517578125,
+        "prob": 0.0434
+      },
+      {
+        "scenario_id": "D006",
+        "east_ms": -4.025268554687501,
+        "north_ms": 4.275833129882812,
+        "prob": 0.0458
+      },
+      {
+        "scenario_id": "D007",
+        "east_ms": -3.969818115234375,
+        "north_ms": -0.1968994140625002,
+        "prob": 0.0678
+      },
+      {
+        "scenario_id": "D008",
+        "east_ms": -0.31221008300781233,
+        "north_ms": -4.2230682373046875,
+        "prob": 0.0386
+      },
+      {
+        "scenario_id": "D009",
+        "east_ms": 1.2562255859374982,
+        "north_ms": 4.565917968750001,
+        "prob": 0.0344
+      },
+      {
+        "scenario_id": "D010",
+        "east_ms": -3.290252685546878,
+        "north_ms": 7.099334716796873,
+        "prob": 0.0258
+      },
+      {
+        "scenario_id": "D011",
+        "east_ms": -5.2634124755859375,
+        "north_ms": 0.9376068115234365,
+        "prob": 0.049
+      },
+      {
+        "scenario_id": "D012",
+        "east_ms": -4.053070068359374,
+        "north_ms": 2.351715087890626,
+        "prob": 0.0474
+      },
+      {
+        "scenario_id": "D013",
+        "east_ms": -2.9559783935546875,
+        "north_ms": 0.4337310791015624,
+        "prob": 0.05
+      },
+      {
+        "scenario_id": "D014",
+        "east_ms": -6.1699981689453125,
+        "north_ms": 0.7755737304687511,
+        "prob": 0.0518
+      },
+      {
+        "scenario_id": "D015",
+        "east_ms": -0.8117980957031249,
+        "north_ms": -0.6520080566406252,
+        "prob": 0.0158
+      },
+      {
+        "scenario_id": "D016",
+        "east_ms": 2.3921966552734366,
+        "north_ms": -1.6819458007812518,
+        "prob": 0.0226
+      },
+      {
+        "scenario_id": "D017",
+        "east_ms": -1.6172790527343757,
+        "north_ms": 6.048278808593751,
+        "prob": 0.0548
+      },
+      {
+        "scenario_id": "D018",
+        "east_ms": 1.4997863769531266,
+        "north_ms": 5.1126861572265625,
+        "prob": 0.031
+      },
+      {
+        "scenario_id": "D019",
+        "east_ms": 0.47538757324218783,
+        "north_ms": 3.26092529296875,
+        "prob": 0.0274
+      },
+      {
+        "scenario_id": "D020",
+        "east_ms": -2.0243530273437496,
+        "north_ms": 3.260635375976563,
+        "prob": 0.0396
+      },
+      {
+        "scenario_id": "D021",
+        "east_ms": -5.415481567382811,
+        "north_ms": 7.072357177734376,
+        "prob": 0.0328
+      },
+      {
+        "scenario_id": "D022",
+        "east_ms": -7.353469848632812,
+        "north_ms": 1.7066497802734382,
+        "prob": 0.0206
+      },
+      {
+        "scenario_id": "D023",
+        "east_ms": -1.066513061523438,
+        "north_ms": -2.239059448242187,
+        "prob": 0.0286
+      },
+      {
+        "scenario_id": "D024",
+        "east_ms": -4.5897979736328125,
+        "north_ms": -0.6688537597656259,
+        "prob": 0.0276
+      },
+      {
+        "scenario_id": "D025",
+        "east_ms": -1.3677368164062509,
+        "north_ms": 2.434921264648437,
+        "prob": 0.0144
+      },
+      {
+        "scenario_id": "D026",
+        "east_ms": -3.4617462158203116,
+        "north_ms": 6.518402099609375,
+        "prob": 0.0192
+      },
+      {
+        "scenario_id": "D027",
+        "east_ms": 7.509307861328126,
+        "north_ms": 4.787414550781248,
+        "prob": 0.0078
+      },
+      {
+        "scenario_id": "D028",
+        "east_ms": 4.4274749755859375,
+        "north_ms": 0.013885498046873153,
+        "prob": 0.013
+      },
+      {
+        "scenario_id": "D029",
+        "east_ms": -0.5008697509765622,
+        "north_ms": 5.8755035400390625,
+        "prob": 0.0262
+      }
+    ]
+  },
+  "numeric_hash": "ba6671270dcc57e29aa0bae4b399ed6bb1f8d0873da72e60e799238a2cf2ee1a",
+  "lineage": [],
+  "wind_audit": {
+    "removed_training_zero_probability_ids": [],
+    "target_future_inputs_read": false,
+    "as_issued_version": "UNVERIFIED"
+  },
+  "compile_seconds": 0.000885500106960535,
+  "semantic_accuracy": null,
+  "real_deployment_regret": null,
+  "remaining_limitations": [
+    "NO_HUMAN_REFERENCE",
+    "HISTORICAL_VERSIONS_UNVERIFIED",
+    "CURRENT_GEOMETRY_PROXY",
+    "ABSTRACT_BASES",
+    "ASSUMED_EQUIPMENT",
+    "REGIONAL_10M_WIND",
+    "STRAIGHT_FLIGHT_ASSUMPTION"
+  ]
+}

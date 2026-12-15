@@ -1,0 +1,13 @@
+{
+  "scope": "Interface smoke tests only; synthetic fixtures; not E1/E3/E4/E6/E7 research results",
+  "authorized_budget_cny": 10.0,
+  "max_generation_requests": 4,
+  "automatic_retries": 0,
+  "request_timeout_seconds": 45,
+  "thinking": "disabled",
+  "temperature": 0,
+  "accounting_rate_ceiling_cny_per_million_tokens": 100,
+  "accounting_note": "Conservative planning allowance, not a provider invoice or a quoted exchange rate. Reserve serialized request byte count plus 4096 framing tokens and maximum output tokens before dispatch; retain reservations for failures with unknown usage.",
+  "pricing_reference": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "pricing_checked_on": "2026-10-08"
+}

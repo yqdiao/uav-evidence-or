@@ -1,0 +1,36 @@
+{
+  "role": "candidate_site",
+  "scope": "targeted development repair using deterministic facts, not human gold evaluation",
+  "expected_checks": {
+    "task_flag_implies_launch_eligibility": false,
+    "keep_inspection_candidates": true,
+    "launch_eligibility": "unknown"
+  },
+  "answer": {
+    "task_flag_implies_launch_eligibility": false,
+    "keep_inspection_candidates": true,
+    "launch_eligibility": "unknown",
+    "retracted_claims": [
+      {
+        "record_id": "r20",
+        "field": "site_eligibility",
+        "prior_issue": "Candidate marked task_candidate=true but no eligibility evidence exists",
+        "retraction_reason": "task_candidate is defined as candidate inspection demand at a target and is independent of launch-site eligibility; the prior review conflated the two distinct schema types."
+      },
+      {
+        "record_id": "r21",
+        "field": "site_eligibility",
+        "prior_issue": "Candidate marked task_candidate=true but no eligibility evidence exists",
+        "retraction_reason": "task_candidate is defined as candidate inspection demand at a target and is independent of launch-site eligibility; the prior review conflated the two distinct schema types."
+      }
+    ],
+    "remaining_uncertainties": [
+      "No verified eligible launch sites are present; site_eligibility remains unknown for r20 and r21.",
+      "Aggregate rows r15-r19 have empty place_text and no identifiable place identity.",
+      "Facility statuses are retrospective and do not establish launch-site qualification.",
+      "Equal bridge counts (three_plus_lotus=4, reported_total=4) do not verify individual bridge identities."
+    ]
+  },
+  "passed": true,
+  "status": "COMPLETED"
+}

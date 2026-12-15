@@ -1,0 +1,5 @@
+{
+  "change": "Normalize list-form deployment before independent E7 post-run audit",
+  "reason": "Post-run checker expects a (base,drone) mapping. The solver outputs are preserved; first E7 output is re-audited after interface correction, remaining jobs continue.",
+  "effect_on_optimization": "none"
+}

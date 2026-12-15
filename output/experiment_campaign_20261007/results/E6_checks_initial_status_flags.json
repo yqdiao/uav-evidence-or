@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "scope": "deterministic contract fixtures, not an Agent comparison",
+  "wind_regeneration": {
+    "source_hashes": {
+      "wind_observations.csv": "cbe913ce557d0c94b75d695d79b2be479b298cf081d829ea51f9b2a16215b727",
+      "typhoon_events.csv": "dd64eaf21bec2e6239c1d8a39c2a4e22393afd7a6f2c6279e06f8bbdc5ac4271",
+      "holdout_events.csv": "72b421d02a61d8d02661eae7580310752ac871341275bfeb470a3fd7225064a6"
+    },
+    "observations": 1625,
+    "train": 1575,
+    "train_retained": 1492,
+    "train_outside_mass": 0.05269841269841269,
+    "holdout": 50,
+    "holdout_storms": [
+      "2025289N13140",
+      "2025308N09144"
+    ],
+    "scenario150_max_error_against_archive": 8.881784197001252e-16,
+    "scenario_generation": "condition first, paired PCG64 bootstrap 5000, selection pool 800, forward selection, assign all 5000",
+    "sampling_seed": 42,
+    "scenario_sizes": [
+      6,
+      30,
+      150
+    ],
+    "scope": "aggregate historical benchmark; not event-specific T0 reconstruction"
+  },
+  "fixtures": [
+    {
+      "fixture": "canonical",
+      "expected_rejection": false,
+      "rejected": false,
+      "reason": null
+    },
+    {
+      "fixture": "unit_knot",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "unit not normalized"
+    },
+    {
+      "fixture": "unit_kmh",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "unit not normalized"
+    },
+    {
+      "fixture": "geographic_unprojected",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "project geographic coordinates before optimization"
+    },
+    {
+      "fixture": "manifest_version",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "manifest mismatch"
+    },
+    {
+      "fixture": "missing_file",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "missing source"
+    },
+    {
+      "fixture": "storm_split_overlap",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "storm leakage"
+    },
+    {
+      "fixture": "unresolved_storm",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "unresolved storm identity"
+    },
+    {
+      "fixture": "missing_time",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "missing time origin"
+    },
+    {
+      "fixture": "mandatory_task_unresolved",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "incomplete_representation"
+    },
+    {
+      "fixture": "wind_domain",
+      "expected_rejection": true,
+      "rejected": true,
+      "reason": "the structural certificate requires operating wind < airspeed"
+    },
+    {
+      "fixture": "negative_deadline_valid",
+      "expected_rejection": false,
+      "rejected": false,
+      "reason": null
+    },
+    {
+      "fixture": "zero_probability",
+      "expected_rejection": true,
+      "rejected": true
+    },
+    {
+      "fixture": "duplicate_scenario",
+      "expected_rejection": true,
+      "rejected": true
+    },
+    {
+      "fixture": "wind_above_domain",
+      "expected_rejection": true,
+      "rejected": true
+    }
+  ],
+  "unit_roundtrip_passed": true
+}

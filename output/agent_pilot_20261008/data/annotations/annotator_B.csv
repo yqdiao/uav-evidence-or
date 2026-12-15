@@ -1,0 +1,1 @@
+﻿event_id,source_id,record_id,annotator_id,evidence_start,evidence_end,evidence_quote,place_mention,event_status,event_time,feature_id,geometry_type,latitude,longitude,coordinate_source,task_eligibility,mandatory,unresolved_reason,review_notes

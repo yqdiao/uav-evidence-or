@@ -1,0 +1,79 @@
+{
+  "version": "p0-tests-v1-20260909",
+  "scope": "P0 API/cuts/micro truth; no multi-agent or 150-scenario solve claim",
+  "api": {
+    "fixed_subproblems_checked": 6,
+    "all_status": "OPTIMAL",
+    "LP_le_MILP": true,
+    "MILP_equals_independent_truth": true,
+    "independent_solution_checks": true
+  },
+  "cuts": {
+    "LP_interpolation": true,
+    "LP_global_validity": true,
+    "LP_below_integer_value": true,
+    "dual_sign_and_mutation": true,
+    "integer_lshaped": true,
+    "coverage_deduplicated": true,
+    "no_good_excludes_exactly_source": true,
+    "farkas_algebra": true,
+    "LP_feasible_MILP_infeasible_counterexample_routes_to_LBBD": true
+  },
+  "cvar": {
+    "cases": 4,
+    "unequal_probabilities": true,
+    "repeated_losses": true,
+    "single_scenario": true,
+    "fractional_tail_mass": true
+  },
+  "cvar_master": {
+    "explicit_eta_xi_objective": 4.6000000000000005,
+    "eta": 2.0,
+    "expected": 1.6,
+    "cvar": 6.0,
+    "risk_neutral_objective": 1.6,
+    "risk_neutral_eta_fixed_zero": true
+  },
+  "micro_truth": {
+    "independent_module": "p0_micro_truth.py",
+    "cases": {
+      "fully_feasible": {
+        "patterns": 2,
+        "rows": 6,
+        "statuses": [
+          "OPTIMAL"
+        ]
+      },
+      "partial_z_infeasible": {
+        "patterns": 2,
+        "rows": 6,
+        "statuses": [
+          "INFEASIBLE",
+          "OPTIMAL"
+        ]
+      },
+      "lp_integer_gap": {
+        "patterns": 2,
+        "rows": 6,
+        "statuses": [
+          "OPTIMAL"
+        ],
+        "strict_gap": 0.10367704647943343
+      },
+      "wind_changes_best_base": {
+        "patterns": 2,
+        "rows": 4,
+        "statuses": [
+          "OPTIMAL"
+        ],
+        "best_pattern_by_wind": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "status": "PASS",
+  "campaign_date": "2026-10-07",
+  "independent_oracle_origin": "new reconstruction; original module absent from archive"
+}

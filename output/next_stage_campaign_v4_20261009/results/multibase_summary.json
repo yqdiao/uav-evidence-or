@@ -1,0 +1,512 @@
+[
+  {
+    "p": 1,
+    "repetition": 1,
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.32653367794138877,
+    "UB": 0.3265336779413879,
+    "absolute_gap": 0.0,
+    "relative_gap": 0.0,
+    "certificate_valid": true,
+    "tolerance_certified": true,
+    "pipeline_seconds": 9.930675624869764,
+    "certificate_returned_within_30s": true,
+    "independent_audit": {
+      "checked": true,
+      "passed": true,
+      "expectation": 0.209080006723966,
+      "cvar": 0.23490734243485156,
+      "objective": 0.32653367794139176,
+      "scenarios": [
+        {
+          "finish_min": 12.7025566590145,
+          "cost": 20.58984116110772,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.20880384463065943,
+          "routes": 2
+        },
+        {
+          "finish_min": 12.109095531314859,
+          "cost": 19.338907769512915,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.19760366827518838,
+          "routes": 2
+        },
+        {
+          "finish_min": 13.157631071259889,
+          "cost": 21.080182394632644,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.21504783756699564,
+          "routes": 2
+        },
+        {
+          "finish_min": 14.028514249421626,
+          "cost": 22.61053454466851,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.22995695813518946,
+          "routes": 2
+        },
+        {
+          "finish_min": 11.841702498384553,
+          "cost": 21.008755381378243,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.20372463106009583,
+          "routes": 3
+        },
+        {
+          "finish_min": 16.057208926133097,
+          "cost": 30.950374684343107,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.288561947806158,
+          "routes": 3
+        }
+      ],
+      "checks": [
+        "exact_p",
+        "every_type_each_base",
+        "fixed_individual_home",
+        "full_coverage_once",
+        "elementary_closed_routes",
+        "independent_wind_physics",
+        "battery_with_service",
+        "no_overlap",
+        "turn_between_only",
+        "completion",
+        "soft_lateness",
+        "actual_return",
+        "cost",
+        "weighted_tail_CVaR",
+        "objective"
+      ],
+      "selected_base_ids": [
+        "DEV_B01"
+      ]
+    }
+  },
+  {
+    "p": 2,
+    "repetition": 1,
+    "status": "TIME_LIMIT",
+    "LB": 0.0,
+    "UB": 0.19465622235399005,
+    "absolute_gap": 0.19465622235399005,
+    "relative_gap": 0.19465622235399005,
+    "certificate_valid": true,
+    "tolerance_certified": false,
+    "pipeline_seconds": 30.084554207976907,
+    "certificate_returned_within_30s": false,
+    "independent_audit": {
+      "checked": true,
+      "passed": true,
+      "expectation": 0.1258314485861474,
+      "cvar": 0.1376495475356864,
+      "objective": 0.1946562223539906,
+      "scenarios": [
+        {
+          "finish_min": 6.765817704925933,
+          "cost": 13.82511819971588,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.1255074052062955,
+          "routes": 3
+        },
+        {
+          "finish_min": 6.471908402463342,
+          "cost": 13.332468729148454,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.12059491366627012,
+          "routes": 3
+        },
+        {
+          "finish_min": 6.988077202145174,
+          "cost": 14.205638373706584,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.12926216855307604,
+          "routes": 3
+        },
+        {
+          "finish_min": 7.421092381776378,
+          "cost": 14.923675350835012,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.13646081326897821,
+          "routes": 3
+        },
+        {
+          "finish_min": 6.6668071657396375,
+          "cost": 13.68769798872237,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.12399521632477549,
+          "routes": 3
+        },
+        {
+          "finish_min": 8.612444949045932,
+          "cost": 16.928667086259765,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.15641371000668158,
+          "routes": 3
+        }
+      ],
+      "checks": [
+        "exact_p",
+        "every_type_each_base",
+        "fixed_individual_home",
+        "full_coverage_once",
+        "elementary_closed_routes",
+        "independent_wind_physics",
+        "battery_with_service",
+        "no_overlap",
+        "turn_between_only",
+        "completion",
+        "soft_lateness",
+        "actual_return",
+        "cost",
+        "weighted_tail_CVaR",
+        "objective"
+      ],
+      "selected_base_ids": [
+        "DEV_B02",
+        "DEV_B04"
+      ]
+    }
+  },
+  {
+    "p": 3,
+    "repetition": 1,
+    "status": "TIME_LIMIT",
+    "LB": 0.08693911564622823,
+    "UB": 0.10808253177676044,
+    "absolute_gap": 0.021143416130532208,
+    "relative_gap": 0.021143416130532208,
+    "certificate_valid": true,
+    "tolerance_certified": false,
+    "pipeline_seconds": 30.06343162502162,
+    "certificate_returned_within_30s": false,
+    "independent_audit": {
+      "checked": true,
+      "passed": true,
+      "expectation": 0.07185586455499605,
+      "cvar": 0.07245333444352883,
+      "objective": 0.10808253177676047,
+      "scenarios": [
+        {
+          "finish_min": 3.5025882659133463,
+          "cost": 8.592367134146834,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07215007122001205,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.449897912297346,
+          "cost": 8.462748864251472,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07106289359040191,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.482781144441852,
+          "cost": 8.543641615326957,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07174138428031689,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.509422347872174,
+          "cost": 8.609178975765548,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07229108111109586,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.4743848547437803,
+          "cost": 8.522986742669701,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07156814083621334,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.575136418600019,
+          "cost": 8.770835589756047,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07364698143711373,
+          "routes": 3
+        }
+      ],
+      "checks": [
+        "exact_p",
+        "every_type_each_base",
+        "fixed_individual_home",
+        "full_coverage_once",
+        "elementary_closed_routes",
+        "independent_wind_physics",
+        "battery_with_service",
+        "no_overlap",
+        "turn_between_only",
+        "completion",
+        "soft_lateness",
+        "actual_return",
+        "cost",
+        "weighted_tail_CVaR",
+        "objective"
+      ],
+      "selected_base_ids": [
+        "DEV_B01",
+        "DEV_B03",
+        "DEV_B04"
+      ]
+    }
+  },
+  {
+    "p": 3,
+    "repetition": 2,
+    "status": "TIME_LIMIT",
+    "LB": 0.09389379299515994,
+    "UB": 0.10808253177676044,
+    "absolute_gap": 0.014188738781600499,
+    "relative_gap": 0.014188738781600499,
+    "certificate_valid": true,
+    "tolerance_certified": false,
+    "pipeline_seconds": 30.11265258397907,
+    "certificate_returned_within_30s": false,
+    "independent_audit": {
+      "checked": true,
+      "passed": true,
+      "expectation": 0.07185586455499605,
+      "cvar": 0.07245333444352883,
+      "objective": 0.10808253177676047,
+      "scenarios": [
+        {
+          "finish_min": 3.5025882659133463,
+          "cost": 8.592367134146834,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07215007122001205,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.449897912297346,
+          "cost": 8.462748864251472,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07106289359040191,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.482781144441852,
+          "cost": 8.543641615326957,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07174138428031689,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.509422347872174,
+          "cost": 8.609178975765548,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07229108111109586,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.4743848547437803,
+          "cost": 8.522986742669701,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07156814083621334,
+          "routes": 3
+        },
+        {
+          "finish_min": 3.575136418600019,
+          "cost": 8.770835589756047,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.07364698143711373,
+          "routes": 3
+        }
+      ],
+      "checks": [
+        "exact_p",
+        "every_type_each_base",
+        "fixed_individual_home",
+        "full_coverage_once",
+        "elementary_closed_routes",
+        "independent_wind_physics",
+        "battery_with_service",
+        "no_overlap",
+        "turn_between_only",
+        "completion",
+        "soft_lateness",
+        "actual_return",
+        "cost",
+        "weighted_tail_CVaR",
+        "objective"
+      ],
+      "selected_base_ids": [
+        "DEV_B01",
+        "DEV_B03",
+        "DEV_B04"
+      ]
+    }
+  },
+  {
+    "p": 2,
+    "repetition": 2,
+    "status": "TIME_LIMIT",
+    "LB": 0.0,
+    "UB": 0.1946562223539905,
+    "absolute_gap": 0.1946562223539905,
+    "relative_gap": 0.1946562223539905,
+    "certificate_valid": true,
+    "tolerance_certified": false,
+    "pipeline_seconds": 30.06905262521468,
+    "certificate_returned_within_30s": false,
+    "independent_audit": {
+      "checked": true,
+      "passed": true,
+      "expectation": 0.1258314485861474,
+      "cvar": 0.1376495475356864,
+      "objective": 0.1946562223539906,
+      "scenarios": [
+        {
+          "finish_min": 6.765817704925933,
+          "cost": 13.825118199715877,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.1255074052062955,
+          "routes": 3
+        },
+        {
+          "finish_min": 6.471908402463342,
+          "cost": 13.332468729148454,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.12059491366627012,
+          "routes": 3
+        },
+        {
+          "finish_min": 6.988077202145174,
+          "cost": 14.205638373706584,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.12926216855307604,
+          "routes": 3
+        },
+        {
+          "finish_min": 7.421092381776378,
+          "cost": 14.923675350835012,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.13646081326897821,
+          "routes": 3
+        },
+        {
+          "finish_min": 6.6668071657396375,
+          "cost": 13.68769798872237,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.12399521632477549,
+          "routes": 3
+        },
+        {
+          "finish_min": 8.612444949045932,
+          "cost": 16.928667086259765,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.15641371000668158,
+          "routes": 3
+        }
+      ],
+      "checks": [
+        "exact_p",
+        "every_type_each_base",
+        "fixed_individual_home",
+        "full_coverage_once",
+        "elementary_closed_routes",
+        "independent_wind_physics",
+        "battery_with_service",
+        "no_overlap",
+        "turn_between_only",
+        "completion",
+        "soft_lateness",
+        "actual_return",
+        "cost",
+        "weighted_tail_CVaR",
+        "objective"
+      ],
+      "selected_base_ids": [
+        "DEV_B02",
+        "DEV_B04"
+      ]
+    }
+  },
+  {
+    "p": 1,
+    "repetition": 2,
+    "status": "TOLERANCE_CERTIFIED",
+    "LB": 0.32653367794138877,
+    "UB": 0.3265336779413879,
+    "absolute_gap": 0.0,
+    "relative_gap": 0.0,
+    "certificate_valid": true,
+    "tolerance_certified": true,
+    "pipeline_seconds": 9.919142000144348,
+    "certificate_returned_within_30s": true,
+    "independent_audit": {
+      "checked": true,
+      "passed": true,
+      "expectation": 0.209080006723966,
+      "cvar": 0.23490734243485156,
+      "objective": 0.32653367794139176,
+      "scenarios": [
+        {
+          "finish_min": 12.7025566590145,
+          "cost": 20.58984116110772,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.20880384463065943,
+          "routes": 2
+        },
+        {
+          "finish_min": 12.109095531314859,
+          "cost": 19.338907769512915,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.19760366827518838,
+          "routes": 2
+        },
+        {
+          "finish_min": 13.157631071259889,
+          "cost": 21.080182394632644,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.21504783756699564,
+          "routes": 2
+        },
+        {
+          "finish_min": 14.028514249421626,
+          "cost": 22.61053454466851,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.22995695813518946,
+          "routes": 2
+        },
+        {
+          "finish_min": 11.841702498384553,
+          "cost": 21.008755381378243,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.20372463106009583,
+          "routes": 3
+        },
+        {
+          "finish_min": 16.057208926133097,
+          "cost": 30.950374684343107,
+          "mean_tardiness_min": 0.0,
+          "loss": 0.288561947806158,
+          "routes": 3
+        }
+      ],
+      "checks": [
+        "exact_p",
+        "every_type_each_base",
+        "fixed_individual_home",
+        "full_coverage_once",
+        "elementary_closed_routes",
+        "independent_wind_physics",
+        "battery_with_service",
+        "no_overlap",
+        "turn_between_only",
+        "completion",
+        "soft_lateness",
+        "actual_return",
+        "cost",
+        "weighted_tail_CVaR",
+        "objective"
+      ],
+      "selected_base_ids": [
+        "DEV_B01"
+      ]
+    }
+  }
+]

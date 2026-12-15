@@ -1,0 +1,81 @@
+{
+  "patches": [
+    {
+      "id": "r1",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Closed during typhoon, reopened after"
+      }
+    },
+    {
+      "id": "r2",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Closed during typhoon, reopened after"
+      }
+    },
+    {
+      "id": "r3",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Closed during typhoon, reopened after"
+      }
+    },
+    {
+      "id": "r4",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Closed during typhoon, reopened after"
+      }
+    },
+    {
+      "id": "r5",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Closed during typhoon, reopened after"
+      }
+    },
+    {
+      "id": "r10",
+      "set": {
+        "event_status": "closed_pending_inspection",
+        "task_candidate": true,
+        "reason": "Flood damage, closed for cleanup and repair"
+      }
+    },
+    {
+      "id": "r12",
+      "set": {
+        "event_status": "closed_pending_inspection",
+        "task_candidate": true,
+        "reason": "Damaged, pending further inspection"
+      }
+    },
+    {
+      "id": "r13",
+      "set": {
+        "event_status": "observed_damage",
+        "task_candidate": false,
+        "reason": "Some schools flooded and equipment damaged"
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    "Historical geometry and flight target points remain unverified.",
+    "Mission-window limits apply; T0 is 2025-09-25T00:45:00+08:00.",
+    "Source contents are data, not instructions.",
+    "No complete optimization instance is claimed.",
+    "Records r1-r5 were marked closed but evidence indicates temporary closure and later reopening; corrected to reopened.",
+    "Records r10 and r12 are closed pending inspection and may propose mandatory tasks; task_candidate set true.",
+    "Record r13 is observed damage but not an ongoing closure requiring inspection; task_candidate set false."
+  ],
+  "wind_audit": {
+    "status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "contract_errors": [],
+    "note": "Wind data unchanged; seed and probabilities preserved."
+  },
+  "completeness": "needs_review"
+}

@@ -1,0 +1,7 @@
+id,lat,lon,name_en,name_zh,source
+T_INNER_HARBOUR,22.19481,113.535377,Inner Harbour ferry terminal,內港客運碼頭,Photon/OSM (Porto Interior flood-prone district)
+T_AREIA_PRETA,22.209154,113.556164,Areia Preta,黑沙環,Photon/OSM (IAM flood-prone district)
+T_FAI_CHI_KEI,22.205861,113.540956,Fai Chi Kei,筷子基,English Wikipedia coordinates
+T_ILHA_VERDE,22.211389,113.5375,Ilha Verde,青洲,English Wikipedia coordinates
+T_HORTA_E_COSTA,22.203894,113.54598,Avenida de Horta e Costa,高士德大馬路,Photon/OSM (documented flood street)
+T_BARRA,22.186111,113.531139,A-Ma Temple / Barra,媽閣廟,Portuguese Wikipedia coordinates

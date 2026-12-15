@@ -1,0 +1,25 @@
+{
+  "source_hashes": {
+    "wind_observations.csv": "cbe913ce557d0c94b75d695d79b2be479b298cf081d829ea51f9b2a16215b727",
+    "typhoon_events.csv": "dd64eaf21bec2e6239c1d8a39c2a4e22393afd7a6f2c6279e06f8bbdc5ac4271",
+    "holdout_events.csv": "72b421d02a61d8d02661eae7580310752ac871341275bfeb470a3fd7225064a6"
+  },
+  "observations": 1625,
+  "train": 1575,
+  "train_retained": 1492,
+  "train_outside_mass": 0.05269841269841269,
+  "holdout": 50,
+  "holdout_storms": [
+    "2025289N13140",
+    "2025308N09144"
+  ],
+  "scenario150_max_error_against_archive": 8.881784197001252e-16,
+  "scenario_generation": "condition first, paired PCG64 bootstrap 5000, selection pool 800, forward selection, assign all 5000",
+  "sampling_seed": 42,
+  "scenario_sizes": [
+    6,
+    30,
+    150
+  ],
+  "scope": "aggregate historical benchmark; not event-specific T0 reconstruction"
+}

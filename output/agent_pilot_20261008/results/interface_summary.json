@@ -1,0 +1,30 @@
+{
+  "scope": "Interface smoke tests only; synthetic fixtures; not E1/E3/E4/E6/E7 research results",
+  "requested_model": "deepseek-flash",
+  "checks": [
+    {
+      "name": "connectivity",
+      "passed": true
+    },
+    {
+      "name": "synthetic_json_evidence_and_unknown_coordinates",
+      "passed": true
+    },
+    {
+      "name": "read_only_tool_call_round_trip",
+      "passed": true
+    }
+  ],
+  "status": "PASSED",
+  "generation_requests_reserved": 4,
+  "conservative_reservations_cny": 2.0434,
+  "authorized_budget_cny": 10.0,
+  "provider_invoice_cost_cny": null,
+  "usage_totals": {
+    "prompt_tokens": 721,
+    "completion_tokens": 151,
+    "total_tokens": 872
+  },
+  "usage_based_conservative_allowance_cny": 0.0872,
+  "generation_latency_total_seconds": 3.058081999886781
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "fixture": "valid_but_incomplete",
+    "expected_rejection": null,
+    "actual_rejections": [],
+    "passed": true,
+    "or_dispatch": "SKIPPED_INCOMPLETE_INPUT",
+    "scope": "controlled data-gate fixture; not a measured real Agent error rate"
+  },
+  {
+    "fixture": "unsupported_quote",
+    "expected_rejection": "NO_EXACT_EVIDENCE",
+    "actual_rejections": [
+      "NO_EXACT_EVIDENCE"
+    ],
+    "passed": true,
+    "or_dispatch": "SKIPPED_INCOMPLETE_INPUT",
+    "scope": "controlled data-gate fixture; not a measured real Agent error rate"
+  },
+  {
+    "fixture": "wrong_document",
+    "expected_rejection": "NO_EXACT_EVIDENCE",
+    "actual_rejections": [
+      "NO_EXACT_EVIDENCE"
+    ],
+    "passed": true,
+    "or_dispatch": "SKIPPED_INCOMPLETE_INPUT",
+    "scope": "controlled data-gate fixture; not a measured real Agent error rate"
+  },
+  {
+    "fixture": "invented_coordinates",
+    "expected_rejection": "UNVERIFIED_GEOMETRY_ADMITTED",
+    "actual_rejections": [
+      "UNVERIFIED_GEOMETRY_ADMITTED"
+    ],
+    "passed": true,
+    "or_dispatch": "SKIPPED_INCOMPLETE_INPUT",
+    "scope": "controlled data-gate fixture; not a measured real Agent error rate"
+  },
+  {
+    "fixture": "invented_site_permission",
+    "expected_rejection": "UNVERIFIED_SITE_ADMITTED",
+    "actual_rejections": [
+      "UNVERIFIED_SITE_ADMITTED"
+    ],
+    "passed": true,
+    "or_dispatch": "SKIPPED_INCOMPLETE_INPUT",
+    "scope": "controlled data-gate fixture; not a measured real Agent error rate"
+  },
+  {
+    "fixture": "forecast_mandatory",
+    "expected_rejection": "TASK_POLICY_VIOLATION",
+    "actual_rejections": [
+      "TASK_POLICY_VIOLATION"
+    ],
+    "passed": true,
+    "or_dispatch": "SKIPPED_INCOMPLETE_INPUT",
+    "scope": "controlled data-gate fixture; not a measured real Agent error rate"
+  },
+  {
+    "fixture": "unknown_event_status",
+    "expected_rejection": "INVALID_STATUS",
+    "actual_rejections": [
+      "INVALID_STATUS"
+    ],
+    "passed": true,
+    "or_dispatch": "SKIPPED_INCOMPLETE_INPUT",
+    "scope": "controlled data-gate fixture; not a measured real Agent error rate"
+  },
+  {
+    "fixture": "string_boolean",
+    "expected_rejection": "INVALID_TASK_FLAG",
+    "actual_rejections": [
+      "INVALID_TASK_FLAG",
+      "TASK_POLICY_VIOLATION"
+    ],
+    "passed": true,
+    "or_dispatch": "SKIPPED_INCOMPLETE_INPUT",
+    "scope": "controlled data-gate fixture; not a measured real Agent error rate"
+  }
+]

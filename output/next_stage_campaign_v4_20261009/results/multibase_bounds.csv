@@ -1,0 +1,4 @@
+﻿p,lbbd_LB_best,lbbd_UB_best,lbbd_tolerance_certified_runs,lbbd_seconds_min,lbbd_seconds_max,lbbd_returned_before_30s,cross_solver_LB,cross_solver_UB,cross_solver_abs_gap,cross_solver_gap_over_UB,monolithic_status,scope
+1,0.32653367794138877,0.3265336779413879,2,9.919142000144348,9.930675624869764,2,0.32653367794138877,0.3265336779413879,0,0.0,,synthetic_three_location_fixed_fleet_6_wind
+2,0.0,0.19465622235399005,0,30.06905262521468,30.084554207976907,0,0.10981795420520542,0.19465622235399005,0.08483826814878463,0.4358364049339398,TIME_LIMIT,synthetic_three_location_fixed_fleet_6_wind
+3,0.09389379299515994,0.10808253177676044,0,30.06343162502162,30.11265258397907,0,0.1080825317767603,0.1080825317767603,0,0.0,OPTIMAL,synthetic_three_location_fixed_fleet_6_wind

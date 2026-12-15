@@ -1,0 +1,291 @@
+{
+  "status": "OPTIMAL",
+  "mode": "lbbd",
+  "master_solver": "highs",
+  "sub_solver": "highs",
+  "workers": 1,
+  "iterations": 3,
+  "visited_patterns": 2,
+  "LB": 1.1089075803783994,
+  "UB": 1.1089075803783992,
+  "abs_gap": -2.220446049250313e-16,
+  "incumbent": {
+    "z": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "y": [
+      0,
+      1
+    ],
+    "losses": [
+      0.5255897444434139,
+      0.8108936917003419,
+      0.8612065723522709
+    ],
+    "risk": {
+      "expectation": 0.6783042942022637,
+      "cvar": 0.8612065723522709,
+      "objective": 1.1089075803783992
+    },
+    "iteration": 2,
+    "scenario_solutions": [
+      {
+        "routes": [
+          {
+            "drone": 0,
+            "kind": 0,
+            "slot": 0,
+            "home": 1,
+            "targets": [
+              2
+            ],
+            "start_min": 0.0,
+            "finish_min": 5.449816599168894
+          },
+          {
+            "drone": 1,
+            "kind": 1,
+            "slot": 0,
+            "home": 1,
+            "targets": [
+              1,
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 10.08174776914
+          }
+        ],
+        "completion_min": [
+          7.16521338060518,
+          3.494847116341607,
+          3.724908299584447
+        ],
+        "tardiness_min": [
+          4.16521338060518,
+          0.0,
+          0.0
+        ],
+        "finish_min": 10.08174776914,
+        "loss": 0.5255897444434139
+      },
+      {
+        "routes": [
+          {
+            "drone": 0,
+            "kind": 0,
+            "slot": 0,
+            "home": 1,
+            "targets": [
+              1
+            ],
+            "start_min": 0.0,
+            "finish_min": 5.429371518116149
+          },
+          {
+            "drone": 0,
+            "kind": 0,
+            "slot": 1,
+            "home": 1,
+            "targets": [
+              2
+            ],
+            "start_min": 10.429371518116149,
+            "finish_min": 16.514425094191832
+          },
+          {
+            "drone": 1,
+            "kind": 1,
+            "slot": 0,
+            "home": 1,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 8.892334089217591
+          }
+        ],
+        "completion_min": [
+          6.7689183673601185,
+          4.243786288158615,
+          15.265549099804785
+        ],
+        "tardiness_min": [
+          3.7689183673601185,
+          0.24378628815861525,
+          10.265549099804785
+        ],
+        "finish_min": 16.514425094191825,
+        "loss": 0.8108936917003419
+      },
+      {
+        "routes": [
+          {
+            "drone": 0,
+            "kind": 0,
+            "slot": 0,
+            "home": 1,
+            "targets": [
+              1
+            ],
+            "start_min": 0.0,
+            "finish_min": 6.181109228747324
+          },
+          {
+            "drone": 0,
+            "kind": 0,
+            "slot": 1,
+            "home": 1,
+            "targets": [
+              2
+            ],
+            "start_min": 11.181109228747324,
+            "finish_min": 17.57316153453674
+          },
+          {
+            "drone": 1,
+            "kind": 1,
+            "slot": 0,
+            "home": 1,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 9.479395565464587
+          }
+        ],
+        "completion_min": [
+          6.573031116065627,
+          5.028054614373662,
+          14.960468714975367
+        ],
+        "tardiness_min": [
+          3.5730311160656267,
+          1.0280546143736622,
+          9.960468714975367
+        ],
+        "finish_min": 17.57316153453674,
+        "loss": 0.8612065723522709
+      }
+    ]
+  },
+  "cut_counts": {
+    "LP_OPTIMALITY": 6,
+    "INTEGER_LSHAPED": 6,
+    "NEIGHBORHOOD_LB": 0,
+    "NO_GOOD": 0,
+    "FARKAS": 0,
+    "COVERAGE": 0
+  },
+  "logs": [
+    {
+      "iteration": 1,
+      "LB": 0.0,
+      "UB": 1.5583973133254554,
+      "abs_gap": 1.5583973133254554,
+      "rel_gap": 1.0,
+      "z_hash": "92e12ee5c76c89d7a19fcc8bfc786aa4dbb98edc9c83ad9d14667460bb12a103",
+      "z": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "infeasible": false,
+      "candidate": {
+        "expectation": 1.0012840705550725,
+        "cvar": 1.1142264855407658,
+        "objective": 1.5583973133254554
+      },
+      "cuts_added": {
+        "LP_OPTIMALITY": 3,
+        "INTEGER_LSHAPED": 3,
+        "NEIGHBORHOOD_LB": 0,
+        "NO_GOOD": 0,
+        "FARKAS": 0,
+        "COVERAGE": 0
+      },
+      "total_cuts": 6,
+      "visited_z": 1,
+      "scenario_status": [
+        {
+          "id": "W000",
+          "lp": "OPTIMAL",
+          "milp": "OPTIMAL"
+        },
+        {
+          "id": "W001",
+          "lp": "OPTIMAL",
+          "milp": "OPTIMAL"
+        },
+        {
+          "id": "W002",
+          "lp": "OPTIMAL",
+          "milp": "OPTIMAL"
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "LB": 0.0,
+      "UB": 1.1089075803783992,
+      "abs_gap": 1.1089075803783992,
+      "rel_gap": 1.0,
+      "z_hash": "55e96119df52fce37ad0ca0f30f151bb0f27a8b63a235dfa96fb4da7b13ef08c",
+      "z": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "infeasible": false,
+      "candidate": {
+        "expectation": 0.6783042942022637,
+        "cvar": 0.8612065723522709,
+        "objective": 1.1089075803783992
+      },
+      "cuts_added": {
+        "LP_OPTIMALITY": 3,
+        "INTEGER_LSHAPED": 3,
+        "NEIGHBORHOOD_LB": 0,
+        "NO_GOOD": 0,
+        "FARKAS": 0,
+        "COVERAGE": 0
+      },
+      "total_cuts": 12,
+      "visited_z": 2,
+      "scenario_status": [
+        {
+          "id": "W000",
+          "lp": "OPTIMAL",
+          "milp": "OPTIMAL"
+        },
+        {
+          "id": "W001",
+          "lp": "OPTIMAL",
+          "milp": "OPTIMAL"
+        },
+        {
+          "id": "W002",
+          "lp": "OPTIMAL",
+          "milp": "OPTIMAL"
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "LB": 1.1089075803783994,
+      "UB": 1.1089075803783992,
+      "abs_gap": -2.220446049250313e-16,
+      "rel_gap": -2.0023725047425655e-16,
+      "z_hash": "55e96119df52fce37ad0ca0f30f151bb0f27a8b63a235dfa96fb4da7b13ef08c",
+      "master_only_termination": true,
+      "cuts": 12
+    }
+  ],
+  "seconds": 0.05700445920228958,
+  "finite_convergence_claim": true,
+  "claim_scope": "global optimum of integer-recourse model"
+}

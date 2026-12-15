@@ -1,0 +1,66 @@
+{
+  "patches": [
+    {
+      "id": "r1",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure during typhoon, reopened later"
+      }
+    },
+    {
+      "id": "r2",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure, reopened later"
+      }
+    },
+    {
+      "id": "r3",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure, reopened later"
+      }
+    },
+    {
+      "id": "r10",
+      "set": {
+        "event_status": "closed_pending_inspection",
+        "reason": "Flood damage, closed for cleanup and repair"
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    "r1 event_status changed from closed to reopened based on evidence of reopening at 6pm and after signal downgrade.",
+    "r2 event_status changed from closed to reopened based on evidence of reopening at 11pm.",
+    "r3 event_status changed from closed to reopened based on evidence of resuming normal operation at 00:00 on 25 Sep.",
+    "r10 event_status remains closed_pending_inspection; scheduled reopening on 27th does not negate need for inspection after flood damage.",
+    "Historical geometry and flight target points remain unverified.",
+    "Mission-window limits: T0 is 2025-09-25T00:45:00+08:00; some events occurred before T0.",
+    "No accepted geographic IDs or coordinates assigned; deterministic compiler must assign.",
+    "Weather stations and reopened venues do not establish launch suitability.",
+    "Shared exogenous study sites are assumed eligible; real eligibility remains unknown.",
+    "Not a complete optimization instance."
+  ],
+  "wind_audit": {
+    "event_id": "EXT_RAGASA_2025",
+    "T0": "2025-09-25T00:45:00+08:00",
+    "historical_as_issued_verified": false,
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "target_rows_not_after_T0": 8,
+    "target_rows_after_T0": 17,
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 0.9999999999999998,
+    "min_probability": 0.013,
+    "scenario_file_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "actual_scenario_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption."
+  },
+  "completeness": "needs_review"
+}

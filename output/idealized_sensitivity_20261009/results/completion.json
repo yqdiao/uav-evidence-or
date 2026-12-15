@@ -1,0 +1,6 @@
+{
+  "rows": 19,
+  "distinct_instances": 15,
+  "new_solver_calls": 14,
+  "reference_scope": "conditional proxy numerical instance; no natural-report semantic evaluation"
+}

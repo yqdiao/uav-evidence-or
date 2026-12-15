@@ -1,0 +1,235 @@
+\section{问题描述与巡检实例构建}\label{sec:problem}
+\subsection{固定决策时点与多智能体证据诊断}
+
+对每次历史事件，管理者在信息截止时点 $t_0$ 确定本轮可用资料。记 $r$ 为通报的一个版本，$t_r^{\mathrm{pub}}$ 为该版本的公开时间。准入集合为
+\begin{equation}
+\mathcal B(t_0)=\{r:t_r^{\mathrm{pub}}\le t_0,\ r\text{来自指定官方来源}\}.
+\label{eq:cutoff}
+\end{equation}
+一次事件可能在数小时后才见诸通报，因此准入判断采用公开时间，事件发生时间用于还原当地状态。无法还原当时页面版本的记录单独标注，使用这类记录的回放仅描述档案条件下的结果。
+
+检索智能体保存链接、版本、发布时间和段落编号。抽取智能体将每条候选事实写成地点、事件、时间和状态，并附上原句。地理与气象智能体调用地名库查找相应路段或设施，按统一规则将道路或片区映射到代表点，在米制坐标系中计算距离。该角色同时核对气象资料的事件身份、时段和单位，调用下一小节的程序生成风情景。
+
+诊断智能体独立读取原文上下文，检查来源、语义、时间、空间以及相关通报之间的关系。对候选陈述 $c$，记 $\mathcal E_c$ 为相应证据，核验结果为
+\begin{equation}
+h(c)=\mathcal V(c,\mathcal E_c)\in
+\{\text{支持},\text{矛盾},\text{证据不足}\}.
+\label{eq:evidence-check}
+\end{equation}
+$\mathcal V$ 结合程序检查和语义判断。程序核对引文、时间与坐标，语言模型判断证据是否描述同一地点和时段的同一事实。例如，对“甲路上午已发生水浸”这一陈述，同期现场积水报告构成支持，明确报告同期未发生水浸构成反证，仅有风险预警则证据不足。不同时间的积水和消退记录可以共同描述一次事件的演变。
+
+核验记录保留原值、依据、结论和修订值。引文缺失时返回检索环节，状态误判时重新抽取，位置歧义则补查地理资料。每次修订都需重新核验。达到轮次或费用上限仍无法解决的记录转交人工复核。可能影响必检任务的争议尚未解决时，只能输出暂定清单。
+
+对有依据的事实，按预先固定的规则 $\Psi$ 判断是否需要巡检。若目标是检查曾经受浸的设施，积水消退仍保留任务。若目标是查找当前积水点，恢复通报则可能改变任务资格。同一事件、同一巡检对象和同一检查要求下的多条记录合并为一个目标，并保留各条依据。图\ref{fig:framework}给出这一过程与部署决策的联系。
+
+记 $\mathcal H(t_0)$、$\mathcal G(t_0)$ 分别为准入的历史风资料和地理资料，$\mathcal P$ 为机队配置和规划规则，则实例构建可表示为
+\begin{equation}
+\mathcal D(t_0)=\operatorname{Validate}\!\left[
+\mathcal A\bigl(\mathcal B(t_0),\mathcal H(t_0),\mathcal G(t_0);\mathcal P\bigr)\right],
+\label{eq:instance}
+\end{equation}
+其中 $\mathcal A$ 为资料处理流程，$\operatorname{Validate}$ 为确定性校验，包括时间准入、字段完整性、ID唯一性、坐标、单位和概率检查。整体流程见图\ref{fig:framework}。
+
+校验后的实例包含必检目标 $I$、候选基地 $J$、坐标、机队与任务参数，以及风情景 $(\Omega,\pi,\{\mathbf w^\omega\}_{\omega\in\Omega})$。其中，$\Omega$ 为有限风情景的索引集合；$\pi=(\pi_\omega)_{\omega\in\Omega}$ 为情景概率向量，$\pi_\omega$ 表示情景 $\omega$ 在可作业风条件下的概率质量，满足 $\pi_\omega>0$ 且 $\sum_{\omega\in\Omega}\pi_\omega=1$；$\mathbf w^\omega=(w_E^\omega,w_N^\omega)^\top$ 为情景 $\omega$ 的二维风矢量，两个分量分别表示向东和向北的风速（米/秒），在研究区域和任务期间视为恒定。情景及其概率由准入的历史风资料生成，具体方法见下一小节。
+
+各字段保留来源依据，并标明其属于原文记录、地理匹配、数值计算、设备标定还是研究假设。状态冲突或地点不明的必检记录进入复核；这些记录尚未解决时，已接受的任务子集不能视为完整需求。实例确认后固定版本 $\nu$，后续任何修改都须重新求解并更新优化证书。下文假设 $|I|\ge1$；任务集为空时，需先区分是确实没有需求，还是抽取失败。
+
+优化时，任务、地点和设备参数保持固定，任务风为随机输入。第一阶段依据上述实例选择基地并确定每架无人机的驻机位置；任务风揭示后，第二阶段在既定部署下安排路线和连续架次。在历史回放实验中，先保存第一阶段部署，再读取目标事件的后续风况进行评价；评价时允许调整路线和架次，基地和驻机保持不变。
+
+\begin{figure}[htbp]
+\centering
+\resizebox{.98\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+card/.style={rounded corners=2pt,draw=ink!35,fill=white,align=center,minimum width=4.45cm,minimum height=1.13cm},
+flow/.style={-{Stealth[length=2mm]},draw=ink,line width=.75pt},
+back/.style={flow,dashed,draw=rust}]
+\definecolor{ink}{HTML}{16334B}
+\definecolor{sea}{HTML}{086960}
+\definecolor{rust}{HTML}{A14C20}
+\foreach \y/\h/\col/\num/\txt in {0/3.95/ink/01/通报与证据诊断,-4.14/2.28/sea/02/实例构建,-6.61/2.28/ink/03/风险规避部署}{
+\fill[rounded corners=4pt,fill=\col!6] (0,\y) rectangle (16,\y-\h);
+\node[anchor=west,text=\col,font=\bfseries] at (.27,\y-.36) {\num\quad\txt};}
+\node[card] (a) at (2.75,-1.41) {\textbf{检索与归档}\\官方来源、版本与 $t_0$};
+\node[card] (b) at (8,-1.41) {\textbf{候选事实抽取}\\地点、时段、状态与原句};
+\node[card] (c) at (13.25,-1.41) {\textbf{独立核验}\\支持、矛盾或证据不足};
+\node[card,draw=rust!60] (d) at (8,-3.07) {\textbf{补查与纠错}\\未决记录交人工复核};
+\node[card] (e) at (13.25,-3.07) {\textbf{应用任务规则 $\Psi$}\\匹配位置、合并同一任务};
+\draw[flow](a)--(b);\draw[flow](b)--(c);\draw[flow](c)--(e);
+\draw[back](c.south west)--(d.east);\draw[back](d)--(b);
+\node[align=center,text=rust] at (2.75,-3.07) {保留原文及修订记录\\未决清单标为暂定};
+\node[card] (f) at (2.75,-5.53) {\textbf{历史风资料}\\成对抽样与情景缩减};
+\node[card] (g) at (8,-5.53) {\textbf{共同规划条件}\\基地名录、机队与设备};
+\node[card,fill=sea,text=white] (i) at (13.25,-5.53) {\textbf{校验并冻结实例}\\$I,J,K$、坐标与风情景};
+\draw[flow](e)--(i);\draw[flow](g)--(i);
+\draw[flow](f.south)--++(0,-.18)-|(i.south west);
+\node[card] (j) at (13.25,-8) {\textbf{第一阶段}\\确定基地与逐架驻机};
+\node[card] (k) at (8,-8) {\textbf{第二阶段}\\按风情景分配任务与架次};
+\node[card] (l) at (2.75,-8) {\textbf{并行 LBBD}\\期望损失、CVaR 与优化界};
+\draw[flow](i.east)--++(.21,0)|-(j.east);
+\draw[flow](j)--(k);\draw[flow](k)--(l);
+\draw[flow,dashed](l.south)--++(0,-.19)-|(j.south);
+\node[fill=ink,text=white,minimum width=16cm,minimum height=.9cm,rounded corners=2pt] at (8,-9.6)
+{共同参考评价 \qquad 固定驻机、重新调度 \qquad 可行性 \enspace / \enspace 尾部损失 \enspace / \enspace 部署遗憾};
+\end{tikzpicture}}
+\caption{从通报核验到部署评价。上层虚线表示补查与修订，下层虚线表示情景子问题向主问题反馈割。参考评价使用独立资料，结果不回传至本次部署。}
+\label{fig:framework}
+\end{figure}
+
+\subsection{历史风资料与情景构造}
+
+模型以区域任务风作为随机输入。历史事件目录用于划分训练与留出事件，区域风记录提供风速、风向及其配对关系。每次历史回放仅使用在 $t_0$ 前准入的训练资料，排除目标事件；目标事件后续风仅用于独立评价。事件、时刻、坐标、高度、单位和数据版本随实例保存。历史数据智能体核验资料，确定性程序完成筛选、抽样及情景缩减。
+
+\begin{assumption}[可作业风域]\label{ass:wind-domain}
+设 $V_a>0$ 为共同空速，$W_{\mathrm{ops}}\ge0$ 为机队允许风速上限，$\kappa\in(0,1)$ 为风速比上限。定义
+\begin{equation}
+\bar W=\min\{W_{\mathrm{ops}},\kappa V_a\}<V_a,\qquad
+\mathcal W_{\mathrm{op}}=\{\mathbf w\in\R^2:\|\mathbf w\|_2\le\bar W\}.
+\label{eq:wind-domain}
+\end{equation}
+所有保留情景满足 $\mathbf w^\omega\in\mathcal W_{\mathrm{op}}$；风矢量的两个分量分别为向东、向北速度，单位为m/s。运营上限取适用机型上限的最小值；缺少设备依据时标为研究假设。
+\end{assumption}
+
+设 $\widehat{\mathbf w}_n$ 为第 $n$ 条训练风记录，$N_{\mathrm{tr}}$ 为记录总数，$a_n\ge0$ 为初始权重，且 $\sum_n a_n=1$。域内概率质量及条件抽样权重为
+\begin{equation}
+\widehat p_{\mathrm{in}}=\sum_{n=1}^{N_{\mathrm{tr}}}a_n\mathbf1\{\widehat{\mathbf w}_n\in\mathcal W_{\mathrm{op}}\},\qquad
+\widetilde a_n=\frac{a_n\mathbf1\{\widehat{\mathbf w}_n\in\mathcal W_{\mathrm{op}}\}}{\widehat p_{\mathrm{in}}}.
+\label{eq:conditional-empirical}
+\end{equation}
+其中 $\mathbf1\{\cdot\}$ 为指示函数；要求 $\widehat p_{\mathrm{in}}>0$，域外质量 $1-\widehat p_{\mathrm{in}}$ 单独报告。逐记录等权时 $a_n=1/N_{\mathrm{tr}}$；记录数不同的事件因此获得不同总权重。
+
+按 $\widetilde a_n$ 成对抽取 $N$ 条风记录，再用贪心前向选择得到代表情景集 $\Omega$\citep{heitsch2003}。每次抽样同时保留风速和风向。设 $g(m)$ 为第 $m$ 条抽样所归属的最近代表，则
+\begin{equation}
+\pi_\omega=\frac1N\sum_{m=1}^{N}\mathbf1\{g(m)=\omega\},\qquad
+\pi_\omega>0,\quad\sum_{\omega\in\Omega}\pi_\omega=1.
+\label{eq:probability}
+\end{equation}
+$\pi_\omega$ 是代表 $\omega$ 吸收的全样本比例，零质量代表删除。代表选择可使用较小候选池，最终赋权始终使用全部 $N$ 条抽样。风速差按样本标准差（设正数下限）缩放，风向差取最短圆周夹角并除以 $180^\circ$，两项的欧氏距离用于选择与归类；候选池与全样本分别计算相应尺度；以最接近平均风速和圆周平均方向的记录初始化，逐次加入使候选池到最近代表的平均距离最小的记录。事件筛选、缺测处理、候选池、种子、并列规则和分配结果均保存，以复现情景及概率。
+
+优化模型仅接收 $(\Omega,\pi,\{\mathbf w^\omega\})$。每个情景在一次任务期间保持恒定，CVaR衡量可作业风条件下的损失；成对抽样保留风速与风向的关联，不表示时变风轨迹。数据来源及提取尺度作为实例配置记录，域外停飞风险另行评价。
+
+\subsection{运行规则、两阶段时序与评价接口}
+
+\textbf{运行规则。}设 $I\ne\varnothing$ 为必检目标集合，$J$ 为候选基地集合，$H$ 为无人机类型集合。类型 $h\in H$ 有 $n_h=|K_h|$ 架无人机，$K_h$ 为该类型的机体集合，总机队为 $K=\bigcup_{h\in H}K_h$。候选基地的地点和坐标保留来源；起降资格、驻机容量和设备可用性采用各方法共享的理想化设定。
+
+第一阶段选择 $p$ 个基地，并把每架无人机固定分配到一个开启的基地。按预设的驻机政策，每个开启基地至少配置每种类型的一架无人机，因此对所有 $h\in H$ 须有 $n_h\ge p$；比较不同基地数量时，总机队保持不变。各类型都可以服务所有目标，共用空速 $V_a$ 和巡航功率 $P_f$，电池容量和运行费率可以不同。
+
+第二阶段根据已揭示的任务风，安排目标、路线和架次。每条非空路线从所属基地出发，访问互不重复的目标后返回原基地；全部路线合计对每个目标访问一次。单个架次须满足电池约束，途中不补能；连续架次之间在基地瞬时更换满电电池，不考虑共享换电的排队。无人机可以闲置；机队采购视为既有投入，运行费用包括能源费用和出动费用。
+
+\begin{assumption}[静态风、直飞与零操作时间]\label{ass:physical}
+每个保留情景的风在空间上均匀、在整个任务期内固定，且满足式\eqref{eq:wind-domain}。任意两点之间允许直线飞行，没有强制绕行，也不按航向额外删除直飞弧；安全筛选作用于整个情景。巡航功率 $P_f$ 为非负常数。起飞、降落、目标处悬停拍照、换电和整备均理想化为零耗时，起降和现场服务不产生额外能耗；满电备用电池不设库存限制，也不存在共享起降或换电资源的冲突。因此，路线时间和能耗只累计飞行航段，模型不再定义上述操作对应的时间、功率或能耗参数。无人机到达目标即完成访问，迟到按到达时刻计算；照片的处理和传输不另设时间变量。目标不存在释放时刻，软截止只影响损失，没有硬性的任务终止时限。这些零值均为建模假设，并不表示实际设备的操作无需时间或能量。
+\end{assumption}
+
+\textbf{两阶段时序。}资料截止、实例确定、部署承诺、任务风揭示和计划起飞依次发生：
+\begin{equation}
+t_0\le t_{\mathrm{freeze}}\le t_{\mathrm{deploy}}
+\le t_{\mathrm{observe}}\le t_{\mathrm{start}}.
+\label{eq:decision-timeline}
+\end{equation}
+其中，$t_0$ 为资料截止时点，$t_{\mathrm{freeze}}$ 为实例确定时点，$t_{\mathrm{deploy}}$ 为部署承诺时点，$t_{\mathrm{observe}}$ 为任务风揭示时点，$t_{\mathrm{start}}$ 为计划起飞时点。第一阶段在风揭示前固定基地和驻机；第二阶段在风揭示后确定路线和调度。事前计算各情景下的路线，只用于比较部署方案，并不表示已经知道实际的任务风。准备和机队搬运须在起飞前完成，其资源和路径不在本模型中优化。
+
+计划起飞时点 $t_{\mathrm{start}}$ 在本次优化前给定，并作为飞行调度的时间零点。目标 $i$ 的绝对软截止时刻 $t_i^{\mathrm{due,abs}}$ 按下式换算：
+\begin{equation}
+t_i^{\mathrm{due}}=t_i^{\mathrm{due,abs}}-t_{\mathrm{start}}\quad\text{（以分钟计）},
+\label{eq:deadline}
+\end{equation}
+其中 $t_i^{\mathrm{due}}$ 是目标 $i$ 相对于计划起飞时点的到达软截止；$t_i^{\mathrm{due}}<0$ 表示在起飞前已经逾期。如果起飞时点改变，须更新 $t_i^{\mathrm{due}}$ 并重新评价。起飞后任务集合保持不变；在历史回放中，程序耗时按实测计，飞行按模型模拟，换电即时完成。
+
+\textbf{共同评价。}R、S、M 分别为冻结规则流程、单个工具型智能体流程和多智能体实例构建流程，三者使用相同的资料、任务规则、候选基地、设备和风险参数。信息处理耗时 $t_{\mathrm{data}}$ 与优化及解检查耗时 $t_{\mathrm{opt}}$ 须满足共同的时间预算 $t_{\mathrm{data}}+t_{\mathrm{opt}}\le t_{\mathrm{budget}}$，其中 $t_{\mathrm{budget}}$ 为预设的总时限；费用另行记录。对给定实例，$LB$ 和 $UB$ 分别是目标最优值的有效下界和上界，$UB-LB\le\varepsilon$ 表示达到预设的绝对容差 $\varepsilon\ge0$。该证书针对输入实例和运行假设，输入本身是否正确另行评价。
+
+另设直接抽取组 $S_0$，与同一底座模型的单智能体核验组 S 比较。S 与 M 共享工具、调用费用上限和总时限。移除跨文档检查、地理消歧或反馈，分别检验各环节的作用。按整场事件划分开发与评价资料。对同一批初始记录，以原有错误数为分母报告发现率和修复率，以原本正确的记录数为分母报告误改率，同时报告复核比例。受控注入错误与自然错误分开统计。
+
+任务识别结果与独立的人工参考匹配后，计算
+\begin{equation}
+\mathrm{Precision}=\frac{TP}{TP+FP},\qquad
+\mathrm{Recall}=\frac{TP}{TP+FN},\qquad
+F_1=\frac{2TP}{2TP+FP+FN}.
+\label{eq:semantic-metrics}
+\end{equation}
+其中 $TP$ 为正确匹配的任务数，$FP$ 为错误或多余的任务数，$FN$ 为遗漏的参考任务数；三个指标依次为精确率、召回率及二者的综合得分。匹配规则和空分母的处理规则事先固定，同时报告未解决的记录数和完整实例的形成率。没有人工参考时，只能开展契约检查、计时和数值联调，不能据此估计召回率。
+
+设方法 $m\in\{R,S_0,S,M\}$ 输出部署 $\widehat a_m=(\widehat y_m,\widehat z_m)$，其中 $\widehat y_m$ 记录基地开启状态，$\widehat z_m$ 记录逐架驻机位置。所有部署都放入同一个参考实例 $\mathcal D^{\mathrm{ref}}$ 中评价：固定基地和驻机，使用参考任务、坐标和独立的评价风重新优化第二阶段（图\ref{fig:timeline}）。这样，遗漏任务不会因为降低了自身实例的目标值而获得优势。对任一固定部署 $a$，参考风险为
+\begin{equation}
+F^{\mathrm{ref}}(a)=\sum_{\omega\in\Omega^{\mathrm{ref}}}
+\pi_\omega^{\mathrm{ref}}Q_\omega^{\mathrm{ref}}(a)
++\lambda\CVaR_{\alpha,\pi^{\mathrm{ref}}}\bigl(Q^{\mathrm{ref}}(a)\bigr).
+\label{eq:reference-risk}
+\end{equation}
+这里，$\Omega^{\mathrm{ref}}$ 为评价风情景集合，$\omega$ 为情景编号，$\pi_\omega^{\mathrm{ref}}>0$ 为对应概率且总和为1，$\pi^{\mathrm{ref}}$ 表示全部概率。$Q_\omega^{\mathrm{ref}}(a)$ 为部署 $a$ 在参考情景 $\omega$ 下的最小第二阶段损失，$Q^{\mathrm{ref}}(a)$ 为这些损失组成的向量。式中第一项为期望损失；第二项中，$\alpha\in(0,1)$ 为置信水平，$\CVaR$ 为最差 $1-\alpha$ 概率质量上的平均损失，$\lambda\ge0$ 控制其权重。所有方法使用相同的损失定义和归一化尺度。
+
+令 $F^{\mathrm{ref},*}$ 为参考模型允许重新选择部署时的最优风险。对参考模型中可行的输出，部署遗憾定义为
+\begin{equation}
+\mathrm{Regret}_m=F^{\mathrm{ref}}(\widehat a_m)-F^{\mathrm{ref},*}\ge0,
+\label{eq:reference-regret}
+\end{equation}
+即该部署比参考最优部署多承担的风险。限时求解时，若固定部署风险的有效下、上界为 $l_m,u_m$，参考最优风险的有效下、上界为 $L^*,U^*$，则
+\begin{equation}
+\max\{0,l_m-U^*\}\le\mathrm{Regret}_m\le u_m-L^*.
+\label{eq:regret-bounds}
+\end{equation}
+下界取“部署风险下界减去参考最优风险上界”，并利用遗憾的非负性截断；上界则取相反的搭配。两组界须来自同一个参考模型，有限的上界须有可行解支持。无输出或在参考模型中不可行的部署单列为失败，有限遗憾的统计须注明所对应的共同可行子集。该评价衡量的是部署的适应能力；原始路线是否可以直接执行，须另行检查。参考风超出原代表集的范围时，需重新计算飞行系数，原情景集的优化证书不自动适用。对照、角色消融和受控误差评价均采用上述共同参考规则。
+
+\begin{figure}[htbp]
+\centering
+\begingroup
+\definecolor{teInk}{HTML}{203A53}
+\definecolor{teBlue}{HTML}{356C94}
+\definecolor{teTeal}{HTML}{247D78}
+\definecolor{teOrange}{HTML}{B9682B}
+\definecolor{teLine}{HTML}{CAD5DF}
+\definecolor{teMuted}{HTML}{556677}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,
+ font=\sffamily\fontsize{9}{11.5}\selectfont,text=teInk,
+ panel/.style={draw=teLine,fill=white,rounded corners=2pt,line width=.6pt},
+ flow/.style={-{Stealth[length=2mm]},draw=teBlue,line width=.85pt},
+ note/.style={font=\sffamily\fontsize{8}{10}\selectfont,text=teMuted},
+ title/.style={font=\sffamily\bfseries\fontsize{10}{12}\selectfont},
+ card/.style={draw=teLine,rounded corners=2pt,align=center,line width=.6pt,
+  text width=4.0cm,minimum height=1.15cm,inner sep=5pt}]
+\path[panel] (0,0) rectangle (15.6,-3.08);
+\node[title,anchor=west] at (.3,-.4) {(a) 先固定部署，再按任务风安排飞行};
+\draw[flow] (.95,-1.25)--(14.65,-1.25);
+\foreach \x/\t/\lab in {1.2/t_0/资料截止,4.5/t_{\mathrm{freeze}}/实例确定,7.8/t_{\mathrm{deploy}}/部署承诺,11.1/t_{\mathrm{observe}}/任务风揭示,14.4/t_{\mathrm{start}}/计划起飞}{
+ \fill[teBlue] (\x,-1.25) circle (2.6pt);
+ \node[anchor=south] at (\x,-1.08) {$\t$};
+ \node[anchor=north] at (\x,-1.44) {\lab};
+}
+\path[fill=teBlue!7,rounded corners=2pt] (3.9,-2.05) rectangle (8.4,-2.61);
+\draw[teBlue,line width=.6pt] (4.5,-1.84)--(4.5,-1.94)--(7.8,-1.94)--(7.8,-1.84);
+\node[text=teBlue] at (6.15,-2.33) {第一阶段：基地与逐架驻机};
+\path[fill=teTeal!8,rounded corners=2pt] (10.3,-2.05) rectangle (15.3,-2.61);
+\draw[teTeal,line width=.6pt] (11.1,-1.84)--(11.1,-1.94)--(14.4,-1.94)--(14.4,-1.84);
+\node[text=teTeal] at (12.8,-2.33) {第二阶段：目标、路线与架次};
+\node[note,anchor=west] at (.3,-2.85) {起飞时点在优化前给定；准备与搬运须在起飞前完成。};
+
+\path[panel] (0,-3.35) rectangle (15.6,-8.68);
+\node[title,anchor=west] at (.3,-3.75) {(b) 把各方法的部署放到同一参考实例中比较};
+\node[card,fill=teBlue!5] (method) at (2.6,-4.8)
+ {R / S / M 输出部署\\[4pt]$\widehat a_m=(\widehat y_m,\widehat z_m)$};
+\node[card,fill=teTeal!5] (reference) at (7.8,-4.8)
+ {固定基地与驻机\\[3pt]按参考任务和风重求路线};
+\node[card,fill=teOrange!5] (risk) at (13,-4.8)
+ {计算参考风险 $F^{\mathrm{ref}}(\widehat a_m)$\\[4pt]减去参考最优风险 $F^{\mathrm{ref},*}$};
+\draw[flow] (method.east)--(reference.west);
+\draw[flow] (reference.east)--(risk.west);
+\node[note,anchor=west] at (.3,-5.72) {下例仅解释共同参考评价，数值不代表实验结果：};
+% Two point estimates on the same horizontal risk scale.
+\node[anchor=west] at (.35,-6.38) {固定部署风险};
+\node[anchor=west] at (.35,-7.23) {参考最优风险};
+\draw[teLine,line width=.55pt] (3.7,-6.38)--(9.4,-6.38);
+\draw[teLine,line width=.55pt] (3.7,-7.23)--(9.4,-7.23);
+\fill[teBlue] (9.1,-6.38) circle (2.3pt);
+\node[anchor=south,text=teBlue] at (9.1,-6.19) {$F^{\mathrm{ref}}(\widehat a_m)=15$};
+\fill[teTeal] (5.35,-7.23) circle (2.3pt);
+\node[anchor=north,text=teTeal] at (5.35,-7.40) {$F^{\mathrm{ref},*}=10$};
+\draw[<->,teOrange,line width=.8pt] (5.35,-6.82)--(9.1,-6.82)
+ node[midway,fill=white,inner sep=2pt,text=teOrange] {部署遗憾 $5$};
+\node[fill=teOrange!8,rounded corners=2pt,inner sep=6pt,text=teOrange]
+ at (12.6,-7.15) {$\mathrm{Regret}_m=15-10=5$};
+\node[note,anchor=west] at (.3,-8.42) {无输出或在参考实例上不可行的部署另计失败率。};
+\end{tikzpicture}}
+\endgroup
+\caption{两阶段决策与共同参考评价。(a) 部署承诺先于任务风揭示；(b) 固定各方法的部署，在共同参考实例上重新求解第二阶段，并以其参考风险与参考最优风险之差计算部署遗憾。图中数值仅为计算示例。}
+\label{fig:timeline}
+\end{figure}
+

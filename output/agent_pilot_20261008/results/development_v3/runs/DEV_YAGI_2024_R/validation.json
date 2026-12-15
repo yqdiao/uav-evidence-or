@@ -1,0 +1,115 @@
+{
+  "status": "INCOMPLETE_REPRESENTATION",
+  "errors": [
+    "NO_VERIFIED_LAUNCH_SITES"
+  ],
+  "accepted": [
+    {
+      "id": "r1",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "closed",
+      "evidence": "八號風球期間，西灣大橋下層行車道於昨（5）日晚上11時正開放予輕型汽車和特許車輛通行，三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r2",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "三條澳氹跨海大橋",
+      "event_status": "closed",
+      "evidence": "八號風球期間，西灣大橋下層行車道於昨（5）日晚上11時正開放予輕型汽車和特許車輛通行，三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r3",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "蓮花大橋",
+      "event_status": "closed",
+      "evidence": "八號風球期間，西灣大橋下層行車道於昨（5）日晚上11時正開放予輕型汽車和特許車輛通行，三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r4",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "",
+      "event_status": "aggregate",
+      "evidence": "事故統計方面，民防行動中心共錄得3宗事故報告，均為清除有墜下風險的物件；",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r5",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "西灣大橋下層行車道",
+      "event_status": "reopened",
+      "evidence": "因應“摩羯”逐漸遠離本澳，對本澳的影響已經降低，地球物理氣象局於今（6）日中午12時正取消藍色風暴潮警告，下午2時正改發三號風球，三條跨海大橋及蓮花大橋於下午2時重開，西灣大橋下層行車道亦在所有車輛離開後關閉。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r6",
+      "source_id": "YAGI_SUMMARY",
+      "place_text": "蓮花大橋",
+      "event_status": "reopened",
+      "evidence": "因應“摩羯”逐漸遠離本澳，對本澳的影響已經降低，地球物理氣象局於今（6）日中午12時正取消藍色風暴潮警告，下午2時正改發三號風球，三條跨海大橋及蓮花大橋於下午2時重開，西灣大橋下層行車道亦在所有車輛離開後關閉。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    },
+    {
+      "id": "r7",
+      "source_id": "YAGI_FORECAST",
+      "place_text": "內港低窪地區",
+      "event_status": "forecast",
+      "evidence": "另一方面，藍色風暴潮警告仍然生效，預料本澳內港低窪地區於今日早上8時至下午3時有約0.5米水浸。",
+      "task_candidate": false,
+      "reason": "Frozen ordered keyword and shared lexicon rules",
+      "feature_id": null,
+      "latitude": null,
+      "longitude": null,
+      "site_eligibility": "unknown"
+    }
+  ],
+  "rejected": [],
+  "proposed_records": 7,
+  "accepted_record_count": 7,
+  "rejected_record_count": 0,
+  "exact_quote_supported_count": 7,
+  "mandatory_candidates": 0,
+  "or_dispatch": "SKIPPED_INCOMPLETE_INPUT",
+  "evaluation_limitations": [
+    "HUMAN_REFERENCE_MISSING",
+    "AS_ISSUED_VERSION_UNVERIFIED"
+  ],
+  "candidate_reachability": "NOT_EVALUABLE",
+  "joint_deployment_feasibility": "NOT_EVALUABLE",
+  "fixed_deployment_feasibility": "NOT_EVALUABLE",
+  "semantic_accuracy": null,
+  "regret": null
+}

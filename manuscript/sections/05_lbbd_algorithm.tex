@@ -1,0 +1,307 @@
+\section{并行情景逻辑型Benders分解}\label{sec:lbbd}
+
+本节以第\ref{sec:model}节的部署变量 $(y,z)$、整数补救值 $Q_\omega(y,z)$ 和风险泛函 $\mathfrak R$ 为基础，给出可行性判别、主子问题分解、有效割与求解认证。所有飞行系数、到达迟到定义及零操作时间假设均沿用原模型。分解框架遵循逻辑型Benders方法\citep{hooker2003}，以情景整数补救的有效下界逐步收紧部署主问题；LP对偶割作为强化，其适用条件与一般Benders分解一致\citep{rahmaniani2017}。
+
+
+\noindent\textbf{Additional notations:}
+本节用 $a=(y,z)$ 简记部署，$F(a)=\mathfrak R(Q(a))$ 表示其风险，$F^*$ 为最优风险。$X_{\mathrm{cov}}$ 是满足全情景覆盖条件的部署集；$\vartheta_\omega$ 是情景补救值的主问题代理，$\mathcal C_\omega$ 是有效割集。$\underline Q_\omega,\overline Q_\omega$ 为固定部署的情景下、上界，$LB,UB$ 为全局下、上界。$\varrho\in\mathbb Z_+$ 表示驻机重定位邻域半径，与架次索引 $r$ 区分；其他辅助量均在首次使用时定义。
+
+\subsection{补救结构、值函数与等价任务列}
+
+本小节建立连接第一阶段部署与第二阶段整数补救可行性的结构定理，使我们无需求解复杂的多点路线整数规划，就能判断 $Q_\omega(y,z)$ 是否有限。对任意目标 $i\in I$、风情景 $\omega\in\Omega$、候选基地 $j\in J$ 和实体无人机 $k\in K$，考察最简单的闭合单点往返路线 $q_{ji}=(j,i,j)$。其持续时间 $t_{ji}^{\mathrm{rt},\omega}$、到达偏移 $t_{ji}^{\mathrm{pre},\omega}$ 和单点往返能耗 $e_{ji}^\omega$ 分别为
+\begin{align}
+t_{ji}^{\mathrm{rt},\omega}&=t_{ji}^\omega+t_{ij}^\omega,\label{eq:singleton-duration}\\
+t_{ji}^{\mathrm{pre},\omega}&=t_{ji}^\omega,\label{eq:singleton-offset}\\
+e_{ji}^\omega&=\frac{P_f}{60}(t_{ji}^\omega+t_{ij}^\omega).\label{eq:singleton-energy}
+\end{align}
+据此，定义目标 $i$ 在情景 $\omega$ 下的“单点电池可达驻机对”集合 $\Gamma_i^\omega$：
+\begin{equation}
+\Gamma_i^\omega=\{(j,k)\in J\times K:
+q_{ji}\text{ 允许执行且 }e_{ji}^\omega\le B_k\}.
+\label{eq:singleton-pairs}
+\end{equation}
+式\eqref{eq:singleton-pairs}只在当前机队实际存在的机体集合 $K$ 内筛选，不借用配置中并不存在的虚拟大容量机型来虚构可达性。
+
+\begin{theorem}[固定部署的整数补救可行性充要条件]\label{thm:singleton-feasibility}
+设第一阶段部署 $(y,z)\in X$，假设\ref{ass:wind-domain}与\ref{ass:physical}成立，候选路线采用完整的允许路径集合，所有机型都具备服务全部目标的资格，无人机每次返航后都可以瞬时更换满电电池，起降和换电过程没有共享资源的排队冲突，且不存在硬性的任务终止时限或额外的架次上限。则固定部署 $(y,z)$ 在风情景 $\omega$ 下存在可行的整数补救（即 $\mathcal Y_\omega(y,z)\ne\varnothing$），当且仅当如下线性覆盖条件成立：
+\begin{equation}
+\sum_{(j,k)\in\Gamma_i^\omega}z_{jk}\ge1,
+\qquad \forall i\in I.
+\label{eq:exact-coverage-cuts}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\textbf{必要性（$\Rightarrow$）：}设 $\mathcal Y_\omega(y,z)\ne\varnothing$。任取一个可行的整数补救方案和任意必检目标 $i\in I$。由硬覆盖约束式\eqref{eq:coverage}，目标 $i$ 被某架驻留于基地 $j$（即 $z_{jk}=1$）的无人机 $k$，在某条电池可行路线 $q\in\mathcal R_k^\omega$ 中访问。对该多点路线 $q$ 实施“删点捷径”：删去路线中位于 $i$ 之前的所有其他目标，直接以有向直飞弧 $j\to i$ 替换原来的前缀航段序列；同样，删去位于 $i$ 之后的所有其他目标，直接以有向直飞弧 $i\to j$ 替换原来的后缀航段序列。假设\ref{ass:physical}保证直飞弧 $j\to i$ 与 $i\to j$ 在拓扑上均可通行；引理\ref{lem:wind-triangle}（有向飞行时间的三角不等式）保证替换后的直飞耗时分别不超过原前缀和后缀的累计飞行耗时。由于起降和现场服务的能耗为零，路线能耗等于非负的巡航功率乘以总飞行时间。因此，所得单点往返路线 $q_{ji}$ 的总能耗满足 $e_{ji}^\omega\le e_q^\omega\le B_k$。这说明驻机对 $(j,k)$ 属于 $\Gamma_i^\omega$ 且 $z_{jk}=1$，从而式\eqref{eq:exact-coverage-cuts}对任意 $i\in I$ 成立。
+
+\textbf{充分性（$\Leftarrow$）：}设式\eqref{eq:exact-coverage-cuts}对所有 $i\in I$ 成立。对每个必检目标 $i$，可以从已实际派驻的机体中任选一个满足 $(j_i,k_i)\in\Gamma_i^\omega$ 且 $z_{j_i,k_i}=1$ 的可达对，并把目标 $i$ 指派给无人机 $k_i$。令每架分到任务的无人机按任意固定顺序，用“一个架次一个目标”的单点往返路线逐个串行执行其名下的目标，每次返航后瞬时换上满电电池并立即开始下一架次。在这一构造下：（1）每次单点出动都满足 $e_{ji}^\omega\le B_k$ 并返回原驻留基地，换电机制保证下一架次重新获得全额可用电量 $B_k$；（2）单机内部各架次槽按最早衔接时间依次排开、互不重叠，多机之间也没有起降或换电资源的冲突；（3）每个目标恰好被访问一次，单机至多承担 $n$ 个目标（因而至多占用 $n$ 个架次槽）；（4）所有到达和返航时刻都是有限的非负数，软截止的逾期只产生有限的迟到损失，不破坏可行性。综上，这一单点串行调度是一个合法的整数补救解（其到达和返航时刻也自然满足式\eqref{eq:time-bound}的上界 $t^{\mathrm{ub},\omega}$），故 $\mathcal Y_\omega(y,z)\ne\varnothing$。
+\end{proof}
+
+定理\ref{thm:singleton-feasibility}表明，在所声明的运行条件下，“删点捷径不增加能耗”与“换电重置单架次电量”这两点，把原本耦合在指数级多点路线空间中的第二阶段可行性问题，无损地归结为第一阶段驻机层面的线性单点覆盖检查。据此，定义满足全情景单点覆盖的部署集合：
+\begin{equation}
+X_{\mathrm{cov}}=\{(y,z)\in X:
+\text{式}\eqref{eq:exact-coverage-cuts}\text{ 对所有 }i\in I,\ \omega\in\Omega\text{ 均成立}\}.
+\label{eq:coverage-domain}
+\end{equation}
+由定理\ref{thm:singleton-feasibility}得 $X_{\mathrm F}=X_{\mathrm{cov}}$，所以限制在 $X_{\mathrm{cov}}$ 上时，每个部署都有全情景的可行补救。这一等价性使规划者无需枚举复杂的多点路线，就能用线性约束快速判断某个候选部署能否在全部保留的风情景下覆盖全部任务，也使下文的LBBD算法可以在主问题中一次性加入全部精确的可行性约束，把子问题的求解重点放在目标到达时效、最后返航时间和运行费用的优化上。需要注意，单点往返的串行构造只用于证明可行解的存在；实际求解最优值 $Q_\omega(y,z)$ 仍需要多点闭合路线，以减少往返基地的重复航段，并协调目标的到达顺序。
+
+进一步地，在本文设定的共同空速、共同功率规律和“类型完整驻机政策”下，上述可行性检查还可以再降一次维度。记机队的最大可用电池容量为 $B_{\max}=\max_{h\in H}B_h$，并定义目标 $i$ 在情景 $\omega$ 下的可达候选基地子集：
+\begin{equation}
+J_i^\omega=\{j\in J:q_{ji}\text{ 允许执行，且 }e_{ji}^\omega\le B_{\max}\}.
+\label{eq:base-reachability}
+\end{equation}
+每个开启的基地（$y_j=1$）按式\eqref{eq:typecomplete}至少配置一架容量为 $B_{\max}$ 的机型，因此在 $X$ 上，驻机层的覆盖条件式\eqref{eq:exact-coverage-cuts}等价于如下纯基地层的覆盖约束：
+\begin{equation}
+\sum_{j\in J_i^\omega}y_j\ge1,\qquad \forall i\in I,\ \omega\in\Omega.
+\label{eq:base-coverage-equivalence}
+\end{equation}
+需要说明，式\eqref{eq:base-coverage-equivalence}的简化只针对“是否存在可行补救”这一定性判断。在优化目标函数时，每个开启的基地派驻多少架飞机、各机型的出动费率如何搭配（由变量 $z_{jk}$ 决定），仍然直接影响多机并行作业的能力和最终的损失值。如果后续研究取消类型完整驻机政策，或引入机型专属的服务资格限制，则应改用一般形式的式\eqref{eq:exact-coverage-cuts}。
+
+定理\ref{thm:singleton-feasibility}也为诊断不可行的原因提供了三层筛查：（1）若存在某个 $(i,\omega)$ 使得 $\Gamma_i^\omega=\varnothing$，说明该灾点在现有候选基地布局和机队硬件条件下根本无法到达；（2）若所有 $\Gamma_i^\omega$ 均非空，但 $X_{\mathrm{cov}}=\varnothing$，说明给定的开站数量 $p$ 或驻机编制，无法同时兼顾所有风向情景下的空间覆盖；（3）对任意给定的具体部署 $(y,z)$，直接检验其是否属于 $X_{\mathrm{cov}}$。如果后续模型引入硬性时间窗、有限的备用电池库存、充电桩排队或最大架次约束，式\eqref{eq:exact-coverage-cuts}仍是必要条件，但不再保证充分性。
+
+\begin{proposition}[两阶段值函数分解表示]\label{prop:value}
+在有限且概率为正的情景集 $\Omega$ 和非负风险权重 $\lambda\ge0$ 下，若全局可行部署集 $X_{\mathrm F}\ne\varnothing$，则完整的确定性等价模型式\eqref{eq:DE}与如下两阶段值函数优化问题具有相同的全局最优值和相同的最优第一阶段部署解集：
+\begin{equation}
+\min_{(y,z)\in X_{\mathrm F}}
+\left\{\sum_{\omega\in\Omega}\pi_\omega Q_\omega(y,z)
++\lambda\CVaR_{\alpha,\pi}\bigl(Q(y,z)\bigr)\right\}.
+\label{eq:compact}
+\end{equation}
+\end{proposition}
+\begin{proof}
+任取固定的可行部署 $(y,z)\in X_{\mathrm F}$。对该部署下任意一组各情景的可行调度，其情景损失分量满足 $\ell_\omega\ge Q_\omega(y,z)$（$\forall\omega\in\Omega$）。由式\eqref{eq:tail-dual}给出的CVaR对偶表示，可行域 $\mathcal K_{\alpha,\pi}$ 内的权重分量 $\varpi_\omega\ge0$，所以泛函 $\CVaR_{\alpha,\pi}(\cdot)$ 对每个损失分量单调不减；期望损失项因 $\pi_\omega>0$ 同样单调不减。因此，在固定部署 $(y,z)$ 下，令各情景独立取其最小补救损失 $Q_\omega(y,z)$，不会增加整体目标值。反之，固定 $(y,z)$ 后，各情景的路线与调度约束完全解耦（只在目标函数中通过共同阈值 $\eta$ 耦合），所以可以把各情景独立求得的最优整数调度组合起来，再按式\eqref{eq:CVaR}选取对应的最优阈值 $\eta^*$，构造出式\eqref{eq:DE}的一个可行解，其目标值恰好等于式\eqref{eq:compact}内部函数的值。对所有 $(y,z)\in X_{\mathrm F}$ 取最小，命题得证。
+\end{proof}
+
+结合对偶式\eqref{eq:tail-dual}，式\eqref{eq:compact}中的跨情景综合风险目标还可以写成如下包络最大化形式：
+\begin{equation}
+\mathfrak R(Q)=
+\max_{\varpi\in\mathcal K_{\alpha,\pi}}
+\sum_{\omega\in\Omega}
+\left(\pi_\omega+\frac{\lambda\varpi_\omega}{1-\alpha}\right)Q_\omega.
+\label{eq:risk-envelope}
+\end{equation}
+命题\ref{prop:value}和式\eqref{eq:risk-envelope}为本文的并行情景求解架构提供了理论基础：在任意固定部署下，各风情景的整数路线子问题可以分发给独立的计算进程并行求解 $Q_\omega(y,z)$，主进程只需收集各情景返回的最优损失值，并按同一套概率向量 $\pi$ 和共同阈值规则聚合出 $\mathfrak R(Q)$。逐情景独立寻优不会损害全局的风险规避目标。此外，若决策者希望直接设定可容忍的尾部风险预算上限 $\bar r$，也可以参照\citet{fabian2008}，把模型改写为以期望损失为目标、以 $\eta+(1-\alpha)^{-1}\sum_\omega\pi_\omega\xi_\omega\le\bar r$ 为约束的风险预算形式：
+\begin{equation}
+\begin{aligned}
+\min\quad&\sum_{\omega\in\Omega}\pi_\omega\ell_\omega\\
+\text{s.t.}\quad&\text{相同的部署与情景补救约束},\\
+&\xi_\omega\ge\ell_\omega-\eta,\quad\xi_\omega\ge0,
+\quad\omega\in\Omega,\\
+&\eta+\frac{1}{1-\alpha}\sum_{\omega\in\Omega}\pi_\omega\xi_\omega\le\bar r.
+\end{aligned}
+\label{eq:risk-budget}
+\end{equation}
+但在含整数驻机和整数路线的非凸空间中，过紧的 $\bar r$ 可能使问题不可行，而且调节权重 $\lambda$ 只能扫出有效前沿上的支撑点（supported efficient solutions）。此外，\citet{fabian2008}针对连续凸的投资模型，采用了软约束罚函数松弛；本文则保留电池容量和硬覆盖这两条底线，因此所有可行性和最优性的界，都须针对整数模型式\eqref{eq:DE}直接认证。
+
+第二阶段也可以用整机任务列来表示。给定情景 $\omega$，一条任务列 $\sigma$ 包含某架无人机从时刻0开始、在同一基地连续执行的若干条非空闭合路线及其最早衔接调度；每条路线满足电池约束，整列内的目标互不重复。令 $\mathcal P_{kj}^\omega$ 包含无人机 $k$ 以基地 $j$ 为归属的全部非空合法任务列，并定义
+\begin{equation}
+\mathcal P_k^\omega=\{0\}\cup\bigcup_{j\in J}\mathcal P_{kj}^\omega.
+\label{eq:duty-domain}
+\end{equation}
+任务列的编号包含其基地身份，因此非空列的 $j(\sigma)$ 唯一确定。该全集覆盖所有候选基地，并与当前部署 $(y,z)$ 无关；驻机限制通过下面的约束施加。每列至多访问 $n$ 个目标、使用 $n$ 条非空路线，列内不插入等待，所以即使存在零耗时航段，该全集仍然有限。
+
+对任意任务列 $\sigma\in\mathcal P_k^\omega$，可以预先精确算出其目标覆盖指示系数 $a_{i\sigma}\in\{0,1\}$、所覆盖目标的到达时刻 $t_{i\sigma}^{\mathrm{arr},\omega}$、迟到量 $t_{i\sigma}^{\mathrm{late},\omega}=[t_{i\sigma}^{\mathrm{arr},\omega}-t_i^{\mathrm{due}}]_+$（未覆盖的目标令 $t_{i\sigma}^{\mathrm{arr},\omega}=t_{i\sigma}^{\mathrm{late},\omega}=0$）、该机体的最终返航时刻 $t_\sigma^{\mathrm{ret},\omega}$，以及整列的总运行费用 $c_{k\sigma}^\omega$。集合 $\mathcal P_k^\omega$ 中必须显式包含一条表示“机体全程闲置待命”的空任务列 $\sigma=0$（其覆盖、耗时、迟到和费用系数全为零）。引入二元选择变量 $x_{k\sigma}^\omega\in\{0,1\}$，表示无人机 $k$ 在情景 $\omega$ 下是否执行任务列 $\sigma$（与架次槽变量 $x_{krq}^\omega$ 二选一使用），则固定部署下的第二阶段子问题为
+\begin{equation}
+\min\quad\beta_T\left(t^{\mathrm{end},\omega}+\frac1n\sum_{i\in I}t_i^{\mathrm{late},\omega}\right)+\beta_C C_\omega(x^\omega),
+\label{eq:duty-objective}
+\end{equation}
+约束为
+\begin{align}
+\sum_{\sigma\in\mathcal P_k^\omega}x_{k\sigma}^\omega&=1 && k\in K,\label{eq:duty-one}\\
+\sum_{\substack{\sigma\in\mathcal P_k^\omega:\sigma\ne0,\ j(\sigma)=j}}
+x_{k\sigma}^\omega&\le z_{jk} && j\in J,\ k\in K,\label{eq:duty-home}\\
+\sum_{k\in K}\sum_{\sigma\in\mathcal P_k^\omega}a_{i\sigma}x_{k\sigma}^\omega&=1 && i\in I,\label{eq:duty-cover}\\
+t_i^{\mathrm{arr},\omega}&=\sum_{k,\sigma}t_{i\sigma}^{\mathrm{arr},\omega} x_{k\sigma}^\omega,\qquad
+t_i^{\mathrm{late},\omega}=\sum_{k,\sigma}t_{i\sigma}^{\mathrm{late},\omega} x_{k\sigma}^\omega && i\in I,\label{eq:duty-time}\\
+t^{\mathrm{end},\omega}&\ge\sum_{\sigma\in\mathcal P_k^\omega}t_\sigma^{\mathrm{ret},\omega} x_{k\sigma}^\omega && k\in K,\label{eq:duty-return}\\
+C_\omega(x^\omega)&=\sum_{k,\sigma}c_{k\sigma}^\omega x_{k\sigma}^\omega,\qquad
+x_{k\sigma}^\omega\in\{0,1\},\quad t^{\mathrm{end},\omega}\ge0.\label{eq:duty-cost}
+\end{align}
+其中 $\sum_{k,\sigma}$ 表示 $\sum_{k\in K}\sum_{\sigma\in\mathcal P_k^\omega}$。注意，式\eqref{eq:duty-home}只对非空任务列（$\sigma\ne0$）施加基地归属限制；如果漏掉空任务列 $\sigma=0$ 而直接要求式\eqref{eq:duty-one}取等号，会错误地迫使所有派驻的无人机至少出动一次。在完整的列集合下，式\eqref{eq:duty-objective}--\eqref{eq:duty-cost}与架次槽模型的整数最优值相同。具体地，把架次槽解中每架飞机的非空路线依次打包，就得到一条允许的任务列；反向展开所选的任务列，并在余下的槽位填入停用槽，即可恢复合法的架次序列。两种表示下的实际到达时刻、最终返航时刻和运行费用一致，迟到量也都按 $[t_i^{\mathrm{arr},\omega}-t_i^{\mathrm{due}}]_+$ 取值。由于 $\beta_T>0$，最优解中的 $t^{\mathrm{end},\omega}$ 取最小允许值，所以任务列模型不需要显式的大M上界 $t^{\mathrm{ub},\omega}$，也不需要乘积变量 $t_{krq}^{\mathrm{sel},\omega}$。该等价性针对整数最优值，并不表示两种表示的LP松弛相同。
+
+\subsection{松弛主问题与有效割}
+
+基于前文建立的覆盖域 $X_{\mathrm{cov}}$ 和值函数的单调分解性质，本小节给出并行情景的逻辑型Benders分解（LBBD）算法，设计三类有效的下界割，并给出有限时间预算下的全局认证协议。
+
+简记第一阶段部署为 $a=(y,z)$，部署风险为 $F(a)=\mathfrak R(Q(a))$，原问题的最优值为 $F^*=\min_{a\in X_{\mathrm{cov}}}F(a)$。LBBD主问题引入连续代理变量 $\vartheta_\omega\ge L^\omega=0$ 来逼近各情景的真实最优补救值 $Q_\omega(a)$，并在迭代中不断向割集 $\mathcal C_\omega$ 追加关于 $Q_\omega(a)$ 的有效下估计函数 $h_{c\omega}(a)$。结合定理\ref{thm:singleton-feasibility}，在初始主问题中直接加入精确的覆盖域 $X_{\mathrm{cov}}$，得到如下松弛主问题：
+\begin{equation}
+\begin{aligned}
+\min\quad&\sum_{\omega\in\Omega}\pi_\omega \vartheta_\omega+
+\lambda\left(\eta+\frac{1}{1-\alpha}\sum_{\omega\in\Omega}\pi_\omega\xi_\omega\right)\\
+\mathrm{s.t.}\quad&a\in X_{\mathrm{cov}},\quad\eta\in\R,\quad
+\vartheta_\omega\ge L^\omega=0,\quad \omega\in\Omega,\\
+&\xi_\omega\ge \vartheta_\omega-\eta,\quad\xi_\omega\ge0,\quad\omega\in\Omega,\\
+&\vartheta_\omega\ge h_{c\omega}(a),\quad c\in\mathcal C_\omega,\quad\omega\in\Omega.
+\end{aligned}
+\label{eq:lbbd-master}
+\end{equation}
+加入主问题的每条Benders割都必须全局有效：对声明域 $X_{\mathrm{cov}}$ 内的任意部署 $a$，恒有 $h_{c\omega}(a)\le Q_\omega(a)$。初始时（$\mathcal C_\omega=\varnothing$），显式下界 $\vartheta_\omega\ge L^\omega=0$ 使主问题的目标有下界（仅靠覆盖约束 $a\in X_{\mathrm{cov}}$ 无法约束代理变量 $\vartheta_\omega$）。有效割保证真实值向量 $\vartheta_\omega=Q_\omega(a)$ 始终是松弛主问题式\eqref{eq:lbbd-master}的可行解，所以主问题的最优目标值（或求解器报告的Best Bound）是原问题全局最优值的合法下界 $LB$。
+
+在并行子问题评估阶段，对主问题给出的候选部署 $a\in X_{\mathrm{cov}}$，各风情景的计算进程独立求解对应的整数补救子问题，并返回经认证的上下界区间：
+\begin{equation}
+\underline Q_\omega\le Q_\omega(a)\le \overline Q_\omega,
+\label{eq:scenario-bracket}
+\end{equation}
+其中，上界 $\overline Q_\omega$ 必须来自经独立校验的合法整数路线与架次调度；下界 $\underline Q_\omega$ 必须来自完整列域上的有效松弛、解析下界，或确实覆盖完整整数子问题的求解器Best Bound，受限路线池的Best Bound不满足这一要求。必要时，将有效下界与0取最大值。利用风险泛函 $\mathfrak R(\cdot)$ 对各分量的单调性，可以直接得到当前部署 $a$ 的真实风险区间：
+\begin{equation}
+\mathfrak R(\underline Q)\le\mathfrak R(Q(a))\le\mathfrak R(\overline Q).
+\label{eq:risk-bracket}
+\end{equation}
+式\eqref{eq:risk-bracket}右端的 $\mathfrak R(\overline Q)$ 是当前部署 $a$ 的可行风险上界，可用于更新算法的全局最优值上界 $UB$；左端的 $\mathfrak R(\underline Q)$ 只是固定部署 $a$ 下的局部下界，不是全局下界 $LB$。必须保证的是：只有当同一部署 $a$ 在所有正概率情景 $\omega\in\Omega$ 下都得到有限的可行上界 $\overline Q_\omega$ 时，才能计算并更新 $UB$（算法初期，可以先用定理\ref{thm:singleton-feasibility}充分性证明中的单点往返串行方案，快速生成有限的保底上界 $\overline Q_\omega$，再随求解的深入逐步收紧）。
+
+为持续提高主问题的代理变量 $\vartheta_\omega$，本文构造三类互补的有效下界割。
+
+\textbf{第一类：基于完整列域的LP松弛对偶割。}把情景 $\omega$ 在完整潜在列域上的线性规划（LP）松弛统一写成标准形式：
+\begin{equation}
+Q_{\mathrm{LP},\omega}(a)=
+\min\{\mathbf c_\omega^T\mathbf v:A_\omega \mathbf v\ge \mathbf b_\omega-B_\omega a,\ \mathbf v\ge0\},
+\label{eq:generic-lp}
+\end{equation}
+其中 $\mathbf v$ 为连续松弛变量向量，矩阵 $A_\omega$ 和成本向量 $\mathbf c_\omega$ 对应与具体部署无关的完整潜在路线（任务列）空间，第一阶段部署 $a$ 只通过右端项 $\mathbf b_\omega-B_\omega a$ 施加资源约束。以任务列模型为例，消去由列系数确定的到达时刻、迟到量和费用变量，并把等式拆成两个不等式，即可得到该标准形式；$\mathbf v$ 包含列选择的连续松弛和 $t^{\mathrm{end},\omega}$。生成对偶割时，不能先删去未驻机基地的列，否则对偶可行域会随 $a$ 变化。以 $\boldsymbol{\chi}$ 表示LP对偶乘子向量，其线性规划对偶问题为
+\begin{equation}
+\max\{(\mathbf b_\omega-B_\omega a)^T\boldsymbol{\chi}:
+A_\omega^T\boldsymbol{\chi}\le \mathbf c_\omega,\ \boldsymbol{\chi}\ge0\}.
+\label{eq:generic-dual}
+\end{equation}
+对偶可行域 $\{\boldsymbol{\chi}\ge0:A_\omega^T\boldsymbol{\chi}\le\mathbf c_\omega\}$ 与部署 $a$ 无关，因此对该完整列域对偶可行的任意乘子向量 $\widehat{\boldsymbol{\chi}}$，都可以在主问题中生成一条关于 $a$ 的全局线性有效割：
+\begin{equation}
+\vartheta_\omega\ge(\mathbf b_\omega-B_\omega a)^T\widehat{\boldsymbol{\chi}}.
+\label{eq:lp-cut}
+\end{equation}
+其有效性由LP弱对偶和松弛关系
+\[
+(\mathbf b_\omega-B_\omega a)^T\widehat{\boldsymbol{\chi}}
+\le Q_{\mathrm{LP},\omega}(a)\le Q_\omega(a)
+\]
+保证。若扩展模型在部署 $\bar a$ 处的完整LP不可行，Farkas引理给出非零的证书向量 $\mathbf r\ge0$，满足 $A_\omega^T\mathbf r\le0$ 与 $(\mathbf b_\omega-B_\omega\bar a)^T\mathbf r>0$，由此可以加入
+\begin{equation}
+(\mathbf b_\omega-B_\omega a)^T\mathbf r\le0,
+\qquad\mathbf r\ge0,\quad A_\omega^T\mathbf r\le0.
+\label{eq:farkas-cut}
+\end{equation}
+两类证书的条件不同：最优性割要求 $A_\omega^T\widehat{\boldsymbol{\chi}}\le\mathbf c_\omega$，Farkas可行性割要求 $A_\omega^T\mathbf r\le0$，二者都必须覆盖完整的潜在列域。仅在受限列池中得到的乘子或不可行证书，未经完整列域校验，不能加入主问题。当前的基准模型在 $X_{\mathrm{cov}}$ 上已有整数可行补救，所以其完整LP必然可行；这里的Farkas割用于不再具有该覆盖结构的扩展模型。若基准实现对 $a\in X_{\mathrm{cov}}$ 报告子问题不可行，应先核对列池、实例版本和约束实现。
+
+\textbf{第二类：基于驻机重定位距离的组合整数点割。}LP松弛通常存在整数对偶间隙，仅靠式\eqref{eq:lp-cut}难以闭合最优性间隙。为此，对已评估的候选部署 $\bar a=(\bar y,\bar z)$，利用逐架驻机分配满足 $\sum_{j\in J}z_{jk}=1$ 的结构，定义任意部署 $z$ 相对于 $\bar z$ 的“驻机重定位距离”（relocation distance）：
+\begin{equation}
+\operatorname{dist}(z,\bar z)=\sum_{k\in K}\sum_{j:\bar z_{jk}=1}(1-z_{jk}).
+\label{eq:relocation-distance}
+\end{equation}
+物理上，$\operatorname{dist}(z,\bar z)$ 恰好等于相对于基准方案 $\bar z$ 改变了驻留基地的无人机架数：当且仅当 $z=\bar z$ 时 $\operatorname{dist}(z,\bar z)=0$（在类型完整政策下，此时必有 $y=\bar y$）；对任何不同于 $\bar z$ 的合法整数驻机方案，至少有一架无人机改变了归属基地，所以 $\operatorname{dist}(z,\bar z)\ge1$。设 $\widehat Q_\omega\in[0, Q_\omega(\bar a)]$ 为子问题在部署 $\bar a$ 处得到的经认证的下界（例如完整整数子问题的认证Best Bound或精确最优值），利用情景损失的非负性，可以构造如下组合整数点割（integer L-shaped / point cut）：
+\begin{equation}
+\vartheta_\omega\ge\widehat Q_\omega\bigl(1-\operatorname{dist}(z,\bar z)\bigr).
+\label{eq:integer-point-cut}
+\end{equation}
+该割在 $X_{\mathrm{cov}}$ 上有效：当 $z=\bar z$ 时，右端等于 $\widehat Q_\omega\le Q_\omega(\bar a)$；当 $z\ne\bar z$ 时，因 $\operatorname{dist}(z,\bar z)\ge1$ 且 $\widehat Q_\omega\ge0$，右端不超过零，结合显式下界 $\vartheta_\omega\ge L^\omega=0$，不会错误地割去其他任何合法部署。需要注意，式\eqref{eq:integer-point-cut}中的系数 $\widehat Q_\omega$ 必须采用子问题的认证下界；如果子问题只求得一条可行的启发式路线（只提供上界 $\overline Q_\omega$），则不能把它代入式\eqref{eq:integer-point-cut}，否则会破坏全局下界的合法性。
+
+\textbf{第三类：可独立复核的解析结构下界与邻域强化割。}标准整数点割式\eqref{eq:integer-point-cut}只在单点 $\bar a$ 处起支撑作用，只要改变任意一架飞机的驻地就会松弛。为扩大单条割的作用范围，我们先利用单点往返参数推导一个无需调用MILP求解器、可独立复核的解析结构下界 $b_\omega(a)$。对任意 $a\in X_{\mathrm{cov}}$，记当前已实际派驻的可达对子集为 $\Gamma_i^\omega(a)=\{(j,k)\in\Gamma_i^\omega:z_{jk}=1\}\ne\varnothing$，定义目标 $i$ 的最早可能到达时刻下界和最短单点往返耗时下界：
+\begin{align}
+\underline t_i^{\mathrm{arr},\omega}(a)&=\min_{(j,k)\in\Gamma_i^\omega(a)}t_{ji}^{\mathrm{pre},\omega},
+\label{eq:earliest-arrival-lb}\\
+\underline t_i^{\mathrm{rt},\omega}(a)&=\min_{(j,k)\in\Gamma_i^\omega(a)}t_{ji}^{\mathrm{rt},\omega}.
+\label{eq:singleton-return-lb}
+\end{align}
+由引理\ref{lem:wind-triangle}和 $t_{kr}\ge0$，任何访问目标 $i$ 的方案，其到达时刻都不早于从已驻机可达基地直飞 $i$ 的最短时间 $\underline t_i^{\mathrm{arr},\omega}(a)$；执行该路线的无人机的最终返航时刻也不早于 $\underline t_i^{\mathrm{rt},\omega}(a)$。因此
+\begin{equation}
+\underline t^{\mathrm{end},\omega}(a)=\max_{i\in I}\underline t_i^{\mathrm{rt},\omega}(a)\le t^{\mathrm{end},\omega}.
+\label{eq:makespan-lb}
+\end{equation}
+现场服务的时间和能耗均为零，所以这里只用目标的到达时间和返航时间来构造解析下界。由于运行费用非负，略去费用项后，所得下界仍然有效。
+
+把式\eqref{eq:earliest-arrival-lb}--\eqref{eq:makespan-lb}代入损失函数式\eqref{eq:loss}，得到关于部署 $a$ 的解析结构下界：
+\begin{equation}
+b_\omega(a)=\beta_T
+\left(\underline t^{\mathrm{end},\omega}(a)+\frac1n\sum_{i\in I}[\underline t_i^{\mathrm{arr},\omega}(a)-t_i^{\mathrm{due}}]_+\right)
+\le Q_\omega(a).
+\label{eq:structural-loss-lb}
+\end{equation}
+式\eqref{eq:structural-loss-lb}完全由冻结实例的单点系数和驻机变量显式决定，计算开销很小，也可以逐项复核。在此基础上，给定整数邻域半径 $\varrho\ge0$，定义以 $\bar a$ 为中心的重定位汉明球邻域：
+\begin{equation}
+\mathcal N_r(\bar a)=\{a\in X_{\mathrm{cov}}:\operatorname{dist}(z,\bar z)\le \varrho\}.
+\label{eq:neighbourhood}
+\end{equation}
+若能求得该邻域内所有合法部署的统一非负下界 $L_{\mathcal N}^\omega$，使其满足
+\begin{equation}
+0\le L_{\mathcal N}^\omega\le
+\min_{a\in\mathcal N_r(\bar a)}b_\omega(a),
+\label{eq:neighbourhood-oracle}
+\end{equation}
+（当半径 $\varrho$ 较小时，可以直接枚举邻域内的方案来计算 $b_\omega(a)$；当 $\varrho$ 较大时，可以求解式\eqref{eq:neighbourhood-oracle}右端关于 $a\in\mathcal N_r(\bar a)$ 的最小化问题，并取其认证的Best Bound；只对少数邻域方案计算 $b_\omega(a)$ 并取最小值，不能替代该下界），则可以加入如下邻域强化割（neighbourhood-strengthened cut）：
+\begin{equation}
+\vartheta_\omega\ge L_{\mathcal N}^\omega
+\left(1-\frac{\operatorname{dist}(z,\bar z)}{\varrho+1}\right).
+\label{eq:neighbourhood-cut}
+\end{equation}
+其全局有效性可以这样证明：对邻域内的任意部署 $a\in\mathcal N_r(\bar a)$（$\operatorname{dist}(z,\bar z)\le \varrho$），因 $\operatorname{dist}(z,\bar z)\ge0$ 且 $L_{\mathcal N}^\omega\ge0$，式\eqref{eq:neighbourhood-cut}的右端不超过 $L_{\mathcal N}^\omega\le b_\omega(a)\le Q_\omega(a)$；对邻域外的任意整数部署 $a\in X_{\mathrm{cov}}\setminus\mathcal N_r(\bar a)$（$\operatorname{dist}(z,\bar z)\ge \varrho+1$），右端括号内的项非正，所以整体不超过零。因此，式\eqref{eq:neighbourhood-cut}在把作用范围扩大到半径 $\varrho$ 邻域的同时，在 $X_{\mathrm{cov}}$ 上保持全局有效。
+
+
+为使式\eqref{eq:neighbourhood-oracle}可直接计算，可使用以下辅助MILP。对每个 $i$ 和 $(j,k)\in\Gamma_i^\omega$，引入两组二元变量 $d_{ijk}^{\mathrm{arr}}$、$d_{ijk}^{\mathrm{rt}}$，分别选择用于到达下界和往返下界的已驻机可达对；两组选择允许不同。令 $t^{\mathrm{lb}}$ 为返航下界辅助量，$t_i^{\mathrm{lb}}$ 为迟到下界辅助量。定义
+\begin{equation}
+\begin{aligned}
+B_{\mathcal N}^\omega=\min\quad&\beta_T\left(t^{\mathrm{lb}}+\frac1n\sum_{i\in I}t_i^{\mathrm{lb}}\right)\\
+\mathrm{s.t.}\quad&a\in X_{\mathrm{cov}},\quad\operatorname{dist}(z,\bar z)\le\varrho,\\
+&\sum_{(j,k)\in\Gamma_i^\omega}d_{ijk}^{s}=1,
+\quad d_{ijk}^{s}\le z_{jk},\quad d_{ijk}^{s}\in\{0,1\},\\
+&\hspace{20mm}i\in I,\ (j,k)\in\Gamma_i^\omega,\ s\in\{\mathrm{arr},\mathrm{rt}\},\\
+&t^{\mathrm{lb}}\ge\sum_{(j,k)\in\Gamma_i^\omega}t_{ji}^{\mathrm{rt},\omega}d_{ijk}^{\mathrm{rt}},\quad i\in I,\\
+&t_i^{\mathrm{lb}}\ge\sum_{(j,k)\in\Gamma_i^\omega}t_{ji}^{\mathrm{pre},\omega}d_{ijk}^{\mathrm{arr}}-t_i^{\mathrm{due}},\quad i\in I,\\
+&t^{\mathrm{lb}}\ge0,\quad t_i^{\mathrm{lb}}\ge0,\quad i\in I.
+\end{aligned}
+\label{eq:neighbourhood-lb-milp}
+\end{equation}
+对固定 $a$，两组选择分别取得最小直飞时间和最小往返时间，故该辅助问题的最优值恰为 $\min_{a\in\mathcal N_\varrho(\bar a)}b_\omega(a)$。设其求解器返回有效下界 $\underline B_{\mathcal N}^\omega$，则取 $L_{\mathcal N}^\omega=\max\{0,\underline B_{\mathcal N}^\omega\}$；精确求解时可取 $B_{\mathcal N}^\omega$。辅助问题的可行解目标值是其上界，不能用于替代这一认证下界。该构造省略非负运行费用，因此可能较弱，但对邻域内的每个部署都有效。邻域割是可选强化，不代替保证精确收敛的整数点割。
+
+\subsection{并行流程、有限收敛与限时证书}
+
+算法的初始化为 $\mathcal C_\omega=\varnothing$、$LB=0$、$UB=+\infty$；$\lambda=0$ 时，从主问题中剔除CVaR辅助变量。首先检查覆盖域：若完整覆盖主问题被证明不可行，则原问题不可行；仅因超时而未找到部署，不能作此结论。首次获得 $a\in X_{\mathrm{cov}}$ 后，先按固定顺序或全情景批次构造并校验单点串行补救，以建立首个有限的 $UB$。此时尚无经认证的部署损失排序，因此不使用尚未定义的尾部优先级。之后可以依据已认证方案的尾部纳入比例调整计算顺序，但仍须给所有情景分配计算机会；该排序只用于调度，不能作为省略情景或生成下界的依据。
+
+每轮主问题求解后，用认证的Best Bound单调更新 $LB\leftarrow\max\{LB,\mathrm{BestBound}_{\mathrm{MP}}\}$。主问题未求至最优时，其当前可行解的目标值不能作为全局下界。取得合法的整数候选部署 $a$ 后，把 $(a,\omega)$ 分发给并行的工作进程，求解子问题区间 $[\underline Q_\omega(a), \overline Q_\omega(a)]$，并向主问题回传LP对偶割式\eqref{eq:lp-cut}、整数点割式\eqref{eq:integer-point-cut}和邻域割式\eqref{eq:neighbourhood-cut}，同时按如下规则单调更新全局最优值上界 $UB$：
+\begin{equation}
+UB\leftarrow\min\left\{UB,\ \mathfrak R\bigl(\overline Q(a)\bigr)\right\}.
+\label{eq:ub-update}
+\end{equation}
+该更新必须等同一部署的全部保留情景都得到经核验的有限上界。所有通信和缓存都绑定实例版本 $\nu$、部署编码 $a$、情景 $\omega$ 和完整列域的认证状态；已完成情景的有效割可以先回传，但不同部署的情景上界不能混合聚合。
+
+
+\noindent\textbf{并行情景LBBD的实施步骤。}
+\begin{enumerate}[leftmargin=2em]
+\item 冻结实例与情景概率，预计算 $\Gamma_i^\omega$，初始化 $\mathcal C_\omega=\varnothing$、$LB=0$、$UB=+\infty$。求解包含全部覆盖约束的主问题；只有得到不可行证明才报告原问题不可行。
+\item 用主问题的认证Best Bound更新 $LB$，取得整数部署 $\bar a$。若已有有限 $UB$ 且满足式\eqref{eq:tolerance-stop}，输出对应的当前最好部署。主问题超时而没有新部署时保留已有证书。
+\item 对 $\bar a$ 的全部情景构造并校验单点串行方案，得到初始可行上界；随后由独立数值工作进程并行求解整数补救，改进各情景的下界、路线和调度。基准精确算法等待全部子问题求至最优；限时版本保存认证区间。
+\item 仅将经完整域验证的LP割、认证下界生成的整数点割及有效邻域割回传主问题。同一部署的全部情景已有可行解时，按式\eqref{eq:ub-update}更新 $UB$ 并保存整套补救方案。
+\item 若达到容差则返回容差证书；若预算耗尽则返回已有上下界、可行方案及终止状态；否则回到步骤2。已评估部署尚有未闭合的子问题时继续其认证，不能因重复返回同一部署而跳过计算。
+\end{enumerate}
+这些工作进程执行固定的数学子问题，并非语言模型智能体。前端语言智能体的资料处理结果须先形成冻结实例；求解期间不修改任务、风概率或物理约束。候选路线池只能提供原模型的可行上界；全模型下界须由完整枚举、已完成全域定价的有效LP界，或具有完整域认证的整数算法提供。LP列生成收敛不等于整数子问题已经精确求解，后者仍需完整整数求解或具有定价认证的分支定价过程。
+
+\begin{proposition}[完整部署认证下的有限步精确收敛性]\label{prop:finite-lbbd}
+设第一阶段覆盖可行域 $X_{\mathrm{cov}}$ 为有限集合。假设LBBD算法在每轮迭代中精确求解主问题式\eqref{eq:lbbd-master}，并对所选候选部署 $\bar a$ 的全部情景子问题精确求解（得到真实的 $\widehat Q_\omega=Q_\omega(\bar a)$），永久保留所加入的精确整数点割式\eqref{eq:integer-point-cut}（其余附加割均全局有效），且立即按式\eqref{eq:ub-update}以真实风险 $\mathfrak R(Q(\bar a))$ 更新 $UB$。若 $X_{\mathrm{cov}}\ne\varnothing$，则算法必在有限轮内精确收敛到全局最优部署（主问题求解次数至多为 $|X_{\mathrm{cov}}|+1$）；若 $X_{\mathrm{cov}}=\varnothing$，则算法在首轮主问题求解时即可认证原问题不可行。
+\end{proposition}
+\begin{proof}
+若 $X_{\mathrm{cov}}=\varnothing$，由定理\ref{thm:singleton-feasibility}知 $X_{\mathrm F}=X_{\mathrm{cov}}=\varnothing$，首轮主问题直接报告不可行，结论成立。若 $X_{\mathrm{cov}}\ne\varnothing$，有效割的性质保证每轮主问题的最优值满足 $LB\le F^*$，而式\eqref{eq:ub-update}保证 $UB\ge F^*$。当某个候选部署 $\bar a\in X_{\mathrm{cov}}$ 首次被选中并完成全情景的精确评估后，永久保留的精确整数点割式\eqref{eq:integer-point-cut}要求主问题的代理变量在点 $\bar a$ 处满足 $\vartheta_\omega\ge Q_\omega(\bar a)$（$\forall\omega\in\Omega$），而此时全局上界已更新到 $UB\le\mathfrak R(Q(\bar a))$。假设在后续某轮迭代中，主问题再次输出同一个部署 $\bar a$ 作为最优解，则该轮主问题的最优目标值满足 $LB\ge\mathfrak R(Q(\bar a))\ge UB$。结合恒成立的 $LB\le UB$，得 $LB=UB=F^*$，算法以最优性终止。这说明在算法终止之前，每一轮迭代中主问题选出的候选部署 $\bar a$ 互不重复。由于有限集合 $X_{\mathrm{cov}}$ 的基数有限，算法至多经历 $|X_{\mathrm{cov}}|$ 次非终止的评估，并在第 $|X_{\mathrm{cov}}|+1$ 次主问题求解时闭合间隙。
+\end{proof}
+
+上述轮数界针对每轮都完成全情景精确认证的算法。限时、异步或子问题不精确的实现仍然可以保持有效的上下界，但不能直接套用该轮数界；若要使用有限步精确收敛的结论，必须在有限的计算后完成所需的完整子问题认证，并保留精确的点割。在实际的时间预算下，算法采用同时兼顾绝对容差 $\varepsilon_{\mathrm{abs}}\ge0$ 与相对容差 $\varepsilon_{\mathrm{rel}}\ge0$ 的标准停止准则：
+\begin{equation}
+UB-LB\le\varepsilon_{\mathrm{abs}}+
+\varepsilon_{\mathrm{rel}}\max\{1,|UB|\},
+\label{eq:tolerance-stop}
+\end{equation}
+其中触发式\eqref{eq:tolerance-stop}须有有限的 $UB$ 和有效的 $LB$，且满足 $LB\le UB$。此时输出的部署 $a^{\mathrm{inc}}$ 具有如下证书：
+\[
+0\le F(a^{\mathrm{inc}})-F^*\le UB-LB
+\le\varepsilon_{\mathrm{abs}}+\varepsilon_{\mathrm{rel}}\max\{1,|UB|\}.
+\]
+右端是绝对容差与缩放后的相对容差合成的阈值。若浮点计算中出现 $LB>UB$，应核查数值容差以及割与上下界的来源，不能把负间隙截为零后宣称精确最优。为使优化结果在应急决策中透明、可审计，表\ref{tab:certificate-status}规定了系统在有限计算预算耗尽时可以报告的六类认证状态（同时满足后两类时，优先报告更严格的证书）及其所需的依据。
+
+\begin{table}[htbp]\centering\small
+\caption{有限时间预算下系统可报告的求解认证状态与依据}\label{tab:certificate-status}
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}X@{}}\toprule
+认证状态名称 & 必需的数学/程序依据及允许作出的决策结论\\\midrule
+完整实例尚未形成 & 存在未消解的必检冲突记录，或未通过确定性契约校验；不得输出完整需求下的部署证书\\
+已证原模型不可行 & 主问题覆盖域 $X_{\mathrm{cov}}=\varnothing$，或完整模型返回严格的不可行证明；报告刚性的资源冲突\\
+超时且无可行部署 & 预算耗尽时仍未获得同一部署下的全情景可行补救；只可汇报有效的 $LB$，不得宣称问题不可行\\
+全情景可行但未闭合 & 已获得经独立校验的全情景可行路线和有限的 $UB$，但尚未满足式\eqref{eq:tolerance-stop}；同时汇报 $LB$、$UB$ 与实际间隙\\
+容差内全局最优 & 有限的 $UB$ 与有效的 $LB$ 触发了式\eqref{eq:tolerance-stop}；输出认证部署方案及对应的容差参数\\
+严格全局最优（理论） & 在精确算术和零容差条件下达到 $UB=LB$；数值实现中须与浮点容差下的收敛区分\\\bottomrule
+\end{tabularx}\end{table}
+
+综上，整个决策体系的端到端运行预算，涵盖原始通报的读取、智能体协作核验、确定性实例编译、并行LBBD求解和最终解的独立校验。系统最终输出的不仅是一套包含基地、驻机、路线和连续架次的无人机巡检方案，还有一份绑定同一冻结实例版本 $\nu$ 的原文证据台账，以及数值上下界认证证书（$LB,UB,\text{Gap}$）。上述证书只针对冻结实例及其有限风情景成立；资料真实性和样本外表现仍须通过独立评价检验。
+

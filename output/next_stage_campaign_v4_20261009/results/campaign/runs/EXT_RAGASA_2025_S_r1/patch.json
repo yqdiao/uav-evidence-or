@@ -1,0 +1,45 @@
+{
+  "patches": [
+    {
+      "id": "r10",
+      "set": {
+        "event_status": "closed_pending_inspection"
+      }
+    },
+    {
+      "id": "r15",
+      "set": {
+        "event_status": "closed_pending_inspection"
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    "r10: flood impact and closure for cleanup/repair; damage not explicitly stated, so status set to closed_pending_inspection rather than observed_damage.",
+    "r15: facilities closed pending assessment; damage not explicitly stated, so status set to closed_pending_inspection rather than observed_damage.",
+    "r2, r4, r8: aggregate place_text retained; no single feature_id assigned.",
+    "Historical geometry and flight target points remain unverified; coordinates and feature IDs kept null.",
+    "Wind manifest retrospective reanalysis not verified as as-issued forecast; target-future rows isolated for offline evaluation.",
+    "Shared exogenous study sites assumed eligible; real eligibility unknown; not report targets."
+  ],
+  "wind_audit": {
+    "event_id": "EXT_RAGASA_2025",
+    "T0": "2025-09-25T00:45:00+08:00",
+    "historical_as_issued_verified": false,
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "target_rows_not_after_T0": 8,
+    "target_rows_after_T0": 17,
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 0.9999999999999998,
+    "min_probability": 0.013,
+    "scenario_file_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption."
+  },
+  "completeness": "needs_review"
+}

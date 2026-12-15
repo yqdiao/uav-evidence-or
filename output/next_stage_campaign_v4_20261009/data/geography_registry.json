@@ -1,0 +1,93 @@
+[
+  {
+    "feature_id": "TAIPA_POOL",
+    "name": "氹仔中央公園泳池",
+    "aliases": [
+      "氹仔中央公園泳池"
+    ],
+    "latitude": 22.15908945,
+    "longitude": 113.55447265000001,
+    "crs": "WGS84",
+    "geometry_type": "representative_point_of_current_OSM_facility_boundary",
+    "representative_rule": "bounding_box_midpoint",
+    "bbox": {
+      "south": 22.1587334,
+      "north": 22.1594455,
+      "west": 113.5540384,
+      "east": 113.5549069
+    },
+    "geometry_status": "sourced_current_proxy",
+    "source_file": "data/raw/POOL_OSM.response",
+    "source_sha256": "c1199dbdce8a20be5f376bcd3537e922c7a31bb41e0c3a505fcec861e6861e04",
+    "source_url": "https://www.openstreetmap.org/api/0.6/way/819665840/full.json",
+    "osm_way_id": 819665840,
+    "osm_way_version": 3,
+    "osm_way_timestamp": "2022-06-27T07:49:47Z",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+    "official_identity_evidence": "SAOLA_SPORTS archived official notice; names only, no coordinates",
+    "historical_geometry_verified": false,
+    "flight_target_point_verified": false,
+    "launch_eligibility": "unknown"
+  },
+  {
+    "feature_id": "COLOANE_KART",
+    "name": "路環小型賽車場",
+    "aliases": [
+      "路環小型賽車場"
+    ],
+    "latitude": 22.1327871,
+    "longitude": 113.56118285,
+    "crs": "WGS84",
+    "geometry_type": "representative_point_of_current_OSM_facility_boundary",
+    "representative_rule": "bounding_box_midpoint",
+    "bbox": {
+      "south": 22.1315921,
+      "north": 22.1339821,
+      "west": 113.5596715,
+      "east": 113.5626942
+    },
+    "geometry_status": "sourced_current_proxy",
+    "source_file": "data/raw/KART_OSM.response",
+    "source_sha256": "826a32bfd7e462c411d60e787bd8f9d77e3bfe62269fbdb7bfdd96a0af1a5b06",
+    "source_url": "https://www.openstreetmap.org/api/0.6/way/192095904/full.json",
+    "osm_way_id": 192095904,
+    "osm_way_version": 11,
+    "osm_way_timestamp": "2023-11-12T12:05:58Z",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+    "official_identity_evidence": "SAOLA_SPORTS archived official notice; names only, no coordinates",
+    "historical_geometry_verified": false,
+    "flight_target_point_verified": false,
+    "launch_eligibility": "unknown"
+  },
+  {
+    "feature_id": "MARITIME_MUSEUM",
+    "name": "海事博物館",
+    "aliases": [
+      "海事博物館",
+      "澳門海事博物館"
+    ],
+    "latitude": 22.18595275,
+    "longitude": 113.53055165,
+    "crs": "WGS84",
+    "geometry_type": "representative_point_of_current_OSM_facility_boundary",
+    "representative_rule": "bounding_box_midpoint",
+    "bbox": {
+      "south": 22.1858653,
+      "north": 22.1860402,
+      "west": 113.5302444,
+      "east": 113.5308589
+    },
+    "geometry_status": "sourced_current_proxy",
+    "source_file": "data/raw/MUSEUM_OSM.json",
+    "source_sha256": "d77b2be94ebf7c8c18d171ff5cd2b87de105ee7398037c6505d66599e15a5d93",
+    "source_url": "https://www.openstreetmap.org/api/0.6/way/206824050/full.json",
+    "osm_way_id": 206824050,
+    "osm_way_version": 10,
+    "osm_way_timestamp": "2025-04-27T04:48:31Z",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+    "official_identity_evidence": "RAGASA_2025_MUSEUM",
+    "historical_geometry_verified": false,
+    "flight_target_point_verified": false,
+    "launch_eligibility": "unknown"
+  }
+]

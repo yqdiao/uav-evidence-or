@@ -1,0 +1,16 @@
+{
+  "archived_source_count": 4,
+  "raw_hashes_verified": true,
+  "unique_source_ids": true,
+  "reported_times_within_proposed_cutoffs": true,
+  "human_gold_labels": 0,
+  "historical_as_issued_versions_verified": 0,
+  "formal_experiment_ready": false,
+  "outstanding": [
+    "human annotation and adjudication",
+    "candidate site eligibility register",
+    "gazetteer matching",
+    "task conversion rules",
+    "chronological wind split and mission-window alignment"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "mock_network_peak_concurrency": 3,
+  "pending_reservations_counted": true,
+  "fourth_dispatch_over_cap_rejected": true,
+  "duplicate_call_rejected": true,
+  "cache_not_rebilled": true,
+  "failed_call_conservatively_reserved": true,
+  "credential_redaction_checked": true,
+  "paid_api_requests": 0
+}

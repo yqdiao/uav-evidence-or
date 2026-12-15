@@ -1,0 +1,89 @@
+{
+  "geography": {
+    "challenges": [
+      {
+        "record_id": "r1",
+        "field": "place_text",
+        "issue": "Aggregate of four bridges; not a single place identity",
+        "evidence_source_id": "SAOLA_SUMMARY",
+        "evidence": "封閉三條連接澳門和氹仔的跨海大橋及蓮花大橋",
+        "suggestion": "Split into individual bridges or mark as aggregate; no feature_id/coords"
+      },
+      {
+        "record_id": "r4",
+        "field": "place_text",
+        "issue": "Granularity mismatch: '四條跨海大橋' vs r1's three-plus-Lotus",
+        "evidence_source_id": "SAOLA_SUMMARY",
+        "evidence": "四條跨海大橋於9月2日下午3時重新開啟",
+        "suggestion": "Reconcile bridge count; treat as aggregate, not a place"
+      },
+      {
+        "record_id": "r2",
+        "field": "place_text",
+        "issue": "Duplicate place_text with r3; only event_status differs",
+        "evidence_source_id": "SAOLA_SUMMARY",
+        "evidence": "西灣大橋下層行車道則於9月1日下午3時開放",
+        "suggestion": "Merge into one record with status timeline, or justify split"
+      }
+    ],
+    "summary": "Place identities are mostly document mentions or aggregates; no verified feature IDs or coordinates exist, so all remain unknown, not false. Duplicate/aggregate granularity issues in bridge records."
+  },
+  "candidate_site": {
+    "challenges": [
+      {
+        "record_id": "r20",
+        "field": "site_eligibility",
+        "issue": "Candidate marked task_candidate=true but no eligibility evidence exists",
+        "evidence_source_id": "site_registry",
+        "evidence": "verified_eligible_sites is empty; status MISSING_ELIGIBILITY_EVIDENCE",
+        "suggestion": "Keep eligibility unknown; do not treat as eligible launch site"
+      },
+      {
+        "record_id": "r21",
+        "field": "site_eligibility",
+        "issue": "Candidate marked task_candidate=true but no eligibility evidence exists",
+        "evidence_source_id": "site_registry",
+        "evidence": "verified_eligible_sites is empty; status MISSING_ELIGIBILITY_EVIDENCE",
+        "suggestion": "Keep eligibility unknown; do not treat as eligible launch site"
+      },
+      {
+        "record_id": "r15",
+        "field": "place_text",
+        "issue": "Aggregate rows have empty place_text and no identifiable place",
+        "evidence_source_id": "SAOLA_SUMMARY",
+        "evidence": "place_text empty with event_status aggregate",
+        "suggestion": "Unresolved: no place identity; cannot qualify as site"
+      }
+    ],
+    "summary": "No verified eligible sites; all candidate entries have unknown eligibility. r20/r21 task_candidate flags lack supporting evidence. Aggregate rows r15-r19 have no place identity. Facility statuses are retrospective and do not establish launch-site qualification."
+  },
+  "history": {
+    "challenges": [
+      {
+        "record_id": "DEV_SAOLA_2023",
+        "field": "evaluation_raw_netcdf",
+        "issue": "Raw ERA5 file path is a local absolute path, not a portable artifact reference",
+        "evidence_source_id": "wind_manifest",
+        "evidence": "~/Desktop/台风-澳门/05_风力情景管道/...",
+        "suggestion": "Replace with relative/portable path or archive reference; hash alone does not make path reproducible"
+      },
+      {
+        "record_id": "DEV_SAOLA_2023",
+        "field": "evaluation_start_utc",
+        "issue": "Evaluation window (01:00-06:00 UTC) does not match stated T0+6h horizon from T0",
+        "evidence_source_id": "wind_manifest",
+        "evidence": "evaluation_start_utc 2023-09-03T01:00:00+00:00",
+        "suggestion": "T0=2023-09-03T08:00+08:00 = 00:00 UTC; window should be (00:00,06:00] UTC. Confirm 01:00 start is intentional"
+      },
+      {
+        "record_id": "DEV_SAOLA_2023",
+        "field": "historical_as_issued_verified",
+        "issue": "As-issued status UNVERIFIED; proposal text must not imply verified forecast",
+        "evidence_source_id": "wind_contract_check",
+        "evidence": "as_issued_status: UNVERIFIED",
+        "suggestion": "Keep explicit unverified labeling; do not present as actual as-issued forecast"
+      }
+    ],
+    "summary": "Contract PASS and hashes self-consistent, but raw path is non-portable, evaluation start time appears offset from T0, and as-issued status remains UNVERIFIED."
+  }
+}

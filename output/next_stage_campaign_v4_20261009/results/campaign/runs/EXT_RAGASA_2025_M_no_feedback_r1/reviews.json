@@ -1,0 +1,98 @@
+[
+  {
+    "role": "semantics",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Closure was temporary and already reopened before T0; status 'closed' is stale",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道恢復開放",
+          "suggestion": "Set event_status to reopened"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Bridges reopened at 23:00 on 9/24, before T0; 'closed' is stale",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "四條跨海大橋及蓮花大橋於晚上11時重新開放",
+          "suggestion": "Set event_status to reopened"
+        },
+        {
+          "record_id": "r3",
+          "field": "event_status",
+          "issue": "Port resumed normal service at 00:00 on 9/25, at/before T0; 'closed' is stale",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "港珠澳大橋口岸於9月25日凌晨零時恢復正常通行及通關服務",
+          "suggestion": "Set event_status to reopened"
+        }
+      ],
+      "summary": "Three closure records (r1-r3) are stale: sources show reopening at or before T0, so 'closed' misstates current status. Other records' statuses appear consistent with quoted evidence; geometry and eligibility remain unknown."
+    }
+  },
+  {
+    "role": "geography",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "place_text",
+          "issue": "Name matches a meteorological station, not the lower deck roadway; identity ambiguous",
+          "evidence_source_id": "SMG_SAI_VAN",
+          "evidence": "西灣大橋",
+          "suggestion": "Keep feature_id null; do not join to station proxy"
+        },
+        {
+          "record_id": "r2",
+          "field": "place_text",
+          "issue": "Aggregate of four bridges plus Lotus Bridge; not a single named place",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "封閉四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+          "suggestion": "Split into individual bridge records or mark aggregate"
+        },
+        {
+          "record_id": "r10",
+          "field": "site_eligibility",
+          "issue": "Real eligibility unknown; only study-site eligibility is assumed",
+          "evidence_source_id": "MARITIME_MUSEUM",
+          "evidence": "unknown",
+          "suggestion": "Retain unknown; do not infer launch suitability"
+        }
+      ],
+      "summary": "Named-place identities mostly unresolved; geometry and real eligibility remain unknown, not false. Aggregate and station-name collisions flagged."
+    }
+  },
+  {
+    "role": "history",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Status 'closed' conflicts with evidence describing reopening at 6pm",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道則於下午6時開放予輕型客車和特許車輛通行",
+          "suggestion": "Set event_status to reopened or clarify closure window"
+        },
+        {
+          "record_id": "r5",
+          "field": "event_status",
+          "issue": "Status 'closed' overstates; evidence says only旅檢大廳 closed, 客車通關 retained",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "橫琴口岸亦於下午7時起關閉旅檢大廳，僅保留客車通關服務",
+          "suggestion": "Use partial_closure or specify closed component"
+        },
+        {
+          "record_id": "r11",
+          "field": "event_status",
+          "issue": "Status 'reopened' applies only to 大部份室內設施, not all listed facilities",
+          "evidence_source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+          "evidence": "大部份的室內體育設施可於 9月25日(星期四)起重新對外開放",
+          "suggestion": "Mark as partial_reopened or scope to indoor facilities"
+        }
+      ],
+      "summary": "Wind manifest contract PASS with as-issued UNVERIFIED; task geometry unresolved. Three record status labels overstate or conflict with quoted evidence; coordinates and eligibility correctly left unknown."
+    }
+  }
+]

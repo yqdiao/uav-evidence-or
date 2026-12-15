@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,bm}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{graphicx,tikz,xcolor,enumitem}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={从灾情通报到风险规避部署：证据约束多智能体与两阶段无人机巡检决策体系},bookmarksopen=true}
+\newtheorem{proposition}{命题}[section]
+\newtheorem{assumption}{假设}[section]
+\newtheorem{lemma}{引理}[section]
+\newtheorem{theorem}{定理}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CVaR}{\operatorname{CVaR}}
+\newcommand{\VaR}{\operatorname{VaR}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\jot}{5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\baselinestretch}{1.16}
+\allowdisplaybreaks[2]
+\ctexset{section={format=\Large\bfseries},subsection={format=\large\bfseries}}
+\title{从灾情通报到风险规避部署：\\证据约束多智能体与两阶段\\无人机巡检决策体系}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{abstract}
+灾后无人机巡检需要把自然语言通报转为任务、地点和运行参数，再据此配置有限机队。任务遗漏、坐标错配和状态误判会改变覆盖约束与飞行系数，使数学上可行的部署仍可能服务于错误的任务集合。本文提出一套连接证据约束多智能体实例构建与两阶段风险规避部署的决策体系。在固定信息截止时点$t_0$，多智能体抽取通报事实、核验地理实体并读取历史风资料，确定性程序将通过检查的记录编译为带来源和版本的冻结实例。两阶段模型据此联合决定基地开启、逐架驻机及方向风下的多点闭合路线与连续架次，以期望损失和条件风险价值共同评价最后返航、目标到达迟到和运行费用。模型在静态均匀风、任意两点可直飞以及起降、现场服务和换电均为零耗时的条件下，将电池可行路线与逐架驻机决策衔接。评价协议把实例构建准确性与部署后果连接起来，在共同参考实例上度量输入错误对可行性、期望损失、尾部损失和部署遗憾的影响。该框架可通过已发生的极端天气水浸事件进行历史回放，评价实例质量及其部署后果。该体系以统一数据契约连接地区资料与优化模型，使任务解释及其部署后果能够沿同一来源和版本链追溯。
+\end{abstract}
+
+\noindent\textbf{关键词：}灾后巡检；多智能体；无人机部署；两阶段随机规划；条件风险价值；历史回放；输入误差
+
+\input{sections/01_introduction}
+\input{sections/02_literature_review}
+\input{sections/03_problem_description}
+\input{sections/04_mathematical_model}
+\input{sections/05_lbbd_algorithm}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

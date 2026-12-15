@@ -1,0 +1,29 @@
+[
+  {
+    "event_id": "EXT_WIPHA_2019",
+    "training_storm_count": 15,
+    "training_rows": 400,
+    "conditional_training_rows": 390,
+    "mission_evaluation_ready": true,
+    "evaluation_rows": 6,
+    "evaluation_in_domain_rows": 3
+  },
+  {
+    "event_id": "EXT_KOINU_2023",
+    "training_storm_count": 42,
+    "training_rows": 1075,
+    "conditional_training_rows": 1021,
+    "mission_evaluation_ready": true,
+    "evaluation_rows": 6,
+    "evaluation_in_domain_rows": 6
+  },
+  {
+    "event_id": "EXT_RAGASA_2025",
+    "training_storm_count": 60,
+    "training_rows": 1525,
+    "conditional_training_rows": 1458,
+    "mission_evaluation_ready": true,
+    "evaluation_rows": 6,
+    "evaluation_in_domain_rows": 6
+  }
+]

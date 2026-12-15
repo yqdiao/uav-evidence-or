@@ -1,0 +1,89 @@
+{
+  "geography": {
+    "challenges": [
+      {
+        "record_id": "r1",
+        "field": "place_text",
+        "issue": "Duplicate of r6; same place and same closed status",
+        "evidence_source_id": "YAGI_SUMMARY",
+        "evidence": "西灣大橋下層行車道於昨（5）日晚上11時正開放",
+        "suggestion": "Merge r1 and r6 into one record"
+      },
+      {
+        "record_id": "r2",
+        "field": "place_text",
+        "issue": "Granularity mismatch: r2 names three bridges, r4 says 三條跨海大橋",
+        "evidence_source_id": "YAGI_SUMMARY",
+        "evidence": "三條澳氹跨海大橋及蓮花大橋於晚上11時30分封閉",
+        "suggestion": "Reconcile r2/r4 as same referent or split per bridge"
+      },
+      {
+        "record_id": "r3",
+        "field": "place_text",
+        "issue": "Duplicate of r5; same place, closed vs reopened are two events",
+        "evidence_source_id": "YAGI_SUMMARY",
+        "evidence": "三條跨海大橋及蓮花大橋於下午2時重開",
+        "suggestion": "Keep r3 and r5 as distinct event records, not duplicates"
+      }
+    ],
+    "summary": "Place texts match only unverified lexicon/station entries; no feature IDs or coordinates may be assigned. Duplicate and granularity issues among bridge records; eligibility remains unknown, not false."
+  },
+  "candidate_site": {
+    "challenges": [
+      {
+        "record_id": "r4",
+        "field": "event_status",
+        "issue": "Reopened bridge cannot be a mandatory task candidate; status may be misread as actionable",
+        "evidence_source_id": "YAGI_SUMMARY",
+        "evidence": "三條跨海大橋及蓮花大橋於下午2時重開",
+        "suggestion": "Keep task_candidate=false; reopened facilities are not verified launch sites"
+      },
+      {
+        "record_id": "r5",
+        "field": "event_status",
+        "issue": "Reopened bridge cannot be a mandatory task candidate; status may be misread as actionable",
+        "evidence_source_id": "YAGI_SUMMARY",
+        "evidence": "蓮花大橋於下午2時重開",
+        "suggestion": "Keep task_candidate=false; reopened facilities are not verified launch sites"
+      },
+      {
+        "record_id": "r12",
+        "field": "site_eligibility",
+        "issue": "Forecast flood mention is not a verified launch site; eligibility must stay unknown",
+        "evidence_source_id": "YAGI_FORECAST",
+        "evidence": "內港低窪地區於今日早上8時至下午3時有約0.5米水浸",
+        "suggestion": "Do not assign coordinates or eligibility; no verified sites exist"
+      }
+    ],
+    "summary": "No verified eligible launch sites; all place entries unverified and eligibility unknown. Reopened/forecast records are not mandatory task candidates. Historical version and mission evaluation remain unverified/not ready."
+  },
+  "history": {
+    "challenges": [
+      {
+        "record_id": "DEV_YAGI_2024",
+        "field": "mission_evaluation_ready",
+        "issue": "Mission evaluation not ready; window/horizon unfrozen and no future rows",
+        "evidence_source_id": "wind_manifest",
+        "evidence": "mission_evaluation_ready:false",
+        "suggestion": "Freeze window and mission horizon, then extract future rows before evaluation"
+      },
+      {
+        "record_id": "DEV_YAGI_2024",
+        "field": "historical_as_issued_verified",
+        "issue": "As-issued status unverified; retrospective reanalysis derivative, not confirmed as-issued",
+        "evidence_source_id": "wind_manifest",
+        "evidence": "historical_as_issued_verified:false",
+        "suggestion": "Obtain as-issued archive evidence or label results as retrospective reanalysis"
+      },
+      {
+        "record_id": "DEV_YAGI_2024",
+        "field": "excluded_probability_mass",
+        "issue": "Excluded probability mass 0.047 not reconciled to sum_probability 1.0",
+        "evidence_source_id": "wind_manifest",
+        "evidence": "excluded_probability_mass:0.04695652173913045",
+        "suggestion": "Document exclusion rationale and confirm normalization; unresolved"
+      }
+    ],
+    "summary": "Contract checks PASS and scenario hash matches, but as-issued status is UNVERIFIED and mission evaluation is NOT_READY (no future rows, unfrozen window). Excluded probability mass needs reconciliation."
+  }
+}

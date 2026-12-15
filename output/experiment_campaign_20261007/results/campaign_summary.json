@@ -1,0 +1,59 @@
+{
+  "E2_status": {
+    "TOLERANCE_CERTIFIED": 762
+  },
+  "E2_evaluation": {
+    "OPTIMAL": 647,
+    "SITE_INELIGIBLE": 115
+  },
+  "E2_positive_delta": 114,
+  "E2_negative_delta": 0,
+  "E2_max_eval_interval": 9.170599502006382e-09,
+  "S1_status": {
+    "TIME_LIMIT": 4,
+    "MODEL_LIMIT": 4
+  },
+  "S2_status": {
+    "TOLERANCE_CERTIFIED": 48
+  },
+  "E7_status": {
+    "TIME_LIMIT": 14,
+    "TOLERANCE_CERTIFIED": 2
+  },
+  "E7_valid_certificates": 16,
+  "E7_max_overrun": 0.23535725013352932,
+  "E5_comparison": [
+    {
+      "variant": "centroid_site",
+      "n": 6,
+      "reference_feasible": 6,
+      "mean_delta": 0.0,
+      "mean_regret": 9.25185853854297e-18,
+      "mean_cvar": 0.1764244820487786
+    },
+    {
+      "variant": "mean_vector",
+      "n": 6,
+      "reference_feasible": 6,
+      "mean_delta": 0.0,
+      "mean_regret": 9.25185853854297e-18,
+      "mean_cvar": 0.1764244820487786
+    },
+    {
+      "variant": "no_wind",
+      "n": 6,
+      "reference_feasible": 6,
+      "mean_delta": 0.0,
+      "mean_regret": 9.25185853854297e-18,
+      "mean_cvar": 0.1764244820487786
+    },
+    {
+      "variant": "risk_neutral",
+      "n": 6,
+      "reference_feasible": 6,
+      "mean_delta": 0.0,
+      "mean_regret": 9.25185853854297e-18,
+      "mean_cvar": 0.1764244820487786
+    }
+  ]
+}

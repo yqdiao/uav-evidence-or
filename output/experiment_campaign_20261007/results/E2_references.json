@@ -1,0 +1,56 @@
+[
+  {
+    "reference": "MAC_proxy_A",
+    "evaluation_optimum": {
+      "lower": 0.25286316516276264,
+      "upper": 0.2528631651627627,
+      "unknown_deployments": false
+    },
+    "clean_base": "B2"
+  },
+  {
+    "reference": "MAC_proxy_B",
+    "evaluation_optimum": {
+      "lower": 0.2176498503773452,
+      "upper": 0.2176498503773452,
+      "unknown_deployments": false
+    },
+    "clean_base": "B3"
+  },
+  {
+    "reference": "uniform_A",
+    "evaluation_optimum": {
+      "lower": 0.2827251936067102,
+      "upper": 0.2827251936067102,
+      "unknown_deployments": false
+    },
+    "clean_base": "B4"
+  },
+  {
+    "reference": "uniform_B",
+    "evaluation_optimum": {
+      "lower": 0.2441303892556338,
+      "upper": 0.2441303892556338,
+      "unknown_deployments": false
+    },
+    "clean_base": "B4"
+  },
+  {
+    "reference": "clustered",
+    "evaluation_optimum": {
+      "lower": 0.2459617997138358,
+      "upper": 0.2459617997138358,
+      "unknown_deployments": false
+    },
+    "clean_base": "B4"
+  },
+  {
+    "reference": "elongated",
+    "evaluation_optimum": {
+      "lower": 0.2724717392064073,
+      "upper": 0.2724717392064073,
+      "unknown_deployments": false
+    },
+    "clean_base": "B1"
+  }
+]

@@ -1,0 +1,4 @@
+﻿event_id,T0,training_storms,training_rows,in_domain_training_rows,evaluation_rows,in_domain_evaluation_rows,excluded_evaluation_mass,actual_grid_lat,actual_grid_lon
+EXT_KOINU_2023,2023-10-09T13:35:00+08:00,42,1075,1021,6,6,0.0,22.25,113.5
+EXT_RAGASA_2025,2025-09-25T00:45:00+08:00,60,1525,1458,6,6,0.0,22.25,113.5
+EXT_WIPHA_2019,2019-08-01T02:54:00+08:00,15,400,390,6,3,0.5,22.25,113.5

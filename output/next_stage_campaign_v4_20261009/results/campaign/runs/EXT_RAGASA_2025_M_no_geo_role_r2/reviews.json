@@ -1,0 +1,98 @@
+[
+  {
+    "role": "semantics",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r11",
+          "field": "event_status",
+          "issue": "Reopened status may be overstated; source says most indoor facilities reopen, not all",
+          "evidence_source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+          "evidence": "大部份的室內體育設施可於 9月25日(星期四)起重新對外開放",
+          "suggestion": "Narrow to 'most indoor facilities reopened'; remaining facilities pending inspection"
+        },
+        {
+          "record_id": "r15",
+          "field": "event_status",
+          "issue": "Labeled preventive but source describes post-storm damage inspection of trees",
+          "evidence_source_id": "RAGASA_2025_IAM_RECOVERY",
+          "evidence": "將主力排查主幹道及全澳校區周邊樹木受損情況",
+          "suggestion": "Reclassify as recovery inspection, not preventive; damage extent unknown"
+        },
+        {
+          "record_id": "r6",
+          "field": "place_text",
+          "issue": "Aggregate outage lacks specific location; place_text empty but event_status aggregate",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "開始對部分低窪地區實施暫停供電措施，期間約有16,000戶受影響",
+          "suggestion": "Keep aggregate; no specific site; do not assign coordinates"
+        }
+      ],
+      "summary": "15 records mostly supported; two mandatory candidates (r10,r12) have damage evidence but unresolved geometry. r11 reopened scope overstated; r15 mislabeled preventive; r6 aggregate without location. Historical geometry and eligibility remain unknown."
+    }
+  },
+  {
+    "role": "geography",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Evidence shows temporary closure then reopening, not a final closed status",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "一度採取了封閉措施",
+          "suggestion": "Use temporary_closed or reopened; final status unresolved"
+        },
+        {
+          "record_id": "r5",
+          "field": "event_status",
+          "issue": "Evidence shows partial closure only; passenger car service retained",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "僅保留客車通關服務",
+          "suggestion": "Use partially_closed, not closed"
+        },
+        {
+          "record_id": "r11",
+          "field": "event_status",
+          "issue": "Reopening applies to most indoor facilities, not all sports facilities",
+          "evidence_source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+          "evidence": "大部份的室內體育設施",
+          "suggestion": "Scope to most indoor facilities; others remain closed pending inspection"
+        }
+      ],
+      "summary": "Quotes and IDs mostly supported; r1/r5/r11 statuses overstate closure or reopening scope. Geometry and eligibility remain unknown."
+    }
+  },
+  {
+    "role": "history",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Status 'closed' conflicts with evidence of reopening; temporary closure not permanent",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道則於下午6時開放",
+          "suggestion": "Use 'reopened' or 'temporarily_closed' to reflect reopening"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Status 'closed' conflicts with evidence of reopening at 11pm",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "四條跨海大橋及蓮花大橋於晚上11時重新開放",
+          "suggestion": "Use 'reopened' or 'temporarily_closed'"
+        },
+        {
+          "record_id": "r10",
+          "field": "site_eligibility",
+          "issue": "Eligibility unknown; no launch suitability evidence for museum",
+          "evidence_source_id": "MARITIME_MUSEUM",
+          "evidence": "unknown",
+          "suggestion": "Keep unknown; do not infer eligibility from closure"
+        }
+      ],
+      "summary": "Three status/eligibility issues: r1 and r2 marked closed despite documented reopening; r10 eligibility remains unknown. Other records appear consistent with evidence."
+    }
+  }
+]

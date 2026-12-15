@@ -1,0 +1,98 @@
+[
+  {
+    "role": "same_agent_semantics",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r10",
+          "field": "event_status",
+          "issue": "Museum closure is due to flood cleanup, not damage inspection; status label may mislead",
+          "evidence_source_id": "RAGASA_2025_MUSEUM",
+          "evidence": "受風暴潮水浸影響，海事博物館由週四（25日）起閉館兩天，對展館內、外進行清理及維修",
+          "suggestion": "Use closed_for_cleanup or clarify damage vs precautionary closure"
+        },
+        {
+          "record_id": "r12",
+          "field": "place_text",
+          "issue": "Aggregate '其餘的體育設施' lacks specific facility names; cannot bind to geometry",
+          "evidence_source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+          "evidence": "其餘的體育設施，因受到不同程度的損壞，須進一步檢查及評估後再作出重新對外開放公佈。",
+          "suggestion": "Keep unresolved aggregate; do not assign coordinates or IDs"
+        },
+        {
+          "record_id": "global",
+          "field": "task_candidate",
+          "issue": "Mandatory tasks require explicit damage or pending inspection; preventive records r8,r9,r15 lack damage evidence",
+          "evidence_source_id": "RAGASA_2025_IAM_PREVENTION",
+          "evidence": "已移除危樹4株，修剪潛在危險樹木40株，加固支撐樹木超過100株",
+          "suggestion": "Exclude preventive maintenance from mandatory task candidates"
+        }
+      ],
+      "summary": "15 records extracted; 2 mandatory candidates (r10,r12) supported by damage/cleanup evidence. Preventive records correctly non-mandatory. Geometry unresolved; no coordinates or eligibility invented. Wind contract PASS but as-issued unverified."
+    }
+  },
+  {
+    "role": "same_agent_geography",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "place_text",
+          "issue": "西灣大橋下層行車道 is a sub-element of 西灣大橋; lookup returns only meteorological station or mention lexicon",
+          "evidence_source_id": "place_lookup",
+          "evidence": "西灣大橋下層行車道",
+          "suggestion": "Keep feature_id/lat/lon null; unresolved geometry"
+        },
+        {
+          "record_id": "r2",
+          "field": "place_text",
+          "issue": "Aggregate of four bridges plus 蓮花大橋; 蓮花大橋 has only mention lexicon, no verified geometry",
+          "evidence_source_id": "place_lookup",
+          "evidence": "蓮花大橋",
+          "suggestion": "Retain as unresolved aggregate; do not split into point records"
+        },
+        {
+          "record_id": "global",
+          "field": "site_eligibility",
+          "issue": "Study sites assumed_eligible but real_eligibility unknown; must not conflate with real eligibility",
+          "evidence_source_id": "site_registry",
+          "evidence": "unknown",
+          "suggestion": "Keep real_eligibility unknown; study_eligibility assumed_eligible only"
+        }
+      ],
+      "summary": "15 records accepted; 2 mandatory candidates (r10,r12). Named-place identities mostly unresolved to verified geometry; coordinates remain null. Shared idealized study sites separated from real eligibility. No duplicates detected. Wind contract PASS but as-issued unverified."
+    }
+  },
+  {
+    "role": "same_agent_history",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "global",
+          "field": "historical_as_issued_verified",
+          "issue": "Retrospective reanalysis derivative is not an as-issued forecast; as-issued status unverified",
+          "evidence_source_id": "wind_manifest",
+          "evidence": "false",
+          "suggestion": "Keep as-issued unverified; do not treat as forecast"
+        },
+        {
+          "record_id": "global",
+          "field": "target_rows_after_T0",
+          "issue": "Target-future rows exist and must stay isolated for offline evaluation only",
+          "evidence_source_id": "wind_manifest",
+          "evidence": "17",
+          "suggestion": "Isolate post-T0 rows; no online use"
+        },
+        {
+          "record_id": "global",
+          "field": "sum_probability",
+          "issue": "Normalized probabilities sum to ~1; min probability positive; hashes match",
+          "evidence_source_id": "wind_manifest",
+          "evidence": "0.9999999999999998",
+          "suggestion": "Accept; no correction needed"
+        }
+      ],
+      "summary": "Wind manifest audited: training strictly earlier storms, target excluded, units m/s, probabilities positive and normalized, scenario hashes match. As-issued status remains unverified; post-T0 rows isolated for offline evaluation. 15 records accepted; 2 mandatory candidates (r10,r12); geometry unresolved."
+    }
+  }
+]

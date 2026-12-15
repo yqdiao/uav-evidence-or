@@ -1,0 +1,82 @@
+{
+  "patches": [
+    {
+      "id": "r1",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure during typhoon, reopened later"
+      }
+    },
+    {
+      "id": "r2",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure, reopened later"
+      }
+    },
+    {
+      "id": "r3",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure, reopened later"
+      }
+    },
+    {
+      "id": "r4",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure, reopened later"
+      }
+    },
+    {
+      "id": "r5",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure, reopened later"
+      }
+    },
+    {
+      "id": "r8",
+      "set": {
+        "event_status": "aggregate",
+        "reason": "Multiple districts/roads listed; aggregate preventive"
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    "r1: closure was temporary and later reopened; status corrected to reopened.",
+    "r2: bridges reopened at 23:00; status corrected to reopened.",
+    "r3: port reopened at 00:00 on 25 Sep; status corrected to reopened.",
+    "r4: ports reopened at 21:00; status corrected to reopened.",
+    "r5: port reopened at 23:00; status corrected to reopened.",
+    "r8: six distinct districts/roads conflated; marked aggregate.",
+    "Historical geometry and flight target points remain unverified.",
+    "Mission-window limits: T0 is 2025-09-25T00:45:00+08:00; some events occurred before T0.",
+    "No accepted geographic IDs or coordinates assigned; deterministic compiler must assign.",
+    "Weather stations and reopened venues do not establish launch suitability.",
+    "Shared exogenous study sites are assumed eligible; real eligibility remains unknown.",
+    "Not a complete optimization instance."
+  ],
+  "wind_audit": {
+    "event_id": "EXT_RAGASA_2025",
+    "T0": "2025-09-25T00:45:00+08:00",
+    "historical_as_issued_verified": false,
+    "contract_status": "PASS",
+    "as_issued_status": "UNVERIFIED",
+    "target_rows_not_after_T0": 8,
+    "target_rows_after_T0": 17,
+    "seed": 42,
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "probability_denominator": 5000,
+    "sum_probability": 0.9999999999999998,
+    "min_probability": 0.013,
+    "scenario_file_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "actual_scenario_sha256": "13094cd1b6a340b5c95254645050090107ac17bbf80fe8a2f09430bd26aecaa1",
+    "fleet_note": "Do not import original drones.csv: its per-type airspeeds differ from the present manuscript common-speed assumption."
+  },
+  "completeness": "needs_review"
+}

@@ -1,0 +1,1502 @@
+[
+  {
+    "scenario_id": "W000",
+    "wind_speed_ms": 5.362412218454815,
+    "wind_dir_met_deg": 117.47779903040188,
+    "east_ms": -4.757476806640626,
+    "north_ms": 2.4742431640624996,
+    "prob": 0.0032,
+    "representative_training_row": 682,
+    "assigned_draws": 16
+  },
+  {
+    "scenario_id": "W001",
+    "wind_speed_ms": 2.974385442878816,
+    "wind_dir_met_deg": 125.05927500948367,
+    "east_ms": -2.434707641601563,
+    "north_ms": 1.7085571289062496,
+    "prob": 0.0046,
+    "representative_training_row": 449,
+    "assigned_draws": 23
+  },
+  {
+    "scenario_id": "W002",
+    "wind_speed_ms": 7.461704084402844,
+    "wind_dir_met_deg": 109.80357261241464,
+    "east_ms": -7.020416259765625,
+    "north_ms": 2.527999877929687,
+    "prob": 0.0152,
+    "representative_training_row": 523,
+    "assigned_draws": 76
+  },
+  {
+    "scenario_id": "W003",
+    "wind_speed_ms": 9.132021687688988,
+    "wind_dir_met_deg": 104.50470042057478,
+    "east_ms": -8.840957641601562,
+    "north_ms": 2.2872009277343746,
+    "prob": 0.0044,
+    "representative_training_row": 980,
+    "assigned_draws": 22
+  },
+  {
+    "scenario_id": "W004",
+    "wind_speed_ms": 4.6249484738384625,
+    "wind_dir_met_deg": 23.57028976270749,
+    "east_ms": -1.8493957519531257,
+    "north_ms": -4.2390899658203125,
+    "prob": 0.0072,
+    "representative_training_row": 1149,
+    "assigned_draws": 36
+  },
+  {
+    "scenario_id": "W005",
+    "wind_speed_ms": 1.3781183588946229,
+    "wind_dir_met_deg": 256.0905390255374,
+    "east_ms": 1.3377075195312498,
+    "north_ms": 0.33128356933593844,
+    "prob": 0.006,
+    "representative_training_row": 1006,
+    "assigned_draws": 30
+  },
+  {
+    "scenario_id": "W006",
+    "wind_speed_ms": 6.37187283604555,
+    "wind_dir_met_deg": 110.90026852624108,
+    "east_ms": -5.952621459960938,
+    "north_ms": 2.273117065429687,
+    "prob": 0.0072,
+    "representative_training_row": 526,
+    "assigned_draws": 36
+  },
+  {
+    "scenario_id": "W007",
+    "wind_speed_ms": 4.284046638763835,
+    "wind_dir_met_deg": 152.4710553537847,
+    "east_ms": -1.980072021484374,
+    "north_ms": 3.798995971679688,
+    "prob": 0.0086,
+    "representative_training_row": 264,
+    "assigned_draws": 43
+  },
+  {
+    "scenario_id": "W008",
+    "wind_speed_ms": 5.723293204305226,
+    "wind_dir_met_deg": 169.87809957189387,
+    "east_ms": -1.0058288574218768,
+    "north_ms": 5.63421630859375,
+    "prob": 0.007,
+    "representative_training_row": 834,
+    "assigned_draws": 35
+  },
+  {
+    "scenario_id": "W009",
+    "wind_speed_ms": 1.8727584505918697,
+    "wind_dir_met_deg": 33.60590809838436,
+    "east_ms": -1.036529541015625,
+    "north_ms": -1.55975341796875,
+    "prob": 0.003,
+    "representative_training_row": 1179,
+    "assigned_draws": 15
+  },
+  {
+    "scenario_id": "W010",
+    "wind_speed_ms": 6.259806747959795,
+    "wind_dir_met_deg": 33.594158177043,
+    "east_ms": -3.4635925292968737,
+    "north_ms": -5.214279174804689,
+    "prob": 0.0072,
+    "representative_training_row": 588,
+    "assigned_draws": 36
+  },
+  {
+    "scenario_id": "W011",
+    "wind_speed_ms": 3.613592613890808,
+    "wind_dir_met_deg": 16.658621213170164,
+    "east_ms": -1.0359039306640618,
+    "north_ms": -3.461929321289063,
+    "prob": 0.0072,
+    "representative_training_row": 1156,
+    "assigned_draws": 36
+  },
+  {
+    "scenario_id": "W012",
+    "wind_speed_ms": 8.238220799377727,
+    "wind_dir_met_deg": 151.1401372177055,
+    "east_ms": -3.976333618164065,
+    "north_ms": 7.215057373046874,
+    "prob": 0.007,
+    "representative_training_row": 945,
+    "assigned_draws": 35
+  },
+  {
+    "scenario_id": "W013",
+    "wind_speed_ms": 4.701237167287135,
+    "wind_dir_met_deg": 210.077519157729,
+    "east_ms": 2.356124877929687,
+    "north_ms": 4.068206787109375,
+    "prob": 0.008,
+    "representative_training_row": 11,
+    "assigned_draws": 40
+  },
+  {
+    "scenario_id": "W014",
+    "wind_speed_ms": 2.084812401119378,
+    "wind_dir_met_deg": 123.00291216077392,
+    "east_ms": -1.7484130859374998,
+    "north_ms": 1.13555908203125,
+    "prob": 0.0074,
+    "representative_training_row": 1262,
+    "assigned_draws": 37
+  },
+  {
+    "scenario_id": "W015",
+    "wind_speed_ms": 3.7195266076566065,
+    "wind_dir_met_deg": 138.49126911819263,
+    "east_ms": -2.465057373046875,
+    "north_ms": 2.7853851318359375,
+    "prob": 0.0128,
+    "representative_training_row": 1256,
+    "assigned_draws": 64
+  },
+  {
+    "scenario_id": "W016",
+    "wind_speed_ms": 5.435530218763837,
+    "wind_dir_met_deg": 35.56409744469431,
+    "east_ms": -3.1613769531249982,
+    "north_ms": -4.421615600585938,
+    "prob": 0.0132,
+    "representative_training_row": 1138,
+    "assigned_draws": 66
+  },
+  {
+    "scenario_id": "W017",
+    "wind_speed_ms": 7.404217508686749,
+    "wind_dir_met_deg": 24.52622596762535,
+    "east_ms": -3.073562622070311,
+    "north_ms": -6.736145019531251,
+    "prob": 0.0036,
+    "representative_training_row": 1114,
+    "assigned_draws": 18
+  },
+  {
+    "scenario_id": "W018",
+    "wind_speed_ms": 6.855071131336776,
+    "wind_dir_met_deg": 133.33881097247775,
+    "east_ms": -4.985748291015625,
+    "north_ms": 4.704711914062501,
+    "prob": 0.0058,
+    "representative_training_row": 1477,
+    "assigned_draws": 29
+  },
+  {
+    "scenario_id": "W019",
+    "wind_speed_ms": 4.690216071229227,
+    "wind_dir_met_deg": 134.0081110532285,
+    "east_ms": -3.3733978271484384,
+    "north_ms": 3.2585754394531246,
+    "prob": 0.013,
+    "representative_training_row": 1239,
+    "assigned_draws": 65
+  },
+  {
+    "scenario_id": "W020",
+    "wind_speed_ms": 3.4348976488644247,
+    "wind_dir_met_deg": 212.069405575043,
+    "east_ms": 1.8237457275390618,
+    "north_ms": 2.910751342773438,
+    "prob": 0.005,
+    "representative_training_row": 1070,
+    "assigned_draws": 25
+  },
+  {
+    "scenario_id": "W021",
+    "wind_speed_ms": 2.865299522908069,
+    "wind_dir_met_deg": 307.35998962153326,
+    "east_ms": 2.277450561523438,
+    "north_ms": -1.7387237548828125,
+    "prob": 0.0076,
+    "representative_training_row": 220,
+    "assigned_draws": 38
+  },
+  {
+    "scenario_id": "W022",
+    "wind_speed_ms": 5.8283259991362755,
+    "wind_dir_met_deg": 97.18474013056262,
+    "east_ms": -5.782562255859375,
+    "north_ms": 0.7289428710937504,
+    "prob": 0.0082,
+    "representative_training_row": 300,
+    "assigned_draws": 41
+  },
+  {
+    "scenario_id": "W023",
+    "wind_speed_ms": 9.578162949572556,
+    "wind_dir_met_deg": 105.16264705948244,
+    "east_ms": -9.244720458984375,
+    "north_ms": 2.505264282226561,
+    "prob": 0.0054,
+    "representative_training_row": 979,
+    "assigned_draws": 27
+  },
+  {
+    "scenario_id": "W024",
+    "wind_speed_ms": 6.388431757722562,
+    "wind_dir_met_deg": 156.21857874933005,
+    "east_ms": -2.576126098632812,
+    "north_ms": 5.8459930419921875,
+    "prob": 0.0132,
+    "representative_training_row": 503,
+    "assigned_draws": 66
+  },
+  {
+    "scenario_id": "W025",
+    "wind_speed_ms": 0.8462755482789955,
+    "wind_dir_met_deg": 72.19818209210275,
+    "east_ms": -0.805755615234375,
+    "north_ms": -0.25872802734375,
+    "prob": 0.0014,
+    "representative_training_row": 145,
+    "assigned_draws": 7
+  },
+  {
+    "scenario_id": "W026",
+    "wind_speed_ms": 3.2886319745860675,
+    "wind_dir_met_deg": 79.37265296962913,
+    "east_ms": -3.232223510742187,
+    "north_ms": -0.6064910888671875,
+    "prob": 0.0062,
+    "representative_training_row": 129,
+    "assigned_draws": 31
+  },
+  {
+    "scenario_id": "W027",
+    "wind_speed_ms": 4.171789136560647,
+    "wind_dir_met_deg": 92.6454503296979,
+    "east_ms": -4.1673431396484375,
+    "north_ms": 0.1925506591796883,
+    "prob": 0.0084,
+    "representative_training_row": 304,
+    "assigned_draws": 42
+  },
+  {
+    "scenario_id": "W028",
+    "wind_speed_ms": 7.434428909818671,
+    "wind_dir_met_deg": 162.07307405536292,
+    "east_ms": -2.2883453369140625,
+    "north_ms": 7.073486328125,
+    "prob": 0.0092,
+    "representative_training_row": 85,
+    "assigned_draws": 46
+  },
+  {
+    "scenario_id": "W029",
+    "wind_speed_ms": 0.6638869814462455,
+    "wind_dir_met_deg": 277.452187634483,
+    "east_ms": 0.6582794189453126,
+    "north_ms": -0.0861053466796871,
+    "prob": 0.0042,
+    "representative_training_row": 1267,
+    "assigned_draws": 21
+  },
+  {
+    "scenario_id": "W030",
+    "wind_speed_ms": 6.578738187350771,
+    "wind_dir_met_deg": 94.58409489149155,
+    "east_ms": -6.5576934814453125,
+    "north_ms": 0.5257873535156251,
+    "prob": 0.0082,
+    "representative_training_row": 1387,
+    "assigned_draws": 41
+  },
+  {
+    "scenario_id": "W031",
+    "wind_speed_ms": 8.770655341469077,
+    "wind_dir_met_deg": 20.055699385824596,
+    "east_ms": -3.007751464843748,
+    "north_ms": -8.238800048828127,
+    "prob": 0.0054,
+    "representative_training_row": 891,
+    "assigned_draws": 27
+  },
+  {
+    "scenario_id": "W032",
+    "wind_speed_ms": 5.342337419238382,
+    "wind_dir_met_deg": 198.40162174174955,
+    "east_ms": 1.6864471435546857,
+    "north_ms": 5.069168090820313,
+    "prob": 0.0086,
+    "representative_training_row": 1232,
+    "assigned_draws": 43
+  },
+  {
+    "scenario_id": "W033",
+    "wind_speed_ms": 6.809728405364739,
+    "wind_dir_met_deg": 21.59855092430078,
+    "east_ms": -2.5066680908203107,
+    "north_ms": -6.3315887451171875,
+    "prob": 0.0082,
+    "representative_training_row": 1192,
+    "assigned_draws": 41
+  },
+  {
+    "scenario_id": "W034",
+    "wind_speed_ms": 5.046136914720273,
+    "wind_dir_met_deg": 350.79724251363695,
+    "east_ms": 0.8070220947265658,
+    "north_ms": -4.981185913085937,
+    "prob": 0.0096,
+    "representative_training_row": 783,
+    "assigned_draws": 48
+  },
+  {
+    "scenario_id": "W035",
+    "wind_speed_ms": 9.036718233616714,
+    "wind_dir_met_deg": 136.07792502464721,
+    "east_ms": -6.268585205078125,
+    "north_ms": 6.509002685546875,
+    "prob": 0.0124,
+    "representative_training_row": 938,
+    "assigned_draws": 62
+  },
+  {
+    "scenario_id": "W036",
+    "wind_speed_ms": 5.010876891512804,
+    "wind_dir_met_deg": 142.46345973862347,
+    "east_ms": -3.052963256835938,
+    "north_ms": 3.973449707031249,
+    "prob": 0.0152,
+    "representative_training_row": 165,
+    "assigned_draws": 76
+  },
+  {
+    "scenario_id": "W037",
+    "wind_speed_ms": 1.0192036692793345,
+    "wind_dir_met_deg": 192.34542447563567,
+    "east_ms": 0.2179107666015622,
+    "north_ms": 0.9956359863281251,
+    "prob": 0.0056,
+    "representative_training_row": 1276,
+    "assigned_draws": 28
+  },
+  {
+    "scenario_id": "W038",
+    "wind_speed_ms": 4.02787518145787,
+    "wind_dir_met_deg": 200.67353965786063,
+    "east_ms": 1.4220123291015618,
+    "north_ms": 3.768508911132813,
+    "prob": 0.008,
+    "representative_training_row": 1235,
+    "assigned_draws": 40
+  },
+  {
+    "scenario_id": "W039",
+    "wind_speed_ms": 2.6965146644355653,
+    "wind_dir_met_deg": 21.874861019635375,
+    "east_ms": -1.0046691894531248,
+    "north_ms": -2.5023651123046875,
+    "prob": 0.0056,
+    "representative_training_row": 801,
+    "assigned_draws": 28
+  },
+  {
+    "scenario_id": "W040",
+    "wind_speed_ms": 2.0017997318326977,
+    "wind_dir_met_deg": 165.953058128155,
+    "east_ms": -0.48587036132812544,
+    "north_ms": 1.9419403076171875,
+    "prob": 0.0054,
+    "representative_training_row": 429,
+    "assigned_draws": 27
+  },
+  {
+    "scenario_id": "W041",
+    "wind_speed_ms": 8.05695035237947,
+    "wind_dir_met_deg": 113.23443882332761,
+    "east_ms": -7.403518676757812,
+    "north_ms": 3.178421020507812,
+    "prob": 0.0024,
+    "representative_training_row": 848,
+    "assigned_draws": 12
+  },
+  {
+    "scenario_id": "W042",
+    "wind_speed_ms": 5.825624088397181,
+    "wind_dir_met_deg": 129.93309966615942,
+    "east_ms": -4.467056274414064,
+    "north_ms": 3.7394256591796853,
+    "prob": 0.0064,
+    "representative_training_row": 641,
+    "assigned_draws": 32
+  },
+  {
+    "scenario_id": "W043",
+    "wind_speed_ms": 1.1471170036788987,
+    "wind_dir_met_deg": 334.51581514146824,
+    "east_ms": 0.4935607910156252,
+    "north_ms": -1.0355072021484375,
+    "prob": 0.006,
+    "representative_training_row": 1269,
+    "assigned_draws": 30
+  },
+  {
+    "scenario_id": "W044",
+    "wind_speed_ms": 3.3124757073631756,
+    "wind_dir_met_deg": 137.12206343035837,
+    "east_ms": -2.2539367675781246,
+    "north_ms": 2.4273986816406254,
+    "prob": 0.0056,
+    "representative_training_row": 431,
+    "assigned_draws": 28
+  },
+  {
+    "scenario_id": "W045",
+    "wind_speed_ms": 5.832713130749362,
+    "wind_dir_met_deg": 199.98291443265032,
+    "east_ms": 1.993270874023438,
+    "north_ms": 5.4815521240234375,
+    "prob": 0.0052,
+    "representative_training_row": 423,
+    "assigned_draws": 26
+  },
+  {
+    "scenario_id": "W046",
+    "wind_speed_ms": 4.577490177428394,
+    "wind_dir_met_deg": 84.20631951410721,
+    "east_ms": -4.554107666015625,
+    "north_ms": -0.4620819091796878,
+    "prob": 0.0126,
+    "representative_training_row": 188,
+    "assigned_draws": 63
+  },
+  {
+    "scenario_id": "W047",
+    "wind_speed_ms": 5.398581936683707,
+    "wind_dir_met_deg": 150.17762459536453,
+    "east_ms": -2.6847839355468754,
+    "north_ms": 4.683654785156249,
+    "prob": 0.0108,
+    "representative_training_row": 1302,
+    "assigned_draws": 54
+  },
+  {
+    "scenario_id": "W048",
+    "wind_speed_ms": 8.55721085518684,
+    "wind_dir_met_deg": 211.73875562181215,
+    "east_ms": 4.501495361328125,
+    "north_ms": 7.27752685546875,
+    "prob": 0.0034,
+    "representative_training_row": 1215,
+    "assigned_draws": 17
+  },
+  {
+    "scenario_id": "W049",
+    "wind_speed_ms": 2.8424290495451077,
+    "wind_dir_met_deg": 152.34808239350644,
+    "east_ms": -1.3191680908203123,
+    "north_ms": 2.517776489257813,
+    "prob": 0.0038,
+    "representative_training_row": 272,
+    "assigned_draws": 19
+  },
+  {
+    "scenario_id": "W050",
+    "wind_speed_ms": 5.729110498338145,
+    "wind_dir_met_deg": 38.33285294944426,
+    "east_ms": -3.5533599853515607,
+    "north_ms": -4.494033813476563,
+    "prob": 0.01,
+    "representative_training_row": 1120,
+    "assigned_draws": 50
+  },
+  {
+    "scenario_id": "W051",
+    "wind_speed_ms": 6.851983532864067,
+    "wind_dir_met_deg": 102.83759365956415,
+    "east_ms": -6.6807098388671875,
+    "north_ms": 1.5224304199218763,
+    "prob": 0.0188,
+    "representative_training_row": 1374,
+    "assigned_draws": 94
+  },
+  {
+    "scenario_id": "W052",
+    "wind_speed_ms": 7.824724669652332,
+    "wind_dir_met_deg": 155.13419681232318,
+    "east_ms": -3.290252685546878,
+    "north_ms": 7.099334716796873,
+    "prob": 0.006,
+    "representative_training_row": 60,
+    "assigned_draws": 30
+  },
+  {
+    "scenario_id": "W053",
+    "wind_speed_ms": 9.648119995372351,
+    "wind_dir_met_deg": 177.04246363214259,
+    "east_ms": -0.4978027343749974,
+    "north_ms": 9.635269165039062,
+    "prob": 0.006,
+    "representative_training_row": 803,
+    "assigned_draws": 30
+  },
+  {
+    "scenario_id": "W054",
+    "wind_speed_ms": 5.3768252521822815,
+    "wind_dir_met_deg": 71.88662222186859,
+    "east_ms": -5.1103668212890625,
+    "north_ms": -1.671646118164063,
+    "prob": 0.0098,
+    "representative_training_row": 775,
+    "assigned_draws": 49
+  },
+  {
+    "scenario_id": "W055",
+    "wind_speed_ms": 2.4375893047006,
+    "wind_dir_met_deg": 95.2761596820809,
+    "east_ms": -2.4272613525390625,
+    "north_ms": 0.22415161132812464,
+    "prob": 0.0038,
+    "representative_training_row": 140,
+    "assigned_draws": 19
+  },
+  {
+    "scenario_id": "W056",
+    "wind_speed_ms": 5.593800327737933,
+    "wind_dir_met_deg": 325.2785530299635,
+    "east_ms": 3.1861572265624996,
+    "north_ms": -4.597717285156251,
+    "prob": 0.0056,
+    "representative_training_row": 709,
+    "assigned_draws": 28
+  },
+  {
+    "scenario_id": "W057",
+    "wind_speed_ms": 4.406623278039206,
+    "wind_dir_met_deg": 6.590616620207555,
+    "east_ms": -0.5057678222656259,
+    "north_ms": -4.37750244140625,
+    "prob": 0.0076,
+    "representative_training_row": 348,
+    "assigned_draws": 38
+  },
+  {
+    "scenario_id": "W058",
+    "wind_speed_ms": 6.16022621744282,
+    "wind_dir_met_deg": 118.38170880852871,
+    "east_ms": -5.419769287109376,
+    "north_ms": 2.9282226562499987,
+    "prob": 0.0078,
+    "representative_training_row": 1332,
+    "assigned_draws": 39
+  },
+  {
+    "scenario_id": "W059",
+    "wind_speed_ms": 4.427496749461902,
+    "wind_dir_met_deg": 269.82030890506906,
+    "east_ms": 4.4274749755859375,
+    "north_ms": 0.013885498046873153,
+    "prob": 0.0054,
+    "representative_training_row": 200,
+    "assigned_draws": 27
+  },
+  {
+    "scenario_id": "W060",
+    "wind_speed_ms": 2.987629647754346,
+    "wind_dir_met_deg": 98.34745087958441,
+    "east_ms": -2.9559783935546875,
+    "north_ms": 0.4337310791015624,
+    "prob": 0.009,
+    "representative_training_row": 323,
+    "assigned_draws": 45
+  },
+  {
+    "scenario_id": "W061",
+    "wind_speed_ms": 7.472544475234565,
+    "wind_dir_met_deg": 77.62148120880968,
+    "east_ms": -7.298828125,
+    "north_ms": -1.601882934570314,
+    "prob": 0.0072,
+    "representative_training_row": 466,
+    "assigned_draws": 36
+  },
+  {
+    "scenario_id": "W062",
+    "wind_speed_ms": 5.0621984125782165,
+    "wind_dir_met_deg": 31.99388664089406,
+    "east_ms": -2.682098388671876,
+    "north_ms": -4.293273925781249,
+    "prob": 0.0104,
+    "representative_training_row": 1023,
+    "assigned_draws": 52
+  },
+  {
+    "scenario_id": "W063",
+    "wind_speed_ms": 3.986373647999242,
+    "wind_dir_met_deg": 126.64663628088556,
+    "east_ms": -3.1983947753906246,
+    "north_ms": 2.3793792724609375,
+    "prob": 0.0152,
+    "representative_training_row": 553,
+    "assigned_draws": 76
+  },
+  {
+    "scenario_id": "W064",
+    "wind_speed_ms": 1.8775609440938668,
+    "wind_dir_met_deg": 239.03927800744287,
+    "east_ms": 1.6100463867187502,
+    "north_ms": 0.9659118652343749,
+    "prob": 0.008,
+    "representative_training_row": 1440,
+    "assigned_draws": 40
+  },
+  {
+    "scenario_id": "W065",
+    "wind_speed_ms": 6.116773947358776,
+    "wind_dir_met_deg": 169.12292136746817,
+    "east_ms": -1.154251098632812,
+    "north_ms": 6.006881713867188,
+    "prob": 0.0106,
+    "representative_training_row": 92,
+    "assigned_draws": 53
+  },
+  {
+    "scenario_id": "W066",
+    "wind_speed_ms": 9.464828709113863,
+    "wind_dir_met_deg": 74.27571783248275,
+    "east_ms": -9.110626220703125,
+    "north_ms": -2.5650482177734384,
+    "prob": 0.0056,
+    "representative_training_row": 586,
+    "assigned_draws": 28
+  },
+  {
+    "scenario_id": "W067",
+    "wind_speed_ms": 4.577042126351846,
+    "wind_dir_met_deg": 162.5426591497077,
+    "east_ms": -1.3730926513671864,
+    "north_ms": 4.3662261962890625,
+    "prob": 0.0084,
+    "representative_training_row": 1314,
+    "assigned_draws": 42
+  },
+  {
+    "scenario_id": "W068",
+    "wind_speed_ms": 5.232467057951261,
+    "wind_dir_met_deg": 220.67657702720658,
+    "east_ms": 3.4104614257812513,
+    "north_ms": 3.968307495117187,
+    "prob": 0.0066,
+    "representative_training_row": 1051,
+    "assigned_draws": 33
+  },
+  {
+    "scenario_id": "W069",
+    "wind_speed_ms": 1.5424623012076608,
+    "wind_dir_met_deg": 357.49225280720464,
+    "east_ms": 0.06748962402343905,
+    "north_ms": -1.540985107421875,
+    "prob": 0.0014,
+    "representative_training_row": 927,
+    "assigned_draws": 7
+  },
+  {
+    "scenario_id": "W070",
+    "wind_speed_ms": 8.542905974563565,
+    "wind_dir_met_deg": 152.91447978732793,
+    "east_ms": -3.8897552490234357,
+    "north_ms": 7.605987548828126,
+    "prob": 0.0104,
+    "representative_training_row": 58,
+    "assigned_draws": 52
+  },
+  {
+    "scenario_id": "W071",
+    "wind_speed_ms": 6.735198794520968,
+    "wind_dir_met_deg": 165.32096690277572,
+    "east_ms": -1.7067260742187516,
+    "north_ms": 6.515365600585937,
+    "prob": 0.008,
+    "representative_training_row": 506,
+    "assigned_draws": 40
+  },
+  {
+    "scenario_id": "W072",
+    "wind_speed_ms": 6.354315135257364,
+    "wind_dir_met_deg": 66.97827507226916,
+    "east_ms": -5.848236083984374,
+    "north_ms": -2.4850463867187504,
+    "prob": 0.0068,
+    "representative_training_row": 479,
+    "assigned_draws": 34
+  },
+  {
+    "scenario_id": "W073",
+    "wind_speed_ms": 3.5609219312549816,
+    "wind_dir_met_deg": 314.717541555189,
+    "east_ms": 2.5303344726562513,
+    "north_ms": -2.505508422851562,
+    "prob": 0.001,
+    "representative_training_row": 221,
+    "assigned_draws": 5
+  },
+  {
+    "scenario_id": "W074",
+    "wind_speed_ms": 7.799248704528073,
+    "wind_dir_met_deg": 93.78104994145004,
+    "east_ms": -7.7822723388671875,
+    "north_ms": 0.5143127441406238,
+    "prob": 0.007,
+    "representative_training_row": 1370,
+    "assigned_draws": 35
+  },
+  {
+    "scenario_id": "W075",
+    "wind_speed_ms": 3.921687070274737,
+    "wind_dir_met_deg": 164.69617648518565,
+    "east_ms": -1.035079956054688,
+    "north_ms": 3.7826232910156246,
+    "prob": 0.0104,
+    "representative_training_row": 881,
+    "assigned_draws": 52
+  },
+  {
+    "scenario_id": "W076",
+    "wind_speed_ms": 7.215855385291377,
+    "wind_dir_met_deg": 96.02395978113447,
+    "east_ms": -7.176010131835937,
+    "north_ms": 0.7572631835937499,
+    "prob": 0.0126,
+    "representative_training_row": 1338,
+    "assigned_draws": 63
+  },
+  {
+    "scenario_id": "W077",
+    "wind_speed_ms": 2.1560652082886147,
+    "wind_dir_met_deg": 19.196641968723668,
+    "east_ms": -0.7089385986328117,
+    "north_ms": -2.036178588867188,
+    "prob": 0.0034,
+    "representative_training_row": 363,
+    "assigned_draws": 17
+  },
+  {
+    "scenario_id": "W078",
+    "wind_speed_ms": 7.170705129571753,
+    "wind_dir_met_deg": 150.08340223459578,
+    "east_ms": -3.576309204101565,
+    "north_ms": 6.215225219726561,
+    "prob": 0.0036,
+    "representative_training_row": 383,
+    "assigned_draws": 18
+  },
+  {
+    "scenario_id": "W079",
+    "wind_speed_ms": 7.710952530697572,
+    "wind_dir_met_deg": 25.303868523600784,
+    "east_ms": -3.295806884765625,
+    "north_ms": -6.9711151123046875,
+    "prob": 0.0048,
+    "representative_training_row": 896,
+    "assigned_draws": 24
+  },
+  {
+    "scenario_id": "W080",
+    "wind_speed_ms": 0.40601002644587053,
+    "wind_dir_met_deg": 249.51704219995992,
+    "east_ms": 0.3803405761718749,
+    "north_ms": 0.14207458496093775,
+    "prob": 0.001,
+    "representative_training_row": 1444,
+    "assigned_draws": 5
+  },
+  {
+    "scenario_id": "W081",
+    "wind_speed_ms": 9.0477394934938,
+    "wind_dir_met_deg": 183.04405167835827,
+    "east_ms": 0.4804687499999974,
+    "north_ms": 9.03497314453125,
+    "prob": 0.0044,
+    "representative_training_row": 538,
+    "assigned_draws": 22
+  },
+  {
+    "scenario_id": "W082",
+    "wind_speed_ms": 5.037447873657571,
+    "wind_dir_met_deg": 112.46151765515647,
+    "east_ms": -4.6552886962890625,
+    "north_ms": 1.9246215820312493,
+    "prob": 0.0134,
+    "representative_training_row": 284,
+    "assigned_draws": 67
+  },
+  {
+    "scenario_id": "W083",
+    "wind_speed_ms": 0.37402701220534695,
+    "wind_dir_met_deg": 165.4212141111004,
+    "east_ms": -0.09414672851562511,
+    "north_ms": 0.36198425292968744,
+    "prob": 0.001,
+    "representative_training_row": 1445,
+    "assigned_draws": 5
+  },
+  {
+    "scenario_id": "W084",
+    "wind_speed_ms": 3.8898929080772655,
+    "wind_dir_met_deg": 48.86431051910884,
+    "east_ms": -2.9296875,
+    "north_ms": -2.558944702148438,
+    "prob": 0.005,
+    "representative_training_row": 932,
+    "assigned_draws": 25
+  },
+  {
+    "scenario_id": "W085",
+    "wind_speed_ms": 3.86159376037856,
+    "wind_dir_met_deg": 90.91695849883119,
+    "east_ms": -3.8610992431640625,
+    "north_ms": 0.06179809570312521,
+    "prob": 0.0102,
+    "representative_training_row": 126,
+    "assigned_draws": 51
+  },
+  {
+    "scenario_id": "W086",
+    "wind_speed_ms": 7.424530456289822,
+    "wind_dir_met_deg": 187.393992597274,
+    "east_ms": 0.955474853515622,
+    "north_ms": 7.362792968750001,
+    "prob": 0.0056,
+    "representative_training_row": 1413,
+    "assigned_draws": 28
+  },
+  {
+    "scenario_id": "W087",
+    "wind_speed_ms": 7.699900899869508,
+    "wind_dir_met_deg": 119.84484379557767,
+    "east_ms": -6.6787109375,
+    "north_ms": 3.831878662109374,
+    "prob": 0.0058,
+    "representative_training_row": 1471,
+    "assigned_draws": 29
+  },
+  {
+    "scenario_id": "W088",
+    "wind_speed_ms": 2.660344955463297,
+    "wind_dir_met_deg": 273.92228199110633,
+    "east_ms": 2.6541137695312496,
+    "north_ms": -0.1819763183593742,
+    "prob": 0.0084,
+    "representative_training_row": 1063,
+    "assigned_draws": 42
+  },
+  {
+    "scenario_id": "W089",
+    "wind_speed_ms": 8.812444326998703,
+    "wind_dir_met_deg": 72.38640603950415,
+    "east_ms": -8.39930725097656,
+    "north_ms": -2.6666107177734393,
+    "prob": 0.0094,
+    "representative_training_row": 585,
+    "assigned_draws": 47
+  },
+  {
+    "scenario_id": "W090",
+    "wind_speed_ms": 6.218552244387895,
+    "wind_dir_met_deg": 97.16454830375349,
+    "east_ms": -6.1699981689453125,
+    "north_ms": 0.7755737304687511,
+    "prob": 0.012,
+    "representative_training_row": 366,
+    "assigned_draws": 60
+  },
+  {
+    "scenario_id": "W091",
+    "wind_speed_ms": 5.680902469538999,
+    "wind_dir_met_deg": 79.77518218855921,
+    "east_ms": -5.5906829833984375,
+    "north_ms": -1.0084228515625007,
+    "prob": 0.0036,
+    "representative_training_row": 192,
+    "assigned_draws": 18
+  },
+  {
+    "scenario_id": "W092",
+    "wind_speed_ms": 3.2767284150475264,
+    "wind_dir_met_deg": 183.83826528185838,
+    "east_ms": 0.21934509277343758,
+    "north_ms": 3.269378662109375,
+    "prob": 0.0032,
+    "representative_training_row": 1282,
+    "assigned_draws": 16
+  },
+  {
+    "scenario_id": "W093",
+    "wind_speed_ms": 3.6501634309515745,
+    "wind_dir_met_deg": 230.1033490996817,
+    "east_ms": 2.8004150390624996,
+    "north_ms": 2.3412322998046884,
+    "prob": 0.0022,
+    "representative_training_row": 7,
+    "assigned_draws": 11
+  },
+  {
+    "scenario_id": "W094",
+    "wind_speed_ms": 2.157608439862083,
+    "wind_dir_met_deg": 336.77257213441976,
+    "east_ms": 0.850921630859375,
+    "north_ms": -1.98272705078125,
+    "prob": 0.0058,
+    "representative_training_row": 208,
+    "assigned_draws": 29
+  },
+  {
+    "scenario_id": "W095",
+    "wind_speed_ms": 5.577319499789621,
+    "wind_dir_met_deg": 126.88378600388066,
+    "east_ms": -4.4610443115234375,
+    "north_ms": 3.347473144531249,
+    "prob": 0.0114,
+    "representative_training_row": 339,
+    "assigned_draws": 57
+  },
+  {
+    "scenario_id": "W096",
+    "wind_speed_ms": 1.6712094837613773,
+    "wind_dir_met_deg": 120.11895530151102,
+    "east_ms": -1.4455718994140625,
+    "north_ms": 0.8386077880859376,
+    "prob": 0.0038,
+    "representative_training_row": 461,
+    "assigned_draws": 19
+  },
+  {
+    "scenario_id": "W097",
+    "wind_speed_ms": 1.3205341088412166,
+    "wind_dir_met_deg": 186.66868386144944,
+    "east_ms": 0.1533508300781249,
+    "north_ms": 1.3115997314453125,
+    "prob": 0.003,
+    "representative_training_row": 1277,
+    "assigned_draws": 15
+  },
+  {
+    "scenario_id": "W098",
+    "wind_speed_ms": 4.845985459772909,
+    "wind_dir_met_deg": 49.575152196374944,
+    "east_ms": -3.6890411376953125,
+    "north_ms": -3.1423797607421875,
+    "prob": 0.004,
+    "representative_training_row": 601,
+    "assigned_draws": 20
+  },
+  {
+    "scenario_id": "W099",
+    "wind_speed_ms": 5.3942915266182485,
+    "wind_dir_met_deg": 101.20796628142732,
+    "east_ms": -5.291412353515625,
+    "north_ms": 1.0484924316406259,
+    "prob": 0.0108,
+    "representative_training_row": 990,
+    "assigned_draws": 54
+  },
+  {
+    "scenario_id": "W100",
+    "wind_speed_ms": 4.269111346776315,
+    "wind_dir_met_deg": 135.98401344547955,
+    "east_ms": -2.9664306640625,
+    "north_ms": 3.0701141357421875,
+    "prob": 0.011,
+    "representative_training_row": 370,
+    "assigned_draws": 55
+  },
+  {
+    "scenario_id": "W101",
+    "wind_speed_ms": 4.588084930530277,
+    "wind_dir_met_deg": 350.7053682127888,
+    "east_ms": 0.7410278320312547,
+    "north_ms": -4.527847290039062,
+    "prob": 0.0084,
+    "representative_training_row": 699,
+    "assigned_draws": 42
+  },
+  {
+    "scenario_id": "W102",
+    "wind_speed_ms": 0.9403037763594146,
+    "wind_dir_met_deg": 30.689654284762383,
+    "east_ms": -0.4799194335937498,
+    "north_ms": -0.8086090087890627,
+    "prob": 0.0028,
+    "representative_training_row": 1271,
+    "assigned_draws": 14
+  },
+  {
+    "scenario_id": "W103",
+    "wind_speed_ms": 3.567547081305351,
+    "wind_dir_met_deg": 145.16310819572152,
+    "east_ms": -2.0379333496093746,
+    "north_ms": 2.9281768798828125,
+    "prob": 0.0072,
+    "representative_training_row": 827,
+    "assigned_draws": 36
+  },
+  {
+    "scenario_id": "W104",
+    "wind_speed_ms": 3.265616060182265,
+    "wind_dir_met_deg": 126.11421489871321,
+    "east_ms": -2.6381072998046875,
+    "north_ms": 1.9247436523437504,
+    "prob": 0.0068,
+    "representative_training_row": 280,
+    "assigned_draws": 34
+  },
+  {
+    "scenario_id": "W105",
+    "wind_speed_ms": 6.269653931461717,
+    "wind_dir_met_deg": 147.4723816748413,
+    "east_ms": -3.3712310791015634,
+    "north_ms": 5.286148071289062,
+    "prob": 0.0096,
+    "representative_training_row": 67,
+    "assigned_draws": 48
+  },
+  {
+    "scenario_id": "W106",
+    "wind_speed_ms": 7.023958372256605,
+    "wind_dir_met_deg": 120.62385841662746,
+    "east_ms": -6.044326782226563,
+    "north_ms": 3.5780029296875,
+    "prob": 0.0084,
+    "representative_training_row": 678,
+    "assigned_draws": 42
+  },
+  {
+    "scenario_id": "W107",
+    "wind_speed_ms": 9.530279454385132,
+    "wind_dir_met_deg": 125.82231248797598,
+    "east_ms": -7.7274932861328125,
+    "north_ms": 5.57781982421875,
+    "prob": 0.0072,
+    "representative_training_row": 934,
+    "assigned_draws": 36
+  },
+  {
+    "scenario_id": "W108",
+    "wind_speed_ms": 2.786285967951138,
+    "wind_dir_met_deg": 130.31105508954886,
+    "east_ms": -2.124664306640626,
+    "north_ms": 1.8025512695312493,
+    "prob": 0.0082,
+    "representative_training_row": 463,
+    "assigned_draws": 41
+  },
+  {
+    "scenario_id": "W109",
+    "wind_speed_ms": 5.195064039424404,
+    "wind_dir_met_deg": 176.78840318119293,
+    "east_ms": -0.29104614257812506,
+    "north_ms": 5.1869049072265625,
+    "prob": 0.0072,
+    "representative_training_row": 817,
+    "assigned_draws": 36
+  },
+  {
+    "scenario_id": "W110",
+    "wind_speed_ms": 4.606909093958445,
+    "wind_dir_met_deg": 36.93491368540671,
+    "east_ms": -2.768325805664062,
+    "north_ms": -3.6823883056640625,
+    "prob": 0.0042,
+    "representative_training_row": 1022,
+    "assigned_draws": 21
+  },
+  {
+    "scenario_id": "W111",
+    "wind_speed_ms": 3.46272397974979,
+    "wind_dir_met_deg": 37.89723822194341,
+    "east_ms": -2.1269683837890616,
+    "north_ms": -2.732482910156251,
+    "prob": 0.0088,
+    "representative_training_row": 1176,
+    "assigned_draws": 44
+  },
+  {
+    "scenario_id": "W112",
+    "wind_speed_ms": 8.30735616810889,
+    "wind_dir_met_deg": 111.06510471610916,
+    "east_ms": -7.752197265624998,
+    "north_ms": 2.9859008789062513,
+    "prob": 0.0074,
+    "representative_training_row": 1111,
+    "assigned_draws": 37
+  },
+  {
+    "scenario_id": "W113",
+    "wind_speed_ms": 5.8657822311992565,
+    "wind_dir_met_deg": 151.36106353935904,
+    "east_ms": -2.8114013671874987,
+    "north_ms": 5.148147583007813,
+    "prob": 0.007,
+    "representative_training_row": 401,
+    "assigned_draws": 35
+  },
+  {
+    "scenario_id": "W114",
+    "wind_speed_ms": 3.042027281670483,
+    "wind_dir_met_deg": 155.14551259404922,
+    "east_ms": -1.278610229492188,
+    "north_ms": 2.760269165039062,
+    "prob": 0.0056,
+    "representative_training_row": 172,
+    "assigned_draws": 28
+  },
+  {
+    "scenario_id": "W115",
+    "wind_speed_ms": 4.616897990659572,
+    "wind_dir_met_deg": 126.9400372820918,
+    "east_ms": -3.6901245117187487,
+    "north_ms": 2.7746582031250004,
+    "prob": 0.009,
+    "representative_training_row": 298,
+    "assigned_draws": 45
+  },
+  {
+    "scenario_id": "W116",
+    "wind_speed_ms": 3.736583387239312,
+    "wind_dir_met_deg": 14.009402095430033,
+    "east_ms": -0.9045562744140633,
+    "north_ms": -3.6254425048828125,
+    "prob": 0.0094,
+    "representative_training_row": 1152,
+    "assigned_draws": 47
+  },
+  {
+    "scenario_id": "W117",
+    "wind_speed_ms": 9.7405534673565,
+    "wind_dir_met_deg": 94.55466032133316,
+    "east_ms": -9.709793090820312,
+    "north_ms": 0.7734985351562487,
+    "prob": 0.0106,
+    "representative_training_row": 758,
+    "assigned_draws": 53
+  },
+  {
+    "scenario_id": "W118",
+    "wind_speed_ms": 6.613177719213449,
+    "wind_dir_met_deg": 139.61231598894165,
+    "east_ms": -4.285049438476561,
+    "north_ms": 5.037109375000002,
+    "prob": 0.009,
+    "representative_training_row": 855,
+    "assigned_draws": 45
+  },
+  {
+    "scenario_id": "W119",
+    "wind_speed_ms": 7.043078769612239,
+    "wind_dir_met_deg": 22.41938347057763,
+    "east_ms": -2.686111450195312,
+    "north_ms": -6.5107421875,
+    "prob": 0.0066,
+    "representative_training_row": 1197,
+    "assigned_draws": 33
+  },
+  {
+    "scenario_id": "W120",
+    "wind_speed_ms": 2.6582127483517457,
+    "wind_dir_met_deg": 108.84431480469553,
+    "east_ms": -2.5157318115234375,
+    "north_ms": 0.8585968017578124,
+    "prob": 0.0052,
+    "representative_training_row": 923,
+    "assigned_draws": 26
+  },
+  {
+    "scenario_id": "W121",
+    "wind_speed_ms": 1.5609540209030761,
+    "wind_dir_met_deg": 66.20254172188558,
+    "east_ms": -1.4282379150390627,
+    "north_ms": -0.6298522949218749,
+    "prob": 0.0016,
+    "representative_training_row": 925,
+    "assigned_draws": 8
+  },
+  {
+    "scenario_id": "W122",
+    "wind_speed_ms": 6.036413813595139,
+    "wind_dir_met_deg": 117.08834106345746,
+    "east_ms": -5.3742523193359375,
+    "north_ms": 2.748764038085936,
+    "prob": 0.0108,
+    "representative_training_row": 246,
+    "assigned_draws": 54
+  },
+  {
+    "scenario_id": "W123",
+    "wind_speed_ms": 4.714174553853495,
+    "wind_dir_met_deg": 239.69138042818847,
+    "east_ms": 4.0698394775390625,
+    "north_ms": 2.379043579101563,
+    "prob": 0.0034,
+    "representative_training_row": 1057,
+    "assigned_draws": 17
+  },
+  {
+    "scenario_id": "W124",
+    "wind_speed_ms": 5.850716851036397,
+    "wind_dir_met_deg": 225.40511129348482,
+    "east_ms": 4.166229248046875,
+    "north_ms": 4.107727050781249,
+    "prob": 0.0024,
+    "representative_training_row": 976,
+    "assigned_draws": 12
+  },
+  {
+    "scenario_id": "W125",
+    "wind_speed_ms": 5.9975142404901876,
+    "wind_dir_met_deg": 39.43909945937932,
+    "east_ms": -3.8099670410156232,
+    "north_ms": -4.631881713867189,
+    "prob": 0.0044,
+    "representative_training_row": 1128,
+    "assigned_draws": 22
+  },
+  {
+    "scenario_id": "W126",
+    "wind_speed_ms": 5.674139402590696,
+    "wind_dir_met_deg": 100.42836764732071,
+    "east_ms": -5.580413818359375,
+    "north_ms": 1.027053833007813,
+    "prob": 0.0086,
+    "representative_training_row": 444,
+    "assigned_draws": 43
+  },
+  {
+    "scenario_id": "W127",
+    "wind_speed_ms": 4.311986074786066,
+    "wind_dir_met_deg": 202.76104293484158,
+    "east_ms": 1.6682586669921877,
+    "north_ms": 3.9761962890625,
+    "prob": 0.0068,
+    "representative_training_row": 16,
+    "assigned_draws": 34
+  },
+  {
+    "scenario_id": "W128",
+    "wind_speed_ms": 6.603230708087288,
+    "wind_dir_met_deg": 16.019851310383444,
+    "east_ms": -1.8222961425781217,
+    "north_ms": -6.346801757812501,
+    "prob": 0.0036,
+    "representative_training_row": 1205,
+    "assigned_draws": 18
+  },
+  {
+    "scenario_id": "W129",
+    "wind_speed_ms": 0.9753888464979442,
+    "wind_dir_met_deg": 221.05784442501533,
+    "east_ms": 0.640655517578125,
+    "north_ms": 0.7354888916015625,
+    "prob": 0.002,
+    "representative_training_row": 1275,
+    "assigned_draws": 10
+  },
+  {
+    "scenario_id": "W130",
+    "wind_speed_ms": 9.455719296391157,
+    "wind_dir_met_deg": 18.80060212768575,
+    "east_ms": -3.0473480224609353,
+    "north_ms": -8.951217651367188,
+    "prob": 0.0008,
+    "representative_training_row": 888,
+    "assigned_draws": 4
+  },
+  {
+    "scenario_id": "W131",
+    "wind_speed_ms": 2.29324846479719,
+    "wind_dir_met_deg": 76.19186290892203,
+    "east_ms": -2.2269744873046875,
+    "north_ms": -0.547332763671875,
+    "prob": 0.0036,
+    "representative_training_row": 916,
+    "assigned_draws": 18
+  },
+  {
+    "scenario_id": "W132",
+    "wind_speed_ms": 3.3255610947163565,
+    "wind_dir_met_deg": 96.16144394689252,
+    "east_ms": -3.3063507080078125,
+    "north_ms": 0.3569335937499994,
+    "prob": 0.0032,
+    "representative_training_row": 1325,
+    "assigned_draws": 16
+  },
+  {
+    "scenario_id": "W133",
+    "wind_speed_ms": 6.440867899478947,
+    "wind_dir_met_deg": 89.63174292976005,
+    "east_ms": -6.440734863281251,
+    "north_ms": -0.04139709472656378,
+    "prob": 0.0052,
+    "representative_training_row": 239,
+    "assigned_draws": 26
+  },
+  {
+    "scenario_id": "W134",
+    "wind_speed_ms": 6.555326162598808,
+    "wind_dir_met_deg": 118.20159415057574,
+    "east_ms": -5.7771453857421875,
+    "north_ms": 3.097885131835938,
+    "prob": 0.0084,
+    "representative_training_row": 632,
+    "assigned_draws": 42
+  },
+  {
+    "scenario_id": "W135",
+    "wind_speed_ms": 6.532580650544308,
+    "wind_dir_met_deg": 41.796705516602316,
+    "east_ms": -4.35389709472656,
+    "north_ms": -4.870132446289065,
+    "prob": 0.0056,
+    "representative_training_row": 1123,
+    "assigned_draws": 28
+  },
+  {
+    "scenario_id": "W136",
+    "wind_speed_ms": 0.27417256633403764,
+    "wind_dir_met_deg": 57.27397017461706,
+    "east_ms": -0.23065185546874997,
+    "north_ms": -0.14822387695312503,
+    "prob": 0.0014,
+    "representative_training_row": 737,
+    "assigned_draws": 7
+  },
+  {
+    "scenario_id": "W137",
+    "wind_speed_ms": 6.603324975672119,
+    "wind_dir_met_deg": 190.6536191805022,
+    "east_ms": 1.2207641601562498,
+    "north_ms": 6.489501953125,
+    "prob": 0.0036,
+    "representative_training_row": 416,
+    "assigned_draws": 18
+  },
+  {
+    "scenario_id": "W138",
+    "wind_speed_ms": 5.9695791573893,
+    "wind_dir_met_deg": 89.17719741280645,
+    "east_ms": -5.968963623046875,
+    "north_ms": -0.0857238769531263,
+    "prob": 0.004,
+    "representative_training_row": 365,
+    "assigned_draws": 20
+  },
+  {
+    "scenario_id": "W139",
+    "wind_speed_ms": 7.970876623279562,
+    "wind_dir_met_deg": 143.59465592799216,
+    "east_ms": -4.7306671142578125,
+    "north_ms": 6.415267944335938,
+    "prob": 0.0022,
+    "representative_training_row": 335,
+    "assigned_draws": 11
+  },
+  {
+    "scenario_id": "W140",
+    "wind_speed_ms": 4.374500136312724,
+    "wind_dir_met_deg": 22.524780209113743,
+    "east_ms": -1.6757965087890636,
+    "north_ms": -4.040786743164062,
+    "prob": 0.0028,
+    "representative_training_row": 1140,
+    "assigned_draws": 14
+  },
+  {
+    "scenario_id": "W141",
+    "wind_speed_ms": 5.903739587840212,
+    "wind_dir_met_deg": 186.47165700228612,
+    "east_ms": 0.6654205322265628,
+    "north_ms": 5.866119384765624,
+    "prob": 0.0056,
+    "representative_training_row": 418,
+    "assigned_draws": 28
+  },
+  {
+    "scenario_id": "W142",
+    "wind_speed_ms": 6.631154928113076,
+    "wind_dir_met_deg": 64.06101449012922,
+    "east_ms": -5.963134765625001,
+    "north_ms": -2.900558471679687,
+    "prob": 0.0008,
+    "representative_training_row": 488,
+    "assigned_draws": 4
+  },
+  {
+    "scenario_id": "W143",
+    "wind_speed_ms": 3.771959548606443,
+    "wind_dir_met_deg": 202.89418636172556,
+    "east_ms": 1.4674072265625002,
+    "north_ms": 3.4748229980468746,
+    "prob": 0.0026,
+    "representative_training_row": 110,
+    "assigned_draws": 13
+  },
+  {
+    "scenario_id": "W144",
+    "wind_speed_ms": 6.998844394350487,
+    "wind_dir_met_deg": 219.13525597439408,
+    "east_ms": 4.417343139648437,
+    "north_ms": 5.428710937500001,
+    "prob": 0.0018,
+    "representative_training_row": 1048,
+    "assigned_draws": 9
+  },
+  {
+    "scenario_id": "W145",
+    "wind_speed_ms": 8.055813433418653,
+    "wind_dir_met_deg": 217.9499025976501,
+    "east_ms": 4.954101562499998,
+    "north_ms": 6.35240173339844,
+    "prob": 0.0012,
+    "representative_training_row": 1220,
+    "assigned_draws": 6
+  },
+  {
+    "scenario_id": "W146",
+    "wind_speed_ms": 4.44417674611038,
+    "wind_dir_met_deg": 100.14372620683679,
+    "east_ms": -4.3747100830078125,
+    "north_ms": 0.7826995849609383,
+    "prob": 0.0044,
+    "representative_training_row": 1409,
+    "assigned_draws": 22
+  },
+  {
+    "scenario_id": "W147",
+    "wind_speed_ms": 3.831071354338472,
+    "wind_dir_met_deg": 270.23390932338714,
+    "east_ms": 3.8310394287109375,
+    "north_ms": -0.015640258789064335,
+    "prob": 0.0042,
+    "representative_training_row": 203,
+    "assigned_draws": 21
+  },
+  {
+    "scenario_id": "W148",
+    "wind_speed_ms": 2.6186430101550178,
+    "wind_dir_met_deg": 163.51267536178818,
+    "east_ms": -0.7431793212890622,
+    "north_ms": 2.5109710693359375,
+    "prob": 0.0064,
+    "representative_training_row": 547,
+    "assigned_draws": 32
+  },
+  {
+    "scenario_id": "W149",
+    "wind_speed_ms": 5.014137197920781,
+    "wind_dir_met_deg": 193.78246949732463,
+    "east_ms": 1.1945495605468748,
+    "north_ms": 4.8697662353515625,
+    "prob": 0.005,
+    "representative_training_row": 813,
+    "assigned_draws": 25
+  }
+]

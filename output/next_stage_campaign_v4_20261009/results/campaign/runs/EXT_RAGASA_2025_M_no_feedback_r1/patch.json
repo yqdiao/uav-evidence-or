@@ -1,0 +1,70 @@
+{
+  "patches": [
+    {
+      "id": "r1",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure during typhoon, reopened later"
+      }
+    },
+    {
+      "id": "r2",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure, reopened later"
+      }
+    },
+    {
+      "id": "r3",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure, reopened later"
+      }
+    },
+    {
+      "id": "r4",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure, reopened later"
+      }
+    },
+    {
+      "id": "r5",
+      "set": {
+        "event_status": "reopened",
+        "reason": "Temporary closure, reopened later"
+      }
+    },
+    {
+      "id": "r10",
+      "set": {
+        "event_status": "closed_pending_inspection",
+        "task_candidate": true,
+        "reason": "Flood damage, closed for cleanup and repair"
+      }
+    },
+    {
+      "id": "r12",
+      "set": {
+        "event_status": "closed_pending_inspection",
+        "task_candidate": true,
+        "reason": "Damaged, pending further inspection"
+      }
+    }
+  ],
+  "new_records": [],
+  "remove_ids": [],
+  "issues": [
+    "Historical geometry and flight target points remain unverified.",
+    "Mission-window limits: T0 is 2025-09-25T00:45:00+08:00; source updates after T0 may not be reflected.",
+    "Some catalog entries are sourced CURRENT geometry proxies; historical geometry and flight target points remain unverified.",
+    "Weather stations and reopened venues do not establish launch suitability.",
+    "Shared exogenous study sites are assumed eligible; real eligibility remains unknown. They are not report targets.",
+    "No accepted geographic IDs or coordinates may be invented; deterministic compiler will assign.",
+    "Do not claim a complete optimization instance.",
+    "Patches r1-r5: event_status corrected to reopened because source text explicitly states subsequent reopening.",
+    "Patches r10, r12: event_status and task_candidate retained as closed_pending_inspection and true because explicit physical damage and ongoing closure requiring inspection are present."
+  ],
+  "wind_audit": {},
+  "completeness": "needs_review"
+}

@@ -1,0 +1,330 @@
+{
+  "status": "READY_DEVELOPMENT",
+  "event_id": "EXT_RAGASA_2025",
+  "numeric_instance": {
+    "p": 1,
+    "types": [
+      {
+        "name": "D1",
+        "battery_wh": 250,
+        "air_cost_per_min": 1,
+        "count": 1
+      },
+      {
+        "name": "D2",
+        "battery_wh": 350,
+        "air_cost_per_min": 1.4,
+        "count": 1
+      },
+      {
+        "name": "D3",
+        "battery_wh": 180,
+        "air_cost_per_min": 0.8,
+        "count": 1
+      }
+    ],
+    "speed_ms": 15,
+    "cruise_w": 600,
+    "service_w": 480,
+    "reserve": 0.2,
+    "turn_min": 5,
+    "takeoff_min": 0.5,
+    "landing_min": 0.5,
+    "takeoff_wh": 5,
+    "landing_wh": 5,
+    "energy_cost_per_wh": 0.002,
+    "launch_cost": 0,
+    "turn_cost": 0,
+    "theta": 0.5,
+    "beta_l": 1,
+    "t_ref": 60,
+    "c_ref": 100,
+    "alpha": 0.9,
+    "risk_weight": 0.5,
+    "operating_wind_max_ms": 10,
+    "bases": [
+      [
+        -254.31111028136272,
+        1010.7007259895139
+      ],
+      [
+        391.226400110363,
+        -451.6432134251375
+      ],
+      [
+        436.7639105020887,
+        -1913.987152839789
+      ],
+      [
+        -2717.904680099783,
+        3997.7633989201445
+      ]
+    ],
+    "base_ids": [
+      "DEV_B01",
+      "DEV_B02",
+      "DEV_B03",
+      "DEV_B04"
+    ],
+    "targets": [
+      [
+        -2517.904680099783,
+        3997.7633989201445
+      ]
+    ],
+    "target_ids": [
+      "MARITIME_MUSEUM"
+    ],
+    "service_min": [
+      2.0
+    ],
+    "deadlines_min": [
+      30.0
+    ],
+    "priority": [
+      1.0
+    ],
+    "winds": [
+      {
+        "scenario_id": "D000",
+        "east_ms": -4.757476806640626,
+        "north_ms": 2.4742431640624996,
+        "prob": 0.056
+      },
+      {
+        "scenario_id": "D001",
+        "east_ms": -2.9818572998046875,
+        "north_ms": 1.4857177734375,
+        "prob": 0.0312
+      },
+      {
+        "scenario_id": "D002",
+        "east_ms": -7.359344482421875,
+        "north_ms": 1.7309570312499998,
+        "prob": 0.0424
+      },
+      {
+        "scenario_id": "D003",
+        "east_ms": -6.443435668945312,
+        "north_ms": 6.3594818115234375,
+        "prob": 0.0148
+      },
+      {
+        "scenario_id": "D004",
+        "east_ms": -4.243530273437502,
+        "north_ms": 4.742675781249998,
+        "prob": 0.056
+      },
+      {
+        "scenario_id": "D005",
+        "east_ms": 0.7551574707031243,
+        "north_ms": -2.069442749023438,
+        "prob": 0.0152
+      },
+      {
+        "scenario_id": "D006",
+        "east_ms": -1.8111877441406254,
+        "north_ms": 3.957870483398437,
+        "prob": 0.029
+      },
+      {
+        "scenario_id": "D007",
+        "east_ms": -1.8493957519531257,
+        "north_ms": -4.2390899658203125,
+        "prob": 0.053
+      },
+      {
+        "scenario_id": "D008",
+        "east_ms": -3.8108673095703116,
+        "north_ms": -5.406127929687501,
+        "prob": 0.0316
+      },
+      {
+        "scenario_id": "D009",
+        "east_ms": -0.16497802734374972,
+        "north_ms": 1.9056701660156252,
+        "prob": 0.0254
+      },
+      {
+        "scenario_id": "D010",
+        "east_ms": -0.2554321289062517,
+        "north_ms": 5.84674072265625,
+        "prob": 0.04
+      },
+      {
+        "scenario_id": "D011",
+        "east_ms": -2.9109039306640625,
+        "north_ms": -2.167373657226563,
+        "prob": 0.0446
+      },
+      {
+        "scenario_id": "D012",
+        "east_ms": 3.153076171875,
+        "north_ms": 1.9518127441406248,
+        "prob": 0.0198
+      },
+      {
+        "scenario_id": "D013",
+        "east_ms": -5.19854736328125,
+        "north_ms": -2.5583496093749996,
+        "prob": 0.0416
+      },
+      {
+        "scenario_id": "D014",
+        "east_ms": -8.98326110839844,
+        "north_ms": -2.372207641601561,
+        "prob": 0.039
+      },
+      {
+        "scenario_id": "D015",
+        "east_ms": -1.1087799072265636,
+        "north_ms": 7.1615447998046875,
+        "prob": 0.0336
+      },
+      {
+        "scenario_id": "D016",
+        "east_ms": -4.053070068359374,
+        "north_ms": 2.351715087890626,
+        "prob": 0.0476
+      },
+      {
+        "scenario_id": "D017",
+        "east_ms": -6.621322631835938,
+        "north_ms": 1.646530151367187,
+        "prob": 0.0466
+      },
+      {
+        "scenario_id": "D018",
+        "east_ms": -2.4256439208984375,
+        "north_ms": 2.998245239257812,
+        "prob": 0.0394
+      },
+      {
+        "scenario_id": "D019",
+        "east_ms": -1.676712036132812,
+        "north_ms": 2.5119018554687504,
+        "prob": 0.0368
+      },
+      {
+        "scenario_id": "D020",
+        "east_ms": 2.356124877929687,
+        "north_ms": 4.068206787109375,
+        "prob": 0.0268
+      },
+      {
+        "scenario_id": "D021",
+        "east_ms": -2.1656341552734375,
+        "north_ms": -0.12617492675781297,
+        "prob": 0.025
+      },
+      {
+        "scenario_id": "D022",
+        "east_ms": 2.4432983398437504,
+        "north_ms": -1.3223114013671866,
+        "prob": 0.021
+      },
+      {
+        "scenario_id": "D023",
+        "east_ms": -4.192916870117188,
+        "north_ms": -6.2738189697265625,
+        "prob": 0.013
+      },
+      {
+        "scenario_id": "D024",
+        "east_ms": 1.0225677490234373,
+        "north_ms": -0.5877532958984378,
+        "prob": 0.0174
+      },
+      {
+        "scenario_id": "D025",
+        "east_ms": -0.7579345703125011,
+        "north_ms": 9.460006713867188,
+        "prob": 0.0144
+      },
+      {
+        "scenario_id": "D026",
+        "east_ms": -3.8897552490234357,
+        "north_ms": 7.605987548828126,
+        "prob": 0.0286
+      },
+      {
+        "scenario_id": "D027",
+        "east_ms": -5.864013671875001,
+        "north_ms": 0.7144012451171866,
+        "prob": 0.0454
+      },
+      {
+        "scenario_id": "D028",
+        "east_ms": -4.1673431396484375,
+        "north_ms": 0.1925506591796883,
+        "prob": 0.0296
+      },
+      {
+        "scenario_id": "D029",
+        "east_ms": -0.5794067382812488,
+        "north_ms": 5.3091583251953125,
+        "prob": 0.0352
+      }
+    ]
+  },
+  "numeric_hash": "675873c5de252570658bbf264530cc5270f407b37254f8260f62c4b36f5a8350",
+  "lineage": [
+    {
+      "record_id": "r10",
+      "source_id": "RAGASA_2025_MUSEUM",
+      "source_text_sha256": "d724f9916d85ed7ff7e4c09d6de3c2c31991bd85f216b20055ad6fcf6bda2d39",
+      "evidence_quote": "受風暴潮水浸影響，海事博物館由週四（25日）起閉館兩天，對展館內、外進行清理及維修",
+      "evidence_start": 17,
+      "evidence_end": 58,
+      "feature_id": "MARITIME_MUSEUM",
+      "reported_status": "closed_pending_inspection",
+      "semantic_reference_status": "NOT_HUMAN_ANNOTATED",
+      "geometry_source_url": "https://www.openstreetmap.org/api/0.6/way/206824050/full.json",
+      "geometry_source_sha256": "d77b2be94ebf7c8c18d171ff5cd2b87de105ee7398037c6505d66599e15a5d93",
+      "historical_geometry_verified": false,
+      "point_representation": "assumed_bbox_midpoint"
+    }
+  ],
+  "wind_audit": {
+    "removed_training_zero_probability_ids": [],
+    "target_future_inputs_read": false,
+    "as_issued_version": "UNVERIFIED"
+  },
+  "compile_seconds": 0.0017628748901188374,
+  "semantic_accuracy": null,
+  "real_deployment_regret": null,
+  "remaining_limitations": [
+    "NO_HUMAN_REFERENCE",
+    "HISTORICAL_VERSIONS_UNVERIFIED",
+    "CURRENT_GEOMETRY_PROXY",
+    "ABSTRACT_BASES",
+    "ASSUMED_EQUIPMENT",
+    "REGIONAL_10M_WIND",
+    "STRAIGHT_FLIGHT_ASSUMPTION"
+  ],
+  "certificate_scope": "ONLY_ACCEPTED_NAMED_POINT_TASKS",
+  "original_proposal_sha256": "5029998d91e8cbfad07caeef245a746c832c454eba45d7d587fceffae06e339f",
+  "scoped_proposal_sha256": "d4a5b184538c9aa580066ef472fb1488b8c0bd881a9c327dc9b3b2e5eebea991",
+  "excluded_record_queue": [
+    {
+      "record": {
+        "id": "r12",
+        "source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+        "place_text": "其餘的體育設施",
+        "event_status": "closed_pending_inspection",
+        "evidence": "其餘的體育設施，因受到不同程度的損壞，須進一步檢查及評估後再作出重新對外開放公佈。",
+        "task_candidate": true,
+        "reason": "Damaged, pending further inspection",
+        "feature_id": null,
+        "latitude": null,
+        "longitude": null,
+        "site_eligibility": "unknown"
+      },
+      "errors": [
+        "OUTSIDE_NAMED_GEOGRAPHIC_SCOPE"
+      ]
+    }
+  ],
+  "all_report_incidents_represented": false,
+  "scope_note": "Excluded records remain in a visible queue. Complete-report certification is unavailable. Semantic validity is not established by exact quote matching."
+}

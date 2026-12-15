@@ -1,0 +1,19 @@
+{
+  "kind": "development snapshot, not formal preregistration",
+  "files": {
+    "configs/development_protocol.json": "f764c2889a0f352ee00fbc121ed62b268b310b19551fec0ba1ec00beb064fe1d",
+    "data/development_corpus.jsonl": "f3cb6b18c2924900d5571c571b946bc42bf8c6fb131ea72ff9cbf945da74142e",
+    "data/runtime/DEV_SAOLA_2023_scenarios.csv": "ee12395cf8b1665448e9095ab4481e60440b202601a6c4cf42ee57fdd343dc14",
+    "data/runtime/DEV_SAOLA_2023_wind_manifest.json": "45db54874c97f2ba785aa6582a7603098cc7a231e22f8df13dd0e4a9c344b3cf",
+    "data/runtime/DEV_YAGI_2024_scenarios.csv": "b37dbf99990ab6c4e5f75080c29d0f41fe52ea871770c775b5c214177d507dd0",
+    "data/runtime/DEV_YAGI_2024_wind_manifest.json": "d86c44a6291ba24a040b4145072fd3c6894a4033a295949dc3d843d90d62d515",
+    "data/runtime/place_catalog.json": "6021115fa6fb8b08d2f69b2de537c2197200ec578c9a77ffa8e13ddbfbee7ac0",
+    "src/agent_tools.py": "dd51e9d06f889f75c3b57372489a37f5ef493cdb25e26a897f7758dc179e3c64",
+    "src/finalize_development_pack.py": "b58baee163fbea1f174ee798f71de83e8a0e61e638fc026f8ea5422cc1953a7d",
+    "src/pilot_runtime.py": "9317e6eada0fcb84de0278f02f6d3e8163f824564849798b509137cc5dbbec63",
+    "src/prepare_development_pack.py": "7b05edc3bbfe66830e6e9fae3d642362613cae7ee5ecdc5b85b433e3b59c1072",
+    "src/prepare_runtime_inputs.py": "b50d5fd0553e556a31b54ce935f5448906f920c3beeb76065dec6602eab3540f",
+    "src/probe_deepseek.py": "d96c15066e0458983fec03948040c4c9ce643631ad7c38557dfc13a3dd91dffb",
+    "src/run_development.py": "abd28b1ff513e7827c3e37d56a133029e4043ca2f50b61b6b0f19d5f15529e93"
+  }
+}

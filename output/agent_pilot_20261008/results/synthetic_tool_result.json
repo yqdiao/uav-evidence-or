@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "tool_result": {
+    "synthetic": true,
+    "manifest_id": "synthetic-manifest-001",
+    "wind_speed_unit": "m/s",
+    "probabilities": [
+      0.25,
+      0.75
+    ],
+    "total_weight": 1.0
+  },
+  "model_audit": {
+    "synthetic": true,
+    "status": "ok",
+    "total_weight": 1.0,
+    "wind_speed_unit": "m/s"
+  }
+}

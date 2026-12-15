@@ -1,0 +1,25 @@
+{
+  "status": "DRAFT_NOT_FROZEN",
+  "events": [
+    {
+      "event_id": "DEV_SAOLA_2023",
+      "storm_name": "SAOLA",
+      "storm_id": "2023234N18128",
+      "catalog_event_id": "2023-03",
+      "T0_proposed": "2023-09-03T08:00:00+08:00",
+      "selection_reason": "Official storm summary, forecast and named facility closure/reopening records; development selection before any R/S/M scoring."
+    },
+    {
+      "event_id": "DEV_YAGI_2024",
+      "storm_name": "YAGI",
+      "storm_id": "2024244N09137",
+      "catalog_event_id": "2024-03",
+      "T0_proposed": "2024-09-06T15:15:00+08:00",
+      "selection_reason": "Official storm summary and forecast; useful for sparse incident reports, aggregate counts, forecast status and time-version checks."
+    }
+  ],
+  "gold_reference_status": "not_created",
+  "candidate_site_register_status": "not_created",
+  "chronological_wind_split_status": "pending",
+  "note": "Existing closest-approach +6h to +30h wind windows must be realigned to each proposed decision and mission horizon before decision evaluation."
+}

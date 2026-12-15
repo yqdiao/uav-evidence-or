@@ -1,0 +1,200 @@
+[
+  {
+    "phase": "development",
+    "event_id": "DEV_SAOLA_2023",
+    "method": "M",
+    "status": "UNFINISHED",
+    "original_run_counter_calls": 1,
+    "ledger_calls": 2,
+    "original_run_counter_tokens": 9030,
+    "ledger_tokens": 18181,
+    "failure": "OUTPUT_TRUNCATED"
+  },
+  {
+    "phase": "development",
+    "event_id": "DEV_SAOLA_2023",
+    "method": "R",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 0,
+    "ledger_calls": 0,
+    "original_run_counter_tokens": 0,
+    "ledger_tokens": 0,
+    "failure": null
+  },
+  {
+    "phase": "development",
+    "event_id": "DEV_SAOLA_2023",
+    "method": "S",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 2,
+    "ledger_calls": 2,
+    "original_run_counter_tokens": 21512,
+    "ledger_tokens": 21512,
+    "failure": null
+  },
+  {
+    "phase": "development",
+    "event_id": "DEV_YAGI_2024",
+    "method": "M",
+    "status": "UNFINISHED",
+    "original_run_counter_calls": 1,
+    "ledger_calls": 2,
+    "original_run_counter_tokens": 7170,
+    "ledger_tokens": 14432,
+    "failure": "OUTPUT_TRUNCATED"
+  },
+  {
+    "phase": "development",
+    "event_id": "DEV_YAGI_2024",
+    "method": "R",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 0,
+    "ledger_calls": 0,
+    "original_run_counter_tokens": 0,
+    "ledger_tokens": 0,
+    "failure": null
+  },
+  {
+    "phase": "development",
+    "event_id": "DEV_YAGI_2024",
+    "method": "S",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 2,
+    "ledger_calls": 2,
+    "original_run_counter_tokens": 15774,
+    "ledger_tokens": 15774,
+    "failure": null
+  },
+  {
+    "phase": "development_v2",
+    "event_id": "DEV_SAOLA_2023",
+    "method": "M",
+    "status": "UNFINISHED",
+    "original_run_counter_calls": 1,
+    "ledger_calls": 1,
+    "original_run_counter_tokens": 9212,
+    "ledger_tokens": 9212,
+    "failure": "OUTPUT_TRUNCATED"
+  },
+  {
+    "phase": "development_v2",
+    "event_id": "DEV_SAOLA_2023",
+    "method": "R",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 0,
+    "ledger_calls": 0,
+    "original_run_counter_tokens": 0,
+    "ledger_tokens": 0,
+    "failure": null
+  },
+  {
+    "phase": "development_v2",
+    "event_id": "DEV_SAOLA_2023",
+    "method": "S",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 2,
+    "ledger_calls": 2,
+    "original_run_counter_tokens": 18810,
+    "ledger_tokens": 18810,
+    "failure": null
+  },
+  {
+    "phase": "development_v2",
+    "event_id": "DEV_YAGI_2024",
+    "method": "M",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 5,
+    "ledger_calls": 5,
+    "original_run_counter_tokens": 25627,
+    "ledger_tokens": 25627,
+    "failure": null
+  },
+  {
+    "phase": "development_v2",
+    "event_id": "DEV_YAGI_2024",
+    "method": "R",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 0,
+    "ledger_calls": 0,
+    "original_run_counter_tokens": 0,
+    "ledger_tokens": 0,
+    "failure": null
+  },
+  {
+    "phase": "development_v2",
+    "event_id": "DEV_YAGI_2024",
+    "method": "S",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 2,
+    "ledger_calls": 2,
+    "original_run_counter_tokens": 13943,
+    "ledger_tokens": 13943,
+    "failure": null
+  },
+  {
+    "phase": "development_v3",
+    "event_id": "DEV_SAOLA_2023",
+    "method": "M",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 5,
+    "ledger_calls": 5,
+    "original_run_counter_tokens": 37741,
+    "ledger_tokens": 37741,
+    "failure": null
+  },
+  {
+    "phase": "development_v3",
+    "event_id": "DEV_SAOLA_2023",
+    "method": "R",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 0,
+    "ledger_calls": 0,
+    "original_run_counter_tokens": 0,
+    "ledger_tokens": 0,
+    "failure": null
+  },
+  {
+    "phase": "development_v3",
+    "event_id": "DEV_SAOLA_2023",
+    "method": "S",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 2,
+    "ledger_calls": 2,
+    "original_run_counter_tokens": 20653,
+    "ledger_tokens": 20653,
+    "failure": null
+  },
+  {
+    "phase": "development_v3",
+    "event_id": "DEV_YAGI_2024",
+    "method": "M",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 5,
+    "ledger_calls": 5,
+    "original_run_counter_tokens": 24217,
+    "ledger_tokens": 24217,
+    "failure": null
+  },
+  {
+    "phase": "development_v3",
+    "event_id": "DEV_YAGI_2024",
+    "method": "R",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 0,
+    "ledger_calls": 0,
+    "original_run_counter_tokens": 0,
+    "ledger_tokens": 0,
+    "failure": null
+  },
+  {
+    "phase": "development_v3",
+    "event_id": "DEV_YAGI_2024",
+    "method": "S",
+    "status": "COMPLETED_INCOMPLETE_INPUT",
+    "original_run_counter_calls": 2,
+    "ledger_calls": 2,
+    "original_run_counter_tokens": 14377,
+    "ledger_tokens": 14377,
+    "failure": null
+  }
+]

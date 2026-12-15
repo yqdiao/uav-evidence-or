@@ -1,0 +1,3 @@
+storm_id,name,year,closest_approach_time,closest_approach_distance_km,max_wind_kt_at_approach,landfall_time,catalog_event_id,catalog_name_zh,catalog_max_signal,catalog_signal_hours_h,catalog_storm_surge,catalog_impact_note,catalog_date_start,catalog_date_end,cma_crosscheck
+2025289N13140,FENGSHEN,2025,2025-10-20 12:00:00+00:00,427.899446460685,45.0,,2025-13,风神,3,22.0,,直接挂3号影响一般,2025-10-20,2025-10-21,catalog_macau_wind_signal
+2025308N09144,FUNG-WONG,2025,2025-11-11 06:00:00+00:00,559.7522203581129,54.0,,2025-14,凤凰,1,31.0,,影响轻微,2025-11-10,2025-11-11,catalog_macau_wind_signal

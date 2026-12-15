@@ -1,0 +1,63 @@
+{
+  "phase": "development_integration_v3",
+  "formal_preregistration": false,
+  "events": [
+    "DEV_SAOLA_2023",
+    "DEV_YAGI_2024"
+  ],
+  "methods": [
+    "R",
+    "S",
+    "M"
+  ],
+  "repetitions": 1,
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "temperature": 0,
+  "global_authorized_budget_cny": 10,
+  "maximum_new_generation_requests": 42,
+  "accounting_ceiling_cny_per_million_tokens": null,
+  "request_timeout_seconds": 45,
+  "maximum_method_wall_seconds": 180,
+  "maximum_method_generation_requests": 10,
+  "maximum_method_tokens": 40000,
+  "automatic_http_retries": 0,
+  "method_order": "R then S then M; fixed development order, not a timing-randomized formal trial",
+  "shared_access": "Same archived event documents, read-only place lookup, unverified candidate register, and chronological wind manifest",
+  "single_agent": "Proposal followed by iterative self-review; may invoke the same tools",
+  "multi_agent": "Report proposal; geographic, candidate-site and history reviews; report-agent revision responding to challenges; deterministic coordinator",
+  "task_policy": "Only explicitly reported physical damage or an ongoing closure requiring inspection may propose a mandatory inspection task. Forecasts, preventive work, general warnings, aggregate incident counts and reopened facilities are retained as context; unresolved status stays unresolved. This operational task conversion is a declared development assumption.",
+  "site_policy": "Unknown qualification is never eligible; meteorological station coordinates are not launch permission",
+  "metrics": [
+    "syntactic validity",
+    "exact evidence substring support",
+    "unresolved coordinates",
+    "candidate site status",
+    "tool calls",
+    "token usage",
+    "latency",
+    "observed challenge and revision trace"
+  ],
+  "not_estimable_yet": [
+    "human-reference precision/recall",
+    "semantic evidence accuracy",
+    "multi-agent superiority",
+    "real deployment regret"
+  ],
+  "wind": {
+    "candidates": 5000,
+    "selection_pool": 800,
+    "representatives": 30,
+    "seed": 42,
+    "max_speed_ms": 10,
+    "mode": "chronological retrospective development derivative; not original frozen 150-scenario artifact",
+    "evaluation_horizon_hours": 6
+  },
+  "input_price_ceiling_cny_per_million": 2,
+  "output_price_ceiling_cny_per_million": 8,
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "price_assumption": "Official Flash peak prices, all input treated as cache miss; applies to all billed tokens including prior tests. Not invoice cost.",
+  "amendment": "v1 reviewer output truncated on both events. v2 limits each review to 3 specific challenges, supplies role-relevant context, uses field patches for S/M revision, and reconciles truncated-call token counts from API ledger. All methods share the raised 40000-token between-call stop threshold; any final-call overshoot is logged.",
+  "revision_output_max_tokens": 8192,
+  "amendment_v3": "v2 initial report exceeded 4096 output tokens on Saola M; raise shared output capacity to 8192 and require short evidence/reasons. Independently found full raw ERA5 cache extends beyond the cropped CSV; extract a declared 6-hour future window. Human reference absence is an evaluation limitation, not by itself an OR-input error. All previous runs preserved."
+}

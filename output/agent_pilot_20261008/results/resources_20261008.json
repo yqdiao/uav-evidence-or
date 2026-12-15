@@ -1,0 +1,10 @@
+{
+  "cpu_count": 10,
+  "architecture": "arm64",
+  "memory_gb": 16.0,
+  "available_memory_gb": 4.4394073486328125,
+  "disk_free_gb": 143.64797592163086,
+  "resource_skill_error": "psutil.swap_memory raised OSError in sandbox",
+  "llm_concurrency": 1,
+  "solver_workers_planned": 2
+}

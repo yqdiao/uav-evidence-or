@@ -1,0 +1,65 @@
+instance_name: M15_N11_M15_K3_S150
+p: 8
+R_max: 4
+H: 180.0
+default_C_j: 3
+default_h_i: 100.0
+default_l_i: 120.0
+target_priority:
+  T_INNER_HARBOUR: 150.0
+  T_AREIA_PRETA: 140.0
+  T_FAI_CHI_KEI: 130.0
+  T_ILHA_VERDE: 130.0
+  T_HORTA_E_COSTA: 120.0
+  T_BARRA: 120.0
+  T_PORTAS_DO_CERCO: 110.0
+  T_PRAIA_GRANDE: 100.0
+  T_OLD_TAIPA: 100.0
+  T_INNER_HARBOUR_N: 145.0
+  T_AREIA_PRETA_E: 135.0
+  T_FAI_CHI_KEI_W: 125.0
+  T_BARRA_S: 115.0
+  T_OLD_TAIPA_W: 95.0
+  T_COLOANE_VILLAGE: 90.0
+target_deadline:
+  T_INNER_HARBOUR: 90.0
+  T_AREIA_PRETA: 100.0
+  T_FAI_CHI_KEI: 100.0
+  T_ILHA_VERDE: 110.0
+  T_HORTA_E_COSTA: 110.0
+  T_BARRA: 100.0
+  T_PORTAS_DO_CERCO: 120.0
+  T_PRAIA_GRANDE: 120.0
+  T_OLD_TAIPA: 130.0
+  T_INNER_HARBOUR_N: 95.0
+  T_AREIA_PRETA_E: 105.0
+  T_FAI_CHI_KEI_W: 105.0
+  T_BARRA_S: 110.0
+  T_OLD_TAIPA_W: 130.0
+  T_COLOANE_VILLAGE: 140.0
+drone_ops:
+  D1:
+    B_k: 25000.0
+    beta_k: 1.0
+    T_k: 150.0
+    p_k_O: 80.0
+    p_k_D: 2.0
+  D2:
+    B_k: 35000.0
+    beta_k: 1.2
+    T_k: 180.0
+    p_k_O: 100.0
+    p_k_D: 2.5
+  D3:
+    B_k: 18000.0
+    beta_k: 0.8
+    T_k: 120.0
+    p_k_O: 60.0
+    p_k_D: 1.5
+kappa_C: 0.5
+eta_L: 1.0
+alpha: 0.9
+lambda_risk: 0.5
+S_use: 150
+time_limit_sec: 1800
+mip_gap: 0.03

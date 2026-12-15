@@ -1,0 +1,98 @@
+[
+  {
+    "role": "semantics",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Closure was temporary during typhoon and reopened; status closed may mislead",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道則於下午6時開放予輕型客車和特許車輛通行，而在九號及十號風球期間，基於安全理由一度採取了封閉措施。",
+          "suggestion": "Mark as precautionary temporary closure, not damage"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Bridge closures were precautionary and reopened at 11pm; not damage",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "封閉四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+          "suggestion": "Mark as precautionary temporary closure, not damage"
+        },
+        {
+          "record_id": "r12",
+          "field": "place_text",
+          "issue": "Generic group of sports facilities; no specific location or geometry",
+          "evidence_source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+          "evidence": "其餘的體育設施，因受到不同程度的損壞，須進一步檢查及評估後再作出重新對外開放公佈",
+          "suggestion": "Keep unresolved; do not assign coordinates or eligibility"
+        }
+      ],
+      "summary": "Records mostly supported; main concerns are temporary precautionary closures mislabeled as closed and generic damaged sports facilities lacking geometry."
+    }
+  },
+  {
+    "role": "geography",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "place_text",
+          "issue": "Name mismatch: record names the lower deck, lookup returns bridge station",
+          "evidence_source_id": "SMG_SAI_VAN",
+          "evidence": "西灣大橋",
+          "suggestion": "Keep feature_id null; lower deck is not the meteorological station."
+        },
+        {
+          "record_id": "r2",
+          "field": "place_text",
+          "issue": "Aggregate of four bridges plus Lotus Bridge as one record",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "封閉四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+          "suggestion": "Split into separate named bridges or mark aggregate; no geometry."
+        },
+        {
+          "record_id": "r10",
+          "field": "feature_id",
+          "issue": "Sourced proxy exists but record leaves feature_id null",
+          "evidence_source_id": "MARITIME_MUSEUM",
+          "evidence": "22.18595275",
+          "suggestion": "Join only under declared retrospective assumption; keep eligibility unknown."
+        }
+      ],
+      "summary": "15 records retained; geometry unresolved, no coordinates assigned, real eligibility unknown."
+    }
+  },
+  {
+    "role": "history",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Status 'closed' conflicts with evidence stating the lane was open at 6pm and only closed during signals 9/10",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道則於下午6時開放予輕型客車和特許車輛通行，而在九號及十號風球期間，基於安全理由一度採取了封閉措施。",
+          "suggestion": "Use a temporary/intermittent closure status or note the reopening"
+        },
+        {
+          "record_id": "r5",
+          "field": "event_status",
+          "issue": "Status 'closed' overstates: evidence says only the passenger hall closed, coach service retained",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "橫琴口岸亦於下午7時起關閉旅檢大廳，僅保留客車通關服務",
+          "suggestion": "Use partial closure status reflecting retained coach service"
+        },
+        {
+          "record_id": "r11",
+          "field": "event_status",
+          "issue": "Status 'reopened' is not supported by the quoted evidence, which only states most indoor facilities reopen from Sep 25",
+          "evidence_source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+          "evidence": "大部份的室內體育設施可於 9月25日(星期四)起重新對外開放",
+          "suggestion": "Use scheduled/planned reopening status rather than observed reopened"
+        }
+      ],
+      "summary": "Records are quote-supported but several event_status labels overstate or misstate the cited evidence; geometry and eligibility remain unknown."
+    }
+  }
+]

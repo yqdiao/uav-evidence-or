@@ -1,0 +1,31 @@
+{
+  "role": "history",
+  "scope": "targeted development repair using deterministic facts, not human gold evaluation",
+  "expected_checks": {
+    "window_invalid": false,
+    "sample_count": 6,
+    "horizon_hours": 6
+  },
+  "answer": {
+    "window_invalid": false,
+    "sample_count": 6,
+    "horizon_hours": 6.0,
+    "retracted_claims": [
+      {
+        "record_id": "DEV_SAOLA_2023",
+        "field": "evaluation_start_utc",
+        "prior_issue": "Evaluation window (01:00-06:00 UTC) does not match stated T0+6h horizon from T0",
+        "retraction_reason": "Deterministic facts confirm T0_utc=2023-09-03T00:00:00+00:00, interval_left_open=2023-09-03T08:00:00+08:00 (00:00 UTC), interval_right_closed=2023-09-03T14:00:00+08:00 (06:00 UTC), horizon_hours=6.0, and all six sample times 01:00-06:00 UTC fall within the declared interval. The 01:00 UTC first sample is a sampling instant inside the continuous evaluation interval, not the interval start; the prior review conflated the two."
+      }
+    ],
+    "remaining_uncertainties": [
+      "Raw ERA5 file path remains a local absolute path and is not a portable artifact reference; hash alone does not make the path reproducible.",
+      "As-issued status remains UNVERIFIED; proposal text must not imply a verified as-issued forecast.",
+      "Task records r20 and r21 have null feature_id, latitude, and longitude; geographic identity of the inspection targets is not established.",
+      "Site eligibility for r20 and r21 remains unknown; task_candidate status does not imply launch-site eligibility.",
+      "Bridge count arithmetic (three_plus_lotus=4, reported_total=4) shows equal cardinalities only; individual bridge identities are not verified."
+    ]
+  },
+  "passed": true,
+  "status": "COMPLETED"
+}

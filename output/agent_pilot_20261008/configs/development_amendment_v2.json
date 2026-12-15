@@ -1,0 +1,7 @@
+{
+  "reason": "v1 reviewer output truncated on both events. v2 limits each review to 3 specific challenges, supplies role-relevant context, uses field patches for S/M revision, and reconciles truncated-call token counts from API ledger. All methods share the raised 40000-token between-call stop threshold; any final-call overshoot is logged.",
+  "formal_test_claim": false,
+  "previous_results_retained": "archive/development_v1",
+  "budget_authorization_unchanged_cny": 10,
+  "pricing_snapshot": "data/pricing_snapshot_20261008.txt"
+}

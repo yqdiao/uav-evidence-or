@@ -1,0 +1,138 @@
+{
+  "p": 1,
+  "types": [
+    {
+      "name": "D1",
+      "battery_wh": 250,
+      "air_cost_per_min": 1,
+      "count": 3
+    },
+    {
+      "name": "D2",
+      "battery_wh": 350,
+      "air_cost_per_min": 1.4,
+      "count": 3
+    },
+    {
+      "name": "D3",
+      "battery_wh": 180,
+      "air_cost_per_min": 0.8,
+      "count": 3
+    }
+  ],
+  "speed_ms": 15,
+  "cruise_w": 600,
+  "service_w": 480,
+  "reserve": 0.2,
+  "turn_min": 5,
+  "takeoff_min": 0.5,
+  "landing_min": 0.5,
+  "takeoff_wh": 5,
+  "landing_wh": 5,
+  "energy_cost_per_wh": 0.002,
+  "launch_cost": 0,
+  "turn_cost": 0,
+  "theta": 0.5,
+  "beta_l": 1,
+  "t_ref": 60,
+  "c_ref": 100,
+  "alpha": 0.9,
+  "risk_weight": 0.5,
+  "operating_wind_max_ms": 10,
+  "bases": [
+    [
+      -254.31111028136272,
+      1010.7007259895139
+    ],
+    [
+      391.226400110363,
+      -451.6432134251375
+    ],
+    [
+      436.7639105020887,
+      -1913.987152839789
+    ],
+    [
+      -2717.904680099783,
+      3997.7633989201445
+    ]
+  ],
+  "base_ids": [
+    "DEV_B01",
+    "DEV_B02",
+    "DEV_B03",
+    "DEV_B04"
+  ],
+  "targets": [
+    [
+      636.7639105020887,
+      -1913.987152839789
+    ],
+    [
+      -2517.904680099783,
+      3997.7633989201445
+    ],
+    [
+      -54.31111028136271,
+      1010.7007259895139
+    ]
+  ],
+  "target_ids": [
+    "COLOANE_KART",
+    "MARITIME_MUSEUM",
+    "TAIPA_POOL"
+  ],
+  "service_min": [
+    2.0,
+    2.0,
+    2.0
+  ],
+  "deadlines_min": [
+    30.0,
+    30.0,
+    30.0
+  ],
+  "priority": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "winds": [
+    {
+      "scenario_id": "CB0",
+      "east_ms": -4.757476806640626,
+      "north_ms": 2.4742431640624996,
+      "prob": 0.5264
+    },
+    {
+      "scenario_id": "CB1",
+      "east_ms": 0.7551574707031243,
+      "north_ms": -2.069442749023438,
+      "prob": 0.2208
+    },
+    {
+      "scenario_id": "CB2",
+      "east_ms": -0.2554321289062517,
+      "north_ms": 5.84674072265625,
+      "prob": 0.1042
+    },
+    {
+      "scenario_id": "CB3",
+      "east_ms": -1.1087799072265636,
+      "north_ms": 7.1615447998046875,
+      "prob": 0.0622
+    },
+    {
+      "scenario_id": "CB4",
+      "east_ms": 2.356124877929687,
+      "north_ms": 4.068206787109375,
+      "prob": 0.072
+    },
+    {
+      "scenario_id": "CB5",
+      "east_ms": -0.7579345703125011,
+      "north_ms": 9.460006713867188,
+      "prob": 0.0144
+    }
+  ]
+}

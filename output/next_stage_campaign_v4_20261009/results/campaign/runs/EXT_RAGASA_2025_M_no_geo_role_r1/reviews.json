@@ -1,0 +1,98 @@
+[
+  {
+    "role": "semantics",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Closure was temporary during typhoon and reopened; status 'closed' may misrepresent current state at T0",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "西灣大橋下層行車道則於下午6時開放予輕型客車和特許車輛通行，而在九號及十號風球期間，基於安全理由一度採取了封閉措施。",
+          "suggestion": "Set event_status to reopened or clarify temporary closure"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Bridges reopened at 11pm; 'closed' status may be stale relative to T0",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "四條跨海大橋及蓮花大橋於晚上11時重新開放",
+          "suggestion": "Set event_status to reopened"
+        },
+        {
+          "record_id": "r12",
+          "field": "task_candidate",
+          "issue": "Damage stated but no specific facility named; geometry unresolved",
+          "evidence_source_id": "RAGASA_2025_SPORT_PRE_CUTOFF",
+          "evidence": "其餘的體育設施，因受到不同程度的損壞，須進一步檢查及評估後再作出重新對外開放公佈",
+          "suggestion": "Keep task_candidate true but flag unresolved geometry"
+        }
+      ],
+      "summary": "Temporary closures and preventive tasks mostly not damage; two damage-related candidates lack specific geometry."
+    }
+  },
+  {
+    "role": "geography",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Evidence shows temporary closure then reopening, not a single closed status",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "一度採取了封閉措施",
+          "suggestion": "Use closed_then_reopened or split into two events"
+        },
+        {
+          "record_id": "r2",
+          "field": "place_text",
+          "issue": "Aggregate of four bridges plus Lotus Bridge; no single feature",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "封閉四條連接澳門和氹仔的跨海大橋及蓮花大橋",
+          "suggestion": "Split into individual bridge records or mark aggregate"
+        },
+        {
+          "record_id": "r5",
+          "field": "event_status",
+          "issue": "Partial closure only; coach service retained, so not fully closed",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "僅保留客車通關服務",
+          "suggestion": "Use partially_closed or note retained service"
+        }
+      ],
+      "summary": "Quotes largely supported; statuses for r1, r2, r5 need refinement; geometry and eligibility remain unknown."
+    }
+  },
+  {
+    "role": "history",
+    "review": {
+      "challenges": [
+        {
+          "record_id": "r1",
+          "field": "event_status",
+          "issue": "Evidence states closure was temporary during signals 9/10, not a persistent closed status",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "在九號及十號風球期間，基於安全理由一度採取了封閉措施",
+          "suggestion": "Use temporary_closure or reopened status"
+        },
+        {
+          "record_id": "r2",
+          "field": "event_status",
+          "issue": "Evidence shows closure then reopening at 23:00, so closed is incomplete",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "四條跨海大橋及蓮花大橋於晚上11時重新開放",
+          "suggestion": "Use temporary_closure or reopened status"
+        },
+        {
+          "record_id": "r5",
+          "field": "event_status",
+          "issue": "Evidence says only the passenger inspection hall closed; coach service remained",
+          "evidence_source_id": "RAGASA_2025_SUMMARY",
+          "evidence": "僅保留客車通關服務",
+          "suggestion": "Use partial_closure status"
+        }
+      ],
+      "summary": "Wind manifest contract passes with matching hashes and normalized probabilities; target geometry and as-issued verification remain unresolved, and several closure statuses are overstated."
+    }
+  }
+]

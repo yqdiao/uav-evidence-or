@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "dense_variables": 1307,
+  "sparse_variables": 5001,
+  "dense_objective": 0.1688242333619833,
+  "sparse_objective": 0.1688242333619833,
+  "sparse_cut_interpolation": true,
+  "four_target_truth": 0.4063472770856149,
+  "four_target_milp": 0.40634727708561486,
+  "resource_guard": "MODEL_LIMIT"
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "Interface smoke tests only; synthetic fixtures; not E1/E3/E4/E6/E7 research results",
+  "requested_model": "deepseek-flash",
+  "checks": [],
+  "status": "BLOCKED",
+  "error": "Network request failed: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+  "generation_requests_reserved": 0,
+  "conservative_reservations_cny": 0,
+  "authorized_budget_cny": 10.0,
+  "provider_invoice_cost_cny": null
+}

@@ -1,0 +1,16 @@
+id,lat,lon,name_en,name_zh,source
+T_INNER_HARBOUR,22.19481,113.535377,Inner Harbour ferry terminal,內港客運碼頭,Photon/OSM (Porto Interior flood-prone district)
+T_AREIA_PRETA,22.209154,113.556164,Areia Preta,黑沙環,Photon/OSM (IAM flood-prone district)
+T_FAI_CHI_KEI,22.205861,113.540956,Fai Chi Kei,筷子基,English Wikipedia coordinates
+T_ILHA_VERDE,22.211389,113.5375,Ilha Verde,青洲,English Wikipedia coordinates
+T_HORTA_E_COSTA,22.203894,113.54598,Avenida de Horta e Costa,高士德大馬路,Photon/OSM (documented flood street)
+T_BARRA,22.186111,113.531139,A-Ma Temple / Barra,媽閣廟,Portuguese Wikipedia coordinates
+T_PORTAS_DO_CERCO,22.2147,113.5488,Portas do Cerco / Border Gate,關閘,English Wikipedia coordinates
+T_PRAIA_GRANDE,22.190891,113.542049,Praia Grande,南灣,Photon/OSM
+T_OLD_TAIPA,22.152379,113.555685,Old Taipa / Taipa-Coloane History Museum,氹仔舊城區,Photon/OSM (IAM flood-prone district)
+T_INNER_HARBOUR_N,22.1985,113.5365,Inner Harbour north quay,內港北岸,synthetic offset near Inner Harbour
+T_AREIA_PRETA_E,22.2105,113.5595,Areia Preta east,黑沙環東,synthetic offset near Areia Preta
+T_FAI_CHI_KEI_W,22.2065,113.5385,Fai Chi Kei west,筷子基西,synthetic offset near Fai Chi Kei
+T_BARRA_S,22.1835,113.5305,Barra south waterfront,媽閣南岸,synthetic offset near Barra
+T_OLD_TAIPA_W,22.1535,113.5525,Old Taipa west,氹仔舊城西,synthetic offset near Old Taipa
+T_COLOANE_VILLAGE,22.125,113.551,Coloane Village waterfront,路環市區岸線,synthetic flood-proxy near Coloane

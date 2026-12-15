@@ -1,0 +1,4932 @@
+{
+  "version": "campaign-lbbd-20261007-v1",
+  "status": "TOLERANCE_CERTIFIED",
+  "LB": 0.06619625989260783,
+  "UB": 0.06619625989260783,
+  "absolute_gap": 0.0,
+  "relative_gap": 0.0,
+  "incumbent": {
+    "z": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "losses": [
+      0.0435088474395226,
+      0.04304407054240522,
+      0.04461819193811263,
+      0.045132392067715674,
+      0.04365324321428496,
+      0.042853730709563664,
+      0.04308015632683658,
+      0.04311752692577693,
+      0.04365871843556098,
+      0.042831753376786436,
+      0.04326257889589369,
+      0.043067916185186086,
+      0.04309560342154791,
+      0.04365981277653963,
+      0.04611306373532788,
+      0.043593817858544034,
+      0.043307798775928656,
+      0.04418541705042879,
+      0.04305765509502896,
+      0.042938070203345585,
+      0.04315818502731432,
+      0.042903770293330604,
+      0.04295993865439202,
+      0.043980015932537635,
+      0.04281603324932134,
+      0.044410862804593554,
+      0.04430938078244208,
+      0.04379289305387815,
+      0.043248698432307046,
+      0.043178491574015175
+    ],
+    "risk": {
+      "expectation": 0.04356155236704078,
+      "cvar": 0.0452694150511341,
+      "objective": 0.06619625989260783
+    },
+    "solutions": [
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.5025882659133463
+          }
+        ],
+        "completion_min": [
+          2.8321027832766674
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.502588265913346,
+        "loss": 0.0435088474395226
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.465206746037954
+          }
+        ],
+        "completion_min": [
+          2.7790712083501434
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4652067460379534,
+        "loss": 0.04304407054240522
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.5918116840305068
+          }
+        ],
+        "completion_min": [
+          2.9420604389292766
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5918116840305068,
+        "loss": 0.04461819193811263
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.6331682628189528
+          }
+        ],
+        "completion_min": [
+          2.9667396812681477
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.6331682628189554,
+        "loss": 0.045132392067715674
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.5142018671006663
+          }
+        ],
+        "completion_min": [
+          2.8337683643859783
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5142018671006667,
+        "loss": 0.04365324321428496
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.449897912297346
+          }
+        ],
+        "completion_min": [
+          2.7135148238479605
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.449897912297345,
+        "loss": 0.042853730709563664
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.468109087949322
+          }
+        ],
+        "completion_min": [
+          2.7633539862437724
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4681090879493226,
+        "loss": 0.04308015632683658
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4711147661482777
+          }
+        ],
+        "completion_min": [
+          2.765834172029258
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.471114766148279,
+        "loss": 0.04311752692577693
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.514642233423135
+          }
+        ],
+        "completion_min": [
+          2.8274056185621452
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5146422334231353,
+        "loss": 0.04365871843556098
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4481302984010522
+          }
+        ],
+        "completion_min": [
+          2.726549669701879
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.448130298401054,
+        "loss": 0.042831753376786436
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.482781144441852
+          }
+        ],
+        "completion_min": [
+          2.7458542091558464
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4827811444418515,
+        "loss": 0.04326257889589369
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4671246261543773
+          }
+        ],
+        "completion_min": [
+          2.7793681619436206
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4671246261543764,
+        "loss": 0.043067916185186086
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.469351481625837
+          }
+        ],
+        "completion_min": [
+          2.684922715195012
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4693514816258375,
+        "loss": 0.04309560342154791
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.514730250123831
+          }
+        ],
+        "completion_min": [
+          2.8478864409619327
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.514730250123831,
+        "loss": 0.04365981277653963
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.712042659677846
+          }
+        ],
+        "completion_min": [
+          3.0719542307887764
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.712042659677845,
+        "loss": 0.04611306373532788
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.509422347872174
+          }
+        ],
+        "completion_min": [
+          2.7761389988632237
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5094223478721744,
+        "loss": 0.043593817858544034
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4864181321122247
+          }
+        ],
+        "completion_min": [
+          2.809748154640358
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.486418132112224,
+        "loss": 0.043307798775928656
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.5570040523133084
+          }
+        ],
+        "completion_min": [
+          2.902186214398614
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5570040523133066,
+        "loss": 0.04418541705042879
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4662993374017925
+          }
+        ],
+        "completion_min": [
+          2.771628723344368
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.466299337401793,
+        "loss": 0.04305765509502896
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4566812495988413
+          }
+        ],
+        "completion_min": [
+          2.754230315263302
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.456681249598841,
+        "loss": 0.042938070203345585
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4743848547437803
+          }
+        ],
+        "completion_min": [
+          2.6984846268703127
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4743848547437786,
+        "loss": 0.04315818502731432
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4539225436995116
+          }
+        ],
+        "completion_min": [
+          2.7597301033163424
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4539225436995125,
+        "loss": 0.042903770293330604
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4584401062513686
+          }
+        ],
+        "completion_min": [
+          2.6917372619647493
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.45844010625137,
+        "loss": 0.04295993865439202
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.5404838551638846
+          }
+        ],
+        "completion_min": [
+          2.8534056927002465
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5404838551638846,
+        "loss": 0.043980015932537635
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4468659449856305
+          }
+        ],
+        "completion_min": [
+          2.7081895759009216
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.44686594498563,
+        "loss": 0.04281603324932134
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.575136418600019
+          }
+        ],
+        "completion_min": [
+          2.806291823508683
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5751364186000174,
+        "loss": 0.044410862804593554
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.566974325665582
+          }
+        ],
+        "completion_min": [
+          2.868778287707596
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5669743256655835,
+        "loss": 0.04430938078244208
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.525433757684569
+          }
+        ],
+        "completion_min": [
+          2.8655385852845026
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5254337576845707,
+        "loss": 0.04379289305387815
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.481664753268663
+          }
+        ],
+        "completion_min": [
+          2.8077466334700243
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4816647532686638,
+        "loss": 0.043248698432307046
+      },
+      {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4760180890628813
+          }
+        ],
+        "completion_min": [
+          2.7478389714875435
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.476018089062883,
+        "loss": 0.043178491574015175
+      }
+    ],
+    "source": "integer_optima"
+  },
+  "certificate_valid": true,
+  "tolerance_certified": true,
+  "budget_seconds": 45.05579408397898,
+  "seconds": 1.3804216659627855,
+  "deadline_overrun_seconds": 0.0,
+  "workers": 2,
+  "solver_threads": 1,
+  "solver": "HiGHS via SciPy",
+  "master_resolve_policy": "after_full_certification",
+  "batch_size": 8,
+  "priority": "probability",
+  "integer_oracle": "route_milp",
+  "route_cap": 500,
+  "master_calls": 3,
+  "scenario_calls": 60,
+  "certified_pairs": 60,
+  "complete_deployments": 2,
+  "deployments_touched": 2,
+  "first_feasible_seconds": 0.019764750031754375,
+  "abs_tol": 1e-07,
+  "rel_tol": 1e-07,
+  "instance_content_hash": "675873c5de252570658bbf264530cc5270f407b37254f8260f62c4b36f5a8350",
+  "logs": [
+    {
+      "master_call": 1,
+      "LB": 0.0,
+      "UB": 0.2541628949255621,
+      "z_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "new_certified_pairs": 30,
+      "batch_indices": [
+        0,
+        4,
+        7,
+        16,
+        17,
+        27,
+        11,
+        2,
+        13,
+        10,
+        18,
+        14,
+        19,
+        29,
+        15,
+        8,
+        1,
+        28,
+        6,
+        26,
+        20,
+        9,
+        21,
+        22,
+        12,
+        24,
+        5,
+        3,
+        25,
+        23
+      ],
+      "full_deployment": true,
+      "elapsed": 1.0853915410116315,
+      "certified_pairs": 30,
+      "completed_deployments": 1
+    },
+    {
+      "master_call": 2,
+      "LB": 0.0,
+      "UB": 0.07007896507947638,
+      "z_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "new_certified_pairs": 8,
+      "batch_indices": [
+        0,
+        4,
+        7,
+        16,
+        17,
+        27,
+        11,
+        2
+      ],
+      "full_deployment": false,
+      "elapsed": 1.1471323750447482,
+      "certified_pairs": 38,
+      "completed_deployments": 1
+    },
+    {
+      "master_call": 2,
+      "LB": 0.0,
+      "UB": 0.06846879997315286,
+      "z_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "new_certified_pairs": 8,
+      "batch_indices": [
+        13,
+        10,
+        18,
+        14,
+        19,
+        29,
+        15,
+        8
+      ],
+      "full_deployment": false,
+      "elapsed": 1.2059818329289556,
+      "certified_pairs": 46,
+      "completed_deployments": 1
+    },
+    {
+      "master_call": 2,
+      "LB": 0.0,
+      "UB": 0.06744534574308564,
+      "z_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "new_certified_pairs": 8,
+      "batch_indices": [
+        1,
+        28,
+        6,
+        26,
+        20,
+        9,
+        21,
+        22
+      ],
+      "full_deployment": false,
+      "elapsed": 1.2666157078929245,
+      "certified_pairs": 54,
+      "completed_deployments": 1
+    },
+    {
+      "master_call": 2,
+      "LB": 0.0,
+      "UB": 0.06619625989260783,
+      "z_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "new_certified_pairs": 6,
+      "batch_indices": [
+        12,
+        24,
+        5,
+        3,
+        25,
+        23
+      ],
+      "full_deployment": true,
+      "elapsed": 1.3159211659803987,
+      "certified_pairs": 60,
+      "completed_deployments": 2
+    },
+    {
+      "master_call": 3,
+      "LB": 0.06619625989260783,
+      "UB": 0.06619625989260783,
+      "master_only_termination": true,
+      "elapsed": 1.3239451660774648
+    }
+  ],
+  "scenario_results": [
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 0,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.1545843403807725,
+      "q_ub": 0.1545843403807725,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.10207562782966122,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.07335548640177272,
+          "3,1": -0.07335548640177274,
+          "3,2": -0.07335548640177272
+        },
+        "source_value": 0.10207562782966122
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.1545843403807725,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 12.436274025263206
+          }
+        ],
+        "completion_min": [
+          5.675867883222194
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 12.436274025263206,
+        "loss": 0.1545843403807725
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 12.436274025263206,
+        "cost": 10.18974470071583,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.15458434038077254
+      },
+      "seconds": 0.014790334040299058
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 4,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.16346778627070854,
+      "q_ub": 0.16346778627070854,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.10794235393570474,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.07912685193806704,
+          "3,1": -0.07912685193806705,
+          "3,2": -0.07912685193806704
+        },
+        "source_value": 0.10794235393570474
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.16346778627070854,
+      "gap": 0.0,
+      "rows": 52,
+      "variables": 31,
+      "route_count": 9,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 13.15076028986932
+          }
+        ],
+        "completion_min": [
+          5.42792169949686
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 13.15076028986932,
+        "loss": 0.16346778627070854
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 13.15076028986932,
+        "cost": 10.775623437692843,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.16346778627070857
+      },
+      "seconds": 0.015063083032146096
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 7,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14747404763906796,
+      "q_ub": 0.14747404763906796,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09737991171159179,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06891820268732982,
+          "3,1": -0.06891820268732983,
+          "3,2": -0.06891820268732983
+        },
+        "source_value": 0.09737991171159179
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14747404763906796,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.864400614402248
+          }
+        ],
+        "completion_min": [
+          7.626022913255639
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.864400614402248,
+        "loss": 0.14747404763906796
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.864400614402248,
+        "cost": 9.720808503809844,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14747404763906796
+      },
+      "seconds": 0.013569624861702323
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 16,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.15117193499590587,
+      "q_ub": 0.15117193499590587,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09982203749953032,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.0712346708369644,
+          "3,1": -0.0712346708369644,
+          "3,2": -0.0712346708369644
+        },
+        "source_value": 0.09982203749953032
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.15117193499590587,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 12.161817828088944
+          }
+        ],
+        "completion_min": [
+          5.7511988884732625
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 12.161817828088944,
+        "loss": 0.15117193499590587
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 12.161817828088944,
+        "cost": 9.964690619032936,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.1511719349959059
+      },
+      "seconds": 0.014145083958283067
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 17,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.16239114112038291,
+      "q_ub": 0.16239114112038291,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.10723132554777744,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.07806437005156039,
+          "3,1": -0.07806437005156039,
+          "3,2": -0.07806437005156038
+        },
+        "source_value": 0.10723132554777744
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.16239114112038291,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 13.064166846143397
+          }
+        ],
+        "completion_min": [
+          5.672869455529298
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 13.064166846143397,
+        "loss": 0.16239114112038291
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 13.064166846143397,
+        "cost": 10.704616813837587,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.16239114112038291
+      },
+      "seconds": 0.013099584029987454
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 27,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.15481718963644547,
+      "q_ub": 0.15481718963644547,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.10222940405838536,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.07332167575917538,
+          "3,1": -0.07332167575917538,
+          "3,2": -0.07332167575917538
+        },
+        "source_value": 0.10222940405838536
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.15481718963644547,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 12.455001847435293
+          }
+        ],
+        "completion_min": [
+          5.876679965329877
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 12.455001847435293,
+        "loss": 0.15481718963644547
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 12.455001847435293,
+        "cost": 10.205101514896942,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.15481718963644547
+      },
+      "seconds": 0.01349433301948011
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 11,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.1439827361996928,
+      "q_ub": 0.1439827361996928,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09507421094868006,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06664526540725689,
+          "3,1": -0.06664526540725688,
+          "3,2": -0.06664526540725688
+        },
+        "source_value": 0.09507421094868006
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.1439827361996928,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.583598085766177
+          }
+        ],
+        "completion_min": [
+          6.782749101690797
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.583598085766177,
+        "loss": 0.1439827361996928
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.583598085766177,
+        "cost": 9.490550430328266,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14398273619969282
+      },
+      "seconds": 0.01329070795327425
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 2,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.16871259670317232,
+      "q_ub": 0.16871259670317232,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.11140608486474027,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.08195332003697864,
+          "3,1": -0.08195332003697864,
+          "3,2": -0.08195332003697864
+        },
+        "source_value": 0.11140608486474027
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.16871259670317232,
+      "gap": 0.0,
+      "rows": 52,
+      "variables": 31,
+      "route_count": 9,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 13.572594909102332
+          }
+        ],
+        "completion_min": [
+          5.618703017332701
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 13.572594909102332,
+        "loss": 0.16871259670317232
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 13.572594909102332,
+        "cost": 11.121527825463913,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.16871259670317232
+      },
+      "seconds": 0.013571458868682384
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 13,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14987959889390712,
+      "q_ub": 0.14987959889390712,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09896856441697707,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.07014872380762696,
+          "3,1": -0.07014872380762696,
+          "3,2": -0.07014872380762698
+        },
+        "source_value": 0.09896856441697707
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14987959889390712,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 12.057876586641322
+          }
+        ],
+        "completion_min": [
+          6.669760109544865
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 12.057876586641322,
+        "loss": 0.14987959889390712
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 12.057876586641322,
+        "cost": 9.879458801045885,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14987959889390712
+      },
+      "seconds": 0.013215291080996394
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 10,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.1563610973066027,
+      "q_ub": 0.1563610973066027,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.10324901779229614,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.07469151483960139,
+          "3,1": -0.07469151483960139,
+          "3,2": -0.07469151483960139
+        },
+        "source_value": 0.10324901779229614
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.1563610973066027,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 12.579176727072603
+          }
+        ],
+        "completion_min": [
+          5.713114811542285
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 12.579176727072603,
+        "loss": 0.1563610973066027
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 12.579176727072603,
+        "cost": 10.306924916199536,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.1563610973066027
+      },
+      "seconds": 0.01393987494520843
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 18,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14813770468177861,
+      "q_ub": 0.14813770468177861,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09781819817679571,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06939602917301878,
+          "3,1": -0.06939602917301878,
+          "3,2": -0.06939602917301878
+        },
+        "source_value": 0.09781819817679571
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14813770468177861,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.91777785644332
+          }
+        ],
+        "completion_min": [
+          5.813023669874774
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.91777785644332,
+        "loss": 0.14813770468177861
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.91777785644332,
+        "cost": 9.764577842283524,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14813770468177861
+      },
+      "seconds": 0.013470750069245696
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 14,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.17497686470808774,
+      "q_ub": 0.17497686470808774,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.11554307687156107,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.08510308214376187,
+          "3,1": -0.08510308214376187,
+          "3,2": -0.08510308214376187
+        },
+        "source_value": 0.11554307687156107
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.17497686470808774,
+      "gap": 0.0,
+      "rows": 52,
+      "variables": 31,
+      "route_count": 9,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 14.076423434966841
+          }
+        ],
+        "completion_min": [
+          6.445921820861329
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 14.076423434966841,
+        "loss": 0.17497686470808774
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 14.076423434966841,
+        "cost": 11.53466721667281,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.17497686470808774
+      },
+      "seconds": 0.013815957820042968
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 19,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14517906620650003,
+      "q_ub": 0.14517906620650003,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09586428054209431,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06752108672594383,
+          "3,1": -0.06752108672594383,
+          "3,2": -0.06752108672594383
+        },
+        "source_value": 0.09586428054209431
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14517906620650003,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.679817657359251
+          }
+        ],
+        "completion_min": [
+          5.967614349187188
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.679817657359251,
+        "loss": 0.14517906620650003
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.679817657359251,
+        "cost": 9.569450479034588,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14517906620650003
+      },
+      "seconds": 0.013489458011463284
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 29,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.15384231228199355,
+      "q_ub": 0.15384231228199355,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.10158558425057482,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.0730836134970474,
+          "3,1": -0.0730836134970474,
+          "3,2": -0.0730836134970474
+        },
+        "source_value": 0.10158558425057482
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.15384231228199355,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 12.376593481125486
+          }
+        ],
+        "completion_min": [
+          5.731780283245191
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 12.376593481125486,
+        "loss": 0.15384231228199355
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 12.376593481125486,
+        "cost": 10.1408066545229,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.15384231228199355
+      },
+      "seconds": 0.015196917112916708
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 15,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.16873723645663646,
+      "q_ub": 0.16873723645663646,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.11142235723096901,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.08264610039677417,
+          "3,1": -0.08264610039677417,
+          "3,2": -0.08264610039677418
+        },
+        "source_value": 0.11142235723096901
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.16873723645663646,
+      "gap": 0.0,
+      "rows": 52,
+      "variables": 31,
+      "route_count": 9,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 13.574576658710706
+          }
+        ],
+        "completion_min": [
+          5.4777055099633785
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 13.574576658710706,
+        "loss": 0.16873723645663646
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 13.574576658710706,
+        "cost": 11.12315286014278,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.16873723645663646
+      },
+      "seconds": 0.013262083055451512
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 8,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.15390920843985223,
+      "q_ub": 0.15390920843985223,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.10162976321452259,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.07281064532008154,
+          "3,1": -0.07281064532008154,
+          "3,2": -0.07281064532008152
+        },
+        "source_value": 0.10162976321452259
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.15390920843985223,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 12.381973869157017
+          }
+        ],
+        "completion_min": [
+          7.882678314062769
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 12.381973869157017,
+        "loss": 0.15390920843985223
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 12.381973869157017,
+        "cost": 10.145218572708753,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.15390920843985223
+      },
+      "seconds": 0.013805042020976543
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 1,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14565389924124428,
+      "q_ub": 0.14565389924124428,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09617786554001745,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06776466792532804,
+          "3,1": -0.06776466792532804,
+          "3,2": -0.06776466792532804
+        },
+        "source_value": 0.09617786554001745
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14565389924124428,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.718007981869512
+          }
+        ],
+        "completion_min": [
+          5.987289487843611
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.718007981869512,
+        "loss": 0.14565389924124428
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.718007981869512,
+        "cost": 9.600766545133,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14565389924124428
+      },
+      "seconds": 0.013442249968647957
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 28,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14690103246319114,
+      "q_ub": 0.14690103246319114,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09700148613967673,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06845314999894847,
+          "3,1": -0.06845314999894846,
+          "3,2": -0.06845314999894847
+        },
+        "source_value": 0.09700148613967673
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14690103246319114,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.818313602937625
+          }
+        ],
+        "completion_min": [
+          6.10564713488246
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.818313602937625,
+        "loss": 0.14690103246319114
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.818313602937625,
+        "cost": 9.683017154408851,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14690103246319114
+      },
+      "seconds": 0.013064750004559755
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 26,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.20502891993043043,
+      "q_ub": 0.20502891993043043,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.15668761126196667,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.12010667485180004,
+          "3,1": -0.12010667485180004,
+          "3,2": -0.1421030165267378
+        },
+        "source_value": 0.15668761126196667
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.20502891993043043,
+      "gap": 0.0,
+      "rows": 44,
+      "variables": 27,
+      "route_count": 7,
+      "solution": {
+        "routes": [
+          {
+            "drone": 0,
+            "kind": 0,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 15.265676421620132
+          }
+        ],
+        "completion_min": [
+          5.17664339817197
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 15.265676421620132,
+        "loss": 0.20502891993043043
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 15.265676421620132,
+        "cost": 15.562989950052534,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.20502891993043043
+      },
+      "seconds": 0.0034467079676687717
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 6,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.15010703421869293,
+      "q_ub": 0.15010703421869293,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09911876522574983,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.07068173615914372,
+          "3,1": -0.07068173615914372,
+          "3,2": -0.07068173615914372
+        },
+        "source_value": 0.09911876522574983
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.15010703421869293,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 12.076168972012834
+          }
+        ],
+        "completion_min": [
+          5.750223565393759
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 12.076168972012834,
+        "loss": 0.15010703421869293
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 12.076168972012834,
+        "cost": 9.894458557050525,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.15010703421869293
+      },
+      "seconds": 0.01435962482355535
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 20,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.1471918343965813,
+      "q_ub": 0.1471918343965813,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09719353495895759,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06870497487389478,
+          "3,1": -0.06870497487389478,
+          "3,2": -0.06870497487389478
+        },
+        "source_value": 0.09719353495895759
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.1471918343965813,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.841702498384553
+          }
+        ],
+        "completion_min": [
+          6.360744930405198
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.841702498384553,
+        "loss": 0.1471918343965813
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.841702498384553,
+        "cost": 9.702196048675335,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.1471918343965813
+      },
+      "seconds": 0.014812708832323551
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 9,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14228010024752458,
+      "q_ub": 0.14228010024752458,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09394977129840988,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06567679029265014,
+          "3,1": -0.06567679029265015,
+          "3,2": -0.06567679029265015
+        },
+        "source_value": 0.09394977129840988
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14228010024752458,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.44665685636927
+          }
+        ],
+        "completion_min": [
+          6.266582664433435
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.44665685636927,
+        "loss": 0.14228010024752458
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.44665685636927,
+        "cost": 9.378258622222802,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14228010024752458
+      },
+      "seconds": 0.013050083070993423
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 21,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14225767518891536,
+      "q_ub": 0.14225767518891536,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09393496154120502,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06561441976571682,
+          "3,1": -0.06561441976571682,
+          "3,2": -0.06561441976571682
+        },
+        "source_value": 0.09393496154120502
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14225767518891536,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.44485323235244
+          }
+        ],
+        "completion_min": [
+          6.3800643711928595
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.44485323235244,
+        "loss": 0.14225767518891536
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.44485323235244,
+        "cost": 9.376779650529002,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14225767518891536
+      },
+      "seconds": 0.013452249811962247
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 22,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14417523253040546,
+      "q_ub": 0.14417523253040546,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09520133765859665,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06684370167504375,
+          "3,1": -0.06684370167504373,
+          "3,2": -0.06684370167504373
+        },
+        "source_value": 0.09520133765859665
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14417523253040546,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.599080364375775
+          }
+        ],
+        "completion_min": [
+          7.52674191289481
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.599080364375775,
+        "loss": 0.14417523253040546
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.599080364375775,
+        "cost": 9.503245898788135,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14417523253040546
+      },
+      "seconds": 0.01357679208740592
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 12,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14415981757819715,
+      "q_ub": 0.14415981757819715,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09519115745334018,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.0667439269542125,
+          "3,1": -0.06674392695421251,
+          "3,2": -0.06674392695421251
+        },
+        "source_value": 0.09519115745334018
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14415981757819715,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.59784055588717
+          }
+        ],
+        "completion_min": [
+          6.902044933043508
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.59784055588717,
+        "loss": 0.14415981757819715
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.59784055588717,
+        "cost": 9.50222925582748,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14415981757819715
+      },
+      "seconds": 0.01318583288230002
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 24,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.14140697993778412,
+      "q_ub": 0.14140697993778412,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09337315297052948,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06511055371114746,
+          "3,1": -0.06511055371114746,
+          "3,2": -0.06511055371114745
+        },
+        "source_value": 0.09337315297052948
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.14140697993778412,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.376432702770842
+          }
+        ],
+        "completion_min": [
+          6.991598259819788
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.376432702770842,
+        "loss": 0.14140697993778412
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.376432702770842,
+        "cost": 9.32067481627209,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.14140697993778412
+      },
+      "seconds": 0.012874000007286668
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 3,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.2155907548907392,
+      "q_ub": 0.2155907548907392,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.16475968363857982,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.12749915614030524,
+          "3,1": -0.12749915614030524,
+          "3,2": -0.1499036937610221
+        },
+        "source_value": 0.16475968363857982
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.2155907548907392,
+      "gap": 0.0,
+      "rows": 44,
+      "variables": 27,
+      "route_count": 7,
+      "solution": {
+        "routes": [
+          {
+            "drone": 0,
+            "kind": 0,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 16.05191723752401
+          }
+        ],
+        "completion_min": [
+          5.113102653354906
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 16.05191723752401,
+        "loss": 0.2155907548907392
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 16.05191723752401,
+        "cost": 16.36495558227449,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.2155907548907392
+      },
+      "seconds": 0.0028381659649312496
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 25,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.21566183990772128,
+      "q_ub": 0.21566183990772128,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.16481401164163312,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.12814927774400625,
+          "3,1": -0.12814927774400625,
+          "3,2": -0.15019595232537303
+        },
+        "source_value": 0.16481401164163312
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.21566183990772128,
+      "gap": 0.0,
+      "rows": 44,
+      "variables": 27,
+      "route_count": 7,
+      "solution": {
+        "routes": [
+          {
+            "drone": 0,
+            "kind": 0,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 16.057208926133097
+          }
+        ],
+        "completion_min": [
+          5.326383207457946
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 16.057208926133097,
+        "loss": 0.21566183990772128
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 16.057208926133097,
+        "cost": 16.37035310465576,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.21566183990772128
+      },
+      "seconds": 0.00328962504863739
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 5,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.1429956357244046,
+      "q_ub": 0.1429956357244046,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.09442231885642091,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.06613482377655713,
+          "3,1": -0.06613482377655715,
+          "3,2": -0.06613482377655713
+        },
+        "source_value": 0.09442231885642091
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.1429956357244046,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 11.504206626627717
+          }
+        ],
+        "completion_min": [
+          7.34950108436536
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 11.504206626627717,
+        "loss": 0.1429956357244046
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 11.504206626627717,
+        "cost": 9.425449433834729,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.1429956357244046
+      },
+      "seconds": 0.013757542008534074
+    },
+    {
+      "deployment_hash": "e7d559a3f1583cce3f82de270d0c886809076f1e9311d32b06188afcae3b2fe4",
+      "scenario_index": 23,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.15922873699842044,
+      "q_ub": 0.15922873699842044,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.10514283882201313,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": -0.07611153250016744,
+          "3,1": -0.07611153250016744,
+          "3,2": -0.07611153250016743
+        },
+        "source_value": 0.10514283882201313
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.15922873699842044,
+      "gap": 0.0,
+      "rows": 52,
+      "variables": 31,
+      "route_count": 9,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 0,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 12.809817989149096
+          }
+        ],
+        "completion_min": [
+          8.322171226578511
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 12.809817989149096,
+        "loss": 0.15922873699842044
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 12.809817989149096,
+        "cost": 10.49605075110226,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.15922873699842044
+      },
+      "seconds": 0.013103124918416142
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 0,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.0435088474395226,
+      "q_ub": 0.0435088474395226,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028720141427888476,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028720141427888476
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.0435088474395226,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.5025882659133463
+          }
+        ],
+        "completion_min": [
+          2.8321027832766674
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.502588265913346,
+        "loss": 0.0435088474395226
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.5025882659133463,
+        "cost": 2.864122378048944,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04350884743952261
+      },
+      "seconds": 0.012637207983061671
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 4,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04365324321428496,
+      "q_ub": 0.04365324321428496,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028815501997637695,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028815501997637695
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04365324321428496,
+      "gap": 0.0,
+      "rows": 52,
+      "variables": 31,
+      "route_count": 9,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.5142018671006663
+          }
+        ],
+        "completion_min": [
+          2.8337683643859783
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5142018671006667,
+        "loss": 0.04365324321428496
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.5142018671006663,
+        "cost": 2.8736455310225466,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04365324321428495
+      },
+      "seconds": 0.01317304209806025
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 7,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04311752692577693,
+      "q_ub": 0.04311752692577693,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028461709024261973,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028461709024261973
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04311752692577693,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4711147661482777
+          }
+        ],
+        "completion_min": [
+          2.765834172029258
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.471114766148279,
+        "loss": 0.04311752692577693
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4711147661482777,
+        "cost": 2.8383141082415877,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04311752692577692
+      },
+      "seconds": 0.012995416997000575
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 16,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.043307798775928656,
+      "q_ub": 0.043307798775928656,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028587366662565932,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028587366662565932
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.043307798775928656,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4864181321122247
+          }
+        ],
+        "completion_min": [
+          2.809748154640358
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.486418132112224,
+        "loss": 0.043307798775928656
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4864181321122247,
+        "cost": 2.8508628683320247,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04330779877592866
+      },
+      "seconds": 0.013689292129129171
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 17,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04418541705042879,
+      "q_ub": 0.04418541705042879,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.029166955496217055,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.029166955496217055
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04418541705042879,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.5570040523133084
+          }
+        ],
+        "completion_min": [
+          2.902186214398614
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5570040523133066,
+        "loss": 0.04418541705042879
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.5570040523133084,
+        "cost": 2.908743322896913,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.044185417050428805
+      },
+      "seconds": 0.013461707858368754
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 27,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04379289305387815,
+      "q_ub": 0.04379289305387815,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028907728299209966,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028907728299209966
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04379289305387815,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.525433757684569
+          }
+        ],
+        "completion_min": [
+          2.8655385852845026
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5254337576845707,
+        "loss": 0.04379289305387815
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.525433757684569,
+        "cost": 2.8828556813013466,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04379289305387814
+      },
+      "seconds": 0.013320791069418192
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 11,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.043067916185186086,
+      "q_ub": 0.043067916185186086,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028428945541423167,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028428945541423167
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.043067916185186086,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4671246261543773
+          }
+        ],
+        "completion_min": [
+          2.7793681619436206
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4671246261543764,
+        "loss": 0.043067916185186086
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4671246261543773,
+        "cost": 2.8350421934465895,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.043067916185186086
+      },
+      "seconds": 0.013791332952678204
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 2,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04461819193811263,
+      "q_ub": 0.04461819193811263,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.029452764827761605,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.029452764827761605
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04461819193811263,
+      "gap": 0.0,
+      "rows": 52,
+      "variables": 31,
+      "route_count": 9,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.5918116840305068
+          }
+        ],
+        "completion_min": [
+          2.9420604389292766
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5918116840305068,
+        "loss": 0.04461819193811263
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.5918116840305068,
+        "cost": 2.937285580905016,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04461819193811263
+      },
+      "seconds": 0.013668375089764595
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 13,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04365981277653963,
+      "q_ub": 0.04365981277653963,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028819840609350122,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028819840609350122
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04365981277653963,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.514730250123831
+          }
+        ],
+        "completion_min": [
+          2.8478864409619327
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.514730250123831,
+        "loss": 0.04365981277653963
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.514730250123831,
+        "cost": 2.874078805101542,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04365981277653963
+      },
+      "seconds": 0.014081000117585063
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 10,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04326257889589369,
+      "q_ub": 0.04326257889589369,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028557502952694762,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028557502952694762
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04326257889589369,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.482781144441852
+          }
+        ],
+        "completion_min": [
+          2.7458542091558464
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4827811444418515,
+        "loss": 0.04326257889589369
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.482781144441852,
+        "cost": 2.8478805384423187,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.043262578895893695
+      },
+      "seconds": 0.014526874991133809
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 18,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04305765509502896,
+      "q_ub": 0.04305765509502896,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028422169003776938,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028422169003776938
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04305765509502896,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4662993374017925
+          }
+        ],
+        "completion_min": [
+          2.771628723344368
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.466299337401793,
+        "loss": 0.04305765509502896
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4662993374017925,
+        "cost": 2.83436545666947,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04305765509502895
+      },
+      "seconds": 0.014309291960671544
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 14,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04611306373532788,
+      "q_ub": 0.04611306373532788,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.030439994727799208,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.030439994727799208
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04611306373532788,
+      "gap": 0.0,
+      "rows": 52,
+      "variables": 31,
+      "route_count": 9,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.712042659677846
+          }
+        ],
+        "completion_min": [
+          3.0719542307887764
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.712042659677845,
+        "loss": 0.04611306373532788
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.712042659677846,
+        "cost": 3.0358749809358336,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.046113063735327885
+      },
+      "seconds": 0.014238958014175296
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 29,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.043178491574015175,
+      "q_ub": 0.043178491574015175,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028501970753527436,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028501970753527436
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.043178491574015175,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4760180890628813
+          }
+        ],
+        "completion_min": [
+          2.7478389714875435
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.476018089062883,
+        "loss": 0.043178491574015175
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4760180890628813,
+        "cost": 2.842334833031563,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04317849157401516
+      },
+      "seconds": 0.01355504197999835
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 19,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.042938070203345585,
+      "q_ub": 0.042938070203345585,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028343193816150483,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028343193816150483
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.042938070203345585,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4566812495988413
+          }
+        ],
+        "completion_min": [
+          2.754230315263302
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.456681249598841,
+        "loss": 0.042938070203345585
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4566812495988413,
+        "cost": 2.82647862467105,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04293807020334559
+      },
+      "seconds": 0.01430262508802116
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 15,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.043593817858544034,
+      "q_ub": 0.043593817858544034,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.02877625683419485,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.02877625683419485
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.043593817858544034,
+      "gap": 0.0,
+      "rows": 52,
+      "variables": 31,
+      "route_count": 9,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.509422347872174
+          }
+        ],
+        "completion_min": [
+          2.7761389988632237
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5094223478721744,
+        "loss": 0.043593817858544034
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.509422347872174,
+        "cost": 2.869726325255183,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.043593817858544034
+      },
+      "seconds": 0.014432209078222513
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 8,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04365871843556098,
+      "q_ub": 0.04365871843556098,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.02881911789444107,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.02881911789444107
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04365871843556098,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.514642233423135
+          }
+        ],
+        "completion_min": [
+          2.8274056185621452
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5146422334231353,
+        "loss": 0.04365871843556098
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.514642233423135,
+        "cost": 2.8740066314069708,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.043658718435560975
+      },
+      "seconds": 0.014542625052854419
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 1,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04304407054240522,
+      "q_ub": 0.04304407054240522,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028413197614689422,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028413197614689422
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04304407054240522,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.465206746037954
+          }
+        ],
+        "completion_min": [
+          2.7790712083501434
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4652067460379534,
+        "loss": 0.04304407054240522
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.465206746037954,
+        "cost": 2.8334695317511227,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04304407054240523
+      },
+      "seconds": 0.014478290919214487
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 28,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.043248698432307046,
+      "q_ub": 0.043248698432307046,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028548336140728246,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028548336140728246
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.043248698432307046,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.481664753268663
+          }
+        ],
+        "completion_min": [
+          2.8077466334700243
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4816647532686638,
+        "loss": 0.043248698432307046
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.481664753268663,
+        "cost": 2.8469650976803034,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04324869843230704
+      },
+      "seconds": 0.015057249926030636
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 6,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04308015632683658,
+      "q_ub": 0.04308015632683658,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028437029066606098,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028437029066606098
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04308015632683658,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.468109087949322
+          }
+        ],
+        "completion_min": [
+          2.7633539862437724
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4681090879493226,
+        "loss": 0.04308015632683658
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.468109087949322,
+        "cost": 2.8358494521184445,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04308015632683657
+      },
+      "seconds": 0.013840417144820094
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 26,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04430938078244208,
+      "q_ub": 0.04430938078244208,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.02924882251852072,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.02924882251852072
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04430938078244208,
+      "gap": 0.0,
+      "rows": 44,
+      "variables": 27,
+      "route_count": 7,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.566974325665582
+          }
+        ],
+        "completion_min": [
+          2.868778287707596
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5669743256655835,
+        "loss": 0.04430938078244208
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.566974325665582,
+        "cost": 2.9169189470457773,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04430938078244207
+      },
+      "seconds": 0.013668083120137453
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 20,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04315818502731432,
+      "q_ub": 0.04315818502731432,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.02848856008506282,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.02848856008506282
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04315818502731432,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4743848547437803
+          }
+        ],
+        "completion_min": [
+          2.6984846268703127
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4743848547437786,
+        "loss": 0.04315818502731432
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4743848547437803,
+        "cost": 2.8409955808899,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04315818502731433
+      },
+      "seconds": 0.015558209037408233
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 9,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.042831753376786436,
+      "q_ub": 0.042831753376786436,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028272981005759753,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028272981005759753
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.042831753376786436,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4481302984010522
+          }
+        ],
+        "completion_min": [
+          2.726549669701879
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.448130298401054,
+        "loss": 0.042831753376786436
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4481302984010522,
+        "cost": 2.819466844688863,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04283175337678642
+      },
+      "seconds": 0.01555566699244082
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 21,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.042903770293330604,
+      "q_ub": 0.042903770293330604,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028320541775488213,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028320541775488213
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.042903770293330604,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4539225436995116
+          }
+        ],
+        "completion_min": [
+          2.7597301033163424
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4539225436995125,
+        "loss": 0.042903770293330604
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4539225436995116,
+        "cost": 2.8242164858336,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.0429037702933306
+      },
+      "seconds": 0.014741082908585668
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 22,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04295993865439202,
+      "q_ub": 0.04295993865439202,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028357635983552905,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028357635983552905
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04295993865439202,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4584401062513686
+          }
+        ],
+        "completion_min": [
+          2.6917372619647493
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.45844010625137,
+        "loss": 0.04295993865439202
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4584401062513686,
+        "cost": 2.827920887126122,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.042959938654392016
+      },
+      "seconds": 0.014563584001734853
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 12,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04309560342154791,
+      "q_ub": 0.04309560342154791,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.02844723049912771,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.02844723049912771
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04309560342154791,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.469351481625837
+          }
+        ],
+        "completion_min": [
+          2.684922715195012
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.4693514816258375,
+        "loss": 0.04309560342154791
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.469351481625837,
+        "cost": 2.8368682149331867,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04309560342154791
+      },
+      "seconds": 0.0163524579256773
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 24,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.04281603324932134,
+      "q_ub": 0.04281603324932134,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028262599259382015,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028262599259382015
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.04281603324932134,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.4468659449856305
+          }
+        ],
+        "completion_min": [
+          2.7081895759009216
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.44686594498563,
+        "loss": 0.04281603324932134
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.4468659449856305,
+        "cost": 2.818430074888217,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04281603324932134
+      },
+      "seconds": 0.017047290923073888
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 5,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.042853730709563664,
+      "q_ub": 0.042853730709563664,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.028287495079863764,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.028287495079863764
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.042853730709563664,
+      "gap": 0.0,
+      "rows": 56,
+      "variables": 33,
+      "route_count": 10,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.449897912297346
+          }
+        ],
+        "completion_min": [
+          2.7135148238479605
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.449897912297345,
+        "loss": 0.042853730709563664
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.449897912297346,
+        "cost": 2.820916288083824,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.04285373070956367
+      },
+      "seconds": 0.014982250053435564
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 3,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.045132392067715674,
+      "q_ub": 0.045132392067715674,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.02979234829136896,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.02979234829136896
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.045132392067715674,
+      "gap": 0.0,
+      "rows": 44,
+      "variables": 27,
+      "route_count": 7,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.6331682628189528
+          }
+        ],
+        "completion_min": [
+          2.9667396812681477
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.6331682628189554,
+        "loss": 0.045132392067715674
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.6331682628189528,
+        "cost": 2.971197975511542,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.045132392067715646
+      },
+      "seconds": 0.015875374898314476
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 25,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.044410862804593554,
+      "q_ub": 0.044410862804593554,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.0293158423705046,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.0293158423705046
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.044410862804593554,
+      "gap": 0.0,
+      "rows": 44,
+      "variables": 27,
+      "route_count": 7,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.575136418600019
+          }
+        ],
+        "completion_min": [
+          2.806291823508683
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5751364186000174,
+        "loss": 0.044410862804593554
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.575136418600019,
+        "cost": 2.923611863252016,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.044410862804593575
+      },
+      "seconds": 0.015183207811787724
+    },
+    {
+      "deployment_hash": "22dade159a36fa3c79e5e673b50151cd8a948455331e846d1afbed665b07bbf1",
+      "scenario_index": 23,
+      "integer_oracle": "route_milp",
+      "lp_pricing": false,
+      "q_lb": 0.043980015932537635,
+      "q_ub": 0.043980015932537635,
+      "integer_certified": true,
+      "lp_cut": {
+        "kind": "LP_OPTIMALITY",
+        "sense": "theta>=",
+        "constant": 0.02903130632184568,
+        "coefficients": {
+          "0,0": 0.0,
+          "0,1": 0.0,
+          "0,2": 0.0,
+          "1,0": 0.0,
+          "1,1": 0.0,
+          "1,2": 0.0,
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "2,2": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+        },
+        "source_value": 0.02903130632184568
+      },
+      "status": "OPTIMAL",
+      "route_set_status": "complete",
+      "best_bound": 0.043980015932537635,
+      "gap": 0.0,
+      "rows": 52,
+      "variables": 31,
+      "route_count": 9,
+      "solution": {
+        "routes": [
+          {
+            "drone": 2,
+            "kind": 2,
+            "slot": 0,
+            "home": 3,
+            "targets": [
+              0
+            ],
+            "start_min": 0.0,
+            "finish_min": 3.5404838551638846
+          }
+        ],
+        "completion_min": [
+          2.8534056927002465
+        ],
+        "tardiness_min": [
+          0.0
+        ],
+        "finish_min": 3.5404838551638846,
+        "loss": 0.043980015932537635
+      },
+      "independent_check": {
+        "passed": true,
+        "finish_min": 3.5404838551638846,
+        "cost": 2.8951967612343856,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.043980015932537635
+      },
+      "seconds": 0.014698208076879382
+    }
+  ]
+}

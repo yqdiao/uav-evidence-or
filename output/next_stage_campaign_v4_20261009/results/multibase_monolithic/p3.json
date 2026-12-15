@@ -1,0 +1,83 @@
+{
+  "p": 3,
+  "monolithic": {
+    "status": "OPTIMAL",
+    "objective": 0.1080825317767603,
+    "best_bound": 0.1080825317767603,
+    "seconds": 7.535225750179961,
+    "gap": 0.0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "presolve_retry": false
+  },
+  "independent_audit": {
+    "passed": true,
+    "expectation": 0.07185586455499605,
+    "cvar": 0.07245333444352883,
+    "objective": 0.10808253177676047,
+    "scenarios": [
+      {
+        "finish_min": 3.5025882659133463,
+        "cost": 8.592367134146834,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.07215007122001205,
+        "routes": 3
+      },
+      {
+        "finish_min": 3.449897912297346,
+        "cost": 8.462748864251472,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.07106289359040191,
+        "routes": 3
+      },
+      {
+        "finish_min": 3.482781144441852,
+        "cost": 8.543641615326957,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.07174138428031689,
+        "routes": 3
+      },
+      {
+        "finish_min": 3.509422347872174,
+        "cost": 8.609178975765548,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.07229108111109586,
+        "routes": 3
+      },
+      {
+        "finish_min": 3.4743848547437803,
+        "cost": 8.522986742669701,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.07156814083621334,
+        "routes": 3
+      },
+      {
+        "finish_min": 3.575136418600019,
+        "cost": 8.770835589756047,
+        "mean_tardiness_min": 0.0,
+        "loss": 0.07364698143711373,
+        "routes": 3
+      }
+    ],
+    "checks": [
+      "exact_p",
+      "every_type_each_base",
+      "fixed_individual_home",
+      "full_coverage_once",
+      "elementary_closed_routes",
+      "independent_wind_physics",
+      "battery_with_service",
+      "no_overlap",
+      "turn_between_only",
+      "completion",
+      "soft_lateness",
+      "actual_return",
+      "cost",
+      "weighted_tail_CVaR",
+      "objective"
+    ]
+  },
+  "complete_routes": true,
+  "rows": 20476,
+  "variables": 10445,
+  "seconds_including_build_and_audit": 7.579082958865911
+}

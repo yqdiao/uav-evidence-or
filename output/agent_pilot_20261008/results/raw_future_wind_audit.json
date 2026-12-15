@@ -1,0 +1,20 @@
+[
+  {
+    "event_id": "DEV_SAOLA_2023",
+    "file": "typhoon_wind_pipeline/data/raw/era5/era5_2023234N18128_2023090122_2023090222.nc",
+    "first_utc": "2023-09-01T00:00:00+00:00",
+    "last_utc": "2023-09-03T23:00:00+00:00",
+    "recorded_times": 72,
+    "times_after_T0": 23,
+    "T0": "2023-09-03T08:00:00+08:00"
+  },
+  {
+    "event_id": "DEV_YAGI_2024",
+    "file": "typhoon_wind_pipeline/data/raw/era5/era5_2024244N09137_2024090521_2024090621.nc",
+    "first_utc": "2024-09-05T00:00:00+00:00",
+    "last_utc": "2024-09-07T23:00:00+00:00",
+    "recorded_times": 72,
+    "times_after_T0": 40,
+    "T0": "2024-09-06T15:15:00+08:00"
+  }
+]
