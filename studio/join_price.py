@@ -21,6 +21,8 @@ def join(args,u,lo,target,limit,frontier=False):
     dest=np.zeros((3,n),dtype='int32');info=np.zeros(7)
     assert 0<limit<2**31
     done=lib()(n,-limit if frontier else limit,d.ctypes.data,B.ctypes.data,dual.ctypes.data,lower.ctypes.data,target,dest.ctypes.data,info.ctypes.data)
+    if done not in (0,1) or (done and max(info[:3])>limit):
+        raise ArithmeticError("invalid enumeration completion flag")
     a=dict(done=bool(done),vis=info[:3].tolist(),counts=info[3:6].tolist(),target=target,limit=limit)
     if done:
         a['lb']=float(info[6]-1e-7)

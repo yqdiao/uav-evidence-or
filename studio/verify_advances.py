@@ -72,6 +72,7 @@ def verify_case(folder,n,seed,pool,cnt):
                     if not t['done']:
                         assert 'lb' not in t
                         cnt['incomplete']+=1;continue
+                    assert max(t['vis'])<=t['limit']
                     cnt['closed']+=1
                     assert (i,o) in W and t['lb']<=t['target']+1.e-8
                     if 'plan' in t:close(t['ub'],pf.bp.verify(*args,t['plan']))

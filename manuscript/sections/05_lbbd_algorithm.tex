@@ -8,16 +8,16 @@
 
 \subsection{补救结构、值函数与等价任务列}
 
-本小节建立连接第一阶段部署与第二阶段整数补救可行性的结构定理，使我们无需求解复杂的多点路线整数规划，就能判断 $Q_\omega(y,z)$ 是否有限。对任意目标 $i\in I$、风情景 $\omega\in\Omega$、候选基地 $j\in J$ 和实体无人机 $k\in K$，考察最简单的闭合单点往返路线 $q_{ji}=(j,i,j)$。其持续时间 $t_{ji}^{\mathrm{rt},\omega}$、到达偏移 $t_{ji}^{\mathrm{pre},\omega}$ 和单点往返能耗 $e_{ji}^\omega$ 分别为
+本小节建立连接第一阶段部署与第二阶段整数补救可行性的结构定理，使我们无需求解复杂的多点路线整数规划，就能判断 $Q_\omega(y,z)$ 是否有限。对任意目标 $i\in I$、风情景 $\omega\in\Omega$、候选基地 $j\in J$ 和实体无人机 $k\in K$，考察最简单的闭合单点往返路线 $q_{ji}=(j,i,j)$。其持续时间 $t_{jik}^{\mathrm{rt},\omega}$、到达偏移 $t_{jik}^{\mathrm{pre},\omega}$ 和单点往返能耗 $e_{jik}^\omega$ 分别为
 \begin{align}
-t_{ji}^{\mathrm{rt},\omega}&=t_{ji}^\omega+t_{ij}^\omega,\label{eq:singleton-duration}\\
-t_{ji}^{\mathrm{pre},\omega}&=t_{ji}^\omega,\label{eq:singleton-offset}\\
-e_{ji}^\omega&=\frac{P_f}{60}(t_{ji}^\omega+t_{ij}^\omega).\label{eq:singleton-energy}
+t_{jik}^{\mathrm{rt},\omega}&=t_{jik}^\omega+t_{ijk}^\omega,\label{eq:singleton-duration}\\
+t_{jik}^{\mathrm{pre},\omega}&=t_{jik}^\omega,\label{eq:singleton-offset}\\
+e_{jik}^\omega&=\frac{P_k}{60}(t_{jik}^\omega+t_{ijk}^\omega).\label{eq:singleton-energy}
 \end{align}
 据此，定义目标 $i$ 在情景 $\omega$ 下的“单点电池可达驻机对”集合 $\Gamma_i^\omega$：
 \begin{equation}
 \Gamma_i^\omega=\{(j,k)\in J\times K:
-q_{ji}\text{ 允许执行且 }e_{ji}^\omega\le B_k\}.
+q_{ji}\text{ 允许执行且 }e_{jik}^\omega\le B_k\}.
 \label{eq:singleton-pairs}
 \end{equation}
 式\eqref{eq:singleton-pairs}只在当前机队实际存在的机体集合 $K$ 内筛选，不借用配置中并不存在的虚拟大容量机型来虚构可达性。
@@ -31,9 +31,9 @@ q_{ji}\text{ 允许执行且 }e_{ji}^\omega\le B_k\}.
 \end{equation}
 \end{theorem}
 \begin{proof}
-\textbf{必要性（$\Rightarrow$）：}设 $\mathcal Y_\omega(y,z)\ne\varnothing$。任取一个可行的整数补救方案和任意必检目标 $i\in I$。由硬覆盖约束式\eqref{eq:coverage}，目标 $i$ 被某架驻留于基地 $j$（即 $z_{jk}=1$）的无人机 $k$，在某条电池可行路线 $q\in\mathcal R_k^\omega$ 中访问。对该多点路线 $q$ 实施“删点捷径”：删去路线中位于 $i$ 之前的所有其他目标，直接以有向直飞弧 $j\to i$ 替换原来的前缀航段序列；同样，删去位于 $i$ 之后的所有其他目标，直接以有向直飞弧 $i\to j$ 替换原来的后缀航段序列。假设\ref{ass:physical}保证直飞弧 $j\to i$ 与 $i\to j$ 在拓扑上均可通行；引理\ref{lem:wind-triangle}（有向飞行时间的三角不等式）保证替换后的直飞耗时分别不超过原前缀和后缀的累计飞行耗时。由于起降和现场服务的能耗为零，路线能耗等于非负的巡航功率乘以总飞行时间。因此，所得单点往返路线 $q_{ji}$ 的总能耗满足 $e_{ji}^\omega\le e_q^\omega\le B_k$。这说明驻机对 $(j,k)$ 属于 $\Gamma_i^\omega$ 且 $z_{jk}=1$，从而式\eqref{eq:exact-coverage-cuts}对任意 $i\in I$ 成立。
+\textbf{必要性（$\Rightarrow$）：}设 $\mathcal Y_\omega(y,z)\ne\varnothing$。任取一个可行的整数补救方案和任意必检目标 $i\in I$。由硬覆盖约束式\eqref{eq:coverage}，目标 $i$ 被某架驻留于基地 $j$（即 $z_{jk}=1$）的无人机 $k$，在某条电池可行路线 $q\in\mathcal R_k^\omega$ 中访问。对该多点路线 $q$ 实施“删点捷径”：删去路线中位于 $i$ 之前的所有其他目标，直接以有向直飞弧 $j\to i$ 替换原来的前缀航段序列；同样，删去位于 $i$ 之后的所有其他目标，直接以有向直飞弧 $i\to j$ 替换原来的后缀航段序列。假设\ref{ass:physical}保证直飞弧 $j\to i$ 与 $i\to j$ 在拓扑上均可通行；引理\ref{lem:wind-triangle}（有向飞行时间的三角不等式）保证替换后的直飞耗时分别不超过原前缀和后缀的累计飞行耗时。由于起降和现场服务的能耗为零，路线能耗等于非负的巡航功率乘以总飞行时间。因此，所得单点往返路线 $q_{ji}$ 的总能耗满足 $e_{jik}^\omega\le e_{kq}^\omega\le B_k$。这说明驻机对 $(j,k)$ 属于 $\Gamma_i^\omega$ 且 $z_{jk}=1$，从而式\eqref{eq:exact-coverage-cuts}对任意 $i\in I$ 成立。
 
-\textbf{充分性（$\Leftarrow$）：}设式\eqref{eq:exact-coverage-cuts}对所有 $i\in I$ 成立。对每个必检目标 $i$，可以从已实际派驻的机体中任选一个满足 $(j_i,k_i)\in\Gamma_i^\omega$ 且 $z_{j_i,k_i}=1$ 的可达对，并把目标 $i$ 指派给无人机 $k_i$。令每架分到任务的无人机按任意固定顺序，用“一个架次一个目标”的单点往返路线逐个串行执行其名下的目标，每次返航后瞬时换上满电电池并立即开始下一架次。在这一构造下：（1）每次单点出动都满足 $e_{ji}^\omega\le B_k$ 并返回原驻留基地，换电机制保证下一架次重新获得全额可用电量 $B_k$；（2）单机内部各架次槽按最早衔接时间依次排开、互不重叠，多机之间也没有起降或换电资源的冲突；（3）每个目标恰好被访问一次，单机至多承担 $n$ 个目标（因而至多占用 $n$ 个架次槽）；（4）所有到达和返航时刻都是有限的非负数，软截止的逾期只产生有限的迟到损失，不破坏可行性。综上，这一单点串行调度是一个合法的整数补救解（其到达和返航时刻也自然满足式\eqref{eq:time-bound}的上界 $t^{\mathrm{ub},\omega}$），故 $\mathcal Y_\omega(y,z)\ne\varnothing$。
+\textbf{充分性（$\Leftarrow$）：}设式\eqref{eq:exact-coverage-cuts}对所有 $i\in I$ 成立。对每个必检目标 $i$，可以从已实际派驻的机体中任选一个满足 $(j_i,k_i)\in\Gamma_i^\omega$ 且 $z_{j_i,k_i}=1$ 的可达对，并把目标 $i$ 指派给无人机 $k_i$。令每架分到任务的无人机按任意固定顺序，用“一个架次一个目标”的单点往返路线逐个串行执行其名下的目标，每次返航后瞬时换上满电电池并立即开始下一架次。在这一构造下：（1）每次单点出动都满足 $e_{jik}^\omega\le B_k$ 并返回原驻留基地，换电机制保证下一架次重新获得全额可用电量 $B_k$；（2）单机内部各架次槽按最早衔接时间依次排开、互不重叠，多机之间也没有起降或换电资源的冲突；（3）每个目标恰好被访问一次，单机至多承担 $n$ 个目标（因而至多占用 $n$ 个架次槽）；（4）所有到达和返航时刻都是有限的非负数，软截止的逾期只产生有限的迟到损失，不破坏可行性。综上，这一单点串行调度是一个合法的整数补救解（其到达和返航时刻也自然满足式\eqref{eq:time-bound}的上界 $t^{\mathrm{ub},\omega}$），故 $\mathcal Y_\omega(y,z)\ne\varnothing$。
 \end{proof}
 
 定理\ref{thm:singleton-feasibility}表明，在所声明的运行条件下，“删点捷径不增加能耗”与“换电重置单架次电量”这两点，把原本耦合在指数级多点路线空间中的第二阶段可行性问题，无损地归结为第一阶段驻机层面的线性单点覆盖检查。据此，定义满足全情景单点覆盖的部署集合：
@@ -44,7 +44,7 @@ X_{\mathrm{cov}}=\{(y,z)\in X:
 \end{equation}
 由定理\ref{thm:singleton-feasibility}得 $X_{\mathrm F}=X_{\mathrm{cov}}$，所以限制在 $X_{\mathrm{cov}}$ 上时，每个部署都有全情景的可行补救。这一等价性使规划者无需枚举复杂的多点路线，就能用线性约束快速判断某个候选部署能否在全部保留的风情景下覆盖全部任务，也使下文的LBBD算法可以在主问题中一次性加入全部精确的可行性约束，把子问题的求解重点放在目标到达时效、最后返航时间和运行费用的优化上。需要注意，单点往返的串行构造只用于证明可行解的存在；实际求解最优值 $Q_\omega(y,z)$ 仍需要多点闭合路线，以减少往返基地的重复航段，并协调目标的到达顺序。
 
-进一步地，在本文设定的共同空速、共同功率规律和“类型完整驻机政策”下，上述可行性检查还可以再降一次维度。记机队的最大可用电池容量为 $B_{\max}=\max_{h\in H}B_h$，并定义目标 $i$ 在情景 $\omega$ 下的可达候选基地子集：
+当空速和巡航功率相同、每个启用基地均按式\eqref{eq:typecomplete}配齐机型时，可作如下简化。此时单点往返能耗与机体无关，记为 $e_{ji}^\omega$。令 $B_{\max}=\max_{k\in K} B_k$，定义
 \begin{equation}
 J_i^\omega=\{j\in J:q_{ji}\text{ 允许执行，且 }e_{ji}^\omega\le B_{\max}\}.
 \label{eq:base-reachability}
@@ -54,9 +54,9 @@ J_i^\omega=\{j\in J:q_{ji}\text{ 允许执行，且 }e_{ji}^\omega\le B_{\max}\}
 \sum_{j\in J_i^\omega}y_j\ge1,\qquad \forall i\in I,\ \omega\in\Omega.
 \label{eq:base-coverage-equivalence}
 \end{equation}
-需要说明，式\eqref{eq:base-coverage-equivalence}的简化只针对“是否存在可行补救”这一定性判断。在优化目标函数时，每个开启的基地派驻多少架飞机、各机型的出动费率如何搭配（由变量 $z_{jk}$ 决定），仍然直接影响多机并行作业的能力和最终的损失值。如果后续研究取消类型完整驻机政策，或引入机型专属的服务资格限制，则应改用一般形式的式\eqref{eq:exact-coverage-cuts}。
+在该特例中，若某驻机对可达，则其基地属于 $J_i^\omega$；反之，每个入选基地均有一架最大容量机可供使用。该化简不适用于本文的异质主实验。即使电池容量更大，机体仍可能因功率较高或逆风地速较低而无法往返。故主实验逐一检验式\eqref{eq:exact-coverage-cuts}。
 
-定理\ref{thm:singleton-feasibility}也为诊断不可行的原因提供了三层筛查：（1）若存在某个 $(i,\omega)$ 使得 $\Gamma_i^\omega=\varnothing$，说明该灾点在现有候选基地布局和机队硬件条件下根本无法到达；（2）若所有 $\Gamma_i^\omega$ 均非空，但 $X_{\mathrm{cov}}=\varnothing$，说明给定的开站数量 $p$ 或驻机编制，无法同时兼顾所有风向情景下的空间覆盖；（3）对任意给定的具体部署 $(y,z)$，直接检验其是否属于 $X_{\mathrm{cov}}$。如果后续模型引入硬性时间窗、有限的备用电池库存、充电桩排队或最大架次约束，式\eqref{eq:exact-coverage-cuts}仍是必要条件，但不再保证充分性。
+定理\ref{thm:singleton-feasibility}也为诊断不可行的原因提供了三层筛查：（1）若存在某个 $(i,\omega)$ 使得 $\Gamma_i^\omega=\varnothing$，说明该灾点在现有候选基地布局和机队硬件条件下根本无法到达；（2）若所有 $\Gamma_i^\omega$ 均非空，但 $X_{\mathrm{cov}}=\varnothing$，说明给定的基地容量、驻机编制或附加开站政策，无法同时兼顾所有风向情景下的空间覆盖；（3）对任意给定的具体部署 $(y,z)$，直接检验其是否属于 $X_{\mathrm{cov}}$。如果后续模型引入硬性时间窗、有限的备用电池库存、充电桩排队或最大架次约束，式\eqref{eq:exact-coverage-cuts}仍是必要条件，但不再保证充分性。
 
 \begin{proposition}[两阶段值函数分解表示]\label{prop:value}
 在有限且概率为正的情景集 $\Omega$ 和非负风险权重 $\lambda\ge0$ 下，若全局可行部署集 $X_{\mathrm F}\ne\varnothing$，则完整的确定性等价模型式\eqref{eq:DE}与如下两阶段值函数优化问题具有相同的全局最优值和相同的最优第一阶段部署解集：
@@ -97,7 +97,7 @@ J_i^\omega=\{j\in J:q_{ji}\text{ 允许执行，且 }e_{ji}^\omega\le B_{\max}\}
 \mathcal P_k^\omega=\{0\}\cup\bigcup_{j\in J}\mathcal P_{kj}^\omega.
 \label{eq:duty-domain}
 \end{equation}
-任务列的编号包含其基地身份，因此非空列的 $j(\sigma)$ 唯一确定。该全集覆盖所有候选基地，并与当前部署 $(y,z)$ 无关；驻机限制通过下面的约束施加。每列至多访问 $n$ 个目标、使用 $n$ 条非空路线，列内不插入等待，所以即使存在零耗时航段，该全集仍然有限。
+任务列的编号包含其机体和基地身份，因此非空列的 $j(\sigma)$ 唯一确定。该全集覆盖所有候选基地，并与当前部署 $(y,z)$ 无关；驻机限制通过下面的约束施加。每列至多访问 $n$ 个目标、使用 $n$ 条非空路线，列内不插入等待，所以即使存在零耗时航段，该全集仍然有限。
 
 对任意任务列 $\sigma\in\mathcal P_k^\omega$，可以预先精确算出其目标覆盖指示系数 $a_{i\sigma}\in\{0,1\}$、所覆盖目标的到达时刻 $t_{i\sigma}^{\mathrm{arr},\omega}$、迟到量 $t_{i\sigma}^{\mathrm{late},\omega}=[t_{i\sigma}^{\mathrm{arr},\omega}-t_i^{\mathrm{due}}]_+$（未覆盖的目标令 $t_{i\sigma}^{\mathrm{arr},\omega}=t_{i\sigma}^{\mathrm{late},\omega}=0$）、该机体的最终返航时刻 $t_\sigma^{\mathrm{ret},\omega}$，以及整列的总运行费用 $c_{k\sigma}^\omega$。集合 $\mathcal P_k^\omega$ 中必须显式包含一条表示“机体全程闲置待命”的空任务列 $\sigma=0$（其覆盖、耗时、迟到和费用系数全为零）。引入二元选择变量 $x_{k\sigma}^\omega\in\{0,1\}$，表示无人机 $k$ 在情景 $\omega$ 下是否执行任务列 $\sigma$（与架次槽变量 $x_{krq}^\omega$ 二选一使用），则固定部署下的第二阶段子问题为
 \begin{equation}
@@ -120,7 +120,7 @@ x_{k\sigma}^\omega\in\{0,1\},\quad t^{\mathrm{end},\omega}\ge0.\label{eq:duty-co
 
 \subsection{松弛主问题与有效割}
 
-基于前文建立的覆盖域 $X_{\mathrm{cov}}$ 和值函数的单调分解性质，本小节给出并行情景的逻辑型Benders分解（LBBD）算法，设计三类有效的下界割，并给出有限时间预算下的全局认证协议。
+基于前文建立的覆盖域 $X_{\mathrm{cov}}$ 和值函数的单调分解性质，本小节给出并行情景的逻辑型Benders分解（LBBD）算法，先给出小规模基准的三类割，随后推导异质机队的共享割和限额定价下界，并给出有限时间预算下的全局认证协议。
 
 简记第一阶段部署为 $a=(y,z)$，部署风险为 $F(a)=\mathfrak R(Q(a))$，原问题的最优值为 $F^*=\min_{a\in X_{\mathrm{cov}}}F(a)$。LBBD主问题引入连续代理变量 $\vartheta_\omega\ge L^\omega=0$ 来逼近各情景的真实最优补救值 $Q_\omega(a)$，并在迭代中不断向割集 $\mathcal C_\omega$ 追加关于 $Q_\omega(a)$ 的有效下估计函数 $h_{c\omega}(a)$。结合定理\ref{thm:singleton-feasibility}，在初始主问题中直接加入精确的覆盖域 $X_{\mathrm{cov}}$，得到如下松弛主问题：
 \begin{equation}
@@ -148,7 +148,7 @@ x_{k\sigma}^\omega\in\{0,1\},\quad t^{\mathrm{end},\omega}\ge0.\label{eq:duty-co
 \end{equation}
 式\eqref{eq:risk-bracket}右端的 $\mathfrak R(\overline Q)$ 是当前部署 $a$ 的可行风险上界，可用于更新算法的全局最优值上界 $UB$；左端的 $\mathfrak R(\underline Q)$ 只是固定部署 $a$ 下的局部下界，不是全局下界 $LB$。必须保证的是：只有当同一部署 $a$ 在所有正概率情景 $\omega\in\Omega$ 下都得到有限的可行上界 $\overline Q_\omega$ 时，才能计算并更新 $UB$（算法初期，可以先用定理\ref{thm:singleton-feasibility}充分性证明中的单点往返串行方案，快速生成有限的保底上界 $\overline Q_\omega$，再随求解的深入逐步收紧）。
 
-为持续提高主问题的代理变量 $\vartheta_\omega$，本文构造三类互补的有效下界割。
+为持续提高主问题的代理变量 $\vartheta_\omega$，小规模基准采用以下三类割。
 
 \textbf{第一类：基于完整列域的LP松弛对偶割。}把情景 $\omega$ 在完整潜在列域上的线性规划（LP）松弛统一写成标准形式：
 \begin{equation}
@@ -185,7 +185,7 @@ A_\omega^T\boldsymbol{\chi}\le \mathbf c_\omega,\ \boldsymbol{\chi}\ge0\}.
 \operatorname{dist}(z,\bar z)=\sum_{k\in K}\sum_{j:\bar z_{jk}=1}(1-z_{jk}).
 \label{eq:relocation-distance}
 \end{equation}
-物理上，$\operatorname{dist}(z,\bar z)$ 恰好等于相对于基准方案 $\bar z$ 改变了驻留基地的无人机架数：当且仅当 $z=\bar z$ 时 $\operatorname{dist}(z,\bar z)=0$（在类型完整政策下，此时必有 $y=\bar y$）；对任何不同于 $\bar z$ 的合法整数驻机方案，至少有一架无人机改变了归属基地，所以 $\operatorname{dist}(z,\bar z)\ge1$。设 $\widehat Q_\omega\in[0, Q_\omega(\bar a)]$ 为子问题在部署 $\bar a$ 处得到的经认证的下界（例如完整整数子问题的认证Best Bound或精确最优值），利用情景损失的非负性，可以构造如下组合整数点割（integer L-shaped / point cut）：
+物理上，$\operatorname{dist}(z,\bar z)$ 恰好等于相对于基准方案 $\bar z$ 改变了驻留基地的无人机架数：当且仅当 $z=\bar z$ 时 $\operatorname{dist}(z,\bar z)=0$（由式\eqref{eq:cap}，此时必有 $y=\bar y$）；对任何不同于 $\bar z$ 的合法整数驻机方案，至少有一架无人机改变了归属基地，所以 $\operatorname{dist}(z,\bar z)\ge1$。设 $\widehat Q_\omega\in[0, Q_\omega(\bar a)]$ 为子问题在部署 $\bar a$ 处得到的经认证的下界（例如完整整数子问题的认证Best Bound或精确最优值），利用情景损失的非负性，可以构造如下组合整数点割（integer L-shaped / point cut）：
 \begin{equation}
 \vartheta_\omega\ge\widehat Q_\omega\bigl(1-\operatorname{dist}(z,\bar z)\bigr).
 \label{eq:integer-point-cut}
@@ -194,9 +194,9 @@ A_\omega^T\boldsymbol{\chi}\le \mathbf c_\omega,\ \boldsymbol{\chi}\ge0\}.
 
 \textbf{第三类：可独立复核的解析结构下界与邻域强化割。}标准整数点割式\eqref{eq:integer-point-cut}只在单点 $\bar a$ 处起支撑作用，只要改变任意一架飞机的驻地就会松弛。为扩大单条割的作用范围，我们先利用单点往返参数推导一个无需调用MILP求解器、可独立复核的解析结构下界 $b_\omega(a)$。对任意 $a\in X_{\mathrm{cov}}$，记当前已实际派驻的可达对子集为 $\Gamma_i^\omega(a)=\{(j,k)\in\Gamma_i^\omega:z_{jk}=1\}\ne\varnothing$，定义目标 $i$ 的最早可能到达时刻下界和最短单点往返耗时下界：
 \begin{align}
-\underline t_i^{\mathrm{arr},\omega}(a)&=\min_{(j,k)\in\Gamma_i^\omega(a)}t_{ji}^{\mathrm{pre},\omega},
+\underline t_i^{\mathrm{arr},\omega}(a)&=\min_{(j,k)\in\Gamma_i^\omega(a)}t_{jik}^{\mathrm{pre},\omega},
 \label{eq:earliest-arrival-lb}\\
-\underline t_i^{\mathrm{rt},\omega}(a)&=\min_{(j,k)\in\Gamma_i^\omega(a)}t_{ji}^{\mathrm{rt},\omega}.
+\underline t_i^{\mathrm{rt},\omega}(a)&=\min_{(j,k)\in\Gamma_i^\omega(a)}t_{jik}^{\mathrm{rt},\omega}.
 \label{eq:singleton-return-lb}
 \end{align}
 由引理\ref{lem:wind-triangle}和 $t_{kr}\ge0$，任何访问目标 $i$ 的方案，其到达时刻都不早于从已驻机可达基地直飞 $i$ 的最短时间 $\underline t_i^{\mathrm{arr},\omega}(a)$；执行该路线的无人机的最终返航时刻也不早于 $\underline t_i^{\mathrm{rt},\omega}(a)$。因此
@@ -215,22 +215,22 @@ b_\omega(a)=\beta_T
 \end{equation}
 式\eqref{eq:structural-loss-lb}完全由冻结实例的单点系数和驻机变量显式决定，计算开销很小，也可以逐项复核。在此基础上，给定整数邻域半径 $\varrho\ge0$，定义以 $\bar a$ 为中心的重定位汉明球邻域：
 \begin{equation}
-\mathcal N_r(\bar a)=\{a\in X_{\mathrm{cov}}:\operatorname{dist}(z,\bar z)\le \varrho\}.
+\mathcal N_\varrho(\bar a)=\{a\in X_{\mathrm{cov}}:\operatorname{dist}(z,\bar z)\le \varrho\}.
 \label{eq:neighbourhood}
 \end{equation}
 若能求得该邻域内所有合法部署的统一非负下界 $L_{\mathcal N}^\omega$，使其满足
 \begin{equation}
 0\le L_{\mathcal N}^\omega\le
-\min_{a\in\mathcal N_r(\bar a)}b_\omega(a),
+\min_{a\in\mathcal N_\varrho(\bar a)}b_\omega(a),
 \label{eq:neighbourhood-oracle}
 \end{equation}
-（当半径 $\varrho$ 较小时，可以直接枚举邻域内的方案来计算 $b_\omega(a)$；当 $\varrho$ 较大时，可以求解式\eqref{eq:neighbourhood-oracle}右端关于 $a\in\mathcal N_r(\bar a)$ 的最小化问题，并取其认证的Best Bound；只对少数邻域方案计算 $b_\omega(a)$ 并取最小值，不能替代该下界），则可以加入如下邻域强化割（neighbourhood-strengthened cut）：
+（当半径 $\varrho$ 较小时，可以直接枚举邻域内的方案来计算 $b_\omega(a)$；当 $\varrho$ 较大时，可以求解式\eqref{eq:neighbourhood-oracle}右端关于 $a\in\mathcal N_\varrho(\bar a)$ 的最小化问题，并取其认证的Best Bound；只对少数邻域方案计算 $b_\omega(a)$ 并取最小值，不能替代该下界），则可以加入如下邻域强化割（neighbourhood-strengthened cut）：
 \begin{equation}
 \vartheta_\omega\ge L_{\mathcal N}^\omega
 \left(1-\frac{\operatorname{dist}(z,\bar z)}{\varrho+1}\right).
 \label{eq:neighbourhood-cut}
 \end{equation}
-其全局有效性可以这样证明：对邻域内的任意部署 $a\in\mathcal N_r(\bar a)$（$\operatorname{dist}(z,\bar z)\le \varrho$），因 $\operatorname{dist}(z,\bar z)\ge0$ 且 $L_{\mathcal N}^\omega\ge0$，式\eqref{eq:neighbourhood-cut}的右端不超过 $L_{\mathcal N}^\omega\le b_\omega(a)\le Q_\omega(a)$；对邻域外的任意整数部署 $a\in X_{\mathrm{cov}}\setminus\mathcal N_r(\bar a)$（$\operatorname{dist}(z,\bar z)\ge \varrho+1$），右端括号内的项非正，所以整体不超过零。因此，式\eqref{eq:neighbourhood-cut}在把作用范围扩大到半径 $\varrho$ 邻域的同时，在 $X_{\mathrm{cov}}$ 上保持全局有效。
+其全局有效性可以这样证明：对邻域内的任意部署 $a\in\mathcal N_\varrho(\bar a)$（$\operatorname{dist}(z,\bar z)\le \varrho$），因 $\operatorname{dist}(z,\bar z)\ge0$ 且 $L_{\mathcal N}^\omega\ge0$，式\eqref{eq:neighbourhood-cut}的右端不超过 $L_{\mathcal N}^\omega\le b_\omega(a)\le Q_\omega(a)$；对邻域外的任意整数部署 $a\in X_{\mathrm{cov}}\setminus\mathcal N_\varrho(\bar a)$（$\operatorname{dist}(z,\bar z)\ge \varrho+1$），右端括号内的项非正，所以整体不超过零。因此，式\eqref{eq:neighbourhood-cut}在把作用范围扩大到半径 $\varrho$ 邻域的同时，在 $X_{\mathrm{cov}}$ 上保持全局有效。
 
 
 为使式\eqref{eq:neighbourhood-oracle}可直接计算，可使用以下辅助MILP。对每个 $i$ 和 $(j,k)\in\Gamma_i^\omega$，引入两组二元变量 $d_{ijk}^{\mathrm{arr}}$、$d_{ijk}^{\mathrm{rt}}$，分别选择用于到达下界和往返下界的已驻机可达对；两组选择允许不同。令 $t^{\mathrm{lb}}$ 为返航下界辅助量，$t_i^{\mathrm{lb}}$ 为迟到下界辅助量。定义
@@ -241,19 +241,160 @@ B_{\mathcal N}^\omega=\min\quad&\beta_T\left(t^{\mathrm{lb}}+\frac1n\sum_{i\in I
 &\sum_{(j,k)\in\Gamma_i^\omega}d_{ijk}^{s}=1,
 \quad d_{ijk}^{s}\le z_{jk},\quad d_{ijk}^{s}\in\{0,1\},\\
 &\hspace{20mm}i\in I,\ (j,k)\in\Gamma_i^\omega,\ s\in\{\mathrm{arr},\mathrm{rt}\},\\
-&t^{\mathrm{lb}}\ge\sum_{(j,k)\in\Gamma_i^\omega}t_{ji}^{\mathrm{rt},\omega}d_{ijk}^{\mathrm{rt}},\quad i\in I,\\
-&t_i^{\mathrm{lb}}\ge\sum_{(j,k)\in\Gamma_i^\omega}t_{ji}^{\mathrm{pre},\omega}d_{ijk}^{\mathrm{arr}}-t_i^{\mathrm{due}},\quad i\in I,\\
+&t^{\mathrm{lb}}\ge\sum_{(j,k)\in\Gamma_i^\omega}t_{jik}^{\mathrm{rt},\omega}d_{ijk}^{\mathrm{rt}},\quad i\in I,\\
+&t_i^{\mathrm{lb}}\ge\sum_{(j,k)\in\Gamma_i^\omega}t_{jik}^{\mathrm{pre},\omega}d_{ijk}^{\mathrm{arr}}-t_i^{\mathrm{due}},\quad i\in I,\\
 &t^{\mathrm{lb}}\ge0,\quad t_i^{\mathrm{lb}}\ge0,\quad i\in I.
 \end{aligned}
 \label{eq:neighbourhood-lb-milp}
 \end{equation}
 对固定 $a$，两组选择分别取得最小直飞时间和最小往返时间，故该辅助问题的最优值恰为 $\min_{a\in\mathcal N_\varrho(\bar a)}b_\omega(a)$。设其求解器返回有效下界 $\underline B_{\mathcal N}^\omega$，则取 $L_{\mathcal N}^\omega=\max\{0,\underline B_{\mathcal N}^\omega\}$；精确求解时可取 $B_{\mathcal N}^\omega$。辅助问题的可行解目标值是其上界，不能用于替代这一认证下界。该构造省略非负运行费用，因此可能较弱，但对邻域内的每个部署都有效。邻域割是可选强化，不代替保证精确收敛的整数点割。
 
+\subsection{异质机队的整机定价与分支搜索}\label{sec:pricing}
+
+固定部署 $a$、情景 $\omega$ 和分支节点 $v$，记 $\mathcal D_k(v)$ 为从驻地 $j_k$ 出发且符合节点限制的全部任务列。若直接固定非空列，相应机体不再允许选择空列。仅通过禁止其他机体访问来强制归属时，覆盖等式已经排除了该机闲置的可能，定价仍可保留空列。为简化本小节的公式，省略 $\omega$，令
+\[
+g=\beta_T/n,\quad T_{k\sigma}=t_\sigma^{\rm ret},\quad
+d_{k\sigma}=\beta_C c_{k\sigma}+g\sum_i t_{i\sigma}^{\rm late}.
+\]
+将式\eqref{eq:duty-objective}--\eqref{eq:duty-cost}中的列选择放松为非负连续变量，并消去由列决定的量。用 $T$ 代表机队最后返航时刻，节点线性松弛为
+\begin{equation}
+\begin{aligned}
+\min\quad &\beta_T T+\sum_{k,\sigma}d_{k\sigma}x_{k\sigma}\\
+\mathrm{s.t.}\quad &\sum_{k,\sigma}a_{i\sigma}x_{k\sigma}=1 && i\in I,\\
+&\sum_{\sigma\in\mathcal D_k(v)}x_{k\sigma}=1,\qquad
+\sum_{\sigma\in\mathcal D_k(v)}T_{k\sigma}x_{k\sigma}\le T && k\in K,\\
+&x_{k\sigma}\ge0,\qquad T\ge0 .
+\end{aligned}\label{eq:node-lp}
+\end{equation}
+此处求和只遍历相容列。覆盖等式和单机选列等式分别乘以自由乘子 $\zeta_i,\delta_k$，均写成右端减左端。返航不等式写成左端减右端，乘以 $b_k\ge0$。拉格朗日函数为
+\[
+\sum_i\zeta_i+\sum_k\delta_k+
+(\beta_T-\textstyle\sum_k b_k)T+
+\sum_{k,\sigma}(r_{k\sigma}-\delta_k)x_{k\sigma},
+\qquad
+r_{k\sigma}=d_{k\sigma}+b_kT_{k\sigma}-\sum_i\zeta_i a_{i\sigma}.
+\]
+对 $T,x\ge0$ 取下确界，要求各系数非负，故对偶为
+\begin{equation}
+\max\ \sum_i\zeta_i+\sum_k\delta_k
+\quad\mathrm{s.t.}\quad b\ge0,\quad\sum_k b_k\le\beta_T,\quad
+\delta_k\le m_k(v):=\min_{\sigma\in\mathcal D_k(v)}r_{k\sigma}.
+\label{eq:price-dual}
+\end{equation}
+$b_k$ 分配机队共同返航项的权重。若把整个 $\beta_T$ 分别计入每架机的返航费用，便会将最长返航时间误换成各机返航时间之和。受限主问题只枚举部分列。发现 $r_{k\sigma}-\delta_k<0$ 时添加该列，直至所有机体完成定价或用完预算\citep{barnhart1998bp,lubbecke2005cg}。
+
+\begin{proposition}[限额定价的节点下界]\label{prop:price-repair}
+取任意 $\zeta$ 及满足式\eqref{eq:price-dual}预算条件的 $b$。若对每架机均有经过验证的 $\underline m_k(v)\le m_k(v)$，则节点内的任一整数解损失至少为
+\begin{equation}
+D_v(\zeta,b)=\sum_i\zeta_i+\sum_k\underline m_k(v).
+\label{eq:repaired-lb}
+\end{equation}
+\end{proposition}
+\begin{proof}
+以 $\underline m_k(v)$ 替代 $\delta_k$ 即得到完整列域的可行对偶解。也可逐列相加：所选各列恰好覆盖每个目标一次，因此 $\sum_i\zeta_i$ 抵消所有列的覆盖奖励。各机的加权返航之和不超过 $\beta_T T$。再将每架机选中列的 $r_{k\sigma}$ 换成其下界即得结论。
+\end{proof}
+保守修复还可取 $\min\{\delta_k,\underline m_k(v)\}$。受限主问题的最优值通常高于完整线性松弛值，单独使用它不能认证整数下界。搜索中找到的最便宜单列是定价最小值的上界。下面说明未搜完时如何从其余分支取得下界。
+
+对给定机体，暂记驻地为 $j$，$t_{il}=t_{ilk}$，$\tau_i=t_i^{\rm due}$，单位飞行时间的定价系数为
+$f_k=\beta_C(c_eP_k/60+\gamma_k)+b_k$。
+标签 $(S,i,t,e,c)$ 分别记录已访问集、当前位置、累计时刻、本架次已飞分钟数和未计最终返航的定价值。$e$ 在此以分钟计，电量等于 $P_ke/60$ Wh。初始状态为 $(\varnothing,j,0,0,0)$。对允许且尚未访问的 $l$，扩展的新增时间 $h$ 和新资源量 $e'$ 为
+\begin{equation}
+(h,e')=
+\begin{cases}
+(t_{il},\,e+t_{il}),&\text{直接前往},\\
+(t_{ij}+t_{jl},\,t_{jl}),&\text{先返回驻地换电，且 }i\ne j .
+\end{cases}\label{eq:pricing-extension}
+\end{equation}
+仅保留 $e'+t_{lj}\le L_k$ 的扩展。旧标签已预留返航电量。令
+\begin{equation}
+t'=t+h,\qquad c'=c+f_kh+g[t'-\tau_l]_+-\zeta_l .
+\label{eq:pricing-update}
+\end{equation}
+新标签为 $(S\cup\{l\},l,t',e',c')$。若已满足所有必访条件，可用 $c'+f_kt_{lj}$ 闭合。换电只改变 $e'$，到达迟到仍使用 $t'$。不同机体独立计算航时矩阵、续航和费用。
+
+在相同 $(S,i)$ 且未来允许的扩展相同时，若标签1的 $t,e,c$ 分别不大于标签2的对应量，保留标签1即可。直接扩展保留资源顺序，换电扩展使两个资源量相等。两者增加相同的飞行时间和覆盖奖励，较早到达的迟到量不更大。逐步归纳至最后返航可知，标签2的任何后缀均可在标签1上实现，总代价不增加。该支配规则沿用资源约束基本路径的思想\citep{feillet2004esp}。若节点禁用某条完整序列，需要将禁用信息纳入状态或直接在显式列清单上分支。只记录末点和时钟不足以判断支配。
+
+小规模实现先按目标子集保留返航与迟到的非支配组合，再在节点内扫描相容的显式列，每机每轮最多补入十条负检验数列。列不足时可用罚人工变量启动受限求解，含人工变量的解不参与可行上界更新。对分数列选择最接近 $1/2$ 的 $x_{k\sigma}$，分别固定为零或一。若预先删除了被支配列，分支仅在保留的等价整数模型中进行。具体地，同机同驻地且覆盖集合相同的两列中，若一列返航不晚、单列费用 $d_{k\sigma}$ 不高，替换另一列不会改变覆盖，也不会增加目标。根节点保留该非支配集合足以保持最优值。
+
+较大问题优先按机体与目标的归属分支。令 $p_{ki}=\sum_{\sigma}a_{i\sigma}x_{k\sigma}$。选接近 $1/2$ 的分数项，一支禁止 $k$ 访问 $i$，另一支禁止其他机体访问 $i$，由覆盖等式强制 $k$ 访问。两支互斥且覆盖父节点全部整数方案。若所有 $p_{ki}$ 已整数，同一机体仍可能混合执行访问次序不同的分数列。若还有目标允许多机访问，程序继续细分其归属。分工已唯一时，小例可转入显式列分支，限时程序则保留该节点的有效下界。只有已证明不可行、已解至整数最优或下界不小于可行上界的节点才能安全关闭。
+
+\subsection{路径松弛、共享下界和路线改进}\label{sec:price-bounds}
+
+给定以目标 $i$ 结尾的标签，设还将访问 $q$ 个目标。对其余路径放松电池约束，以直飞代替中途换电的绕行，允许非相邻重复访问，但禁止立刻退回上一个目标。每个合法的基本后缀仍在此集合内。由 $[t-\tau]_+\ge t-\tau$，每段飞行时间对其后的每一个到达项各贡献一次 $g$。记 $o$ 为前一节点，$\mathcal A_k$ 为节点允许访问的目标集合。下式的 $F_q(o,i)$ 仅计从当前点开始的增量：
+\begin{align}
+F_0(o,i)&=f_k t_{ij},\label{eq:path-zero}\\
+F_q(o,i)&=\min_{l\in\mathcal A_k\setminus\{o,i\}}
+\{(f_k+qg)t_{il}-\zeta_l-g\tau_l+F_{q-1}(i,l)\}.
+\label{eq:path-dp}
+\end{align}
+空集的最小值取 $+\infty$。对长度为 $q$ 的后缀，原有时刻 $t$ 还贡献 $qgt$。因此一个未展开前缀的下界为
+\begin{equation}
+B(S,i,t,e,c)=c+\min_{0\le q\le n-|S|}\{qgt+F_q(o,i)\}.
+\label{eq:prefix-bound}
+\end{equation}
+例如还余两个目标时，首段影响两次到达，第二段只影响末次到达，最终返航不影响迟到，三段系数依次为 $f_k+2g,f_k+g,f_k$。式\eqref{eq:path-dp}由此递推至任意长度。忽略必访条件和允许重复会扩大可选集合。实施时缓存各末点和长度的最小、次小后继值，排除一个禁用后继后即可取次小值。若仍允许其他已访问点，该计算依然是松弛。
+
+搜索限额触发时，令 $\mathcal O_k$ 为覆盖全部未搜索后缀的开放前缀集合，$r_k^*$ 为已闭合相容列的最小定价值。对安全剪枝保留其证明，取
+\begin{equation}
+\underline m_k=\min\{r_k^*,\ \min_{L\in\mathcal O_k}B(L)\}.
+\label{eq:interrupted-price}
+\end{equation}
+深度优先搜索中必须计入回溯栈上尚未访问的兄弟分支。若仅保留父前缀的较弱下界，仍可覆盖这些分支。式\eqref{eq:interrupted-price}源于已闭合列与待搜索集合的并集，空项按 $+\infty$ 处理。若定价在完整相容域内穷尽搜索，它给出精确定价值。若未保存完整前沿，退回整棵树的松弛界。节点可继承父下界，并与式\eqref{eq:repaired-lb}取最大值。令 $\mathcal U$ 为未决节点和按容差停止但仍保留证明的叶节点集合，$D_v^{\rm keep}$ 为节点 $v$ 历次有效下界及继承下界中的最大值，$U_\omega$ 为当前最好整数补救损失。则
+\begin{equation}
+\underline Q_\omega(a)=\max\left\{0,\min\left\{U_\omega,\min_{v\in\mathcal U}D_v^{\rm keep}\right\}\right\}.
+\label{eq:tree-lb}
+\end{equation}
+这是因为每个可能优于当前整数解的方案都被某个保留节点覆盖。若所有节点均已严格闭合，内层空集取 $+\infty$。单个子节点的较高下界不能作为根节点割。
+
+将上述松弛从任一候选基地 $j$ 重新计算，去掉所有分支限制，得到机体与基地的组合下界。首个目标的到达时间已知，可恢复它的正部修正：
+\begin{align}
+H_{kjiq}&=(f_k+qg)t_{ji}-\zeta_i-g\tau_i+g[\tau_i-t_{ji}]_+
+ +F_{q-1}(j,i),\label{eq:shared-first}\\
+\underline m_{kj}&=\min\{0,\min_{i\in I,\ 1\le q\le n}H_{kjiq}\}.
+\label{eq:shared-local}
+\end{align}
+此处 $F$ 随 $(k,j,\omega)$ 重新计算，零值代表空列。由于 $t_{ji}-\tau_i+[\tau_i-t_{ji}]_+=[t_{ji}-\tau_i]_+$，式\eqref{eq:shared-first}精确计入首个目标的迟到。对同一组乘子，在每个驻地均有式\eqref{eq:shared-local}，故由式\eqref{eq:station}及命题\ref{prop:price-repair}得
+\begin{equation}
+\vartheta_\omega\ge\sum_i\zeta_i+\sum_{k,j}z_{jk}\underline m_{kj}.
+\label{eq:shared-cut}
+\end{equation}
+这条割对所有部署有效。若只对当前驻地定价，或使用分支后的禁访集，则只能在对应范围内使用该下界。
+
+乘子搜索分为两步。对最小松弛路径，记 $N_{ki}$ 为目标出现次数，$D_k$ 为整条松弛路径的飞行分钟数。固定路径时下界是乘子的仿射函数，对路径取最小值得到凹函数。当前取最小值的路径给出的超梯度为
+\[
+\partial_{\zeta_i}:\ 1-\sum_kN_{ki},\qquad
+\partial_{b_k}:\ D_k .
+\]
+沿此方向更新 $\zeta,b$ 并将 $b$ 投影回非负预算集，可生成新的共享割。程序取 $\sum_k b_k=\beta_T$，因为增加一个非负返航乘子不会降低任一列的定价值。投影写作 $b_k=[\widetilde b_k-\nu_b]_+$，其中 $\widetilde b$ 为临时更新值，$\nu_b$ 使投影后的分量和恰为 $\beta_T$。随后在已有列上求解盒约束对偶，以当前最强认证界的乘子 $(\zeta^0,b^0)$ 为中心，限制
+\[
+|\zeta_i-\zeta_i^0|\le\Delta,\qquad |b_k-b_k^0|\le0.2\Delta,\qquad
+\Delta=0.12\max\{10^{-6},n^{-1}\textstyle\sum_i|\zeta_i^{\rm init}|\}.
+\]
+其中 $\zeta^{\rm init}$ 是本次稳定化调用开始时的覆盖乘子，宽度基准随该次调用固定。根节点空列给出 $\delta_k\le0$。稳定化程序采用 $0.68$ 倍新解与 $0.32$ 倍中心的凸组合，连续五轮无改进后将宽度乘以 $0.65$。这些数值是搜索设置。每组新乘子均须重新定价，认证界只按式\eqref{eq:repaired-lb}或式\eqref{eq:shared-cut}更新。
+
+对中等规模实例，还可用阈值 $H$ 筛选整机列。若一个整数方案的损失小于 $H$，由命题\ref{prop:price-repair}证明中的抵消关系，对其每架机选中的列均有
+\begin{equation}
+r_{k\sigma}< H-\sum_i\zeta_i-\sum_{k'\ne k}\underline m_{k'}.
+\label{eq:join-screen}
+\end{equation}
+枚举阈值内的列，再按目标集合互斥且并集为 $I$ 的条件组合，并按原始损失重算最长返航时间。若列枚举与组合均完整，设最小组合损失为 $U_H$，无组合时令 $U_H=+\infty$，则 $\min\{H,U_H\}$ 为有效下界，因为任何更优解都必然被枚举到。若任一步达到限额，只保留已核验可行解和独立取得的下界。
+
+路线改进与上述证明分开执行。跨情景迁移时仅复制访问次序，按目标情景的风、机型和驻地重算每一航段。若加入下一目标后无法直接返航，则尝试先返航换电。若单点往返仍不可行，应重新分配或放弃该候选。多机搜索通过交换子序列、反转及重新插入改变目标分工，随后重算全部到达和返航时刻。只有通过逐机驻地、逐架次电量及覆盖复核的完整方案，才能改善该情景的上界。一个风情景的数值界不能随路线转移到另一个风情景。
+
+
 \subsection{并行流程、有限收敛与限时证书}
+
+对于完整列举驻机组合的小机队，可以直接计算式\eqref{eq:lbbd-master}。令 $\mathcal A$ 为未被证明不可行的部署集合，$l_{a\omega}$ 为零与全部适用割在 $a$ 处取值的最大值。固定 $a$ 后，风险的单调性允许各情景代理取其最小值，故
+\begin{equation}
+LB=\min_{a\in\mathcal A}\mathfrak R(l_{a\cdot}),\qquad
+UB=\min_{a\in\mathcal A_{\rm ok}}\mathfrak R(\overline Q(a)).
+\label{eq:finite-master}
+\end{equation}
+$\mathcal A_{\rm ok}$ 仅含全情景已有可行路线的部署，空集上的最小值为 $+\infty$。每行按损失降序累加概率，跨过尾部质量 $1-\alpha$ 的最后一项只取所需部分。逐行取最小值与以二元变量从这些行中恰选一行的主问题等价。若覆盖按批检查，暂未排除的不可行行只可能削弱下界。已访问而未闭合的行必须保留在下界计算中。该选行主问题只选择部署，不能替代第\ref{sec:compact-arc}节联合选择部署与各情景航段的完整MILP。
 
 算法的初始化为 $\mathcal C_\omega=\varnothing$、$LB=0$、$UB=+\infty$；$\lambda=0$ 时，从主问题中剔除CVaR辅助变量。首先检查覆盖域：若完整覆盖主问题被证明不可行，则原问题不可行；仅因超时而未找到部署，不能作此结论。首次获得 $a\in X_{\mathrm{cov}}$ 后，先按固定顺序或全情景批次构造并校验单点串行补救，以建立首个有限的 $UB$。此时尚无经认证的部署损失排序，因此不使用尚未定义的尾部优先级。之后可以依据已认证方案的尾部纳入比例调整计算顺序，但仍须给所有情景分配计算机会；该排序只用于调度，不能作为省略情景或生成下界的依据。
 
-每轮主问题求解后，用认证的Best Bound单调更新 $LB\leftarrow\max\{LB,\mathrm{BestBound}_{\mathrm{MP}}\}$。主问题未求至最优时，其当前可行解的目标值不能作为全局下界。取得合法的整数候选部署 $a$ 后，把 $(a,\omega)$ 分发给并行的工作进程，求解子问题区间 $[\underline Q_\omega(a), \overline Q_\omega(a)]$，并向主问题回传LP对偶割式\eqref{eq:lp-cut}、整数点割式\eqref{eq:integer-point-cut}和邻域割式\eqref{eq:neighbourhood-cut}，同时按如下规则单调更新全局最优值上界 $UB$：
+每轮主问题求解后，用认证的Best Bound单调更新 $LB\leftarrow\max\{LB,\mathrm{BestBound}_{\mathrm{MP}}\}$。主问题未求至最优时，其当前可行解的目标值不能作为全局下界。取得合法的整数候选部署 $a$ 后，把 $(a,\omega)$ 分发给并行的工作进程，求解子问题区间 $[\underline Q_\omega(a), \overline Q_\omega(a)]$。小规模基准可回传LP对偶割式\eqref{eq:lp-cut}、整数点割式\eqref{eq:integer-point-cut}和邻域割式\eqref{eq:neighbourhood-cut}。异质机队主实验使用整数点割与共享割式\eqref{eq:shared-cut}。两者按同一规则更新上界 $UB$：
 \begin{equation}
 UB\leftarrow\min\left\{UB,\ \mathfrak R\bigl(\overline Q(a)\bigr)\right\}.
 \label{eq:ub-update}
@@ -265,10 +406,12 @@ UB\leftarrow\min\left\{UB,\ \mathfrak R\bigl(\overline Q(a)\bigr)\right\}.
 \begin{enumerate}[leftmargin=2em]
 \item 冻结实例与情景概率，预计算 $\Gamma_i^\omega$，初始化 $\mathcal C_\omega=\varnothing$、$LB=0$、$UB=+\infty$。求解包含全部覆盖约束的主问题；只有得到不可行证明才报告原问题不可行。
 \item 用主问题的认证Best Bound更新 $LB$，取得整数部署 $\bar a$。若已有有限 $UB$ 且满足式\eqref{eq:tolerance-stop}，输出对应的当前最好部署。主问题超时而没有新部署时保留已有证书。
-\item 对 $\bar a$ 的全部情景构造并校验单点串行方案，得到初始可行上界；随后由独立数值工作进程并行求解整数补救，改进各情景的下界、路线和调度。基准精确算法等待全部子问题求至最优；限时版本保存认证区间。
-\item 仅将经完整域验证的LP割、认证下界生成的整数点割及有效邻域割回传主问题。同一部署的全部情景已有可行解时，按式\eqref{eq:ub-update}更新 $UB$ 并保存整套补救方案。
+\item 对 $\bar a$ 的全部情景构造并校验单点串行方案，得到初始可行上界；随后由独立数值工作进程并行求解整数补救，改进各情景的下界、路线和调度。基准精确算法等待全部子问题求至最优，限时版本保存认证区间。
+\item 按求解配置回传点割、完整域LP割、有效邻域割或共享割。未闭合的分支树只能回传整棵树的下界。同一部署的全部情景已有可行解时，按式\eqref{eq:ub-update}更新 $UB$ 并保存整套补救方案。
 \item 若达到容差则返回容差证书；若预算耗尽则返回已有上下界、可行方案及终止状态；否则回到步骤2。已评估部署尚有未闭合的子问题时继续其认证，不能因重复返回同一部署而跳过计算。
 \end{enumerate}
+在异质机队的默认入口中，$n\le10$ 时使用显式非支配列与精确定价，较大实例的初轮每情景至多处理3个节点，每节点至多5轮，每机每轮最多展开1,200个标签。先按未访问行中的最低风险下界选择下一部署，再对已有上界的候选行追加定价。此时式\eqref{eq:finite-master}的全局最小值仍包括已访问行。初始路线可以用通过覆盖检查的多点方案替代单点串行构造。数值实现从共享割常数中扣除 $10^{-7}$，写入点界时再预留 $10^{-9}$ 的数值余量。
+
 这些工作进程执行固定的数学子问题，并非语言模型智能体。前端语言智能体的资料处理结果须先形成冻结实例；求解期间不修改任务、风概率或物理约束。候选路线池只能提供原模型的可行上界；全模型下界须由完整枚举、已完成全域定价的有效LP界，或具有完整域认证的整数算法提供。LP列生成收敛不等于整数子问题已经精确求解，后者仍需完整整数求解或具有定价认证的分支定价过程。
 
 \begin{proposition}[完整部署认证下的有限步精确收敛性]\label{prop:finite-lbbd}

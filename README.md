@@ -4,6 +4,21 @@
 
 [快速启动](#快速启动) · [操作指南](#操作指南) · [复现实验](#复现实验) · [65 窗口结果](studio/windows_r.csv) · [中文论文](manuscript/main.pdf) · [数据与原始文件](DATA.md) · [历史实验](docs/research.md)
 
+## 论文第六节 · 独立布点验证
+
+[正文与表格](manuscript/sections/06_experiments.tex) · [长时求解与核验](studio/PAPER6_LONG.md) · [其他实验](studio/PAPER6.md) · [逐例上下界](studio/paper6_long/bounds.csv) · [逐批日志](studio/paper6_long/stages.csv) · [原始档案及路线](studio/paper6_long/) · [追加搜索](studio/paper6_long/supplement.csv)
+
+|目标数|开发组终值|新增组 6 秒|新增组同深度终值|同深度达标|额外搜索后达标|
+|---:|---:|---:|---:|---:|---:|
+|20|3.02%|10.47%|2.68%|4/5|5/5|
+|30|4.94%|13.13%|3.84%|3/5|3/5|
+|50|7.96%|33.55%|7.59%|3/5|5/5|
+|100|8.93%|53.21%|8.52%|5/5|5/5|
+
+每格按五个布点的相对间隙等权平均。新增种子为 3109、4253、5521、6827 和 7919，复用开发组的道路候选池、训练风及完整搜索规则。各组的 6 秒对照与长时程序独立启动。20 和 30 目标以低于 5% 为门槛，50 和 100 目标以低于 10% 为门槛。20 个新增实例中 3 个达到绝对容差 1e-6。仅对未达门槛的五例增加搜索，单列追加结果。当前批处理结果可从上方链接下载，下面的机队地图仍展示开发组。
+
+本次修正了单机枚举超限时的完成标志，新增主实验全部重跑，开发组保存的定价见证及完整阈值检查均通过重放。可在仓库根目录运行 `python3 -B studio/paper6_long_report.py --check` 核对主表。
+
 ## 强化版机队回放与求解实验
 
 [本地地图](http://127.0.0.1:8765/fleet) · [方法与复现](studio/ADVANCES.md) · [详细实验](studio/advances/REPORT.md) · [逐例上下界](studio/advances/bounds.csv) · [88 次限时试验](studio/advances/timing.csv) · [风分布偏移](studio/advances/shift.csv)

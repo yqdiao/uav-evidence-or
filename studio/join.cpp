@@ -63,6 +63,8 @@ extern "C" int join3(int n,int lim,const double*d,const double*B,const double*u,
         p.prepare();p.cutoff=target-base+low[k]+1e-7;
         p.dfs(n,0,0,0);
         done=done&&p.complete;info[k]=p.seen;info[k+3]=p.pool.size();
+        // A truncated pool cannot certify the three-aircraft threshold.
+        if(!done)return 0;
         if(!frontier){cols[k].swap(p.pool);continue;}
         // For a fixed covered set the joint objective depends only on fee and
         // duration. Keep the efficient frontier across all last vertices.
@@ -76,7 +78,6 @@ extern "C" int join3(int n,int lim,const double*d,const double*B,const double*u,
             minfee=r.fee;cols[k].push_back(std::move(r));
         }
         sort(cols[k].begin(),cols[k].end(),[](const Duty &x,const Duty &y){return x.red<y.red;});
-        if(!done)return 0;
     }
     array<int,3> ids{0,1,2};
     sort(ids.begin(),ids.end(),[&](int i,int j){return cols[i].size()<cols[j].size();});

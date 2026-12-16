@@ -14,9 +14,11 @@
 
 \noindent\textbf{Parameters:}
 \begin{itemize}[nosep,leftmargin=1.5em]
-\item[] $p,B_k,t_i^{\mathrm{due}}$：开启基地数、无人机 $k$ 的可用电量（Wh）、目标 $i$ 的到达软截止（min，可为负）。
+\item[] $C_j$：基地 $j$ 的最大驻机数。$p$ 为固定数量对照中指定的开启数。
+\item[] $V_{a,k},P_k$：机体 $k$ 的空速（m/s）和巡航功率（W）。
+\item[] $B_k,t_i^{\mathrm{due}}$：无人机 $k$ 的可用电量（Wh）、目标 $i$ 的到达软截止（min，可为负）。
 \item[] $\mathbf w^\omega,\pi_\omega$：情景风矢量（m/s）及概率；$\pi_\omega>0$，$\sum_\omega\pi_\omega=1$。
-\item[] $t_q^\omega,e_q^\omega,t_{iq}^{\mathrm{pre},\omega},c_{kq}^\omega$：路线总飞行时间（min）、能耗（Wh）、到达目标 $i$ 的前缀时间（min）、无人机 $k$ 的路线费用（货币）。
+\item[] $t_{kq}^\omega,e_{kq}^\omega,t_{ikq}^{\mathrm{pre},\omega},c_{kq}^\omega$：路线总飞行时间（min）、能耗（Wh）、到达目标 $i$ 的前缀时间（min）、无人机 $k$ 的路线费用（货币）。
 \item[] $\beta_T,\beta_C$：时间和费用折算系数，单位分别为min$^{-1}$和货币$^{-1}$；均严格为正。
 \item[] $\alpha\in(0,1),\lambda\ge0$：CVaR置信水平和尾部风险权重。
 \end{itemize}
@@ -33,42 +35,48 @@
 
 \subsection{数据到情景系数的转换}
 
-设节点 $a$ 的米制东、北坐标为 $\mathbf p_a$，航段位移为 $\mathbf s_{ab}=\mathbf p_b-\mathbf p_a$，距离为 $D_{ab}=\|\mathbf s_{ab}\|_2$。共同空速为 $V_a$。对 $D_{ab}>0$，令 $\hat{\mathbf s}_{ab}=\mathbf s_{ab}/D_{ab}$，则
+设节点 $a$ 的米制东、北坐标为 $\mathbf p_a$，航段位移为 $\mathbf s_{ab}=\mathbf p_b-\mathbf p_a$，距离为 $D_{ab}=\|\mathbf s_{ab}\|_2$。机体 $k$ 的空速为 $V_{a,k}$。对 $D_{ab}>0$，令 $\hat{\mathbf s}_{ab}=\mathbf s_{ab}/D_{ab}$，则
 \begin{align}
 \mathbf w&=(u_w,v_w)^\top=-W(\sin\psi,\cos\psi)^\top,\label{eq:wind-vector}\\
 w_{\parallel,ab}&=\mathbf w^\top\hat{\mathbf s}_{ab},\qquad
 w_{\perp,ab}^2=\|\mathbf w\|_2^2-w_{\parallel,ab}^2,\label{eq:wind-components}\\
-V_{g,ab}&=w_{\parallel,ab}+\sqrt{V_a^2-w_{\perp,ab}^2},\qquad
-t_{ab}=\frac{D_{ab}}{60V_{g,ab}}.\label{eq:travel-time}
+V_{g,abk}&=w_{\parallel,ab}+\sqrt{V_{a,k}^2-w_{\perp,ab}^2},\qquad
+t_{abk}=\frac{D_{ab}}{60V_{g,abk}}.\label{eq:travel-time}
 \end{align}
-其中 $u_w,v_w$ 为风资料的东、北分量，$W=\|\mathbf w\|_2$ 为风速，$\psi$ 为从北顺时针计量的气象来向（计算三角函数前转换为弧度）；$w_{\parallel,ab}$ 为顺航向分量，$w_{\perp,ab}$ 为侧风大小，$V_{g,ab}$ 为地速。速度以m/s计，式中的60将秒换为分钟。零距离航段取 $t_{ab}=0$。风域条件保证正地速；不同方向的航段分别计算。原始风的高度、位置和版本随实例保存，区域代理风不作未经数据支持的航高或地形订正。
+其中 $u_w,v_w$ 为风资料的东、北分量，$W=\|\mathbf w\|_2$ 为风速，$\psi$ 为从北顺时针计量的气象来向（计算三角函数前转换为弧度）；$w_{\parallel,ab}$ 为顺航向分量，$w_{\perp,ab}$ 为侧风大小，$V_{g,abk}$ 为地速。速度以m/s计，式中的60将秒换为分钟。零距离航段取 $t_{abk}=0$。为核对软件的航时矩阵，令 $\Delta_k=V_{a,k}^2-W^2>0$，将式\eqref{eq:travel-time}的分母有理化即可得到程序采用的形式：
+\begin{equation}
+t_{abk}=\frac{\sqrt{(\mathbf w^\top\mathbf s_{ab})^2+\Delta_kD_{ab}^2}
+-\mathbf w^\top\mathbf s_{ab}}{60\Delta_k}.
+\label{eq:matrix-time}
+\end{equation}
+风域条件保证正地速；不同方向的航段分别计算。原始风的高度、位置和版本随实例保存，区域代理风不作未经数据支持的航高或地形订正。
 
 由速度合成关系可得
 \begin{equation}
-\frac{D_{ab}}{60(V_a+W)}\le t_{ab}\le\frac{D_{ab}}{60(V_a-W)}.
+\frac{D_{ab}}{60(V_{a,k}+W)}\le t_{abk}\le\frac{D_{ab}}{60(V_{a,k}-W)}.
 \label{eq:arc-time-bounds}
 \end{equation}
 此外，以下性质保证后续覆盖定理中的删点操作有效。
 \begin{lemma}[有向飞行时间的三角不等式]\label{lem:wind-triangle}
-在假设\ref{ass:wind-domain}与\ref{ass:physical}下，任意节点 $a,b,c$ 满足 $t_{ac}\le t_{ab}+t_{bc}$。
+在假设\ref{ass:wind-domain}与\ref{ass:physical}下，对同一机体 $k$，任意节点 $a,b,c$ 满足 $t_{ack}\le t_{abk}+t_{bck}$。
 \end{lemma}
 \begin{proof}
-由速度合成，$\|\mathbf s_{ab}-60t_{ab}\mathbf w\|_2\le60V_at_{ab}$，航段 $b\to c$ 同理。相加并用三角不等式，得 $\|\mathbf s_{ac}-60(t_{ab}+t_{bc})\mathbf w\|_2\le60V_a(t_{ab}+t_{bc})$。故以不超过 $V_a$ 的空速可在 $t_{ab}+t_{bc}$ 分钟内直达 $c$。当 $\|\mathbf w\|_2<V_a$ 时，最短直飞在空速为 $V_a$ 时取得，对应式\eqref{eq:travel-time}。假设\ref{ass:physical}保证该直飞弧允许执行，结论成立。
+由速度合成，$\|\mathbf s_{ab}-60t_{abk}\mathbf w\|_2\le60V_{a,k}t_{abk}$，航段 $b\to c$ 同理。相加并用三角不等式，得 $\|\mathbf s_{ac}-60(t_{abk}+t_{bck})\mathbf w\|_2\le60V_{a,k}(t_{abk}+t_{bck})$。故以不超过 $V_{a,k}$ 的空速可在 $t_{abk}+t_{bck}$ 分钟内直达 $c$。当 $\|\mathbf w\|_2<V_{a,k}$ 时，最短直飞在空速为 $V_{a,k}$ 时取得，对应式\eqref{eq:travel-time}。假设\ref{ass:physical}保证该直飞弧允许执行，结论成立。
 \end{proof}
 
 对路线 $q=(j,i_1,\ldots,i_m,j)$，记 $j(q)=j$ 为基地，$I(q)$ 为目标集，$A(q)$ 为航段集。若 $i=i_{m_i}$ 且 $i_0=j$，则
 \begin{align}
-t_q&=\sum_{(a,b)\in A(q)}t_{ab},\label{eq:duration}\\
-e_q&=\frac{P_f}{60}t_q,\label{eq:energy}\\
-t_{iq}^{\mathrm{pre}}&=\sum_{v=1}^{m_i}t_{i_{v-1},i_v},\label{eq:arrival-offset}\\
-c_{kq}&=c_e e_q+\gamma_k t_q
-=\left(\frac{c_eP_f}{60}+\gamma_k\right)t_q.\label{eq:route-cost}
+t_{kq}&=\sum_{(a,b)\in A(q)}t_{abk},\label{eq:duration}\\
+e_{kq}&=\frac{P_k}{60}t_{kq},\label{eq:energy}\\
+t_{ikq}^{\mathrm{pre}}&=\sum_{v=1}^{m_i}t_{i_{v-1},i_v,k},\label{eq:arrival-offset}\\
+c_{kq}&=c_e e_{kq}+\gamma_k t_{kq}
+=\left(\frac{c_eP_k}{60}+\gamma_k\right)t_{kq}.\label{eq:route-cost}
 \end{align}
-$P_f\ge0$ 为共同巡航功率（W），$c_e\ge0$ 为补能电价（货币/Wh），$\gamma_k\ge0$ 为非能源飞行占用费率（货币/min）。起降、拍照和换电采用零操作时间假设，路线仅累计飞行时间和能耗，迟到依据到达前缀计算。机型 $h$ 的标称电池容量 $B_h^0$ 与储备比例 $\rho_h\in[0,1)$ 转换为可用容量 $B_h=(1-\rho_h)B_h^0>0$；机体 $k\in K_h$ 继承 $B_k=B_h$、$\gamma_k=\gamma_h$。这些原始设备和费用数据均用于系数计算，优化阶段直接使用 $B_k,e_q,c_{kq}$。
+$P_k>0$ 为机体 $k$ 的巡航功率（W），$c_e\ge0$ 为补能电价（货币/Wh），$\gamma_k\ge0$ 为非能源飞行占用费率（货币/min）。起降、拍照和换电采用零操作时间假设，路线仅累计飞行时间和能耗，迟到依据到达前缀计算。机型 $h$ 的标称电池容量 $B_h^0$ 与储备比例 $\rho_h\in[0,1)$ 转换为可用容量 $B_h=(1-\rho_h)B_h^0>0$；机体 $k\in K_h$ 继承 $B_k=B_h$、$\gamma_k=\gamma_h$。这些原始设备和费用数据均用于系数计算，优化阶段直接使用 $B_k,e_{kq},c_{kq}$。
 
 \begin{equation}
 \begin{aligned}
-\mathcal R_k&=\{q:q\text{ 为允许的非空基本闭合路线},\ e_q\le B_k\},\\
+\mathcal R_k&=\{q:q\text{ 为允许的非空基本闭合路线},\ e_{kq}\le B_k\},\\
 \mathcal R_k(i)&=\{q\in\mathcal R_k:i\in I(q)\}.
 \end{aligned}
 \label{eq:route-set}
@@ -77,17 +85,20 @@ $P_f\ge0$ 为共同巡航功率（W），$c_e\ge0$ 为补能电价（货币/Wh�
 
 \subsection{部署与路径调度约束}
 
-配置须满足 $p\in\mathbb Z$、$1\le p\le\min\{|J|,\min_{h\in H}n_h\}$。第一阶段部署集 $X$ 定义为
+第一阶段部署集 $X$ 的基本约束为
+\begin{align}
+\sum_{j\in J}z_{jk}&=1 && k\in K,\label{eq:station}\\
+y_j\le\sum_{k\in K}z_{jk}&\le C_jy_j && j\in J,\label{eq:cap}\\
+y_j,\ z_{jk}&\in\{0,1\} && j\in J,\ k\in K.\label{eq:firstdomain}
+\end{align}
+式\eqref{eq:station}为每架机指定唯一基地。式\eqref{eq:cap}规定启用与驻机的双向关系，故 $y$ 由 $z$ 唯一决定。这里 $C_j$ 为非负整数。基地无额外开启费，机体可以在第二阶段闲置。性能与费用完全相同且服务资格相同的机体按驻地编号非降序排列，可消除同型机互换形成的对称解。
+
+为分别识别基地数量与机型配置的影响，引入两项可选政策：
 \begin{align}
 \sum_{j\in J}y_j&=p,\label{eq:open}\\
-\sum_{j\in J}z_{jk}&=1 && k\in K,\label{eq:station}\\
-y_j\le\sum_{k\in K_h}z_{jk}&\le n_h y_j
-&& j\in J,\ h\in H,\label{eq:typecomplete}\\
-y_j&\in\{0,1\},\quad z_{jk}\in\{0,1\}
-&& j\in J,\ k\in K.\label{eq:firstdomain}
+\sum_{k\in K_h}z_{jk}&\ge y_j && j\in J,\ h\in H.\label{eq:typecomplete}
 \end{align}
-
-式\eqref{eq:open}选择 $p$ 个基地，式\eqref{eq:station}为每架机体指定唯一驻地，式\eqref{eq:typecomplete}要求各开启基地至少配置每种机型一架，并禁止向关闭基地驻机。该政策使 $y$ 由 $z$ 唯一确定。满足上述配置条件可保证 $X\ne\varnothing$；目标能否覆盖还取决于各情景下的电池可达性。
+固定数量实验只附加式\eqref{eq:open}。配齐基准同时附加式\eqref{eq:typecomplete}，此时须有 $p\le\min_h n_h$ 且每个启用基地能容纳所有类型。两架同型机、固定开启两处时，每处恰驻一架。异质机队主实验仅用式\eqref{eq:station}--\eqref{eq:firstdomain}。若第一阶段无合法驻机组合，模型即不可行。
 
 给定部署和一个风情景，第二阶段满足
 \begin{align}
@@ -105,9 +116,9 @@ x_{krq}&\in\{0,1\},\quad u_{kr}\in\{0,1\}
 
 式\eqref{eq:route-select}使每个启用槽选择一条路线，式\eqref{eq:slot-prefix}使启用槽连续排列，式\eqref{eq:route-home}限定路线从驻机基地出发并返回，式\eqref{eq:coverage}保证每个目标恰好访问一次。无人机可以闲置。电池与无子环条件已包含在 $\mathcal R_k$ 中，无需重复设置。全机队非空路线数不超过 $n$，故每架机体使用 $n$ 个槽足够。
 
-令 $t_{\max}$ 为当前情景的最大航段时间，$D_{\max}$ 为节点间最大距离，定义
+令 $t_{\max}$ 为当前情景在全部机体和航段上的最大飞行时间，$D_{\max}$ 为节点间最大距离，定义
 \begin{equation}
-t^{\mathrm{ub}}=2nt_{\max}\le\frac{nD_{\max}}{30(1-\kappa)V_a}.
+t^{\mathrm{ub}}=2nt_{\max}\le\frac{nD_{\max}}{30(1-\kappa)V_{\min}}.
 \label{eq:time-bound}
 \end{equation}
 一条访问 $m$ 个目标的闭合路线有 $m+1$ 个航段，全部路线合计至多 $2n$ 个航段，因此 $t^{\mathrm{ub}}$ 是累计飞行时间和最早调度时刻的有效上界。静态风、无释放时刻和无共享资源冲突使等待没有收益，可以采用以下最早衔接调度：
@@ -115,7 +126,7 @@ t^{\mathrm{ub}}=2nt_{\max}\le\frac{nD_{\max}}{30(1-\kappa)V_a}.
 t_{k1}&=0 && k\in K,\label{eq:start}\\
 t_{kr}&=t_{k,r-1}^{\mathrm{ret}}
 && k\in K,\ r=2,\ldots,n,\label{eq:turnaround}\\
-t_{kr}^{\mathrm{ret}}&=t_{kr}+\sum_{q\in\mathcal R_k}t_q x_{krq}
+t_{kr}^{\mathrm{ret}}&=t_{kr}+\sum_{q\in\mathcal R_k}t_{kq} x_{krq}
 && k\in K,\ r\in R,\label{eq:finish}\\
 0\le t_{kr}&\le t_{kr}^{\mathrm{ret}}\le t^{\mathrm{ub}}
 && k\in K,\ r\in R.\label{eq:bounds}
@@ -135,7 +146,7 @@ t_{krq}^{\mathrm{sel}}&\ge t_{kr}-t^{\mathrm{ub}}(1-x_{krq}),
 \begin{align}
 t_i^{\mathrm{arr}}&=\sum_{k\in K}\sum_{r\in R}
 \sum_{q\in\mathcal R_k(i)}
-\left(t_{krq}^{\mathrm{sel}}+t_{iq}^{\mathrm{pre}} x_{krq}\right)
+\left(t_{krq}^{\mathrm{sel}}+t_{ikq}^{\mathrm{pre}} x_{krq}\right)
 && i\in I,\label{eq:arrival}\\
 t_i^{\mathrm{late}}&\ge t_i^{\mathrm{arr}}-t_i^{\mathrm{due}},\quad t_i^{\mathrm{late}}\ge0
 && i\in I,\label{eq:late}\\
@@ -167,9 +178,9 @@ Q_\omega(y,z)&=\min\{\ell_\omega:\text{第二阶段变量}\in\mathcal Y_\omega(y
 X_{\mathrm F}&=\{(y,z)\in X:\mathcal Y_\omega(y,z)\ne\varnothing,\ \forall\omega\in\Omega\}.
 \label{eq:feasible-deployments}
 \end{align}
-不可行时约定 $Q_\omega(y,z)=+\infty$。模型要求全部保留情景均有可行补救，软截止只增加损失。对可行部署，令 $\gamma_{\max}=\max_k\gamma_k$，由式\eqref{eq:time-bound}可得
+不可行时约定 $Q_\omega(y,z)=+\infty$。模型要求全部保留情景均有可行补救，软截止只增加损失。对可行部署，令 $f_{\max}=\max_k(c_eP_k/60+\gamma_k)$，由式\eqref{eq:time-bound}可得
 \begin{align}
-\overline C_\omega&=\left(\frac{c_eP_f}{60}+\gamma_{\max}\right)t^{\mathrm{ub},\omega},\label{eq:cost-bound}\\
+\overline C_\omega&=f_{\max}\,t^{\mathrm{ub},\omega},\label{eq:cost-bound}\\
 0\le Q_\omega(y,z)&\le\overline\ell_\omega
 =\beta_T\left(t^{\mathrm{ub},\omega}+\frac1n\sum_i[t^{\mathrm{ub},\omega}-t_i^{\mathrm{due}}]_+\right)
 +\beta_C\overline C_\omega.
@@ -211,3 +222,33 @@ $\eta$ 是所有情景共用的损失阈值，CVaR为最差 $1-\alpha$ 概率质
 \label{eq:tail-dual}
 \end{align}
 $\varpi_\omega$ 是情景 $\omega$ 纳入尾部的概率质量；$\tau_\omega^{\mathrm{tail}}=\varpi_\omega/\pi_\omega\in[0,1]$ 为纳入比例。尾部按损失从高到低吸收概率，分位边界允许仅吸收部分质量，并列按固定规则处理。尾部随部署改变，由损失排序确定。对偶权重非负，故 $\mathfrak R$ 对各情景损失单调不减，这一性质支持第\ref{sec:lbbd}节的独立情景求解和上下界聚合。
+
+\subsection{用于直接求解的弧模型}\label{sec:compact-arc}
+
+为与分解算法比较，直接求解时把每个情景的架次序列压缩成逐机访问链。在同一条链中，相邻两个目标之间可以直接飞行，也可以先返回驻地换电。下文给出确定性等价式\eqref{eq:DE}中这一替换的逻辑约束。直接对照程序针对两架A型、一架B型、目标坐标互异、共同软截止和相同单位飞行费用的配置。它同时优化所有情景并共享驻机变量。
+
+省略情景索引。令 $G_{ik},S_{ik},E_{ik}$ 分别表示目标 $i$ 归属机体 $k$、为其首个或末个目标。$A_{il}$ 表示 $l$ 在链上紧跟 $i$，$R_l$ 表示访问 $l$ 前返航换电。以上变量均为二元变量。以 $\iota_i=\sum_k kG_{ik}$ 表示所属机体编号。链满足
+\begin{align}
+\sum_kG_{ik}&=1,\quad S_{ik},E_{ik}\le G_{ik},\quad R_i+\sum_kS_{ik}\le1,\label{eq:arc-owner}\\
+\sum_k S_{ik}+\sum_{l\ne i}A_{li}&=1,\qquad
+\sum_k E_{ik}+\sum_{l\ne i}A_{il}=1,\label{eq:arc-flow}\\
+\sum_i S_{ik}&=\sum_i E_{ik}\le1,\qquad A_{il}=1\ \Longrightarrow\ \iota_l\ge\iota_i.\label{eq:arc-chain}
+\end{align}
+式\eqref{eq:arc-flow}使每个目标各有一个前驱和后继，首末位置分别用起点和终点标记代替。由式\eqref{eq:arc-chain}，
+$\sum_{i,l:i\ne l}A_{il}(\iota_l-\iota_i)=\sum_k k\sum_i(E_{ik}-S_{ik})=0$。
+左侧每项非负，故每条选中弧两端必属同一机体。
+
+对机体 $k$，记其驻地为 $j_k$，可用续航分钟数为 $L_k=60B_k/P_k$。给定 $G_{ik}=1$，用 $t_i$ 简写到达时刻，$t_i^{\rm use}$ 表示本架次累计飞行时间，$t_k^{\rm fin}$ 为最后返航时刻。相应的时间约束为
+\begin{align}
+t_i\ge t_i^{\rm use}&\ge t_{j_k,i,k},\qquad
+t_i^{\rm use}+t_{i,j_k,k}\le L_k,\qquad
+t^{\rm end}\ge t_k^{\rm fin}\ge t_i+t_{i,j_k,k},\label{eq:arc-res}\\
+A_{il}=1,\ R_l=0\ &\Longrightarrow\
+t_l\ge t_i+t_{ilk},\quad t_l^{\rm use}\ge t_i^{\rm use}+t_{ilk},\label{eq:arc-direct}\\
+A_{il}=1,\ R_l=1\ &\Longrightarrow\
+t_l\ge t_i+t_{i,j_k,k}+t_{j_k,l,k}.\label{eq:arc-reset}
+\end{align}
+式\eqref{eq:arc-reset}保留累计时钟，换电后的资源消耗由式\eqref{eq:arc-res}重新计起。由引理\ref{lem:wind-triangle}，任意可行架次到达中间目标后都有足够电量直接返航，故逐点预留返航电量不排除可行路线。上式中的驻地航时用 $\sum_jz_{jk}t_{jik}$ 和 $\sum_jz_{jk}t_{ijk}$ 选取。实现中以变量界线性化条件约束，例如直接飞行的时钟不等式可放松
+$(t^{\rm ub}+t_{ilk})(1-A_{il}+R_l+1-G_{ik})$。时钟和返航时刻限制在 $[0,t^{\rm ub}]$ 内，本架次已飞分钟数限制在 $[0,L_k]$ 内，未出动机体的返航时刻可取零。
+
+目标坐标互异时，沿选中弧的时钟严格递增，因而没有孤立子环。按换电标记切分各链并从零开始最早执行，所得时间不大于上述变量值，且满足电池限制。反向串接各架次并标记返航位置，可构造相同损失的链解。零操作时间下每架机的最早最终返航时刻等于其累计飞行分钟数，故式\eqref{eq:operatingcost}可写成 $\sum_k(c_eP_k/60+\gamma_k)t_k^{\rm fin}$。结合迟到及返航损失的单调性，两种表示具有相同的整数最优值。若多个目标共址，零时长子环可能破坏此论证，须增加顺序约束或改用显式记录已访问目标的算法。
