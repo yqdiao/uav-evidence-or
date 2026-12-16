@@ -59,7 +59,7 @@ def check():
                 dual=np.array([rng.uniform(-.05,.9) for _ in pts])
                 valid=(ks==k)&((~can)@A[:n]==0)
                 ref=(c+(a-.015)*G[k]-dual@A[:n])[valid].min()
-                for sparse,labels in itertools.product((False,True),(2,20000000)):
+                for sparse,labels in itertools.product((False,True,"time"),(2,20000000)):
                     path,val,lb,closed,_=bf.price(t,dual,can,B,a,labels,sparse)
                     tm,fee=bf.measure(t,B,path)
                     assert abs(fee+(a-.015)*tm-sum(dual[abs(x)-1] for x in path)-val)<1e-8

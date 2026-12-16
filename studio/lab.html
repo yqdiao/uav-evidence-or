@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>实验中心 · 风迹</title>
 <link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/lab.css">
-<script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/extension.js"></script><script defer src="/frontier.js"></script><script defer src="/lab.js"></script><style>.town{text-align:center;color:#768689;font:550 11px/18px 'PingFang SC',sans-serif;text-shadow:0 0 4px white,0 1px white;letter-spacing:1px}</style></head>
+<script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/extension.js"></script><script defer src="/frontier.js"></script><script defer src="/parallel.js"></script><script defer src="/lab.js"></script><style>.town{text-align:center;color:#768689;font:550 11px/18px 'PingFang SC',sans-serif;text-shadow:0 0 4px white,0 1px white;letter-spacing:1px}</style></head>
 <body>
 <header><div class="bar">
 <a class="brand" href="/"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#073c40"/><path d="M5 19 29 7 17 31 15 21Z" fill="#72efcd"/><path d="m5 19 10 2L29 7Z" fill="white"/><path d="m6 28 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>风迹</a>
@@ -12,7 +12,7 @@
 </div></header>
 <main>
 <div class="intro"><div><small class="kicker">澳门 &nbsp;/&nbsp; 历史仿真</small><h1 id="heading">风险偏好与部署</h1></div>
-<div class="tabs"><button data-tab="decision" class="active">部署比较</button><button data-tab="scaleup">扩容回测</button><button data-tab="frontier">风险实验</button><button data-tab="evidence">证据诊断</button><button data-tab="history">事件回放</button><button data-tab="speed">求解验证</button></div></div>
+<div class="tabs"><button data-tab="decision" class="active">部署比较</button><button data-tab="scaleup">扩容回测</button><button data-tab="frontier">风险实验</button><button data-tab="parallel">并行求解</button><button data-tab="evidence">证据诊断</button><button data-tab="history">事件回放</button><button data-tab="speed">求解验证</button></div></div>
 <div id="notice" role="status">正在读取本地实验档案…</div>
 <section id="decision" hidden>
 <div class="filter">
@@ -59,6 +59,24 @@
 </div>
 <article class="detail"><div class="title"><h2>候选基地与机队规模</h2><a class="btn" download href="/extension/comparison.csv">逐风暴对照 ↓</a></div><div id="resourceTable"></div></article>
 <article class="detail"><div class="title"><h2>10 目标 · 精确补救回测</h2><a class="btn" href="/extension/rolling.csv" download>年度明细 ↓</a></div><div id="foldTable"></div></article>
+</section>
+<section id="parallel" hidden>
+<div class="filter">
+<label>布点种子<select id="fleetSeed"></select></label><label>目标数<select id="fleetSize"></select></label>
+<label>基地容量<select id="fleetCap"><option value="1">1 / 2 / 1 / 2</option><option value="0">1 / 1 / 1 / 1</option></select></label>
+<label>风险设定<select id="fleetRisk"></select></label><a download href="/parallel/policies.csv">300 组结果 ↓</a>
+</div>
+<article class="detail"><div class="title"><h2 id="fleetTitle"></h2><span id="fleetState"></span></div><div id="fleetStats"></div><div id="fleetNote" class="desc"></div></article>
+<div class="grid">
+<article class="compare"><div class="title"><h2>五个种子的相对间隙</h2><a download href="/parallel/bounds.csv">强化过程 ↓</a></div>
+<div id="fleetBars"></div><div class="desc" id="fleetRange"></div></article>
+<article class="compare"><div class="title"><h2>主问题上下界</h2><span class="sub">基准设置</span></div>
+<div id="fleetChart"></div><div class="desc">图中固定容量 1 / 2 / 1 / 2，λ = 0.5，α = 90%，ρ = 0。前 24 轮遍历驻机组合，虚线后为追加定价。</div></article>
+</div>
+<article class="detail"><div class="title"><h2>同一布点下的风险对照</h2><span class="sub">30 个训练情景 · 5 场留出风暴 · 125 个小时</span></div>
+<div id="fleetRows"></div><div class="desc">ρ 表示允许重新分配的概率质量，仅调整训练 CVaR。留出列统一按原始小时等权计算。10 目标使用动态规划复核，较大规模使用可行路线估计。</div></article>
+<article class="detail"><div class="title"><h2>本机复算</h2><button id="fleetRun">运行前两轮</button></div>
+<div class="desc">按所选设置试算两轮，每轮并行处理 30 个情景。采用限额定价，结果单独导出，不替换完整归档。</div><div id="fleetReply" role="status"></div></article>
 </section>
 <section id="frontier" hidden>
 <div class="grid">

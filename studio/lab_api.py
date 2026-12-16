@@ -37,8 +37,8 @@ def audit():
             raise ValueError('archive changed')
     import verify_blocks
     rows=verify_blocks.verify(ROOT/'extension')
-    import verify_frontier
-    return dict(counts,frontier=verify_frontier.quick(),storm_rows=rows,extension=extended,extension_hashes=summary['checksums'],files={p.name:engine.digest(p.read_bytes()) for p in sorted(folder.glob('*.json'))})
+    import verify_frontier,verify_parallel
+    return dict(counts,parallel=verify_parallel.quick(),frontier=verify_frontier.quick(),storm_rows=rows,extension=extended,extension_hashes=summary['checksums'],files={p.name:engine.digest(p.read_bytes()) for p in sorted(folder.glob('*.json'))})
 
 def frontier_solve(args):
     import price_trials as trials, exact_price, verify_frontier as vf
@@ -50,3 +50,11 @@ def frontier_solve(args):
     if r['seed']!=42 or r['j']!=j:raise ValueError('index mismatch')
     result=trials.solve(r)
     return dict(result,points=trials.nodes[42],bases=trials.bases[:4],wind=trials.wind[j])
+
+def fleet_solve(args):
+    import campaign,parallel_fleet as pf,large_lbbd,parallel_risk as risk
+    seed,n,cap,ix=[args[k] for k in ('seed','n','cap','ix')]
+    if any(type(v)!=int for v in (seed,n,cap,ix)) or seed not in campaign.SEEDS or n not in campaign.SIZES or cap not in (0,1) or ix not in range(len(risk.GRID)):
+        raise ValueError('outside fleet grid')
+    lam,rho=risk.GRID[ix]
+    return large_lbbd.solve_fleet(pf.instance(seed,n,cap=cap),workers=3,lam=lam,radius=rho,limit=2,polish=0,full=False,mode='limited')

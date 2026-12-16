@@ -4,9 +4,17 @@
 
 [快速启动](#快速启动) · [操作指南](#操作指南) · [复现实验](#复现实验) · [65 窗口结果](studio/windows_r.csv) · [中文论文](manuscript/main.pdf) · [数据与原始文件](DATA.md) · [历史实验](docs/research.md)
 
+## 异质机队与并行 LBBD
+
+[打开本地实验](http://127.0.0.1:8765/lab#parallel) · [完整报告](studio/parallel/REPORT.md) · [算法与复现](studio/PARALLEL.md) · [逐组上下界](studio/parallel/bounds.csv) · [300 组策略](studio/parallel/policies.csv)
+
+![按种子、目标规模、容量和风险设定检查上下界](docs/images/parallel.png)
+
+四个候选基地配置两架 A 型和一架 B 型无人机。固定容量 (1,2,1,2)、α = 90%、λ = 0.5，五个种子在 20、30、50、100 目标下的平均相对间隙分别为 8.84%、13.35%、12.58%、16.25%。10 目标全部达到绝对容差，其他规模保留可行解和有效界。每组沿用同一训练风分布，目标是受控道路布点，未开展人工标注。实验中心可切换配置、下载记录或离线重跑前两轮。
+
 ## 风险敏感性、机型与基地容量
 
-[本地交互实验](http://127.0.0.1:8765/lab#frontier) · [最新计算报告](studio/frontier/REPORT.md) · [算法与复现](studio/FRONTIER.md) · [精确定价](studio/frontier/exact.csv) · [风险网格](studio/frontier/sensitivity.csv) · [风场原件](studio/frontier/cds.json)
+[本地交互实验](http://127.0.0.1:8765/lab#frontier) · [前期计算报告](studio/frontier/REPORT.md) · [算法与复现](studio/FRONTIER.md) · [精确定价](studio/frontier/exact.csv) · [风险网格](studio/frontier/sensitivity.csv) · [风场原件](studio/frontier/cds.json)
 
 ![选择参数后查看驻机变化和样本外损失](docs/images/frontier.png)
 

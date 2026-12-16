@@ -10,7 +10,7 @@ const desc=x=>'<p class="desc">'+x+'</p>'
 const names=['风险中性','风险规避']
 const states={A:'已发生',R:'恢复',F:'预报',P:'防备',N:'否认',U:'不明确',review:'待复核'}
 const status={OPTIMAL_TOL:'容差内最优',INFEASIBLE:'不可行',TIME_LIMIT:'达到时限',LIMIT:'达到时限',NO_ADMITTED_TARGET:'无准入点',FEASIBLE_LIMIT:'可行 · 未证最优'}
-const tabs={frontier:["风险敏感性与分支定价","summary"],scaleup:['扩容与独立风暴回测','summary'],decision:['风险偏好与部署','training'],evidence:['证据诊断','diagnoses'],history:['历史事件回放','history'],speed:['求解器验证','benchmark']}
+const tabs={parallel:['异质机队与并行 LBBD','summary'],frontier:["风险敏感性与分支定价","summary"],scaleup:['扩容与独立风暴回测','summary'],decision:['风险偏好与部署','training'],evidence:['证据诊断','diagnoses'],history:['历史事件回放','history'],speed:['求解器验证','benchmark']}
 let train,test,hist,perf,check,diag,dp,ablation,paired,evidence,current,which=1,page=0,layer,map
 const load=async url=>{
  const r=await fetch(url)
@@ -29,6 +29,10 @@ function show(tab){
  $('heading').textContent=tabs[tab][0]
  $('export').href='/results/'+(tab==='decision'&&$('sample').value!=='train'?'holdout':tabs[tab][1])+'.json'
  if(tab==='decision'){map.invalidateSize();render()}
+ if(tab==='parallel'){
+   $('export').href='/parallel/summary.json'
+   initParallel().catch(e=>{$('notice').textContent=e.message})
+ }
  if(tab==='frontier'){
    $('export').href='/frontier/summary.json'
    initFrontier().catch(e=>{$('notice').textContent=e.message})

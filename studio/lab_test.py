@@ -79,6 +79,23 @@ with sync_playwright() as pw:
     with p.expect_download() as solved:p.click('#dutyDownload')
     case=json.load(open(solved.value.path()))
     assert len(case['plan'])==3 and abs(case['ub']-case['reference'])<2.e-7
+    p.click('[data-tab="parallel"]')
+    p.wait_for_selector('#fleetBars button')
+    assert p.locator('#fleetBars button').count()==5 and p.locator('#fleetRows tbody tr').count()==6
+    assert '14.93%' in p.inner_text('#fleetStats')
+    p.evaluate('window.scrollTo(0,0)')
+    p.screenshot(path=out/'parallel.png')
+    p.click('[data-seed="73"]')
+    p.select_option('#fleetCap','0')
+    p.select_option('#fleetSize','20')
+    p.select_option('#fleetRisk','3')
+    assert '12 个候选' in p.inner_text('#fleetNote')
+    p.click('#fleetRun')
+    p.wait_for_selector('#fleetSave',timeout=60000)
+    with p.expect_download() as solved:p.click('#fleetSave')
+    a=json.load(open(solved.value.path()))
+    assert a['instance']['seed']==73 and a['risk']==[.9,.5,.025] and len(a['trace'])==2
+    assert all(len(b)==30 for b in a['batches']) and a['result']['lb']<=a['result']['ub']
     p.click('[data-tab="speed"]')
     p.wait_for_selector('#bench table')
     assert p.locator('#extra table').first.locator('tbody tr').count()==2
@@ -87,6 +104,7 @@ with sync_playwright() as pw:
     with p.expect_download() as output:p.click('#saveAudit')
     audit=json.load(open(output.value.path()))
     assert audit['plans']==3650 and audit['storm_rows']==792 and audit['extension']['matched']==15
+    assert audit['parallel']['training']==18000 and audit['parallel']['dp']==3600
     assert audit['frontier']['exact']==1224
     assert audit['extension']['iteration_pairs']==2250
     p.screenshot(path=out/'performance.png')
@@ -106,7 +124,7 @@ with sync_playwright() as pw:
     p.select_option('#size','20')
     p.wait_for_timeout(600)
     p.screenshot(path=out/'mobile-lab.png')
-    for tab in ('decision','scaleup','frontier','speed','evidence','history'):
+    for tab in ('decision','scaleup','frontier','parallel','speed','evidence','history'):
         p.click('[data-tab="'+tab+'"]')
         p.wait_for_selector('#'+tab)
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab

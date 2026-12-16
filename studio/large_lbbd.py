@@ -48,3 +48,43 @@ def solve(points,winds,alpha=.9,lam=.5,battery=90,workers=2,options=None):
     paper_solver.validate(c)
     with ProcessPoolExecutor(max_workers=workers,mp_context=multiprocessing.get_context('spawn')) as pool:
         return decompose(c,pool,options or campaign.OPTIONS,alpha,lam,battery)
+
+def solve_fleet(instance, *, workers=4, alpha=.9, lam=.5, radius=0., mode='auto',
+                full=True, limit=None, polish=6, extended=None, executor=None, log=False):
+    """Heterogeneous counterpart of solve. Supply one common fleet, not one per site."""
+    from contextlib import nullcontext
+    import parallel_fleet as pf
+    from polish_master import strengthen
+    from mixed_master import Master,score
+    if not 1<=workers<=16 or (limit is not None and limit<1) or polish<0:
+        raise ValueError('invalid work budget')
+    if mode=='exact' and instance['n']>11:raise ValueError('use limited for large instances')
+    with (pf.pool(workers) if executor is None else nullcontext(executor)) as pool:
+        x=pf.solve(instance,pool,lam,alpha,radius,mode,full,limit,log)
+        if not polish or x['mode']=='exact' or x['result'] is None:return x
+        m=Master(instance['kinds'],instance['capacity'],[w['p'] for w in instance['winds']],alpha,lam,radius)
+        batches={b[0]['i']:b for b in x['batches']}
+        for i,b in batches.items():m.apply(i,b)
+        x['extra']=[];seen=set()
+        for _ in range(polish):
+            s=m.optimize()
+            if s['best'] is None or s['ub']-s['lb']<=1e-6:break
+            candidates=sorted(m.upper,key=lambda i:score(m.theta[i],m.p,*m.risk)['value'])
+            order=([s['master']] if not seen else [])+[s['best']]+candidates
+            i=next((k for k in order if k in m.upper and k not in seen),None)
+            if i is None:break
+            seen.add(i)
+            tic=time.monotonic()
+            rows=list(pool.map(strengthen,[(instance,x['homes'][i],i,r) for r in batches[i]]))
+            m.refine(i,rows)
+            x['extra'].append(dict(i=i,rows=rows,before=s,seconds=time.monotonic()-tic))
+        if extended or (extended is None and instance['n'] in (20,30,50,100) and instance['kinds']==[0,0,1]):
+            from chain import continue_master
+            continue_master(x,m,pool)
+            x['seconds']+=sum(t['seconds'] for t in x['passes'])
+        x['first_result']=x['result']
+        x['final']=m.milp()
+        x['result']=m.optimize()
+        x['seconds']+=sum(b['seconds'] for b in x['extra'])
+        if x['result']['ub'] is not None and x['result']['ub']-x['result']['lb']<=1e-6:x['status']='OPTIMAL_TOL'
+        return x
