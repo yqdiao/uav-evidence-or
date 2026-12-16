@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机队回放 · 风迹</title>
+<link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/field.css">
+<script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/field.js"></script></head>
+<body>
+<header>
+<a href="/" class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#073c40"/><path d="M5 19 29 7 17 31 15 21Z" fill="#72efcd"/><path d="m5 19 10 2L29 7Z" fill="white"/><path d="m6 28 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>风迹</a>
+<nav><a href="/">地图工作台</a><a href="/lab#parallel">实验中心</a><a aria-current="page" href="/fleet">机队回放</a></nav>
+<button id="save" disabled><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M10 1v12m-5-5 5 5 5-5M2 12v6h16v-6"/></svg><span>导出</span> GeoJSON</button>
+</header>
+<main>
+<aside>
+<div class="head"><small>澳门 &nbsp; / &nbsp; 受控布点仿真</small><h1>异质机队调度</h1></div>
+<div class="form"><label>巡检目标<select id="size"></select></label><label>布点种子<select id="seed"></select></label></div>
+<div id="policy"><button data-risk="0">风险中性</button><button data-risk="1">风险规避</button></div>
+<section>
+<h2>部署方案 <small id="weight"></small></h2>
+<div id="bounds"></div>
+<div id="certificate"></div>
+</section>
+<section><h2>机队航线 <button id="reset">显示全部</button></h2><div id="routes"></div>
+<p id="caption"></p></section>
+<section><h2>当前风况 <small id="windTag"></small></h2>
+<div id="stats"></div><p id="source"></p></section>
+<footer><a href="/advances/bounds.csv" download>训练上下界 ↓</a><a href="/advances/shift.csv" download>风分布偏移 ↓</a></footer>
+</aside>
+<article>
+<div class="tools"><select id="sample" aria-label="风样本"></select><button id="prev" aria-label="上个风情景">‹</button><select id="wind" aria-label="风情景"></select><button id="next" aria-label="下个风情景">›</button>
+<label><input type="checkbox" id="eta">到达时间</label><label><input type="checkbox" id="late" checked>突出迟到</label></div>
+<div class="view">
+<div id="map"></div><div id="compass"></div><button id="fit" title="查看全部航线" aria-label="查看全部航线">⛶</button>
+<div class="legend"><b> B </b>驻机基地 <i></i>待巡检 <i class="filled"></i>已到达 <span id="delayKey"><i class="delay"></i> 迟到</span></div>
+</div>
+<div class="timeline"><button id="play" aria-label="播放或暂停">▶</button><div class="readout"><strong id="now">00:00</strong><span id="max"></span></div>
+<div class="track"><input id="clock" type="range" value="0" min="0" max="1" step=".001" aria-label="飞行时间"><div id="ticks"></div></div>
+<select id="speed" aria-label="播放倍速"><option>5×</option><option selected>15×</option><option>30×</option><option>60×</option></select><strong id="progress"></strong></div>
+</article></main><div role="status" id="loading">正在读取本地路线…</div>
+</body></html>

@@ -1,0 +1,1 @@
+{"build":0.030076124996412545,"variables":97693,"binaries":88512,"rows":333338,"status":"LIMIT","lb":0.0,"ub":null,"elapsed":5.673729375004768,"end":5.674405291996663,"wall":5.7593704579921905,"method":"milp","n":50,"seed":911,"seconds":6,"threads":4,"sha":"8d77ca8013c1c9dbe19d127b549ab5814cb1b03317b3a87a810905790250c283"}

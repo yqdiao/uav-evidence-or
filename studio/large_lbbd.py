@@ -50,7 +50,7 @@ def solve(points,winds,alpha=.9,lam=.5,battery=90,workers=2,options=None):
         return decompose(c,pool,options or campaign.OPTIONS,alpha,lam,battery)
 
 def solve_fleet(instance, *, workers=4, alpha=.9, lam=.5, radius=0., mode='auto',
-                full=True, limit=None, polish=6, extended=None, executor=None, log=False):
+                full=True, limit=None, polish=6, extended=None, executor=None, log=False, advanced=None):
     """Heterogeneous counterpart of solve. Supply one common fleet, not one per site."""
     from contextlib import nullcontext
     import parallel_fleet as pf
@@ -58,6 +58,9 @@ def solve_fleet(instance, *, workers=4, alpha=.9, lam=.5, radius=0., mode='auto'
     from mixed_master import Master,score
     if not 1<=workers<=16 or (limit is not None and limit<1) or polish<0:
         raise ValueError('invalid work budget')
+    if advanced is not None and (advanced not in ('quick','full') or not polish or extended is False
+            or instance['n'] not in (20,30,50,100) or instance['kinds']!=[0,0,1]):
+        raise ValueError('select quick/full with polishing enabled on the AAB study grid')
     if mode=='exact' and instance['n']>11:raise ValueError('use limited for large instances')
     with (pf.pool(workers) if executor is None else nullcontext(executor)) as pool:
         x=pf.solve(instance,pool,lam,alpha,radius,mode,full,limit,log)
@@ -81,6 +84,9 @@ def solve_fleet(instance, *, workers=4, alpha=.9, lam=.5, radius=0., mode='auto'
         if extended or (extended is None and instance['n'] in (20,30,50,100) and instance['kinds']==[0,0,1]):
             from chain import continue_master
             continue_master(x,m,pool)
+            if advanced:
+                from advanced_master import improve_master
+                improve_master(x,m,pool,advanced)
             x['seconds']+=sum(t['seconds'] for t in x['passes'])
         x['first_result']=x['result']
         x['final']=m.milp()

@@ -34,6 +34,8 @@ async function initParallel(){
  }
  function draw(){
   const {seed,n,cap,ix}=config()
+  $('enhanced').href='/fleet?seed='+seed+'&n='+Math.max(20,n)+'&risk='+(ix?1:0)
+  $('enhanced').textContent='强化版 · 容量 1212 · '+Math.max(20,n)+' 目标 · λ='+(ix?'0.5':'0')+' →'
   const series=s=>d.rows.filter(r=>r.seed===s&&r.n===n&&r.cap===cap)
   const rows=series(seed),pick=rows[ix]
   $('fleetTitle').textContent='A 型两架、B 型一架　·　'+base(pick.home)

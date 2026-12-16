@@ -1,0 +1,182 @@
+'use strict'
+const $=id=>document.getElementById(id), fmt=(x,d=4)=>x.toFixed(d)
+const clock=t=>[Math.floor(Math.round(60*t)/60),Math.round(t*60)%60].map(x=>String(x).padStart(2,'0')).join(':')
+const colors=['#006ebd','#c4560e','#008364'], tags=['A-1','A-2','B-1']
+const map=L.map('map',{zoomSnap:.25,zoomControl:false,preferCanvas:true}).setView([22.19,113.54],13)
+localMap(map)
+L.control.zoom({position:'topright',zoomInTitle:'放大',zoomOutTitle:'缩小'}).addTo(map)
+L.control.scale({imperial:false}).addTo(map)
+const layer=L.layerGroup().addTo(map), param=new URLSearchParams(location.search)
+const ll=xy=>[22.18+xy[1]/111320,113.53+xy[0]/103083]
+const mm=x=>Math.round(x*1000)/1000
+const fill=(id,list)=>$(id).replaceChildren(...list.map(([v,s])=>new Option(s,v)))
+const stats=rows=>rows.map(([s,x])=>'<div>'+s+'<strong>'+x+'</strong></div>').join('')
+const marker=(pos,html,style,size,order=0)=>L.marker(pos,{icon:L.divIcon({className:style,iconSize:size,html}),zIndexOffset:order}).addTo(layer)
+let f,h,c,r,w,held,plan,j,cost,routes,end,focus=-1,risk=param.get('risk')==='0'?0:1,frame,last,time=0
+function materialize(c,r,w,plan){
+ const nodes=c.nodes.map(a=>[mm((a.lon-113.53)*103083),mm((a.lat-22.18)*111320)])
+ return plan.map((seq,k)=>{
+  const home=f.bases[r.z[k]],va=f.types[k===2?1:0][0],D=va*va-w.u*w.u-w.v*w.v
+  let t=0,sortie=0,prev=home
+  const path=[{ll:ll(home),t:0}]
+  function leg(x,i){
+   const dx=x[0]-prev[0],dy=x[1]-prev[1],dot=dx*w.u+dy*w.v
+   t+=(Math.sqrt(dot*dot+D*(dx*dx+dy*dy))-dot)/(60*D)
+   path.push({ll:ll(x),t,i,sortie});prev=x
+  }
+  for(const a of seq){
+   if(a<0){if(sortie)leg(home);sortie++}
+   const i=Math.abs(a)-1
+   leg(nodes[i],i)
+  }
+  leg(home)
+  return {path,k,sortie,t,targets:path.filter(a=>a.i!=null),col:colors[k]}
+ })
+}
+function objective(routes){
+ const a=routes.flatMap(d=>d.targets)
+ return .015*routes.reduce((s,d)=>s+d.t,0)+.07*(Math.max(...routes.map(d=>d.t))+a.reduce((s,p)=>s+Math.max(0,p.t-2),0)/a.length)
+}
+function stop(){
+ cancelAnimationFrame(frame);frame=null;$('play').textContent='▶'
+}
+function seek(v){
+ time=Math.min(end,Math.max(0,v));$('clock').value=time;$('now').textContent=clock(time)
+ let count=0
+ for(const d of routes){
+  for(const p of d.targets){
+   const done=time>=p.t
+   count+=Number(done)
+   if(p.dot&&p.done!==done){
+    p.dot.setStyle({fillColor:done?d.col:'white',color:$('late').checked&&p.t>2?'#ce4529':d.col})
+    p.done=done
+   }
+  }
+  if(!d.plane)continue
+  const path=d.path,ix=path.findIndex((p,i)=>i&&p.t>=time)
+  d.plane.setOpacity(ix<0||time===0||time>=d.t?0:1)
+  if(ix<0)continue
+  const a=path[ix-1],b=path[ix],u=(time-a.t)/(b.t-a.t||1)
+  d.plane.setLatLng(a.ll.map((v,i)=>v+u*(b.ll[i]-v)))
+  d.plane.getElement().querySelector('svg').style.transform='rotate('+Math.atan2(b.ll[1]-a.ll[1],(b.ll[0]-a.ll[0])*1.08)+'rad)'
+ }
+ $('progress').textContent=count+' / '+c.n+' 已达'
+ if(time>=end)stop()
+}
+function animate(now){
+ const dt=Math.min(.3,(now-last)/1000);last=now
+ seek(time+dt*parseInt($('speed').value)/60)
+ if(time<end)frame=requestAnimationFrame(animate)
+}
+function fit(){
+ map.fitBounds([...f.bases.map(ll),...routes.flatMap(d=>d.path.map(x=>x.ll))],{padding:[40,54],maxZoom:16,animate:false})
+}
+function draw(){
+ layer.clearLayers()
+ $('delayKey').hidden=!$('late').checked
+ const chosen=routes.filter(d=>focus<0||focus===d.k)
+ for(const d of routes){
+  const visible=chosen.includes(d)
+  d.plane=null
+  for(const p of d.targets){p.done=null;p.dot=null}
+  if(!d.targets.length)continue
+  const path=d.path.map(p=>p.ll)
+  if(visible)L.polyline(path,{weight:7,color:'#fff',opacity:.94,interactive:false}).addTo(layer)
+  L.polyline(path,{weight:visible?3.6:2.5,color:d.col,opacity:visible?.97:.17,interactive:visible})
+   .addTo(layer).bindTooltip(tags[d.k]+' · '+clock(d.t)+' 返航').on('click',()=>highlight(d.k))
+ }
+ for(const d of chosen){
+  if(!d.targets.length)continue
+  const k=d.k
+  for(const [ix,p] of d.targets.entries()){
+   const node=c.nodes[p.i],late=p.t>2
+   p.dot=L.circleMarker(p.ll,{radius:c.n>50&&focus<0?4:5.5,weight:late&&$('late').checked?3:2.4,fillOpacity:1,color:d.col}).addTo(layer)
+   const info=document.createElement('div')
+   info.style.whiteSpace='pre-line'
+   info.textContent=node.names.join(' / ')+'\n'+tags[k]+' · 第 '+p.sortie+' 架次 · 第 '+(ix+1)+' 站\n到达 '+clock(p.t)+(late?' · 迟到 '+clock(p.t-2):' · 按时')+'\n'+node.id
+   p.dot.bindPopup(info)
+   if($('eta').checked)p.dot.bindTooltip(clock(p.t),{permanent:true,direction:'top',offset:[0,-6],className:'eta'})
+   else p.dot.bindTooltip(info.cloneNode(true))
+  }
+  d.plane=marker(d.path[0].ll,'<svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 2 29 28 16 22 3 28Z" stroke="white" stroke-width="2.4" fill="'+d.col+'"/></svg>','craft',[32,32],2000)
+  d.plane.getElement().style.pointerEvents='none'
+ }
+ f.bases.forEach((v,i)=>{
+  const names=tags.filter((_,k)=>r.z[k]===i)
+  marker(ll(v),'<span>B'+(i+1)+'</span>','base'+(names.length?'':' idle'),[32,27],1000)
+   .bindTooltip('B'+(i+1)+' · '+(names.join('、')||'未驻机')+' · 容量 '+[1,2,1,2][i])
+ })
+ seek(time)
+ document.querySelectorAll('#routes button').forEach((b,i)=>b.setAttribute('aria-pressed',String(focus===i)))
+}
+function highlight(k){focus=focus===k?-1:k;draw()}
+function selectWind(){
+ stop();j=+$('wind').value;held=$('sample').value!=='train'
+ c=f.cases.find(x=>x.n===+$('size').value&&x.seed===+$('seed').value);r=c.policies[risk]
+ w=(held?h:f).winds[j]
+ const result=held?h.results.find(x=>x.n===c.n&&x.seed===c.seed&&x.z.join()===r.z.join()):r
+ plan=result.plans[j];cost=result.loss[j]
+ routes=materialize(c,r,w,plan)
+ if(Math.abs(objective(routes)-cost)>1e-7)throw Error('回放损失与记录不符')
+ end=Math.max(...routes.map(d=>d.t));time=0
+ $('max').textContent='/ '+clock(end);$('clock').max=end
+ const points=routes.flatMap(d=>d.targets)
+ $('ticks').innerHTML=routes.flatMap(d=>d.targets.map(p=>'<i style="left:'+p.t/end*100+'%;background:'+d.col+'"></i>')).join('')
+ $('bounds').innerHTML=stats([['训练下界',fmt(r.lb)],['可行上界',fmt(r.ub)],['相对间隙',fmt(100*r.gap,2)+'%']])
+ $('weight').textContent=risk?'均值 + 0.5 CVaR (90%)':'期望损失'
+ $('certificate').textContent='24 种驻机方案中，仍有 '+r.possible+' 种可能最优。'
+ $('routes').innerHTML=routes.map(d=>'<button style="--c:'+d.col+'"><b>'+tags[d.k]+'</b><div>基地 B'+(r.z[d.k]+1)+'<small>'+d.targets.length+' 个目标 · '+d.sortie+' 架次</small></div><strong>'+clock(d.t)+'<small>返航时间</small></strong></button>').join('')
+ document.querySelectorAll('#routes button').forEach((b,k)=>b.onclick=()=>highlight(k))
+ $('caption').textContent='点击机号单独查看航线。A 型空速 15 m/s，B 型 18 m/s。迟到按到达目标超过 2 分钟计算。'
+ $('stats').innerHTML=stats([['情景损失',fmt(cost)],['迟到目标',points.filter(p=>p.t>2).length+' 个'],['全部返航',clock(end)]])
+ $('source').textContent=(held?'留出回放仅重排航线，沿用训练部署。':'训练权重 '+fmt(w.p*100,2)+'%。')+' ERA5 · '+(w.utc||w.source.timestamp.slice(0,16)+' UTC')
+ $('windTag').textContent=held?'样本外 · 近似路线':'训练 · 可行路线'
+ const dir=(Math.atan2(w.u,w.v)*180/Math.PI+360)%360
+ $('compass').innerHTML='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#e3f3ef"/><path transform="rotate('+dir+' 22 22)" fill="#00695e" d="M22 5 30 34 22 29 14 34Z"/></svg><div><strong>'+fmt(Math.hypot(w.u,w.v),2)+' m/s</strong><small>风吹向 '+Math.round(dir)%360+'° · 北向上</small></div>'
+ document.querySelectorAll('[data-risk]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===risk)))
+ draw()
+}
+function sample(){
+ const s=$('sample').value,training=s==='train'
+ const list=(training?f:h).winds.map((w,i)=>[i,w]).filter(([i,w])=>training||s==='all'||s===w.sid)
+ fill('wind',list.map(([i,w])=>[i,training?'情景 '+String(i+1).padStart(2,'0')+' · '+w.source.timestamp.slice(0,13)+'h':w.utc.replace('T',' ').replace('Z',' UTC')]))
+ selectWind()
+}
+function exportMap(){
+ const features=[],meta={seed:c.seed,targets:c.n,instance:c.sha,lambda:r.lam,sample:$('sample').value,wind:j+1,u:w.u,v:w.v,loss:cost,utc:w.utc||w.source.timestamp}
+ function feature(type,coordinates,props){features.push({type:'Feature',geometry:{type,coordinates},properties:{...meta,...props}})}
+ for(const d of routes){
+  const p={aircraft:tags[d.k],base:r.z[d.k]+1}
+  if(d.targets.length)feature('LineString',d.path.map(a=>[...a.ll].reverse()),{...p,return_min:d.t})
+  for(const [ix,x] of d.targets.entries())feature('Point',[...x.ll].reverse(),{...p,id:c.nodes[x.i].id,order:ix+1,sortie:x.sortie,arrival_min:x.t,late_min:Math.max(0,x.t-2)})
+ }
+ f.bases.forEach((v,i)=>feature('Point',ll(v).reverse(),{base:i+1,assigned:tags.filter((t,k)=>r.z[k]===i)}))
+ const href=URL.createObjectURL(new Blob([JSON.stringify({type:'FeatureCollection',features})],{type:'application/geo+json'}))
+ const a=document.createElement('a');a.href=href;a.download=['fleet',c.seed,c.n,r.lam,held?'test':'train',j+1].join('-')+'.geojson';a.click()
+ setTimeout(()=>URL.revokeObjectURL(href),2000)
+}
+async function init(){
+ ;[f,h]=await Promise.all(['frozen','field'].map(x=>fetch('/advances/'+x+'.json').then(r=>r.json())))
+ for(const [id,key,def] of [['size','n',30],['seed','seed',911]]){
+  const choices=[...new Set(f.cases.map(a=>a[key]))]
+  fill(id,choices.map(i=>[i,i+(key==='n'?' 个':'')]))
+  $(id).value=choices.includes(+param.get(key))?param.get(key):def
+  $(id).onchange=()=>{focus=-1;selectWind();fit()}
+ }
+ fill('sample',[['train','训练风 · 30'],['all','留出风 · 125'],...h.storms.map(x=>[x.sid,x.name])])
+ $('sample').onchange=sample;$('wind').onchange=selectWind
+ document.querySelectorAll('[data-risk]').forEach((b,i)=>b.onclick=()=>{risk=i;selectWind()})
+ for(const [id,v] of [['prev',-1],['next',1]])$(id).onclick=()=>{
+  const a=$('wind');a.selectedIndex=(a.selectedIndex+v+a.length)%a.length;selectWind()
+ }
+ $('reset').onclick=()=>highlight(-1);$('fit').onclick=fit;$('late').onchange=draw;$('eta').onchange=draw
+ $('clock').oninput=()=>{stop();seek(+$('clock').value)}
+ $('play').onclick=()=>{
+  if(frame){stop();return}
+  if(time>=end)seek(0)
+  last=performance.now();frame=requestAnimationFrame(animate);$('play').textContent='Ⅱ'
+ }
+ sample();fit();$('save').disabled=false;$('save').onclick=exportMap;$('loading').hidden=true
+ new ResizeObserver(()=>{map.invalidateSize();fit()}).observe($('map'))
+}
+init().catch(e=>{$('loading').textContent='地图加载失败 · '+e.message;console.error(e)})

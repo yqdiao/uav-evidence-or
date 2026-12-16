@@ -4,7 +4,24 @@
 
 [快速启动](#快速启动) · [操作指南](#操作指南) · [复现实验](#复现实验) · [65 窗口结果](studio/windows_r.csv) · [中文论文](manuscript/main.pdf) · [数据与原始文件](DATA.md) · [历史实验](docs/research.md)
 
-## 异质机队与并行 LBBD
+## 强化版机队回放与求解实验
+
+[本地地图](http://127.0.0.1:8765/fleet) · [方法与复现](studio/ADVANCES.md) · [详细实验](studio/advances/REPORT.md) · [逐例上下界](studio/advances/bounds.csv) · [88 次限时试验](studio/advances/timing.csv) · [风分布偏移](studio/advances/shift.csv)
+
+![风迹离线机队地图，30 个目标，布点种子 911](docs/images/field.png)
+
+启动后点击「机队回放」，按目标数、布点种子、风险偏好与风情景切换路线。时间轴展示三架飞机的位置、目标到达和返航情况。按机号聚焦，选择目标查看街道与到达时间，下载 GeoJSON 可在 GIS 软件中复核。
+
+|目标数|前版平均间隙|强化版平均间隙|强化版最大间隙|
+|---:|---:|---:|---:|
+|20|8.84%|3.02%|6.72%|
+|30|13.35%|4.94%|5.85%|
+|50|12.58%|7.96%|9.78%|
+|100|16.25%|8.93%|9.97%|
+
+五个种子等权，使用两架 A 型和一架 B 型，基地容量为 1、2、1、2。强化版延续前版下界和路线搜索。表中投入随难度变化。另有 6 秒冷启动和 20 秒共同起点试验。留出风固定部署后重排航线，观察到 1 组部署变化，结论限于这批受控算例。未开展人工标注。
+
+## 异质机队与并行 LBBD（前版归档）
 
 [打开本地实验](http://127.0.0.1:8765/lab#parallel) · [完整报告](studio/parallel/REPORT.md) · [算法与复现](studio/PARALLEL.md) · [逐组上下界](studio/parallel/bounds.csv) · [300 组策略](studio/parallel/policies.csv)
 

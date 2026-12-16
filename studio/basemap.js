@@ -12,23 +12,23 @@ function localMap(map){
    const on=map.hasLayer(group)
    if(on&&!map.hasLayer(labelLayer))labelLayer.addTo(map)
    if(!on)labelLayer.remove()
-   map.getContainer().style.background=on?'#e8edec':'#f1f3f4'
+   map.getContainer().style.background=on?'#eeefea':'#f1f3f4'
  }
  group.on('add',()=>{map.attributionControl.addAttribution(attribution);refresh()})
  group.on('remove',()=>{map.attributionControl.removeAttribution(attribution);refresh()})
  map.attributionControl.addAttribution(attribution)
  refresh()
  fetch('/basemap.json').then(r=>r.json()).then(d=>{
-   for(const [kind,fill] of [['water','#bcd9df'],['green','#cfdfd1']])
+   for(const [kind,fill] of [['water','#b6dce8'],['green','#c1dfcf']])
      L.polygon(d[kind].map(r=>[r]),{...opts,stroke:false,fillColor:fill,fillOpacity:1}).addTo(group)
-   for(const [kind,color,weight] of [['coast','#9fc7d0',2.3],['minor','#fcfdfb',1.25],['major','#c6cfcf',3.5],['major','#fffef8',2.1]])
+   for(const [kind,color,weight] of [['coast','#9fc7d0',2.3],['minor','#fcfdfb',1.25],['major','#c9cec6',3.5],['major','#fffef8',2.1]])
      L.polyline(d[kind],{...opts,color,weight,opacity:1}).addTo(group)
    function label(){
      labelLayer.clearLayers()
-     const seen=[]
+     const seen=[], spacing=Math.max(54,98-(map.getZoom()-12)*12)
      for(const [name,lat,lon] of d.labels){
        const pt=map.latLngToLayerPoint([lat,lon])
-       if(seen.some(q=>Math.abs(q.x-pt.x)<64&&Math.abs(q.y-pt.y)<32))continue
+       if(seen.some(q=>Math.abs(q.x-pt.x)<spacing&&Math.abs(q.y-pt.y)<spacing*.5))continue
        seen.push(pt)
        const text=document.createElement('span')
        text.textContent=name

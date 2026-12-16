@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 def selected():
-    paths=['studio/PARALLEL.md','studio/parallel/REPORT.md','docs/images/parallel.png','studio/FRONTIER.md','studio/frontier/REPORT.md','docs/images/frontier.png','启动巡检研究台.command','studio/README.md','studio/EXPERIMENTS.md',
+    paths=['studio/ADVANCES.md','studio/advances/REPORT.md','docs/images/field.png','studio/PARALLEL.md','studio/parallel/REPORT.md','docs/images/parallel.png','studio/FRONTIER.md','studio/frontier/REPORT.md','docs/images/frontier.png','启动巡检研究台.command','studio/README.md','studio/EXPERIMENTS.md',
         'studio/EXTENSION.md','studio/extra-requirements.txt','studio/extension/REPORT.md',
         'typhoon_wind_pipeline/data/stations.csv','docs/images/expansion.png','studio/results/REPORT.md',
         'corpus/v1/events.csv','corpus/v1/documents.csv','catalog/hourly_wind.csv',
@@ -13,7 +13,7 @@ def selected():
         'studio/macau/README.md','docs/images/roads.png','studio/macau/source.json','studio/macau/gazetteer.json','studio/macau/network.json',
         'studio/macau/basemap.json','studio/vendor/LICENSE','studio/vendor/leaflet.js',
         'studio/vendor/leaflet.css','studio/reproduce.py']
-    for pattern in ('studio/parallel/*.json','studio/parallel/*.csv','studio/frontier/*.json','studio/frontier/*.csv','studio/frontier/*.zip','studio/frontier/*.nc',
+    for pattern in ('studio/advances/*.json','studio/advances/*.csv','studio/parallel/*.json','studio/parallel/*.csv','studio/frontier/*.json','studio/frontier/*.csv','studio/frontier/*.zip','studio/frontier/*.nc',
         'studio/*.py','studio/*.cpp','studio/*.html','studio/*.css','studio/*.js',
         'studio/extension/*.json','studio/extension/*.csv','studio/extension/cold/*.json',
         'studio/extension/warm/*.json','studio/extension/matched/*.json','studio/extension/data/*.csv',

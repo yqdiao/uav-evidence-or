@@ -24,6 +24,9 @@ for name in ('policies','bounds'):
     files['/parallel/'+name+'.csv']=('parallel/'+name+'.csv','text/csv')
 files['/parallel.js']=('parallel.js','text/javascript')
 files['/parallel/summary.json']=('parallel/summary.json','application/json')
+files.update({'/fleet':('field.html','text/html'),'/field.js':('field.js','text/javascript'),'/field.css':('field.css','text/css')})
+for name in ('frozen.json','field.json','bounds.csv','shift.csv','timing.csv','storms.csv'):
+    files['/advances/'+name]=('advances/'+name,'application/json' if name.endswith('.json') else 'text/csv')
 guard=threading.Lock()
 class Handler(BaseHTTPRequestHandler):
     def reply(self,obj,code=200,mime='application/json'):
@@ -43,6 +46,7 @@ class Handler(BaseHTTPRequestHandler):
             from lab_api import evidence
             return self.reply(evidence())
         if urlsplit(self.path).path=='/':return self.reply((STATIC/'index.html').read_bytes(),200,'text/html')
+        if urlsplit(self.path).path=='/fleet':return self.reply((STATIC/'field.html').read_bytes(),200,'text/html')
         if self.path in files:
             name,mime=files[self.path]
             return self.reply((STATIC/name).read_bytes(),200,mime)

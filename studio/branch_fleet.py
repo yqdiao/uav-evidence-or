@@ -12,7 +12,7 @@ import exact_price as bp, mixed_study as mix, fleet,pricing,strong
 def compiler(sparse=False):
     with tempfile.TemporaryDirectory() as tmp:
         path=Path(tmp)/'element.so'
-        subprocess.run(['c++','-O3','-std=c++17','-shared','-fPIC',str(Path(__file__).with_name('suffix.cpp' if sparse=='time' else 'sparse_price.cpp' if sparse else 'elementary.cpp')),'-o',str(path)],check=True)
+        subprocess.run(['c++','-O3','-std=c++17','-shared','-fPIC',str(Path(__file__).with_name('labels.cpp' if sparse=='labels' else 'suffix.cpp' if sparse=='time' else 'sparse_price.cpp' if sparse else 'elementary.cpp')),'-o',str(path)],check=True)
         dll=ctypes.CDLL(str(path));fn=dll.price
         i,p,x=ctypes.c_int,ctypes.c_void_p,ctypes.c_double
         fn.argtypes=[i,i,p,p,p,x,x,p,p];fn.restype=i
@@ -28,6 +28,7 @@ def price(mat,dual,allowed,B,a,budget,sparse=False):
     ok=np.ascontiguousarray(allowed,dtype='uint8')
     assert pi.shape==ok.shape==(n,)
     output=np.zeros(n,dtype='int32');ret=np.zeros(3)
+    if sparse=='labels' and n>128:raise ValueError('mask capacity')
     if sparse is True and n>58:raise ValueError("mask capacity")
     closed=compiler(sparse).price(n,budget,d.ctypes.data,pi.ctypes.data,ok.ctypes.data,B,a,output.ctypes.data,ret.ctypes.data)
     return output[output!=0].tolist(),float(ret[0]),float(ret[1]),bool(closed),int(ret[2])

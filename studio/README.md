@@ -1,5 +1,7 @@
 # 风迹 · 本地巡检研究台
 
+[强化版机队地图](http://127.0.0.1:8765/fleet)支持按风暴、种子、规模、风险偏好与机号回放，导出 GeoJSON。参阅[强化实验报告](advances/REPORT.md)和[复现说明](ADVANCES.md)。
+
 [并行 LBBD](PARALLEL.md) 支持异质三机、两种基地容量、五种布点及 10–100 目标。参阅[五种子实验报告](parallel/REPORT.md)和[本机交互界面](http://127.0.0.1:8765/lab#parallel)。
 
 新增 [扩容与回测说明](EXTENSION.md) 和 [量化结果](extension/REPORT.md)。实验中心增加「扩容回测」，可查看 2026 年五场外部风暴、八基地四架机及整场重抽样结果。以下保留首版实验口径。
