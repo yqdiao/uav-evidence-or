@@ -2,6 +2,8 @@
 
 [二维与三维同步回放](https://yqdiao.github.io/uav-evidence-or/?view=split&n=100) · [二维航线](https://yqdiao.github.io/uav-evidence-or/?view=two) · [三维街区](https://yqdiao.github.io/uav-evidence-or/?view=three)
 
+**百点重复消融**　[192 条记录及结果](studio/ISOLATED_RESULTS.md)。300 秒时旧版、动态分配与固定分配平均 Gap 分别为 37.36%、24.77% 与 23.89%。聚集型改善主要来自八点投影，随机布局下动态调度有退步。没有达到平均 10% 目标。地图可选动态、固定和去投影三组。
+
 **新版求解器**　[虚拟 CPU 绑定与复现](studio/ISOLATED.md)。监视器显示 HiGHS LP、点群投影、ng 定价和分支树续算次数。在“查看搜索记录”选择“按原预算续算”，保留同一页面内已完成的路线、情景下界和分支前沿。刷新页面后失效。
 
 **上一版百点等时对照**　[结果与分组](studio/WEB_RESULTS.md) · [原始记录](studio/web_trials.jsonl) · [下界推导、算法范围与复现](studio/WEB_BOUNDS.md)。运行监视器显示分支节点、生成树批次、扩展标签和单机定价穷尽次数。单机搜索结束不代表全局最优。

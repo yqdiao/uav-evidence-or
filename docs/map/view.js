@@ -566,9 +566,9 @@ Promise.all(['cases','ground','buildings','photos'].map(k=>fetch('map/'+k+'.json
 
 // No archive or selected realization enters an online optimization problem.
 let parked=null,running=null,historyLog=[],input,finalLog
-const names={branch:'分支定价',tree:'生成树下界',price:'对偶定价',route:'构造路线',exchange:'机间交换',idle:'等待派发',init:'初始化'}
+const names={subset:'点群投影',branch:'分支定价',tree:'生成树下界',price:'对偶定价',route:'构造路线',exchange:'机间交换',idle:'等待派发',init:'初始化'}
 function freeze(on){
- for(const id of ['n','seed','risk','design','deployment','unlock','solve','budget','confirm'])$(id).disabled=on
+ for(const id of ['n','seed','risk','design','strategy','deployment','unlock','solve','budget','confirm'])$(id).disabled=on
  $('confirm').disabled=on||!pool.some(includesSites)
  $('halt').hidden=!on;$('dismiss').hidden=on
  $('archive').hidden=on||!pool.some(includesSites)
@@ -593,8 +593,8 @@ function showSearch(m){
  $('chart').innerHTML='<path d="M3 7H337 M3 43H337 M3 79H337" stroke="#dce8ec" stroke-dasharray="4 3"/>'+line('lb','#00786f')+line('ub','#c65b12')
  const b=m.bp
  if(b)$('bpStats').innerHTML='<span>HiGHS LP <b>'+b.lps+'</b></span><span>分支树续算 <b>'+b.resumes+'</b></span><span>点群投影 <b>'+b.subsets+'</b></span><span>ng 定价 <b>'+b.ng+'</b></span><span>分支节点 <b>'+b.nodes+'</b></span><span>生成树批次 <b>'+b.trees+'</b></span><span>单机定价穷尽 <b>'+b.exact+' / '+b.prices+'</b></span><span>扩展标签 <b>'+b.labels.toLocaleString()+'</b></span>'
- $('agents').innerHTML='<div>主问题　'+baseList(m.leader)+'</div><div>当前最佳　'+baseList(m.z)+'</div>'+m.states.map((s,i)=>'<div>智能体 '+(i+1)+'　'+names[s.kind]+(s.o!=null?' · 风 '+(s.o+1)+' · '+s.depth+(s.kind==='branch'?' 节点上限':' 轮'):'')+'<small>已完成 '+s.count+'</small></div>').join('')
- $('message').textContent='已完成 '+m.complete+' 个部署的全部 30 个情景。'+(m.ub==null?'首个部署已核验 '+m.covered+' / 30。':'正在按尾部风险和界改善率派发任务。')
+ $('agents').innerHTML='<div>主问题　'+baseList(m.leader)+'</div><div>当前最佳　'+baseList(m.z)+'</div>'+m.states.map((s,i)=>'<div>智能体 '+(i+1)+'　'+(names[s.kind]||'等待派发')+(s.o!=null?' · 风 '+(s.o+1)+' · '+s.depth+(s.kind==='branch'?' 节点上限':' 轮'):'')+'<small>已完成 '+s.count+'</small></div>').join('')
+ $('message').textContent='已完成 '+m.complete+' 个部署的全部 30 个情景。'+(m.ub==null?'首个部署已核验 '+m.covered+' / 30。':(input.mode==='static'?'按固定策略分配任务。':'按尾部风险和界改善率派发任务。'))
  if(m.z){r={z:m.z};schedule()}
  if(m.type!=='done')return
  finalLog={input,events:historyLog,result:m.solution}
@@ -625,7 +625,7 @@ function startSolve(resume){
  $('extend').hidden=true
  if(running||!c)return
  historyLog=[];finalLog=null
- input={resume,keep:true,sha:c.sha,nodes:c.nodes.map(point),bases:data.bases,winds:data.winds,pins:required.slice(),lam:+$('risk').value*.5,budget:+$('budget').value}
+ input={mode:resume?input.mode:$('strategy').value,resume,keep:true,sha:c.sha,nodes:c.nodes.map(point),bases:data.bases,winds:data.winds,pins:required.slice(),lam:+$('risk').value*.5,budget:+$('budget').value}
  $('monitor').hidden=false;$('message').textContent='正在加载计算核心并筛选驻机方案…'
  for(const k of ['bpStats','agents','values','activity','chart','stats'])$(k).replaceChildren()
  $('downloadLog').hidden=$('review').hidden=true
