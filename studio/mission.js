@@ -14,7 +14,7 @@ function configureSamples(){
  fill('sample',live?[['train','训练风 · '+live.winds.length]]:[['train','训练风 · 30'],['all','留出风 · 125'],...h.storms.map(x=>[x.sid,x.name])])
 }
 function activate(x){
- live=x;focus=-1
+ $('areaBar').hidden=!!x;live=x;focus=-1
  $('design').hidden=!!x;$('current').hidden=!x;$('links').hidden=!!x
  document.querySelector('.head small').textContent=x?'澳门   /   通报条件仿真':'澳门   /   受控布点仿真'
  document.querySelector('.head h1').textContent=x?x.event.simplified+' · '+x.case.n+' 个目标':'异质机队调度'
@@ -25,6 +25,14 @@ function paintBounds(){
  const box=$('curve')
  box.replaceChildren();box.hidden=false
  box.append(textEl('div','训练均值 '+fmt(r.mean)+'　CVaR₉₀ '+fmt(r.cvar),'pair'))
+ if(c.city){
+  const [a,b]=$('links').children
+  a.href='/city/runs.csv';a.textContent='等时对照 ↓'
+  b.href='/city/risk.csv';b.textContent='风险与留出 ↓';b.hidden=false
+  box.append(textEl('div','留出均值 '+fmt(r.test.mean)+'　CVaR₉₀ '+fmt(r.test.cvar),'pair'),
+    textEl('small','15 秒风险规避 · 两次平均间隙　固定 '+fmt(c.gaps[0]*100,2)+'% / 协同 '+fmt(c.gaps[1]*100,2)+'%'))
+  return
+ }
  const data=live?live.trace.map(t=>t.bounds[risk]).filter(t=>t&&t.ub!=null).map(t=>[t.lb,t.ub]):
  c.independent&&risk?stages.filter(v=>+v[0]===c.n&&+v[1]===c.seed).map(v=>[+v[6],+v[7]]):[]
  if(!live){

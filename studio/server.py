@@ -30,6 +30,8 @@ for name in ('frozen.json','field.json','bounds.csv','shift.csv','timing.csv','s
 for name,mime in [('mission.js','text/javascript'),('map_cases.json','application/json'),
                   ('mission_windows.csv','text/csv'),('paper6_long/bounds.csv','text/csv'),('paper6_long/stages.csv','text/csv')]:
     files['/'+name]=(name,mime)
+for name in ('city/map.json','city/runs.csv','city/risk.csv','photos.json','photos.js'):
+    files['/'+name]=(name,{'json':'application/json','csv':'text/csv','js':'text/javascript'}[name.split('.')[-1]])
 files['/coop.js']=('coop.js','text/javascript')
 files['/confirm/map.json']=('confirm/map.json','application/json')
 files['/confirm/results.csv']=('confirm/results.csv','text/csv')

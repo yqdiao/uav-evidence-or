@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>科研地图 · 风迹</title>
 <link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/field.css">
-<script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/field.js"></script><script defer src="/mission.js"></script><script defer src="/coop.js"></script></head>
+<script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/field.js"></script><script defer src="/mission.js"></script><script defer src="/coop.js"></script><script defer src="/photos.js"></script></head>
 <body>
 <header>
 <a href="/" class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#073c40"/><path d="M5 19 29 7 17 31 15 21Z" fill="#72efcd"/><path d="m5 19 10 2L29 7Z" fill="white"/><path d="m6 28 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>风迹</a>
@@ -16,6 +16,8 @@
 <div class="head"><small>澳门 &nbsp; / &nbsp; 受控布点仿真</small><h1>异质机队调度</h1></div>
 <div id="current" hidden><div id="scope"></div>
 <button id="inspect">证据与求解记录</button> <button id="restore">返回受控布点</button></div>
+<div id="areaBar"><select id="area" aria-label="实验范围"><option value="">澳门半岛 · 原实验</option><option value="random">澳门全域 · 分层随机</option><option value="cluster">澳门全域 · 双中心聚集</option></select></div>
+<button id="photoOpen">历史水浸影像　↗</button>
 <div class="form" id="design"><label>巡检目标<select id="size"></select></label><label>布点种子<select id="seed"></select></label></div>
 <button id="coopOpen" disabled>协同搜索　<span>并行 LBBD ↗</span></button>
 <div id="policy"><button data-risk="0">风险中性</button><button data-risk="1">风险规避</button></div>
@@ -62,4 +64,4 @@
 <div id="notice" role="status"></div><div id="items"></div></div>
 <div class="labBottom"><small id="bill"></small><button id="download" hidden>导出 JSON</button><button id="analyze" class="primary" disabled>运行实验</button></div>
 </dialog>
-</body></html>
+<dialog id="album" aria-labelledby="photoTitle"><div class="albumHead"><button id="photoClose">关闭 ×</button><small>澳门　/　历史影像库</small><h2 id="photoTitle"></h2><div id="photoInfo"></div><select id="photoArea" aria-label="影像区域"></select></div><div id="gallery"></div></dialog></body></html>

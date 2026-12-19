@@ -4,8 +4,8 @@ function selectedPolicy(x,k,test){
  if(!live&&!test&&coopActive&&coopResult?.sha===x.sha&&coopResult.lam===k*.5)return coopResult.policy
 }
 function syncCoop(){
- $('coopOpen').hidden=!!live
- if(live){$('coopPanel').hidden=true;return}
+ $('coopOpen').hidden=!!live||!!c.city
+ if(live||c.city){$('coopPanel').hidden=true;return}
  const key=c.sha+'-'+risk
  if(key!==coKey&&!coopBusy){
   for(const opt of $('coMode').options)if(['search6','ref6'].includes(opt.value))opt.disabled=c.n!==100

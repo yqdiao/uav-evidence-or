@@ -1,7 +1,7 @@
 'use strict'
 const $=id=>document.getElementById(id), fmt=(x,d=4)=>x.toFixed(d)
 const clock=t=>[Math.floor(Math.round(60*t)/60),Math.round(t*60)%60].map(x=>String(x).padStart(2,'0')).join(':')
-const colors=['#006ebd','#c4560e','#008364'], tags=['A-1','A-2','B-1']
+const colors=['#006ebd','#c4560e','#008364','#8149b0'], tags=['A-1','A-2','B-1','B-2']
 const map=L.map('map',{zoomSnap:.25,zoomControl:false,preferCanvas:true}).setView([22.19,113.54],13)
 localMap(map)
 L.control.zoom({position:'topright',zoomInTitle:'放大',zoomOutTitle:'缩小'}).addTo(map)
@@ -12,11 +12,13 @@ const mm=x=>Math.round(x*1000)/1000
 const fill=(id,list)=>$(id).replaceChildren(...list.map(([v,s])=>new Option(s,v)))
 const stats=rows=>rows.map(([s,x])=>'<div>'+s+'<strong>'+x+'</strong></div>').join('')
 const marker=(pos,html,style,size,order=0)=>L.marker(pos,{icon:L.divIcon({className:style,iconSize:size,html}),zIndexOffset:order}).addTo(layer)
+let city
+const bases=()=>c?.city?city.bases:f.bases
 let live=null,stages=[],f,h,c,r,w,held,plan,j,cost,routes,end,focus=-1,risk=param.get('risk')==='0'?0:1,frame,last,time=0
 function materialize(c,r,w,plan){
  const nodes=c.nodes.map(a=>[mm((a.lon-113.53)*103083),mm((a.lat-22.18)*111320)])
  return plan.map((seq,k)=>{
-  const home=f.bases[r.z[k]],va=f.types[k===2?1:0][0],D=va*va-w.u*w.u-w.v*w.v
+  const home=bases()[r.z[k]],va=f.types[k>=2?1:0][0],D=va*va-w.u*w.u-w.v*w.v
   let t=0,sortie=0,prev=home
   const path=[{ll:ll(home),t:0}]
   function leg(x,i){
@@ -69,7 +71,7 @@ function animate(now){
  if(time<end)frame=requestAnimationFrame(animate)
 }
 function fit(){
- map.fitBounds([...f.bases.map(ll),...routes.flatMap(d=>d.path.map(x=>x.ll))],{padding:[40,54],maxZoom:16,animate:false})
+ map.fitBounds([...bases().map(ll),...routes.flatMap(d=>d.path.map(x=>x.ll))],{padding:[40,54],maxZoom:16,animate:false})
 }
 function draw(){
  layer.clearLayers()
@@ -101,14 +103,17 @@ function draw(){
    p.dot.bindPopup(info,{maxHeight:235})
    if($('eta').checked)p.dot.bindTooltip(clock(p.t),{permanent:true,direction:'top',offset:[0,-6],className:'eta'})
    else p.dot.bindTooltip(info.cloneNode(true))
+   const photos=textEl('button','查看区域历史影像 ↗','photoLink')
+   photos.onclick=()=>openPhotos(node)
+   info.append(photos)
   }
   d.plane=marker(d.path[0].ll,'<svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 2 29 28 16 22 3 28Z" stroke="white" stroke-width="2.4" fill="'+d.col+'"/></svg>','craft',[32,32],2000)
   d.plane.getElement().style.pointerEvents='none'
  }
- f.bases.forEach((v,i)=>{
+ bases().forEach((v,i)=>{
   const names=tags.filter((_,k)=>r.z[k]===i)
   marker(ll(v),'<span>B'+(i+1)+'</span>','base'+(names.length?'':' idle'),[32,27],1000)
-   .bindTooltip('B'+(i+1)+' · '+(names.join('、')||'未驻机')+' · 容量 '+[1,2,1,2][i])
+   .bindTooltip('B'+(i+1)+' · '+(names.join('、')||'未驻机')+' · 容量 '+(c.city?1:[1,2,1,2][i]))
  })
  seek(time)
  document.querySelectorAll('#routes button').forEach((b,i)=>b.setAttribute('aria-pressed',String(focus===i)))
@@ -118,7 +123,7 @@ function selectWind(){
  stop();j=+$('wind').value;held=$('sample').value!=='train'
  c=live?live.case:f.cases.find(x=>x.n===+$('size').value&&x.seed===+$('seed').value);r=selectedPolicy(c,risk,held)||c.policies[risk]
  w=(held?h:(live||f)).winds[j]
- const result=held?h.results.find(x=>x.n===c.n&&x.seed===c.seed&&x.z.join()===r.z.join()):r
+ const result=held?(c.city?c.held:h.results).find(x=>(c.city||x.n===c.n&&x.seed===c.seed)&&x.z.join()===r.z.join()):r
  plan=result.plans[j];cost=result.loss[j]
  routes=materialize(c,r,w,plan)
  if(Math.abs(objective(routes)-cost)>1e-7)throw Error('回放损失与记录不符')
@@ -128,7 +133,7 @@ function selectWind(){
  $('ticks').innerHTML=routes.flatMap(d=>d.targets.map(p=>'<i style="left:'+p.t/end*100+'%;background:'+d.col+'"></i>')).join('')
  $('bounds').innerHTML=stats([['训练下界',fmt(r.lb)],['可行上界',fmt(r.ub)],['相对间隙',fmt(100*r.gap,2)+'%']])
  $('weight').textContent=risk?'均值 + 0.5 CVaR (90%)':'期望损失'
- $('certificate').textContent='24 种驻机方案中，仍有 '+r.possible+' 种可能最优。'
+ $('certificate').textContent=c.city?'四区目标 '+city.zones.map((v,i)=>v+c.nodes.filter(x=>x.zone===i).length).join(' · ')+'。可行部署 '+c.feasible+' / 2970。界值合并四轮记录。':'24 种驻机方案中，仍有 '+r.possible+' 种可能最优。'
  $('routes').innerHTML=routes.map(d=>'<button style="--c:'+d.col+'"><b>'+tags[d.k]+'</b><div>基地 B'+(r.z[d.k]+1)+'<small>'+d.targets.length+' 个目标 · '+d.sortie+' 架次</small></div><strong>'+clock(d.t)+'<small>返航时间</small></strong></button>').join('')
  document.querySelectorAll('#routes button').forEach((b,k)=>b.onclick=()=>highlight(k))
  $('caption').textContent='点击机号单独查看航线。A 型空速 15 m/s，B 型 18 m/s。迟到按到达目标超过 2 分钟计算。'
@@ -148,16 +153,16 @@ function sample(){
  selectWind()
 }
 function exportMap(){
- const features=[],meta={search:r===coopResult?.policy?coopResult.mode:'archive_or_event',event:live?.event.event_id,cutoff:live?.event.T0,mode:live?.mode,lb:r.lb,ub:r.ub,mean:r.mean,cvar90:r.cvar,seed:c.seed,targets:c.n,instance:c.sha,lambda:r.lam,sample:$('sample').value,wind:j+1,u:w.u,v:w.v,loss:cost,utc:w.utc||w.source.timestamp}
+ const features=[],meta={design:c.design||'original',search:r===coopResult?.policy?coopResult.mode:'archive_or_event',event:live?.event.event_id,cutoff:live?.event.T0,mode:live?.mode,lb:r.lb,ub:r.ub,mean:r.mean,cvar90:r.cvar,seed:c.seed,targets:c.n,instance:c.sha,lambda:r.lam,sample:$('sample').value,wind:j+1,u:w.u,v:w.v,loss:cost,utc:w.utc||w.source.timestamp}
  function feature(type,coordinates,props){features.push({type:'Feature',geometry:{type,coordinates},properties:{...meta,...props}})}
  for(const d of routes){
   const p={aircraft:tags[d.k],base:r.z[d.k]+1}
   if(d.targets.length)feature('LineString',d.path.map(a=>[...a.ll].reverse()),{...p,return_min:d.t})
   for(const [ix,x] of d.targets.entries())feature('Point',[...x.ll].reverse(),{...p,evidence:c.nodes[x.i].evidence,name:c.nodes[x.i].names.join(" / "),id:c.nodes[x.i].id,order:ix+1,sortie:x.sortie,arrival_min:x.t,late_min:Math.max(0,x.t-2)})
  }
- f.bases.forEach((v,i)=>feature('Point',ll(v).reverse(),{base:i+1,assigned:tags.filter((t,k)=>r.z[k]===i)}))
+ bases().forEach((v,i)=>feature('Point',ll(v).reverse(),{base:i+1,assigned:tags.filter((t,k)=>r.z[k]===i)}))
  const href=URL.createObjectURL(new Blob([JSON.stringify({type:'FeatureCollection',features})],{type:'application/geo+json'}))
- const a=document.createElement('a');a.href=href;a.download=['fleet',live?.event.event_id||c.seed,c.n,r.lam,held?'test':'train',j+1].join('-')+'.geojson';a.click()
+ const a=document.createElement('a');a.href=href;a.download=['fleet',c.design||'original',live?.event.event_id||c.seed,c.n,r.lam,held?'test':'train',j+1].join('-')+'.geojson';a.click()
  setTimeout(()=>URL.revokeObjectURL(href),2000)
 }
 async function init(){
@@ -174,9 +179,16 @@ async function init(){
  add.cases.push(...phase.cases);add.results.push(...phase.results)
  f.cases.push(...add.cases);h.results.push(...add.results)
  stages=(await fetch('/paper6_long/stages.csv').then(r=>r.text())).trim().split('\n').slice(1).map(s=>s.split(','))
- for(const [id,key,def] of [['size','n',30],['seed','seed',911]]){
+ const area=$('area')
+ area.value=param.has('area')?(['random','cluster'].includes(param.get('area'))?param.get('area'):''):(param.has('seed')&&![610031,620039,630043,640049].includes(+param.get('seed'))?'':'random')
+ area.onchange=()=>{location.search=new URLSearchParams({area:area.value,n:$('size').value,seed:$('seed').value,risk})}
+ if(area.value){
+  city=await fetch('/city/map.json').then(r=>r.json())
+  f.cases=city.cases.filter(a=>a.design===area.value)
+ }
+ for(const [id,key,def] of [['size','n',city?100:30],['seed','seed',city?610031:911]]){
   const choices=[...new Set(f.cases.map(a=>a[key]))]
-  fill(id,choices.map(i=>[i,key==='n'?i+' 个':(confirmSet.cases.some(x=>x.seed===i)?'验证 · ':adaptive.cases.some(x=>x.seed===i)?'100 点 · ':phase.cases.some(x=>x.seed===i)?'复验 · ':add.cases.some(x=>x.seed===i)?'独立 · ':'开发 · ')+i]))
+  fill(id,choices.map(i=>[i,key==='n'?i+' 个':city?'全域 · '+i:(confirmSet.cases.some(x=>x.seed===i)?'验证 · ':adaptive.cases.some(x=>x.seed===i)?'100 点 · ':phase.cases.some(x=>x.seed===i)?'复验 · ':add.cases.some(x=>x.seed===i)?'独立 · ':'开发 · ')+i]))
   $(id).value=choices.includes(+param.get(key))?param.get(key):def
   $(id).onchange=()=>{
    if(adaptive.cases.some(x=>x.seed===+$('seed').value)&&+$('size').value!==100){
