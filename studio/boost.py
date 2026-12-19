@@ -7,7 +7,7 @@ import parallel_risk as pr
 from parallel_risk import pf,run,read,integrate,bf,score
 OUT=Path(__file__).resolve().parent/'advances'
 
-def stabilize(args,center,plan,lb,rounds,budget,allowed=None,mode='labels',width=.12):
+def stabilize(args,center,plan,lb,rounds,budget,allowed=None,mode='labels',width=.12,history=None):
     pts,bases,z,kinds,w=args;n=len(pts);m=len(z)
     mats=[pf.mix.matrix(pts,[bases[j]],w,k) for k,j in zip(kinds,z)]
     ok=np.array([t[n,:n]+t[:n,n]<=b+1e-9 for t,b in mats])
@@ -23,6 +23,9 @@ def stabilize(args,center,plan,lb,rounds,budget,allowed=None,mode='labels',width
         C[key]=(a,fee)
         return True
     for k,v in enumerate(plan):add(k,v)
+    # Recompute every cached duty for the identical aircraft/home/wind.
+    if history is not None:
+        for k,path in history:add(k,path)
     obj=np.r_[-np.ones(n),np.zeros(m),-np.ones(m)];eq=np.r_[np.zeros(n),np.ones(m),np.zeros(m)]
     best=lb;witness=None;steps=closed=calls=0
     unit=max(1e-6,np.mean(abs(u[:n])));anchor=u.copy();anchorval=-1e20;stale=0
@@ -48,7 +51,10 @@ def stabilize(args,center,plan,lb,rounds,budget,allowed=None,mode='labels',width
         if -lp.fun<=anchorval+1e-8:break
         new=lp.x[:n+m];new[n:]=np.maximum(new[n:],0.);new[n:]*=.07/sum(new[n:])
         u=.68*new+.32*anchor
-    return dict(lb=best,witness=witness,calls=calls,closed=closed,labels=steps)
+    result=dict(lb=best,witness=witness,calls=calls,closed=closed,labels=steps)
+    if history is not None:
+        result['pool']=list(C)[-96:]
+    return result
 
 def inputs(folder,seed,n):
     x,parts=pr.sources(pf.OUT,seed,n)

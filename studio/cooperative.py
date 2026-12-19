@@ -10,8 +10,14 @@ from transfer import transfer
 from exchange import move, engine
 from map_archive import policy
 
-MODES=('fixed','adaptive','risk','plain2','tail2','dynamic2','joint2')
+MODES=('fixed','adaptive','risk','plain2','tail2','dynamic2','joint2','stage3','price3','both3')
+NEW_SEEDS=(104729,130363,155921)
 def checkpoint(seed,n):
+    if seed in NEW_SEEDS and n in SIZES:
+        f=Path(__file__).parent/'phase'/f'base_{seed}_{n}.json.gz'
+        x=read(f)
+        if x['sha']!=pf.canonical_hash(x['instance']) or (x['instance']['seed'],x['instance']['n'])!=(seed,n):raise ValueError('identity')
+        return x['instance'],x['batches'],f.name,hashlib.sha256(f.read_bytes()).hexdigest()
     if n not in SIZES or seed not in (*SEEDS,*pf.run.SEEDS):raise ValueError('unknown case')
     file=OUT/f'long_{seed}_{n}.json.gz' if seed in SEEDS else pf.OUT/f'f1_{seed}_{n}.json'
     x=read(file) if seed in SEEDS else json.loads(file.read_bytes())
@@ -34,12 +40,15 @@ def warm():
     engine()
 
 def task(job):
-    c,z,role,o,seq,low,u,records=job
+    c,z,role,o,seq,low,u,records,*extra=job
     start=time.monotonic()
     if role=='LB':
         args=c['pts'],c['bases'],z,c['kinds'],c['winds'][o]
         cap=min(80000,3000*(1+seq)**2)
-        r=stabilize(args,u,records[o]['plan'],low,6,cap)
+        history=extra[0] if extra else None
+        if history is not None:
+            cap=min(240000,6000*(1+seq)**2)
+        r=stabilize(args,u,records[o]['plan'],low,6,cap,history=history)
         r['budget']=cap
     else:
         r=transfer((c,z,records,o))
@@ -69,7 +78,10 @@ def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_roun
     initial=s.copy()
     counts=collections.Counter()
     rates=dict(LB=0.,UB=0.)
-    v2=mode.endswith('2')
+    v2=mode.endswith(('2','3'))
+    staged=mode in ('stage3','both3')
+    strong=mode in ('price3','both3')
+    pools={}
     durations={}
     log=[];proof=[]
     def point(elapsed,jobs):
@@ -86,6 +98,13 @@ def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_roun
         # One guaranteed slot per side. Two marginal slots follow recent verified gains.
         favored='LB' if rates['LB']>rates['UB'] else 'UB'
         split=2 if mode in ('fixed','plain2','tail2') or turn==0 or rates['LB']==rates['UB'] else (3 if favored=='LB' else 1)
+        phase='feedback'
+        if staged:
+            frac=(time.monotonic()-start)/seconds
+            if frac<.15:
+                split=1;phase='routes'
+            elif frac>=.50:
+                split=3;phase='pricing'
         jobs=[];payload=[]
         for role,size in [('LB',split),('UB',4-split)]:
             i=s['master'] if role=='LB' else s['best']
@@ -93,7 +112,7 @@ def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_roun
             if v2:
                 # Side-specific tail subgradient, shrunk to limit concentration.
                 q=tail(m.theta[i] if role=='LB' else m.upper[i],p,.9)
-            weights=[p[o]+(lam*.25*q[o] if mode in ('tail2','joint2') else 0.) for o in range(len(p))]
+            weights=[p[o]+(lam*.25*q[o] if mode in ('tail2','joint2','stage3','price3','both3') else 0.) for o in range(len(p))]
             records=[dict(plan=plans[i,o],ub=m.upper[i][o]) for o in range(len(p))]
             pri=[(p[o]+(lam*q[o] if mode=='risk' else 0))*max(0,m.upper[i][o]-m.theta[i,o]) for o in range(len(p))]
             if v2:
@@ -106,8 +125,8 @@ def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_roun
                 return -pri[o]/(1+hits),hits
             for o in sorted(active,key=rank)[:size]:
                 seq=counts[role,i,o];counts[role,i,o]+=1
-                jobs.append(dict(role=role,i=i,o=o,z=m.homes[i],q=q[o],priority=pri[o],visit=seq))
-                payload.append((c,m.homes[i],role,o,seq,float(m.theta[i,o]),duals[i,o],records))
+                jobs.append(dict(role=role,phase=phase,i=i,o=o,z=m.homes[i],q=q[o],priority=pri[o],visit=seq))
+                payload.append((c,m.homes[i],role,o,seq,float(m.theta[i,o]),duals[i,o],records,pools.get((i,o),[]) if strong else None))
         if not jobs:break
         emit(dict(type='dispatch',jobs=jobs,t=time.monotonic()-start))
         futures=[pool.submit(task,a) for a in payload]
@@ -122,6 +141,7 @@ def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_roun
                 changed[i]=[dict(o=j,lb=float(m.theta[i,j]),ub=m.upper[i][j]) for j in range(len(p))]
             row=changed[i][o]
             if job['role']=='LB':
+                if 'pool' in r:pools[i,o]=r.pop('pool')
                 row['lb']=max(row['lb'],r['lb'])
                 if r['witness']:duals[i,o]=r['witness']['dual']
                 job['gain']=max(0,row['lb']-float(m.theta[i,o])-1e-9)
@@ -141,7 +161,7 @@ def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_roun
             effort=sum(j['seconds'] for j in group)
             reward=max(0,delta)+.1*sum(p[j['o']]*j['gain'] for j in group)
             if v2:
-                reward=max(0,delta)+.1*sum((p[j['o']]+(.25*lam*j['q'] if mode in ('joint2','tail2') else 0))*j['gain'] for j in group)
+                reward=max(0,delta)+.1*sum((p[j['o']]+(.25*lam*j['q'] if mode in ('joint2','tail2','stage3','price3','both3') else 0))*j['gain'] for j in group)
             rates[role]=.7*rates[role]+.3*reward/max(.001,effort)
         proof.append(updates)
         point(time.monotonic()-start,jobs)

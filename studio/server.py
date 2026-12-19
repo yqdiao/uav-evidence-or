@@ -31,6 +31,8 @@ for name,mime in [('mission.js','text/javascript'),('map_cases.json','applicatio
                   ('mission_windows.csv','text/csv'),('paper6_long/bounds.csv','text/csv'),('paper6_long/stages.csv','text/csv')]:
     files['/'+name]=(name,mime)
 files['/coop.js']=('coop.js','text/javascript')
+files['/phase/map.json']=('phase/map.json','application/json')
+files['/phase/results.csv']=('phase/results.csv','text/csv')
 guard=threading.Lock()
 class Handler(BaseHTTPRequestHandler):
     def reply(self,obj,code=200,mime='application/json'):
@@ -46,9 +48,9 @@ class Handler(BaseHTTPRequestHandler):
         return self.headers.get('Host')==host and self.headers.get('Origin',url)==url
     def do_GET(self):
         if not self.valid():return self.reply({},403)
-        if self.path=='/matched-results':
+        if self.path in ('/matched-results','/phase-results'):
             import csv
-            path=STATIC/'factorial/results.csv'
+            path=STATIC/('phase/results.csv' if self.path=='/phase-results' else 'factorial/results.csv')
             return self.reply(list(csv.DictReader(path.open())) if path.exists() else [])
         if self.path=='/evidence':
             from lab_api import evidence
@@ -78,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=='/cooperate':
                 import cooperative
                 if (args.get('seconds') not in (4,15,60,300) or args.get('mode') not in cooperative.MODES
-                    or args.get('lam') not in (0,.5) or args.get('seed') not in (*cooperative.SEEDS,*cooperative.pf.run.SEEDS)
+                    or args.get('lam') not in (0,.5) or args.get('seed') not in (*cooperative.NEW_SEEDS,*cooperative.SEEDS,*cooperative.pf.run.SEEDS)
                     or args.get('n') not in cooperative.SIZES):return self.reply(dict(error='参数无效'),400)
                 self.send_response(200)
                 self.send_header('Content-Type','application/x-ndjson')

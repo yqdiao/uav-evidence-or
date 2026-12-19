@@ -23,7 +23,7 @@ def verify(x):
         changed={}
         for j,r in zip(t['jobs'],results,strict=True):
             i,o=j['i'],j['o'];z=m.homes[i]
-            assert list(z)==j['z'] and abs(j['q']-tail(m.theta[i] if x['mode'].endswith('2') and j['role']=='LB' else m.upper[i],p,.9)[o])<1e-9
+            assert list(z)==j['z'] and abs(j['q']-tail(m.theta[i] if x['mode'].endswith(('2','3')) and j['role']=='LB' else m.upper[i],p,.9)[o])<1e-9
             if i not in changed:changed[i]=[dict(o=k,lb=m.theta[i,k],ub=m.upper[i][k]) for k in range(len(p))]
             row=changed[i][o]
             if j['role']=='LB':

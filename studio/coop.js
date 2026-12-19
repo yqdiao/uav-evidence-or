@@ -11,7 +11,7 @@ function syncCoop(){
   coKey=key;matchedResults(key);coopResult=null;coopActive=false;coHistory=[]
   $('coGraph').replaceChildren();$('coJobs').replaceChildren()
   $('coApply').disabled=$('coExport').disabled=true
-  $('coStatus').textContent='从 24 组初始驻机结果续算。训练风 30 个，预热和复核单独计时。左侧为长时归档。在线四进程与下表单进程计时分开。'
+  $('coStatus').textContent=c.phase?'左侧为复验首轮方案。在线四进程，归档每条轨迹单进程。阶段按所选总预算切换。':'从 24 组初始驻机结果续算。训练风 30 个，预热和复核单独计时。左侧为长时归档。在线四进程与下表单进程计时分开。'
  }
  $('coCase').textContent=c.n+' 点 · '+c.seed+' · '+(risk?'λ 0.5':'λ 0')
  if(r===coopResult?.policy){
@@ -27,7 +27,8 @@ function graphCo(){
 }
 function showCoJobs(jobs){
  const lb=jobs.filter(j=>j.role==='LB').length
- $('coJobs').replaceChildren(textEl('strong','协调器　下界 × '+lb+'　上界 × '+(jobs.length-lb)))
+ const label=({routes:'路线优先',pricing:'定价优先',feedback:'收益反馈'})[jobs[0]?.phase]||'协调器'
+ $('coJobs').replaceChildren(textEl('strong',label+'　下界 × '+lb+'　上界 × '+(jobs.length-lb)))
  for(const j of jobs){
   const row=textEl('div',j.role==='LB'?'定价':'路线','coJob '+j.role)
   row.append(textEl('span',j.z.map(i=>'B'+(1+i)).join(' ')),textEl('span','风 '+(1+j.o)),textEl('span','尾权 '+fmt(j.q*100,1)+'%'))
@@ -83,17 +84,17 @@ async function matchedResults(key){
  root.textContent='正在读取…'
  if(!risk){root.textContent='对照实验固定 λ=0.5。';return}
  try{
-  const list=await fetch('/matched-results').then(r=>r.json())
+  const list=await fetch(c.phase?'/phase-results':'/matched-results').then(r=>r.json())
   if(key!==coKey)return
-  root.replaceChildren(textEl('small','相对间隙 · 首轮检查点续算 · 4 个任务依次执行'))
+  root.replaceChildren(textEl('small',c.phase?'两次重复的平均间隙 · 300 秒轨迹截点':'相对间隙 · 首轮检查点续算 · 4 个任务依次执行'))
   const table=document.createElement('table')
   const top=table.insertRow()
   for(const title of ['策略','15 秒','60 秒','300 秒'])top.insertCell().textContent=title
-  for(const [mode,title] of [['plain2','固定'],['dynamic2','动态'],['tail2','尾权'],['joint2','联合']]){
+  for(const [mode,title] of c.phase? [['joint2','原联合'],['stage3','分阶段'],['price3','强定价'],['both3','两项结合']]:[['plain2','固定'],['dynamic2','动态'],['tail2','尾权'],['joint2','联合']]){
    const line=table.insertRow();line.insertCell().textContent=title
    for(const t of [15,60,300]){
-    const v=list.find(a=>a.sha===c.sha&&a.mode===mode&&+a.budget===t)
-    line.insertCell().textContent=v?fmt(+v.gap*100,2)+'%':'待计算'
+    const v=list.filter(a=>a.sha===c.sha&&a.mode===mode&&+a.budget===t)
+    line.insertCell().textContent=v.length===(c.phase?2:1)?fmt(v.reduce((s,x)=>s+Number(x.gap),0)*100/v.length,2)+'%':'待计算'
    }
   }
   root.append(table)

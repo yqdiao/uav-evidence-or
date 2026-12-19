@@ -163,11 +163,14 @@ function exportMap(){
 async function init(){
  ;[f,h]=await Promise.all(['frozen','field'].map(x=>fetch('/advances/'+x+'.json').then(r=>r.json())))
  const add=await fetch('/map_cases.json').then(r=>r.json())
+ const phase=await fetch('/phase/map.json').then(r=>{if(!r.ok)throw Error('复验数据不可用');return r.json()})
+ if(phase.windHash!==add.windHash)throw Error('复验风数据版本冲突')
+ add.cases.push(...phase.cases);add.results.push(...phase.results)
  f.cases.push(...add.cases);h.results.push(...add.results)
  stages=(await fetch('/paper6_long/stages.csv').then(r=>r.text())).trim().split('\n').slice(1).map(s=>s.split(','))
  for(const [id,key,def] of [['size','n',30],['seed','seed',911]]){
   const choices=[...new Set(f.cases.map(a=>a[key]))]
-  fill(id,choices.map(i=>[i,key==='n'?i+' 个':(add.cases.some(x=>x.seed===i)?'独立 · ':'开发 · ')+i]))
+  fill(id,choices.map(i=>[i,key==='n'?i+' 个':(phase.cases.some(x=>x.seed===i)?'复验 · ':add.cases.some(x=>x.seed===i)?'独立 · ':'开发 · ')+i]))
   $(id).value=choices.includes(+param.get(key))?param.get(key):def
   $(id).onchange=()=>{focus=-1;selectWind();fit()}
  }

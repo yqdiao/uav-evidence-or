@@ -32,7 +32,10 @@ function paintBounds(){
   link.href=c.independent?'/paper6_long/bounds.csv':'/advances/bounds.csv'
   link.textContent=(c.independent?'独立组':'开发组')+'风险规避界 ↓'
   $('links').lastElementChild.hidden=c.independent
-  if(c.independent)box.append(textEl('small',risk?'同深度主实验，不含追加搜索':'复用风险规避搜索的界和路线，按均值重选'))
+  if(c.phase){
+   link.href='/phase/results.csv';link.textContent='重复等时实验 ↓'
+   box.append(textEl('small','复验组 · 首轮检查点 · 可在协同搜索面板续算'))
+  }else if(c.independent)box.append(textEl('small',risk?'同深度主实验，不含追加搜索':'复用风险规避搜索的界和路线，按均值重选'))
  }
  if(data.length<2)return
  const lo=Math.min(...data.flat()),scale=Math.max(...data.flat())-lo||1
