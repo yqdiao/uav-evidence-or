@@ -45,5 +45,7 @@ p=ROOT.parents[1]/'manuscript/sections/06_experiments.tex'
 s=p.read_text()
 marker=r'\subsection{可行性判据与多架次的作用}'
 s=s.split('% PHASE-START')[0] if '% PHASE-START' in s else s.split(marker)[0]
-p.write_text(s+'% PHASE-START\n'+out+'% PHASE-END\n'+marker+p.read_text().split(marker)[1])
+end=p.read_text()
+tail=end.split('% PHASE-END\n',1)[1] if '% PHASE-END' in end else marker+end.split(marker,1)[1]
+p.write_text(s+'% PHASE-START\n'+out+'% PHASE-END\n'+tail)
 print(out[out.index('策略 &'):])

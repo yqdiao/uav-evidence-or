@@ -80,9 +80,10 @@ text=r'''
 '''
 path=root.parent/'manuscript/sections/06_experiments.tex'
 s=path.read_text()
-s=s[:s.index('% FACTORIAL')]+'% FACTORIAL\n'+text+'\n'+s[s.index('\\subsection{可行性判据'):]
+s=s[:s.index('% FACTORIAL')]+'% FACTORIAL\n'+text+'\n'+s[s.index('% PHASE-START') if '% PHASE-START' in s else s.index('\\subsection{可行性判据'):]
 path.write_text(s.rstrip()+'\n')
 main=root.parent/'manuscript/main.tex'
 s=main.read_text()
+if '在另外12个新布点实例上' in s:raise SystemExit(0)
 s=s[:s.index('安排风情景。')+len('安排风情景。')]+f'在40个受控实例上，联合调度与固定配额普通排序在15秒时的平均相对间隙分别为{pct(15,modes[3])}\\%和{pct(15,modes[0])}\\%，在300秒时分别为{pct(300,modes[3])}\\%和{pct(300,modes[0])}\\%。各时间均从共同的首轮检查点起算。四种策略在300秒时均有14例达到预设精度，收益集中在搜索早期。澳门历史通报回放得到12个带条件任务的窗口。优化证书只对冻结实例及有限风情景有效。\n'+s[s.index('\\end{abstract}'):]
 main.write_text(s)

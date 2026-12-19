@@ -13,3 +13,10 @@ python3 -B studio/phase_run.py init
 python3 -B studio/phase_run.py run
 python3 -B studio/phase_report.py
 ```
+
+## 归档解读
+
+- results.csv 包含 288 个截点。witnesses_full_run 按整条轨迹记录，计数时仅在 budget=300 的行求和。summary.csv 和 effects.csv 中 n=0 表示所有规模，正的 gap_pp 表示新策略的平均间隙较小。
+- 运行 python3 -B studio/phase_timing.py 可生成 timing.csv。last_commit 是 300 秒前最后一次提交，wall 包括调用内的初始化、在途任务和最终核验，未包括读入初始归档或进程预热。routes、feedback 和 pricing 记录对应阶段首次提交时刻。
+- 地图通过 python3 -B studio/phase_map.py 生成复验组首轮地图和留出航线。在线四进程使用所选预算，归档续算每条轨迹使用单进程。两者不可当作同资源计时。
+- 另行运行 python3 -B studio/phase_extra.py 和 python3 -B studio/phase_extra.py --verify 进行 100 目标事后追加和见证复核。各从第一次 both3 在 300 秒前最后提交的界出发，仅追加下界任务，每批六个情景，四个进程，最多 30 批。该实验不进入等时统计。
