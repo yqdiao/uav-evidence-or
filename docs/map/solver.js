@@ -275,7 +275,7 @@ async function initAgent({problem,module}){
   for(let k=0;k<4;k++)d.set(t[k>>1],k*N*N)
   if(kind==='subset'){
    ints('layoutsWeb',task.layouts.length).set(task.layouts)
-   const size=task.layouts.length/4,ptr=w.subsetWeb(n,size,serial)
+   const size=task.layouts.length/4,ptr=depth===8?w.subsetWeb(n,size,serial):w.deepWeb(n,size,serial,depth)
    return {bounds:new Float64Array(w.memory.buffer,ptr,size).slice()}
   }
   if(kind==='tree'){
@@ -310,7 +310,12 @@ async function coordinate(problem){
  check([10,20,30,50,100].includes(n)&&winds.length===30&&Math.abs(sum(p)-1)<1e-8&&problem.bases.length===12)
  const deadline=start+budget*1000
  let done=false,lb=0,ub=Infinity,best=null,cuts=0,dispatch=0,covered=0,prev=0,leader,complete=0
- const bp={ng:0,subsets:0,lps:0,resumes:0,nodes:0,exact:0,prices:0,labels:0,splits:0,columns:0,trees:0},trees=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]),savedTrees=new Map(),cache=new Map()
+ // Measured geometry only, no layout label or test seed enters dispatch.
+ const nn=nodes.map(([x,y],i)=>Math.min(...nodes.map(([a,b],j)=>i===j?Infinity:Math.hypot(x-a,y-b)))).sort((a,b)=>a-b)
+ const median=(nn[(n-1)>>1]+nn[n>>1])/2,dense=median<75,dynamic=problem.mode!=='static'
+ const wide=n>=12&&problem.mode!=='eight'&&problem.mode!=='noSubset'
+ const baseWidth=problem.mode==='eight'?8:10
+ const bp={p8:0,p10:0,p12:0,p14:0,ng:0,subsets:0,lps:0,resumes:0,nodes:0,exact:0,prices:0,labels:0,splits:0,columns:0,trees:0},trees=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]),savedTrees=new Map(),cache=new Map()
  const states=[],warm=new Map(),pending=new Set(),attempts=new Map(),gains=[0,0],lastRole=[0,0]
  const mats=winds.map(w=>matrix(problem,w))
  const {rows,all}=screen(mats,n,pins,p,lam)
@@ -344,7 +349,7 @@ async function coordinate(problem){
   if(!force&&now-prev<140)return
   prev=now
   postMessage({type,elapsed:(now-start)/1000,lb,ub:Number.isFinite(ub)?ub:null,z:best?.z,leader:leader.z,
-   all,feasible:rows.length,cuts,complete,covered,dispatch,states,gains,bp,solution:type==='done'&&best?
+   all,feasible:rows.length,cuts,complete,covered,dispatch,states,gains,bp,median,solution:type==='done'&&best?
    {z:best.z,plans:best.plans,loss:best.loss,ub,lb}:null})
  }
  let timer
@@ -356,11 +361,34 @@ async function coordinate(problem){
  }
  timer=setTimeout(finish,Math.max(0,deadline-performance.now()))
  update(true)
- const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=bp3')).arrayBuffer())
+ const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=tiers1')).arrayBuffer())
  if(done)return
  const layouts=Int32Array.from(rows.flatMap(a=>a.z))
  const projected=problem.mode==='noSubset'?[]:Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
- const tried=p.map(()=>new Set())
+ const tried=p.map(()=>new Set()),deep=p.map(()=>new Map()),active=new Set()
+ const rate={tree:0,subset:0,price:0,branch:0,route:0,exchange:0}
+ let lastWide=0,lastTree=0,lastBuild=0,lastBranch=0,stalls=0
+ const rank=()=>rows.map((a,i)=>[a.bound,i]).sort((a,b)=>a[0]-b[0]).slice(0,16).map(x=>x[1])
+ function expand(){
+  const ids=rank(),{q}=risk(leader.low,p,lam,true)
+  let choice=null,score=-1
+  for(let j=0;j<p.length;j++){
+   if(active.has(j))continue
+   const visits=deep[j].get(ids[0])||0
+   if(visits>=12)continue
+   const residual=Math.max(.001,(Number.isFinite(leader.loss?.[j])?leader.loss[j]:best.loss[j])-leader.low[j])
+   const priority=(dynamic?(p[j]+lam*q[j])*residual:1)/(1+visits)**1.5
+   if(priority>score){score=priority;choice={o:j,visits}}
+  }
+  if(!choice)return null
+  const {o,visits}=choice
+  const width=n<14?12:(!visits?12:14)
+  const serial=visits<2?-1:(17*visits+11*o)%n
+  const targets=ids.filter(i=>(deep[o].get(i)||0)===visits)
+  for(const i of targets)deep[o].set(i,visits+1)
+  active.add(o)
+  return {kind:'subset',row:leader,o,depth:width,serial,targets}
+ }
  const unvisited=new Set(rows)
  if(best)for(const a of rows)if(a.plans)unvisited.delete(a)
  function begin(){
@@ -389,8 +417,14 @@ async function coordinate(problem){
    }
   }
   if(trees.length)return {kind:'tree',row:leader,o:trees.shift(),depth:180}
-  if(projected.length)return {kind:'subset',row:leader,o:projected.shift(),depth:1,serial:-1}
-  if(problem.mode!=='noSubset'&&dispatch%11===0&&bp.subsets<30*(1+n)){
+  if(projected.length)return {kind:'subset',row:leader,o:projected.shift(),depth:baseWidth,serial:-1}
+  const preferLB=gains[1]>=gains[0],useful=rate.subset>rate.tree
+  const interval=dynamic?(dense?(useful||preferLB?3:6):(bp.p14<4?19:220)):11
+  if(wide&&dispatch-lastWide>=interval&&deadline-performance.now()>80){
+   const task=expand();lastWide=dispatch
+   if(task)return task
+  }
+  if(problem.mode!=='noSubset'&&dispatch%(dynamic?(dense?23:175):35)===0&&bp.subsets<30*(1+n)){
    const {q}=risk(leader.low,p,lam,true)
    let o=-1,score=-1
    for(let j=0;j<p.length;j++)if(tried[j].size<n){
@@ -404,19 +438,18 @@ async function coordinate(problem){
      if(v>m){m=v;serial=i}
     }
     tried[o].add(serial)
-    return {kind:'subset',row:leader,o,depth:1,serial}
+    return {kind:'subset',row:leader,o,depth:baseWidth,serial}
    }
   }
-  if(dispatch%19===0&&bp.trees<1800){
+  if(dispatch-lastTree>=(dynamic?(dense?97:24):19)&&bp.trees<1800){
+   lastTree=dispatch
    const q=risk(leader.low,p,lam,true).q
    const o=Array.from(p.keys()).sort((a,b)=>(p[b]+lam*q[b])/(1+(leader.reps?.[b]||0))-(p[a]+lam*q[a])/(1+(leader.reps?.[a]||0)))[0]
    leader.reps??=p.map(()=>0);leader.reps[o]++
    if(leader.reps[o]===1)return {kind:'tree',row:leader,o,depth:240}
   }
-  const dynamic=problem.mode!=='static'
-  const gap=(ub-lb)/ub
-  const stride=dynamic?(gap>.3?37:29):23
-  if(dispatch%stride===0&&deadline-performance.now()>250){
+  const stride=dynamic?(rate.branch>rate.price?42:85):45
+  if(dispatch-lastBranch>=stride&&deadline-performance.now()>250){
    const row=leader.plans&&leader!==building?leader:best
    const {q}=risk(row===leader?row.low:row.loss,p,lam,true)
    let task=null,score=-1
@@ -429,7 +462,7 @@ async function coordinate(problem){
      task={kind:'branch',key,visits,o,row,state,depth:n<=20?8:(dynamic&&q[o]>0?4:2),dual:cache.get(o),plan:row.plans[o]}
     }
    }
-   if(task)return task
+   lastBranch=dispatch;if(task)return task
   }
   const bottleneck=leader.bound<ub*.9
   const lbShare=(gains[1]+1e-6)/(sum(gains)+2e-6)
@@ -437,14 +470,17 @@ async function coordinate(problem){
   if(dispatch-lastRole[0]>=3)role=0
   if(dispatch-lastRole[1]>=(gains[0]>gains[1]?4:2))role=1
   if(!dynamic)role=dispatch%2
+  else if(!dense&&dispatch%3!==0)role=0
   lastRole[role]=dispatch
-  if(!building&&unvisited.size&&dynamic&&unvisited.has(leader)&&dispatch%7===0){
+  const cadence=dynamic?(dense?(preferLB?24:12):(complete<50?10:stalls>45?18:36)):12
+  if(!building&&unvisited.size&&dispatch-lastBuild>=cadence){
+   lastBuild=dispatch+(dynamic&&dense?8:30)
+   if(dynamic&&unvisited.has(leader)&&(dense||complete%5===0)){
    unvisited.delete(leader);building=leader
    leader.loss=p.map(()=>Infinity);leader.plans=p.map(()=>null)
    leader.queue=Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
    return pick()
-  }
-  if(!role&&!building&&unvisited.size&&dispatch%17<2){
+   }
    building=begin()
    if(building)return pick()
   }
@@ -458,7 +494,7 @@ async function coordinate(problem){
    const residual=Math.max(0,(role?(row.loss?.[o]??ub):row.loss[o])-row.low[o])
    const priority=weight*(Number.isFinite(residual)?residual:ub)/(1+visits)**2
    if(priority>score){
-    score=priority;chosen={row,o,key,weight,visits,kind:role?'price':'exchange',depth:role?(q[o]>0?16:6):4,
+    score=priority;chosen={row,o,key,weight,visits,kind:role?'price':'exchange',depth:role?(q[o]>0?16:6):(dynamic&&q[o]>0?8:4),
       dual:role?(warm.get(key)||cache.get(o)):null,plan:role?null:row.plans[o],serial:o+100*visits}
    }
   }
@@ -470,11 +506,14 @@ async function coordinate(problem){
   let local=0
   if(key)pending.delete(key)
   if(kind==='tree'||kind==='subset'){
-   for(let j=0;j<rows.length;j++){const a=rows[j];if(res.bounds[j]<=a.low[o])continue
+   if(t.targets)active.delete(o)
+   if(kind==='subset')bp['p'+t.depth]++
+   for(let j=0;j<res.bounds.length;j++){const a=rows[t.targets?t.targets[j]:j];if(res.bounds[j]<=a.low[o])continue
     if(a.loss)check(res.bounds[j]<=a.loss[o]+1e-7)
     a.low[o]=res.bounds[j];a.bound=risk(a.low,p,lam)
    }
    bp[kind==='tree'?'trees':'subsets']++;lower()
+   rate[kind]=.9*rate[kind]+.1*(lb-oldLB)/Math.max(.001,(performance.now()-t.start)/1000)
    if(problem.mode!=='static')gains[1]=.85*gains[1]+.15*(lb-oldLB)/Math.max(.001,(performance.now()-t.start)/1000)
    return
   }
@@ -516,6 +555,8 @@ async function coordinate(problem){
    }
   }
   const role=+(kind==='price'||kind==='branch'),benefit=lb-oldLB+(Number.isFinite(oldUB)?oldUB-ub:0)+.15*local
+  rate[kind]=.9*rate[kind]+.1*(lb-oldLB+(Number.isFinite(oldUB)?oldUB-ub:0))/Math.max(.001,(performance.now()-t.start)/1000)
+  if(kind==='route'&&row!==building)stalls=oldUB>ub?0:stalls+1
   gains[role]=.75*gains[role]+.25*Math.max(0,benefit)/Math.max(.001,(performance.now()-t.start)/1000)
  }
  function send(){
@@ -528,13 +569,13 @@ async function coordinate(problem){
    if(key){pending.add(key);attempts.set(key,visits+1)}
    dispatch++;task.start=performance.now();w.task=task
    Object.assign(states[i],{kind,o,z:row.z,depth})
-   w.postMessage({kind,o,z:row.z,depth,serial,dual,plan,state:task.state,layouts:kind==='tree'||kind==='subset'?layouts:null})
+   w.postMessage({kind,o,z:row.z,depth,serial,dual,plan,state:task.state,layouts:task.targets?Int32Array.from(task.targets.flatMap(i=>rows[i].z)):kind==='tree'||kind==='subset'?layouts:null})
   })
   update()
  }
  function abort(e){if(!done){done=true;clearTimeout(timer);workers.forEach(w=>w.terminate());fail(e)}}
  for(let i=0;i<3;i++){
-  const w=new Worker('solver.js?v=bp3')
+  const w=new Worker('solver.js?v=tiers1')
   workers.push(w);states.push({kind:'init',count:0})
   w.onerror=abort
   w.onmessage=({data})=>{

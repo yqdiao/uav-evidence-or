@@ -2,7 +2,9 @@
 
 [二维与三维同步回放](https://yqdiao.github.io/uav-evidence-or/?view=split&n=100) · [二维航线](https://yqdiao.github.io/uav-evidence-or/?view=two) · [三维街区](https://yqdiao.github.io/uav-evidence-or/?view=three)
 
-**百点重复消融**　[192 条记录及结果](studio/ISOLATED_RESULTS.md)。300 秒时旧版、动态分配与固定分配平均 Gap 分别为 37.36%、24.77% 与 23.89%。聚集型改善主要来自八点投影，随机布局下动态调度有退步。没有达到平均 10% 目标。地图可选动态、固定和去投影三组。
+**独立布点**　[百点地图](https://yqdiao.github.io/uav-evidence-or/?n=100&design=cluster&seed=87139421&view=split) · [10–14 点投影、到达时间界与调度协议](studio/HOLDOUT.md)。选择带“独立”的种子后点击在线求解。
+
+**原开发集百点重复消融**　[192 条记录及结果](studio/ISOLATED_RESULTS.md)。300 秒时旧版、动态分配与固定分配平均 Gap 分别为 37.36%、24.77% 与 23.89%。聚集型改善主要来自八点投影，随机布局下动态调度有退步。没有达到平均 10% 目标。地图可选动态、固定和去投影三组。
 
 **新版求解器**　[虚拟 CPU 绑定与复现](studio/ISOLATED.md)。监视器显示 HiGHS LP、点群投影、ng 定价和分支树续算次数。在“查看搜索记录”选择“按原预算续算”，保留同一页面内已完成的路线、情景下界和分支前沿。刷新页面后失效。
 

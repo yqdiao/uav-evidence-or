@@ -99,8 +99,11 @@ extern "C" double *forestWeb(int n,int count){
    double d=len(2,i,j);
    if(d>0)ratio=min(ratio,len(0,i,j)/d);
    if(j<i)edges[m++]={d-treeBest[i]-treeBest[j],i,j};
-   if(j>=n)link[j-n][i]=d-treeBest[i];
-   else inc[i]=min(inc[i],allTimes[2*N*N+j*N+i]);
+   if(j>=n){
+    link[j-n][i]=d-treeBest[i];
+   }else {
+    inc[i]=min(inc[i],allTimes[2*N*N+j*N+i]);
+   }
   }
  }
  sort(edges,edges+m,less);iota(parent,parent+n+1,0);
@@ -110,28 +113,50 @@ extern "C" double *forestWeb(int n,int count){
   if(a!=b){parent[a]=b;tree[q++]=e;}
  }
  for(int s=0;s<count;s++){
-  int* z=layouts+4*s;double val=offset,direct=0,times[100];
+  int* z=layouts+4*s;double val=offset,direct=0,times[100],weights[100];
   for(int i=0;i<n;i++){
    double x=1e10,first=1e10;
    for(int k=0;k<4;k++){
     x=min(x,link[z[k]][i]);
-    first=min(first,allTimes[(k*N+n+z[k])*N+i]);
+    const double *t=allTimes+k*N*N;
+    int h=n+z[k];
+    if(t[h*N+i]+t[i*N+h]<=(k<2?14.4:9.6)+1.1e-9)
+      first=min(first,t[h*N+i]);
    }
    direct+=max(0.,first-2);
    times[i]=min(first,inc[i]);
+   weights[i]=2*treeBest[i];
    root[i]={x,i,n};val+=min(0.,x);
   }
   sort(root,root+n,less);iota(parent,parent+n+1,0);
-  int a=0,b=0;
+  int a=0,b=0;double costs[100];
   for(int joined=0;joined<n;){
    auto e=a<q&&(b==n||tree[a].x<root[b].x)?tree[a++]:root[b++];
    int l=find(e.i),r=find(e.j);
-   if(l!=r){parent[l]=r;val+=e.x;joined++;}
+   if(l!=r){parent[l]=r;val+=e.x;costs[joined++]=e.x;}
   }
   // Sorted arrival bound using distinct incoming legs.
   sort(times,times+n,[](double x,double y){return x<y;});
-  double late=0,elapsed=0;
-  for(int i=0;i<n;i++){elapsed+=times[i];late+=max(0.,elapsed/4-2);}
+  // Prefix of r arrivals: min r-edge modified forest, restore degrees
+  // except up to four open endpoints. Remove intermediate returns by
+  // shortcutting each aircraft's prefix to one path. Symmetric length
+  // <= (1+wind ratio) * elapsed summed over four aircraft.
+  auto cmp=[](double x,double y){return x<y;};
+  sort(weights,weights+n,cmp);
+  double penalty=0;
+  for(int j=max(0,n-4);j<n;j++)penalty+=max(0.,weights[j]*.5);
+  double stretch=1.;
+  for(int k=0;k<4;k++){
+   auto t=allTimes+k*N*N;
+   int h=n+z[k];
+   for(int j=0;j<n;j++)if(t[h*N+j]>0)
+    stretch=max(stretch,len(k,h,j)/t[h*N+j]);
+  }
+  double late=0,elapsed=0,modified=0;
+  for(int i=0;i<n;i++){
+   elapsed+=times[i];modified+=weights[i]+costs[i];
+   late+=max(0.,max(elapsed,(modified-penalty)/stretch)/4-2);
+  }
   treeOutput[s]=val*min(.05,.13/(2+2/ratio))+.07*max(late,direct)/n-1e-7;
  }
  return treeOutput;

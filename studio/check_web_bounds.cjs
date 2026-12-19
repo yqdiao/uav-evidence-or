@@ -59,6 +59,31 @@ new Int32Array(w.memory.buffer,w.bases(),4).set(z)
 for(let k=0;k<4;k++)new Float64Array(w.memory.buffer,w.matrices()+8*k*N*N,N*N).set(t[k>>1])
 assert(w.searchWeb(n,2,-1)>0)
 const plan=z.map((_,k)=>Array.from(new Int32Array(w.memory.buffer,w.routes()+4*n*k,n)).filter(Boolean))
+for(const c of cases.filter(c=>c.n===100)){
+ const z=c.policies[1].z,nodes=c.nodes.map(p=>[(p.lon-113.53)*103083,(p.lat-22.18)*111320])
+ new Int32Array(w.memory.buffer,w.bases(),4).set(z)
+ new Int32Array(w.memory.buffer,w.layoutsWeb(),4).set(z)
+ for(const o of [0,11,29]){
+  const t=matrix({nodes,bases},winds[o])
+  for(let k=0;k<4;k++)new Float64Array(w.memory.buffer,w.matrices()+8*k*N*N,N*N).set(t[k>>1])
+  const ub=w.searchWeb(n,2,-1)
+  assert(ub>0)
+  w.treeWeb(n,100)
+  const v=new Float64Array(w.memory.buffer,w.forestWeb(n,1),1)[0]
+  assert(v<=ub+1e-7)
+  for(const seed of [-1,23]){
+   let lb=0
+   for(const d of [8,10,12,14]){
+    const ptr=d===8?w.subsetWeb(n,1,seed):w.deepWeb(n,1,seed,d)
+    const s=new Float64Array(w.memory.buffer,ptr,1)[0]
+    assert(s>=lb-1e-7&&s<=ub+1e-7);lb=s
+   }
+  }
+ }
+}
+console.log('48 nested projection chains verified')
+new Int32Array(w.memory.buffer,w.bases(),4).set(z)
+for(let k=0;k<4;k++)new Float64Array(w.memory.buffer,w.matrices()+8*k*N*N,N*N).set(t[k>>1])
 const a=branch(w,t,z,n,2,plan),b=branch(w,t,z,n,2,a.routes,null,structuredClone(a.state))
 const uninterrupted=branch(w,t,z,n,4,plan)
 assert(b.resumes===1&&b.bound>=a.bound-1e-7&&Math.abs(b.bound-uninterrupted.bound)<1e-7)
