@@ -94,3 +94,8 @@ def solve_fleet(instance, *, workers=4, alpha=.9, lam=.5, radius=0., mode='auto'
         x['seconds']+=sum(b['seconds'] for b in x['extra'])
         if x['result']['ub'] is not None and x['result']['ub']-x['result']['lb']<=1e-6:x['status']='OPTIMAL_TOL'
         return x
+
+def solve_cooperative(instance,batches,pool,seconds,mode='risk',lam=.5,emit=lambda event:None,**kwargs):
+    """Continue the complete scenario batches of solve_fleet, before polishing."""
+    from cooperative import search
+    return search(instance,batches,pool,seconds,mode,lam,emit,**kwargs)

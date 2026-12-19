@@ -446,5 +446,39 @@ UB-LB\le\varepsilon_{\mathrm{abs}}+
 严格全局最优（理论） & 在精确算术和零容差条件下达到 $UB=LB$；数值实现中须与浮点容差下的收敛区分\\\bottomrule
 \end{tabularx}\end{table}
 
-综上，整个决策体系的端到端运行预算，涵盖原始通报的读取、智能体协作核验、确定性实例编译、并行LBBD求解和最终解的独立校验。系统最终输出的不仅是一套包含基地、驻机、路线和连续架次的无人机巡检方案，还有一份绑定同一冻结实例版本 $\nu$ 的原文证据台账，以及数值上下界认证证书（$LB,UB,\text{Gap}$）。上述证书只针对冻结实例及其有限风情景成立；资料真实性和样本外表现仍须通过独立评价检验。
 
+\subsection{有限预算下的协同搜索}\label{sec:coord}
+
+式\eqref{eq:finite-master}中的两个最小值通常来自不同部署。令 $a_L$ 和 $a_U$ 分别为取得这两个值的部署，记 $u_{a\omega}=\overline Q_\omega(a)$。本节在首轮完成的检查点上继续计算，对每个未排除部署保留全部情景的上下界及可行路线。下界角色在 $a_L$ 上以稳定化乘子进行限额定价，上界角色将 $a_U$ 在其他风况下的访问顺序迁入当前情景，重新划分架次并尝试机间交换。协调器根据主问题的反馈分配下一批任务。两个角色均由数值程序实现，同一进程可以先后承担不同任务。
+
+\paragraph{两侧的尾部。}
+令 $x^L=l_{a_L\cdot}$，$x^U=u_{a_U\cdot}$。对 $h\in\{L,U\}$，按 $x^h$ 降序取满 $1-\alpha$ 的概率质量，记式\eqref{eq:tail-dual}的相应最优质量为 $\varpi^h$，令 $q^h_\omega=\varpi^h_\omega/(1-\alpha)$。由式\eqref{eq:risk-envelope}，对任意情景向量 $y'$，
+\begin{equation}
+ \mathfrak R(y')-\mathfrak R(x^h)\ge
+ \sum_\omega(\pi_\omega+\lambda q^h_\omega)(y'_\omega-x^h_\omega).
+ \label{eq:screen-risk}
+\end{equation}
+这是因为在 $y'$ 处仍可采用 $x^h$ 的最优权重。当排序和尾部切分不变时等号成立。对下界的正向改进，右侧给出该部署风险下界增量的保守估计。对可行损失的下降，旧权重可能高估下降幅度。其他部署也可能接替当前极值，因而不能把右侧作为全局间隙的预计降幅。
+
+\paragraph{情景排序。}
+用 $N^h_{a\omega}$ 表示已向该角色分配该部署和情景的次数，$d^h_{a\omega}$ 为最近一次任务的用时（秒），初值为 $0.01$。对于 $a=a_h$，定义
+\begin{equation}
+ b^h_\omega=\pi_\omega+\xi\lambda q^h_\omega,\qquad
+ P^h_{a\omega}=\frac{b^h_\omega(u_{a\omega}-l_{a\omega})}
+ {(1+N^h_{a\omega})\sqrt{\max\{0.002,d^h_{a\omega}\}}}.
+ \label{eq:side-priority}
+\end{equation}
+普通排序取 $\xi=0$，风险排序取 $\xi=0.25$，以减轻对少数尾部情景的集中。该系数仅用于搜索。每五轮优先选择访问次数较少的情景，其他轮次优先级随 $P^h_{a\omega}$ 增大。只为局部绝对间隙大于 $10^{-7}$ 的情景分配任务。该规则不保证所有部署最终都获得精确定价。
+
+\paragraph{任务配额。}
+设 $J_h$ 为本轮角色 $h$ 的任务集合，$D_j$ 为任务 $j$ 的耗时，$g_j$ 是相应情景界的非负改善量。记 $G_L=LB_{t+1}-LB_t$，$G_U=UB_t-UB_{t+1}$。初始收益估计为零，随后按下式平滑更新：
+\begin{equation}
+ R_{h,t+1}=0.7R_{h,t}+0.3
+ \frac{\max(0,G_h)+0.1\sum_{j\in J_h} b^h_{\omega(j)}g_j}
+ {\max\{0.001,\sum_{j\in J_h}D_j\}} .
+ \label{eq:side-reward}
+\end{equation}
+分子同时记录全局进展与尚未改变极值的局部进展。每轮最多四项任务，初始每侧两项。动态策略给收益较高的一侧三项，另一侧一项，平局时各两项。候选不足时空余名额不转移。这是任务数量配额，实际耗时占比随定价难度变化。
+
+\paragraph{限时证书。}
+通过校验后，对同一 $(a,\omega)$ 取原下界与新增合法下界的最大值，取原上界与新可行损失的最小值。即使两个角色同时处理同一情景，这两个更新也相容。由于风险泛函逐分量单调，式\eqref{eq:finite-master}给出的全局下界不降、上界不升。记录截止时刻以前已提交的最后一批，丢弃未完成批次。该性质保证随时可以报告有效区间。命题\ref{prop:finite-lbbd}的精确收敛仍需其完整认证条件，定价限额和收益排序本身不提供有限步闭合保证。

@@ -65,10 +65,66 @@ with sync_playwright() as pw:
       }
       return count
     }""")
-    assert count==6200
+    assert count==12400
     p.goto(url+'fleet?seed=42&n=20&risk=0')
     p.wait_for_selector('#save:enabled')
     assert p.input_value('#seed')=='42' and p.input_value('#size')=='20'
+    p.select_option('#seed','4253')
+    p.click('[data-risk="1"]')
+    assert p.locator('#curve svg').count()==1
+    p.click('#experiment')
+    p.wait_for_selector('#analyze:enabled')
+    assert p.locator('.evidence').count()==2
+    p.select_option('#channel','M')
+    p.wait_for_selector('#items details')
+    p.wait_for_selector('#analyze:enabled')
+    p.screenshot(path=out/'mobile-preview.png')
+    # Tests never accept a paid dialog. Run M only on a complete cache.
+    if '0 次新请求' not in p.inner_text('#bill'):
+        p.select_option('#channel','archive')
+        p.wait_for_selector('#analyze:enabled')
+    p.click('#analyze')
+    p.wait_for_selector('#download:visible',timeout=45000)
+    assert p.locator('.accepted').count()==2
+    with p.expect_download() as save:p.click('#download')
+    data=json.load(open(save.value.path()))
+    assert len(data['trace'])==24 and data['estimate']==0 and len(data['winds'])==6
+    print('result',data['mode'],data['status'],[(x['z'],x['lb'],x['ub']) for x in data['case']['policies']])
+    p.set_viewport_size({'width':1440,'height':960})
+    p.screenshot(path=out/'diagnosis.png')
+    p.click('#analyze')
+    p.click('#next')
+    p.click('[data-risk="0"]')
+    assert p.locator('#wind option').count()==6
+    p.wait_for_timeout(400)
+    p.screenshot(path=out/'mission.png')
+    with p.expect_download() as save:p.click('#save')
+    geo=json.load(open(save.value.path()))
+    assert sum(bool(v['properties'].get('evidence')) for v in geo['features'])==2
+    p.click('#inspect')
+    p.select_option('#channel','archive')
+    p.wait_for_selector('#analyze:enabled')
+    p.select_option('#storm','2017-01')
+    p.wait_for_function("document.querySelector('#notice').textContent.includes('截止')")
+    print('first event',p.inner_text('#notice'))
+    assert p.is_disabled('#analyze')
+    p.select_option('#storm','2017-02')
+    p.select_option('#scenarios','30')
+    p.wait_for_function("document.querySelector('#items').textContent.includes('请求 30 个情景，实际生成 25 个')")
+    assert p.is_disabled('#analyze')
+    with p.expect_download() as save:p.click('.coverage button')
+    cov=json.load(open(save.value.path()))
+    assert cov['target_hours']==25 and cov['training']['train_ids']==['2017-01'] and not cov['documents']
+    p.select_option('#scenarios','6')
+    p.select_option('#storm','2022-04')
+    p.wait_for_selector('#analyze:enabled')
+    p.click('#analyze')
+    p.wait_for_selector('#download:visible',timeout=45000)
+    assert '最短往返' in p.inner_text('#items')
+    assert p.inner_text('#analyze')=='返回设置'
+    p.click('#dismiss')
+    p.click('#restore')
+    assert p.locator('#wind option').count()==30
     p.goto(url)
     p.wait_for_selector('a.fleetLink')
     print('root width',p.evaluate('document.documentElement.scrollWidth'),flush=True)

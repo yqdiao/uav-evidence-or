@@ -127,11 +127,12 @@ def labels():
     if len(d)!=len(data['rows']):raise ValueError('duplicate evidence')
     return d
 
-def compile_event(e):
-    rows=engine.retrieve(e)
+def compile_event(e,rows=None,decisions=None):
+    if rows is None:rows=engine.retrieve(e)
+    if decisions is None:decisions=labels()
     by_id={};records=[];findings=[]
     for r in rows:
-        d=labels()[r['id']]
+        d=decisions[r['id']]
         if d['hash']!=engine.digest(r['quote'].encode()) or d['event']!=e['event_id']:raise ValueError('stale evidence')
         if d['state']!='A':continue
         places=d['first'][1]
@@ -148,7 +149,7 @@ def compile_event(e):
               verdict='条件仿真' if found else '待核',location=None))
     return dict(event=e['event_id'],cutoff=e['T0'],policy='paired-evidence-v2',geo=geo.META,
         scanned=len(rows),records=records,findings=findings,tasks=list(by_id.values()),
-        unselected_ids=[r['id'] for r in rows if labels()[r['id']]['state']!='A'])
+        unselected_ids=[r['id'] for r in rows if decisions[r['id']]['state']!='A'])
 
 if __name__=='__main__':
     audits=[compile_event(e) for e in engine.events.values()]

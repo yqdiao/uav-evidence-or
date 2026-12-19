@@ -22,14 +22,17 @@ def save(path,data):
     temp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
     temp.replace(path)
 
-def ask(strings,role,paid):
+def payload_for(strings,role):
     data=dict(model='deepseek-flash',temperature=0,thinking={'type':'disabled'},
               response_format={'type':'json_object'},max_tokens=1200,messages=[
               dict(role='system',content=ROLES[role]+PROMPT),
               dict(role='user',content=json.dumps(list(enumerate(strings)),ensure_ascii=False))])
-    payload=json.dumps(data,ensure_ascii=False).encode()
+    return json.dumps(data,ensure_ascii=False).encode()
+
+def ask(strings,role,paid,cache=CACHE,limit=LIMIT):
+    payload=payload_for(strings,role)
     code=engine.digest(payload)
-    path=CACHE/(code+'.json')
+    path=cache/(code+'.json')
     if path.exists():
         o=json.loads(path.read_text())
         if 'content' not in o:raise RuntimeError('Unsettled batch, no automatic recharge '+code)
@@ -38,7 +41,7 @@ def ask(strings,role,paid):
     key,model=engine.config()
     if not key or model!='deepseek-flash':raise ValueError('Check local Flash configuration')
     reserved=(len(payload)+512)*2+1200*8
-    if sum(json.loads(p.read_text())['charge'] for p in CACHE.glob('*.json'))+reserved>LIMIT:
+    if sum(json.loads(p.read_text())['charge'] for p in cache.glob('*.json'))+reserved>limit:
         raise RuntimeError('Budget reached')
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self,*args):return None
@@ -49,7 +52,7 @@ def ask(strings,role,paid):
     with urllib.request.build_opener(NoRedirect).open(req,timeout=100) as res:
         obj=json.load(res)
     u=obj['usage']
-    o.update(model=obj['model'],input=u['prompt_tokens'],output=u['completion_tokens'],
+    o.update(model=obj['model'],response_id=obj.get('id'),usage=u,input=u['prompt_tokens'],output=u['completion_tokens'],
              charge=u['prompt_tokens']*2+u['completion_tokens']*8,
              content=obj['choices'][0]['message']['content'])
     save(path,o)

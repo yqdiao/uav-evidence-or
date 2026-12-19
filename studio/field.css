@@ -80,3 +80,60 @@ aside{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1f
 .form,#policy,section,footer{grid-column:1/-1;margin:0}#policy{margin-bottom:3px}
 }
 @media(max-width:560px){.tools{display:grid;grid-template-columns:1fr 26px 1.4fr 26px}#sample{max-width:100%}.tools label:first-of-type{margin-left:0;grid-column:1/3}.tools label:last-child{grid-column:3/5;justify-self:end}#wind{width:100%}}
+[hidden]{display:none!important}
+.primary{background:#006d5e;color:white;border:1px solid #006d5e;font-weight:600}
+.primary:hover{background:#075345}
+button:disabled{opacity:.54;cursor:wait}
+#experiment{margin-left:auto}
+#save{margin-left:-26px;background:white;box-shadow:inset 0 0 0 1px #cbd9da;color:#265459}
+#current{grid-column:1/-1}
+#scope{font-size:12px;color:var(--sub);margin-bottom:9px}
+#current button{font-size:12px;color:var(--green)}
+#curve{margin-top:10px;font-size:12px}
+#curve svg{display:block;width:100%;height:65px;margin-top:7px}
+.pair{font-weight:550;color:#1a635c}
+#labSheet{width:min(800px,96vw);max-width:96vw;max-height:92dvh;color:var(--ink);padding:0;border:0;box-shadow:0 25px 80px #0828343b;border-radius:16px}
+#labSheet[open]{display:flex;flex-direction:column}
+#labSheet::backdrop{background:#0c293a62;backdrop-filter:blur(3px)}
+.labTop,.labBottom{padding:18px 26px;display:flex;align-items:center;gap:12px}
+.labTop{justify-content:space-between;border-bottom:1px solid var(--line)}
+.labTop small{color:#007567;font-weight:650;letter-spacing:.08em}
+.labTop h1{margin:3px 0 0;font-size:21px}
+#dismiss{border:0;font-size:26px;line-height:1}
+#labBody{padding:20px 26px 5px;overflow:auto;overscroll-behavior:contain}
+.labBottom{border-top:1px solid var(--line);background:#f7faf9;flex-wrap:wrap}
+.labBottom small{margin-right:auto}
+#inputs{display:flex;gap:12px}
+#inputs label{display:grid;gap:5px;font-size:12px;color:var(--sub);flex:1;min-width:0}
+#inputs label:nth-child(-n+2){flex:1.8}
+#inputs select{width:100%;font-size:14px;color:var(--ink)}
+#notice{border-left:3px solid var(--green);background:#eaf6f1;color:#10584d;padding:10px 14px;margin:18px 0;font-size:13px}
+#items p{margin:6px 0 10px;line-height:1.65}
+#items details{color:#3b6067;font-size:13px;margin:10px 0}
+#items summary{cursor:pointer}
+#items pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f6;padding:14px}
+.evidence{margin:14px 0 6px;border-top:1px solid var(--line);padding:14px 0 6px;font-size:14px;line-height:1.75}
+.evidence b{color:#8c5309;font-size:13px}
+.evidence .accepted{color:#017563}
+.evidence a{font-size:12px}
+.comparison{font-size:13px;margin-bottom:5px}
+@media(max-width:950px){header{gap:12px}#save{margin-left:0}nav{gap:12px}}
+@media(max-width:720px){nav{display:none}#experiment{font-size:12px;padding:7px}#inputs{display:grid;grid-template-columns:1fr 1fr}.labTop,.labBottom,#labBody{padding:12px}.labBottom{gap:7px}.labBottom small{flex-basis:100%}.labTop h1{font-size:18px}#inputs select{font-size:13px;padding:6px 2px}}
+
+.coverage{border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.8}
+.coverage strong{color:#075345}
+.coverage details[open]{max-height:200px;overflow:auto}
+.coverage button{color:#006d5e;font-size:12px;padding:4px 8px}
+#coopOpen{width:100%;margin-top:12px;background:#e8f6f1;color:#006257;font-weight:650;border-color:#b5ddd2;grid-column:1/-1}
+#coopOpen span{font-weight:450;font-size:12px}
+#coopPanel{position:absolute;z-index:1200;right:56px;top:14px;max-height:calc(100% - 28px);overflow:auto;background:#fff;width:min(370px,94%);padding:16px;border-radius:14px;box-shadow:0 5px 30px #10333538;border:1px solid #d1e3e0;font-size:13px}
+.coBar,.coTitle,.coJob{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.coBar button,.coBar select{font-size:12px;padding:7px;min-width:0}
+.coTitle{margin-bottom:7px}
+#coClose{border:0;padding:0 5px;font-size:18px}
+#coGraph svg{display:block;width:100%}
+#coJobs{margin:12px 0}
+.coJob{padding:5px 8px;border-left:3px solid #007667;background:#f3f8f7;margin:4px 0;font-size:12px}
+.coJob.UB{border-color:#b55719}
+@media(max-width:720px){#coopPanel{right:3%;padding:10px}}
+#coTable{margin:8px 0;color:#185e57;font-size:12px}#coTable summary{cursor:pointer}#coData table{width:100%;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}#coData td:first-child{text-align:left}#coData tr:first-child{font-weight:600}

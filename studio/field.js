@@ -12,7 +12,7 @@ const mm=x=>Math.round(x*1000)/1000
 const fill=(id,list)=>$(id).replaceChildren(...list.map(([v,s])=>new Option(s,v)))
 const stats=rows=>rows.map(([s,x])=>'<div>'+s+'<strong>'+x+'</strong></div>').join('')
 const marker=(pos,html,style,size,order=0)=>L.marker(pos,{icon:L.divIcon({className:style,iconSize:size,html}),zIndexOffset:order}).addTo(layer)
-let f,h,c,r,w,held,plan,j,cost,routes,end,focus=-1,risk=param.get('risk')==='0'?0:1,frame,last,time=0
+let live=null,stages=[],f,h,c,r,w,held,plan,j,cost,routes,end,focus=-1,risk=param.get('risk')==='0'?0:1,frame,last,time=0
 function materialize(c,r,w,plan){
  const nodes=c.nodes.map(a=>[mm((a.lon-113.53)*103083),mm((a.lat-22.18)*111320)])
  return plan.map((seq,k)=>{
@@ -94,7 +94,11 @@ function draw(){
    const info=document.createElement('div')
    info.style.whiteSpace='pre-line'
    info.textContent=node.names.join(' / ')+'\n'+tags[k]+' · 第 '+p.sortie+' 架次 · 第 '+(ix+1)+' 站\n到达 '+clock(p.t)+(late?' · 迟到 '+clock(p.t-2):' · 按时')+'\n'+node.id
-   p.dot.bindPopup(info)
+   if(live) for(const id of node.evidence){
+    const row=live.rows.find(v=>v.id===id)
+    info.append(document.createTextNode('\n'+row.published+'\n'+row.quote+'\n'),sourceLink(row))
+   }
+   p.dot.bindPopup(info,{maxHeight:235})
    if($('eta').checked)p.dot.bindTooltip(clock(p.t),{permanent:true,direction:'top',offset:[0,-6],className:'eta'})
    else p.dot.bindTooltip(info.cloneNode(true))
   }
@@ -112,8 +116,8 @@ function draw(){
 function highlight(k){focus=focus===k?-1:k;draw()}
 function selectWind(){
  stop();j=+$('wind').value;held=$('sample').value!=='train'
- c=f.cases.find(x=>x.n===+$('size').value&&x.seed===+$('seed').value);r=c.policies[risk]
- w=(held?h:f).winds[j]
+ c=live?live.case:f.cases.find(x=>x.n===+$('size').value&&x.seed===+$('seed').value);r=selectedPolicy(c,risk,held)||c.policies[risk]
+ w=(held?h:(live||f)).winds[j]
  const result=held?h.results.find(x=>x.n===c.n&&x.seed===c.seed&&x.z.join()===r.z.join()):r
  plan=result.plans[j];cost=result.loss[j]
  routes=materialize(c,r,w,plan)
@@ -134,36 +138,40 @@ function selectWind(){
  const dir=(Math.atan2(w.u,w.v)*180/Math.PI+360)%360
  $('compass').innerHTML='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#e3f3ef"/><path transform="rotate('+dir+' 22 22)" fill="#00695e" d="M22 5 30 34 22 29 14 34Z"/></svg><div><strong>'+fmt(Math.hypot(w.u,w.v),2)+' m/s</strong><small>风吹向 '+Math.round(dir)%360+'° · 北向上</small></div>'
  document.querySelectorAll('[data-risk]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===risk)))
+ paintBounds();syncCoop()
  draw()
 }
 function sample(){
  const s=$('sample').value,training=s==='train'
- const list=(training?f:h).winds.map((w,i)=>[i,w]).filter(([i,w])=>training||s==='all'||s===w.sid)
+ const list=(training?(live||f):h).winds.map((w,i)=>[i,w]).filter(([i,w])=>training||s==='all'||s===w.sid)
  fill('wind',list.map(([i,w])=>[i,training?'情景 '+String(i+1).padStart(2,'0')+' · '+w.source.timestamp.slice(0,13)+'h':w.utc.replace('T',' ').replace('Z',' UTC')]))
  selectWind()
 }
 function exportMap(){
- const features=[],meta={seed:c.seed,targets:c.n,instance:c.sha,lambda:r.lam,sample:$('sample').value,wind:j+1,u:w.u,v:w.v,loss:cost,utc:w.utc||w.source.timestamp}
+ const features=[],meta={search:r===coopResult?.policy?coopResult.mode:'archive_or_event',event:live?.event.event_id,cutoff:live?.event.T0,mode:live?.mode,lb:r.lb,ub:r.ub,mean:r.mean,cvar90:r.cvar,seed:c.seed,targets:c.n,instance:c.sha,lambda:r.lam,sample:$('sample').value,wind:j+1,u:w.u,v:w.v,loss:cost,utc:w.utc||w.source.timestamp}
  function feature(type,coordinates,props){features.push({type:'Feature',geometry:{type,coordinates},properties:{...meta,...props}})}
  for(const d of routes){
   const p={aircraft:tags[d.k],base:r.z[d.k]+1}
   if(d.targets.length)feature('LineString',d.path.map(a=>[...a.ll].reverse()),{...p,return_min:d.t})
-  for(const [ix,x] of d.targets.entries())feature('Point',[...x.ll].reverse(),{...p,id:c.nodes[x.i].id,order:ix+1,sortie:x.sortie,arrival_min:x.t,late_min:Math.max(0,x.t-2)})
+  for(const [ix,x] of d.targets.entries())feature('Point',[...x.ll].reverse(),{...p,evidence:c.nodes[x.i].evidence,name:c.nodes[x.i].names.join(" / "),id:c.nodes[x.i].id,order:ix+1,sortie:x.sortie,arrival_min:x.t,late_min:Math.max(0,x.t-2)})
  }
  f.bases.forEach((v,i)=>feature('Point',ll(v).reverse(),{base:i+1,assigned:tags.filter((t,k)=>r.z[k]===i)}))
  const href=URL.createObjectURL(new Blob([JSON.stringify({type:'FeatureCollection',features})],{type:'application/geo+json'}))
- const a=document.createElement('a');a.href=href;a.download=['fleet',c.seed,c.n,r.lam,held?'test':'train',j+1].join('-')+'.geojson';a.click()
+ const a=document.createElement('a');a.href=href;a.download=['fleet',live?.event.event_id||c.seed,c.n,r.lam,held?'test':'train',j+1].join('-')+'.geojson';a.click()
  setTimeout(()=>URL.revokeObjectURL(href),2000)
 }
 async function init(){
  ;[f,h]=await Promise.all(['frozen','field'].map(x=>fetch('/advances/'+x+'.json').then(r=>r.json())))
+ const add=await fetch('/map_cases.json').then(r=>r.json())
+ f.cases.push(...add.cases);h.results.push(...add.results)
+ stages=(await fetch('/paper6_long/stages.csv').then(r=>r.text())).trim().split('\n').slice(1).map(s=>s.split(','))
  for(const [id,key,def] of [['size','n',30],['seed','seed',911]]){
   const choices=[...new Set(f.cases.map(a=>a[key]))]
-  fill(id,choices.map(i=>[i,i+(key==='n'?' 个':'')]))
+  fill(id,choices.map(i=>[i,key==='n'?i+' 个':(add.cases.some(x=>x.seed===i)?'独立 · ':'开发 · ')+i]))
   $(id).value=choices.includes(+param.get(key))?param.get(key):def
   $(id).onchange=()=>{focus=-1;selectWind();fit()}
  }
- fill('sample',[['train','训练风 · 30'],['all','留出风 · 125'],...h.storms.map(x=>[x.sid,x.name])])
+ configureSamples()
  $('sample').onchange=sample;$('wind').onchange=selectWind
  document.querySelectorAll('[data-risk]').forEach((b,i)=>b.onclick=()=>{risk=i;selectWind()})
  for(const [id,v] of [['prev',-1],['next',1]])$(id).onclick=()=>{
@@ -176,7 +184,7 @@ async function init(){
   if(time>=end)seek(0)
   last=performance.now();frame=requestAnimationFrame(animate);$('play').textContent='Ⅱ'
  }
- sample();fit();$('save').disabled=false;$('save').onclick=exportMap;$('loading').hidden=true
+ sample();fit();$('save').disabled=false;$('save').onclick=exportMap;$('loading').hidden=true;$('experiment').disabled=false;$('coopOpen').disabled=false
  new ResizeObserver(()=>{map.invalidateSize();fit()}).observe($('map'))
 }
-init().catch(e=>{$('loading').textContent='地图加载失败 · '+e.message;console.error(e)})
+window.addEventListener("DOMContentLoaded",()=>init().catch(e=>{$('loading').textContent='地图加载失败 · '+e.message;console.error(e)}))

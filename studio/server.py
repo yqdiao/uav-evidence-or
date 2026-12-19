@@ -27,6 +27,10 @@ files['/parallel/summary.json']=('parallel/summary.json','application/json')
 files.update({'/fleet':('field.html','text/html'),'/field.js':('field.js','text/javascript'),'/field.css':('field.css','text/css')})
 for name in ('frozen.json','field.json','bounds.csv','shift.csv','timing.csv','storms.csv'):
     files['/advances/'+name]=('advances/'+name,'application/json' if name.endswith('.json') else 'text/csv')
+for name,mime in [('mission.js','text/javascript'),('map_cases.json','application/json'),
+                  ('mission_windows.csv','text/csv'),('paper6_long/bounds.csv','text/csv'),('paper6_long/stages.csv','text/csv')]:
+    files['/'+name]=(name,mime)
+files['/coop.js']=('coop.js','text/javascript')
 guard=threading.Lock()
 class Handler(BaseHTTPRequestHandler):
     def reply(self,obj,code=200,mime='application/json'):
@@ -42,6 +46,10 @@ class Handler(BaseHTTPRequestHandler):
         return self.headers.get('Host')==host and self.headers.get('Origin',url)==url
     def do_GET(self):
         if not self.valid():return self.reply({},403)
+        if self.path=='/matched-results':
+            import csv
+            path=STATIC/'factorial/results.csv'
+            return self.reply(list(csv.DictReader(path.open())) if path.exists() else [])
         if self.path=='/evidence':
             from lab_api import evidence
             return self.reply(evidence())
@@ -60,12 +68,37 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(dict(events=list(events.values()),geo=geo,configured=bool(config()[0])))
         self.reply({},404)
     def do_POST(self):
-        if not self.valid() or self.headers.get('Content-Type')!='application/json' or self.path not in ('/run','/check','/link','/rerun','/verify','/fleet-solve','/frontier-solve'):return self.reply({},403)
-        if not guard.acquire(False):return self.reply({'error':'已有实验在执行'},409)
+        if not self.valid() or self.headers.get('Content-Type')!='application/json' or self.path not in ('/cooperate','/mission-preview','/mission-run','/run','/check','/link','/rerun','/verify','/fleet-solve','/frontier-solve'):return self.reply({},403)
+        exclusive=self.path!="/mission-preview"
+        if exclusive and not guard.acquire(False):return self.reply({'error':'已有实验在执行'},409)
         try:
             size=int(self.headers['Content-Length'])
             if not 0<size<10000:raise ValueError()
             args=json.loads(self.rfile.read(size))
+            if self.path=='/cooperate':
+                import cooperative
+                if (args.get('seconds') not in (4,15,60,300) or args.get('mode') not in cooperative.MODES
+                    or args.get('lam') not in (0,.5) or args.get('seed') not in (*cooperative.SEEDS,*cooperative.pf.run.SEEDS)
+                    or args.get('n') not in cooperative.SIZES):return self.reply(dict(error='参数无效'),400)
+                self.send_response(200)
+                self.send_header('Content-Type','application/x-ndjson')
+                self.send_header('Cache-Control','no-store')
+                self.end_headers()
+                def emit(item):
+                    self.wfile.write((json.dumps(item,allow_nan=False)+'\n').encode())
+                    self.wfile.flush()
+                try:emit(dict(type='done',result=cooperative.run(args,emit)))
+                except (BrokenPipeError,ConnectionResetError):pass
+                except Exception as ex:
+                    import traceback
+                    traceback.print_exc()
+                    emit(dict(type='error',reason=type(ex).__name__))
+                return
+            if self.path in ('/mission-preview','/mission-run'):
+                import mission
+                try:
+                    return self.reply((mission.preview if self.path=='/mission-preview' else mission.run)(args))
+                except mission.Invalid as err:return self.reply({'error':str(err)},400)
             if self.path=='/fleet-solve':
                 from lab_api import fleet_solve
                 return self.reply(fleet_solve(args))
@@ -94,7 +127,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(data)
         except urllib.error.HTTPError as ex:self.reply({'error':'DeepSeek HTTP '+str(ex.code)},502)
         except Exception as ex:self.reply({'error':'请检查输入、网络或返回格式 · '+type(ex).__name__},400)
-        finally:guard.release()
+        finally:
+            if exclusive:guard.release()
 if __name__=='__main__':
     port=int(sys.argv[sys.argv.index('--port')+1]) if '--port' in sys.argv else 8765
     host='127.0.0.1:'+str(port)
@@ -102,5 +136,6 @@ if __name__=='__main__':
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
     server.last=None
     print(url,flush=True)
-    if '--open' in sys.argv:webbrowser.open(url)
+    if '--map' in sys.argv:webbrowser.open(url+'/fleet')
+    elif '--open' in sys.argv:webbrowser.open(url)
     server.serve_forever()
