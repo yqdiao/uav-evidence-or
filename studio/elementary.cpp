@@ -83,5 +83,7 @@ extern "C" int price(int n,int budget,const double *t,const double *dual,const u
  return p.live>=p.best-1e-10;
 }
 
+#ifndef WEB_ORACLE_ONLY
 #include "duty_bound.cpp"
 #include "fleet_search.cpp"
+#endif

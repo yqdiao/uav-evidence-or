@@ -565,7 +565,7 @@ Promise.all(['cases','ground','buildings','photos'].map(k=>fetch('map/'+k+'.json
 
 // No archive or selected realization enters an online optimization problem.
 let running=null,historyLog=[],input,finalLog
-const names={price:'对偶定价',route:'构造路线',exchange:'机间交换',idle:'等待派发',init:'初始化'}
+const names={branch:'分支定价',tree:'生成树下界',price:'对偶定价',route:'构造路线',exchange:'机间交换',idle:'等待派发',init:'初始化'}
 function freeze(on){
  for(const id of ['n','seed','risk','design','deployment','unlock','solve','budget','confirm'])$(id).disabled=on
  $('confirm').disabled=on||!pool.some(includesSites)
@@ -587,7 +587,9 @@ function showSearch(m){
  const max=Math.max(.01,...historyLog.map(x=>x.ub??x.lb)),min=Math.min(...historyLog.map(x=>x.lb)),span=Math.max(.001,max-min)
  const line=(k,col)=>'<polyline fill="none" stroke="'+col+'" stroke-width="2.4" points="'+historyLog.filter(x=>x[k]!=null).map(x=>(4+330*x.elapsed/input.budget)+','+(79-72*(x[k]-min)/span)).join(' ')+'"/>'
  $('chart').innerHTML='<path d="M3 7H337 M3 43H337 M3 79H337" stroke="#dce8ec" stroke-dasharray="4 3"/>'+line('lb','#00786f')+line('ub','#c65b12')
- $('agents').innerHTML='<div>主问题　'+baseList(m.leader)+'</div><div>当前最佳　'+baseList(m.z)+'</div>'+m.states.map((s,i)=>'<div>智能体 '+(i+1)+'　'+names[s.kind]+(s.o!=null?' · 风 '+(s.o+1)+' · '+s.depth+' 轮':'')+'<small>已完成 '+s.count+'</small></div>').join('')
+ const b=m.bp
+ if(b)$('bpStats').innerHTML='<span>分支节点 <b>'+b.nodes+'</b></span><span>生成树批次 <b>'+b.trees+'</b></span><span>单机定价穷尽 <b>'+b.exact+' / '+b.prices+'</b></span><span>扩展标签 <b>'+b.labels.toLocaleString()+'</b></span>'
+ $('agents').innerHTML='<div>主问题　'+baseList(m.leader)+'</div><div>当前最佳　'+baseList(m.z)+'</div>'+m.states.map((s,i)=>'<div>智能体 '+(i+1)+'　'+names[s.kind]+(s.o!=null?' · 风 '+(s.o+1)+' · '+s.depth+(s.kind==='branch'?' 节点上限':' 轮'):'')+'<small>已完成 '+s.count+'</small></div>').join('')
  $('message').textContent='已完成 '+m.complete+' 个部署的全部 30 个情景。'+(m.ub==null?'首个部署已核验 '+m.covered+' / 30。':'正在按尾部风险和界改善率派发任务。')
  if(m.z){r={z:m.z};schedule()}
  if(m.type!=='done')return
@@ -596,7 +598,7 @@ function showSearch(m){
  if(!m.solution){shutdown('未取得全情景可行上界，请增加预算。');return}
  const v=m.solution
  checkOnline(v)
- shutdown('计算完成')
+ shutdown(gap<=1e-7?'上下界已在容差内闭合':'已取得可行解，仍有间隙。单机定价穷尽次数不代表全局最优。')
  choose(v)
  $('runSummary').hidden=false
  $('runSummary').textContent='在线 LBBD · '+m.elapsed.toFixed(2)+' 秒 · '+m.cuts+' 条割 · '+(gap<=1e-7?'界已闭合':'可行解，仍有间隙')
@@ -613,12 +615,12 @@ $('solve').onclick=()=>{
  historyLog=[];finalLog=null
  input={sha:c.sha,nodes:c.nodes.map(point),bases:data.bases,winds:data.winds,pins:required.slice(),lam:+$('risk').value*.5,budget:+$('budget').value}
  $('monitor').hidden=false;$('message').textContent='正在加载计算核心并筛选驻机方案…'
- for(const k of ['agents','values','activity','chart','stats'])$(k).replaceChildren()
+ for(const k of ['bpStats','agents','values','activity','chart','stats'])$(k).replaceChildren()
  $('downloadLog').hidden=$('review').hidden=true
  $('sites').querySelectorAll('button').forEach((b,i)=>{b.textContent='B'+(i+1);b.style.background='white';b.style.color='#183547'})
  r={z:[]};schedule();freeze(true)
  try{
-  const w=running=new Worker('map/solver.js')
+  const w=running=new Worker('map/solver.js?v=bp2')
   w.onerror=e=>shutdown(e.message||'无法启动计算进程，请刷新后重试。')
   w.onmessage=({data:m})=>{
    if(w!==running)return

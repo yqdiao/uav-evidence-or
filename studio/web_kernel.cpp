@@ -29,3 +29,17 @@ void *operator new(size_t n){void *p=malloc(n?n:1);if(!p)__builtin_trap();return
 void operator delete(void* p) noexcept{free(p);}
 void operator delete(void* p,size_t) noexcept{free(p);}
 namespace std { inline namespace __1 { void __libcpp_verbose_abort(const char*, ...){__builtin_trap();} } }
+#define WEB_ORACLE_ONLY
+#include "elementary.cpp"
+#include "web_tree.h"
+static unsigned char allowed[100];
+static double result[3];
+extern "C" unsigned char *maskWeb(){return allowed;}
+extern "C" double *statsWeb(){return result;}
+extern "C" int elementaryWeb(int n,int k,int cap,double beta){
+ int N=n+12;
+ for(int i=0;i<=n;i++)for(int j=0;j<=n;j++)
+  localTimes[i*(n+1)+j]=allTimes[(k*N+(i==n?n+homes[k]:i))*N+(j==n?n+homes[k]:j)];
+ fill(plan,plan+n,0);
+ return price(n,cap,localTimes,dual,allowed,k<2?14.4:9.6,.015+beta,plan,result);
+}
