@@ -10,7 +10,7 @@ const problem={nodes,bases,winds,lam:.5,pins:[],budget:+seconds}
 const Worker=require('node:worker_threads').Worker
 class Agent{
  constructor(){
-  this.worker=new Worker("const {parentPort}=require('node:worker_threads');globalThis.self=globalThis;globalThis.postMessage=x=>parentPort.postMessage(x);parentPort.on('message',data=>self.onmessage({data}));\n"+src,{eval:true})
+  this.worker=new Worker("globalThis.loadLP=()=>require('"+__dirname+"/../docs/map/highs.js')();const {parentPort}=require('node:worker_threads');globalThis.self=globalThis;globalThis.postMessage=x=>parentPort.postMessage(x);parentPort.on('message',data=>self.onmessage({data}));\n"+src,{eval:true})
   this.worker.on('message',data=>this.onmessage({data}));this.worker.on('error',e=>this.onerror(e))
  }
  postMessage(m){this.worker.postMessage(m)}

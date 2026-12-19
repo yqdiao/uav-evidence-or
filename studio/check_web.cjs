@@ -5,7 +5,7 @@ const wasm=fs.readFileSync(path+'kernel.wasm')
 const Worker=require('node:worker_threads').Worker
 class Agent{
  constructor(){
-  this.worker=new Worker("const {parentPort}=require('node:worker_threads');globalThis.self=globalThis;globalThis.postMessage=x=>parentPort.postMessage(x);parentPort.on('message',data=>self.onmessage({data}));\n"+src,{eval:true})
+  this.worker=new Worker("globalThis.loadLP=()=>require('"+__dirname+"/../docs/map/highs.js')();const {parentPort}=require('node:worker_threads');globalThis.self=globalThis;globalThis.postMessage=x=>parentPort.postMessage(x);parentPort.on('message',data=>self.onmessage({data}));\n"+src,{eval:true})
   this.worker.on('message',data=>this.onmessage({data}));this.worker.on('error',e=>this.onerror(e))
  }
  postMessage(m){this.worker.postMessage(m)}
@@ -13,7 +13,7 @@ class Agent{
 }
 async function run(c,pins,lam){
  const nodes=c.nodes.map(n=>[(n.lon-113.53)*103083,(n.lat-22.18)*111320].map(x=>Math.round(x*1000)/1000))
- const problem={nodes,bases,winds,lam,pins,budget:pins.length?3:6}
+ const problem={nodes,bases,winds,lam,pins,budget:pins.length?3:6,keep:true}
  let prev=0,upper=Infinity
  await new Promise((resolve,reject)=>{
   const sandbox={Math,Number,Array,Float64Array,Uint8Array,Infinity,performance,setTimeout,clearTimeout,fetch:async()=>({arrayBuffer:()=>wasm}),Worker:Agent,postMessage:m=>{
@@ -24,7 +24,15 @@ async function run(c,pins,lam){
    if(m.type==='done'){
     console.log(c.n,pins,m.feasible,m.lb,m.ub,m.cuts,m.complete,m.dispatch)
     assert(m.solution&&m.cuts&&m.solution.plans.length===30&&pins.every(k=>m.z.includes(k)))
-    if(!pins.length)assert.equal(m.feasible,c.feasible)
+    if(!pins.length){
+     assert.equal(m.feasible,c.feasible)
+     if(!problem.resume){
+      problem.resume=true;problem.budget=3
+      setImmediate(()=>sandbox.coordinate(problem).catch(reject))
+      return
+     }
+     assert(m.bp.resumes>0&&m.bp.lps>0)
+    }
     resolve()
    }
   }}

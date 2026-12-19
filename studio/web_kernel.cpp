@@ -43,3 +43,11 @@ extern "C" int elementaryWeb(int n,int k,int cap,double beta){
  fill(plan,plan+n,0);
  return price(n,cap,localTimes,dual,allowed,k<2?14.4:9.6,.015+beta,plan,result);
 }
+#include "web_subset.h"
+#include "ng_walk.cpp"
+extern "C" double ngWeb(int n,int k,double beta){
+ // elementaryWeb has populated localTimes for this aircraft. Including
+ // forbidden targets relaxes both assignment branches, never restricts them.
+ int order[101];
+ return ng(n,3,n-1,localTimes,dual,.015+beta,order);
+}

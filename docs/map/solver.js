@@ -92,47 +92,44 @@ function screen(mats,n,pins,p,lam){
  return {rows,all:raw.length}
 }
 const fail=e=>postMessage({type:'error',message:String(e.message||e)})
-// Restricted master: coverage and convexity equalities, four makespan
-// inequalities. Artificial columns only seed the basis, never certify LB.
+// Each worker keeps a private HiGHS runtime. Only pricing certifies the bound.
+let lpEngine
+async function loadMaster(){
+ if(lpEngine)return
+ if(globalThis.loadLP)lpEngine=await globalThis.loadLP()
+ else{
+  importScripts('highs.js')
+  lpEngine=await Module({locateFile:f=>new URL(f,self.location.href).href})
+ }
+}
 function master(pool,n){
- const m=n+8,L=pool.length+1,width=L+m+1
- const rows=Array.from({length:m},()=>new Float64Array(width))
- const rc=new Float64Array(width),basis=[]
- for(let i=0;i<m;i++){
-  rows[i][L+i]=1;basis.push(L+i)
-  if(i<n+4){rows[i][width-1]=1;rc[L+i]=1000}
-  else rows[i][L-1]=-1
- }
- rc[L-1]=.07
+ const rows=Array.from({length:n+8},()=>[])
+ const obj=['0.07 T']
  pool.forEach(({k,path,time,fee},j)=>{
-  for(const v of path)rows[Math.abs(v)-1][j]=1
-  rows[n+k][j]=1;rows[n+4+k][j]=time;rc[j]=fee
+  const name='x'+j
+  if(fee)obj.push(fee+' '+name)
+  for(const v of path)rows[Math.abs(v)-1].push(name)
+  rows[n+k].push(name)
+  if(time)rows[n+4+k].push(time+' '+name)
  })
- const cost=rc.slice()
- const sub=(a,b,x)=>{if(x)for(let j=0;j<width;j++)a[j]-=x*b[j]}
- rows.forEach((r,i)=>sub(rc,r,cost[L+i]))
- for(let it=0;it<4*m;it++){
-  let enter=-1,leave=-1,r=Infinity
-  for(let j=0;j<width-1;j++)if(rc[j]<-1e-8&&(enter<0||rc[j]<rc[enter]))enter=j
-  if(enter<0)break
-  for(let i=0;i<m;i++)if(rows[i][enter]>1e-9){
-   const step=Math.max(0,rows[i][width-1])/rows[i][enter]
-   if(step<r){r=step;leave=i}
-  }
-  if(leave<0)break
-  const a=rows[leave],p=a[enter]
-  for(let j=0;j<width;j++)a[j]/=p
-  rows.forEach((b,i)=>{if(i!==leave)sub(b,a,b[enter])})
-  sub(rc,a,rc[enter]);basis[leave]=enter
- }
- const beta=Array.from({length:4},(_,k)=>Math.max(0,rc[L+n+4+k]))
- const scale=Math.max(1,sum(beta)/.07)
- const dual=Array.from({length:n},(_,i)=>Math.max(-1,Math.min(1,cost[L+i]-rc[L+i])))
- const x=new Float64Array(4*n)
- basis.forEach((j,i)=>{
-  if(j<L-1)for(const v of pool[j].path)x[pool[j].k*n+Math.abs(v)-1]+=rows[i][width-1]
+ const text=['Minimize',' obj: '+obj.join(' + '),'Subject To',...rows.map((r,i)=>
+  ' r'+i+': '+(i<n+4?r.join(' + ')+' = 1':(r.length?r.join(' + '):'0 T')+' - T <= 0')),'End'].join('\n')
+ return lpEngine.withModel({format:'lp',data:text},model=>{
+  model.options.set({output_flag:false,solver:'simplex',primal_feasibility_tolerance:1e-9,dual_feasibility_tolerance:1e-9})
+  model.run()
+  check(model.getModelStatus()===7,'HiGHS 未确认限制主问题最优')
+  const {rowDual,colValue,rowValue}=model.getSolution()
+  const x=new Float64Array(4*n)
+  for(let i=0;i<n+4;i++)check(Math.abs(rowValue[i]-1)<1e-6)
+  for(let i=n+4;i<n+8;i++)check(rowValue[i]<=1e-6)
+  pool.forEach(({k,path},j)=>{
+   const v=colValue[model.getColByName('x'+j)]
+   check(Number.isFinite(v)&&v>=-1e-6)
+   for(const a of path)x[k*n+Math.abs(a)-1]+=v
+  })
+  const beta=rowDual.slice(n+4).map(v=>Math.max(0,-v)),scale=Math.max(1,sum(beta)/.07)
+  return {x,dual:rowDual.slice(0,n),beta:beta.map(v=>v/scale),objective:model.getObjectiveValue()}
  })
- return {x,dual,beta:beta.map(v=>v/scale)}
 }
 // Exact small-instance fallback. Equivalent to the desktop complete duty
 // frontier: combine Pareto labels (elapsed, battery used, tardiness) before
@@ -185,7 +182,7 @@ function smallDuties(t,z,n,can){
 }
 // Best-bound assignment branching. Each node inherits its parent's
 // certified bound including when a label budget expires.
-function branch(w,t,z,n,depth,plan,initial){
+function branch(w,t,z,n,depth,plan,initial,saved){
  const N=n+12,pool=[],keys=new Set(),can=new Uint8Array(4*n)
  let ub=verify(t,z,plan,n),routes=plan,closed=Infinity,nodes=0,prices=0,exact=0,labels=0,splits=0
  function add(k,path){
@@ -203,7 +200,11 @@ function branch(w,t,z,n,depth,plan,initial){
   add(k,[]);add(k,plan[k])
   for(let i=0;i<n;i++)can[k*n+i]=+(d[h*N+i]+d[i*N+h]<=limits[k]+1e-9)
  })
- const queue=[{bound:0,can}]
+ if(saved)for(const c of saved.pool)add(c.k,c.path)
+ const queue=saved?.queue??[{bound:0,can}]
+ closed=saved?.closed??Infinity
+ let lps=0,ng=0
+ const oldCols=saved?.pool.length||0
  while(queue.length&&nodes<depth){
   queue.sort((a,b)=>b.bound-a.bound)
   let {bound,can}=queue.pop();nodes++
@@ -222,7 +223,7 @@ function branch(w,t,z,n,depth,plan,initial){
   let x
   for(let r=0;r<(n<=20?8:3);r++){
    const cols=pool.filter(c=>c.path.every(v=>can[c.k*n+Math.abs(v)-1]))
-   const lp=master(cols,n);x=lp.x
+   const lp=master(cols,n);lps++;x=lp.x
    const warm=!r&&initial,dual=warm?initial.slice(0,n):lp.dual
    let value=sum(dual),changed=false
    new Float64Array(w.memory.buffer,w.multipliers(),n).set(dual)
@@ -230,7 +231,10 @@ function branch(w,t,z,n,depth,plan,initial){
     new Uint8Array(w.memory.buffer,w.maskWeb(),n).set(can.subarray(k*n,k*n+n))
     exact+=w.elementaryWeb(n,k,n<=20?8000:1200,warm?initial[n+k]:lp.beta[k]);prices++
     const [,lo,count]=new Float64Array(w.memory.buffer,w.statsWeb(),3)
-    value+=lo;labels+=count
+    const strengthen=!saved&&r===0&&nodes===1
+    if(strengthen)ng++
+    value+=strengthen?Math.max(lo,w.ngWeb(n,k,warm?initial[n+k]:lp.beta[k])-1e-8):lo
+    labels+=count
     if(add(k,Array.from(new Int32Array(w.memory.buffer,w.routes(),n)).filter(Boolean)))changed=true
    }
    bound=Math.max(bound,value-1e-7)
@@ -253,7 +257,7 @@ function branch(w,t,z,n,depth,plan,initial){
  const bound=Math.min(ub,closed,...queue.map(x=>x.bound))
  const small=n<=11?smallDuties(t,z,n,can):null
  if(small)check(bound<=small.bound+1e-7,'分支界高于精确补救值')
- return {bound,routes,nodes,exact,prices,labels,splits,columns:pool.length,...small}
+ return {bound,routes,nodes,exact,prices,labels,splits,columns:pool.length-oldCols,ng,lps,resumes:+!!saved,state:{queue,pool,closed,done:!!small||!queue.length||ub-bound<=1e-7},...small}
 }
 
 let job
@@ -264,18 +268,23 @@ async function initAgent({problem,module}){
  const mats=winds.map(o=>matrix(problem,o))
  const ints=(f,size)=>new Int32Array(w.memory.buffer,w[f](),size)
  const floats=(f,size)=>new Float64Array(w.memory.buffer,w[f](),size)
- job=task=>{
+ job=async task=>{
   const {z,o,kind,depth,dual,plan,serial}=task,t=mats[o]
   ints('bases',4).set(z)
   const d=floats('matrices',4*N*N)
   for(let k=0;k<4;k++)d.set(t[k>>1],k*N*N)
+  if(kind==='subset'){
+   ints('layoutsWeb',task.layouts.length).set(task.layouts)
+   const size=task.layouts.length/4,ptr=w.subsetWeb(n,size,serial)
+   return {bounds:new Float64Array(w.memory.buffer,ptr,size).slice()}
+  }
   if(kind==='tree'){
    w.treeWeb(n,depth)
    ints('layoutsWeb',task.layouts.length).set(task.layouts)
    const size=task.layouts.length/4,ptr=w.forestWeb(n,size)
    return {bounds:new Float64Array(w.memory.buffer,ptr,size).slice()}
   }
-  if(kind==='branch')return branch(w,t,z,n,depth,plan,dual)
+  if(kind==='branch'){await loadMaster();return branch(w,t,z,n,depth,plan,dual,task.state)}
   if(kind==='price'){
    if(dual)floats('multipliers',n+4).set(dual)
    const val=w.priceWeb(n,depth,+!!dual)
@@ -295,17 +304,35 @@ async function initAgent({problem,module}){
  }
  postMessage({ready:true})
 }
-let workers=[],finish
+let workers=[],finish,checkpoint
 async function coordinate(problem){
  const start=performance.now(),{winds,nodes,pins,lam,budget}=problem,n=nodes.length,p=winds.map(w=>w.p)
  check([10,20,30,50,100].includes(n)&&winds.length===30&&Math.abs(sum(p)-1)<1e-8&&problem.bases.length===12)
  const deadline=start+budget*1000
  let done=false,lb=0,ub=Infinity,best=null,cuts=0,dispatch=0,covered=0,prev=0,leader,complete=0
- const bp={nodes:0,exact:0,prices:0,labels:0,splits:0,columns:0,trees:0},trees=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]),branched=new Set(),cache=new Map()
+ const bp={ng:0,subsets:0,lps:0,resumes:0,nodes:0,exact:0,prices:0,labels:0,splits:0,columns:0,trees:0},trees=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]),savedTrees=new Map(),cache=new Map()
  const states=[],warm=new Map(),pending=new Set(),attempts=new Map(),gains=[0,0],lastRole=[0,0]
  const mats=winds.map(w=>matrix(problem,w))
  const {rows,all}=screen(mats,n,pins,p,lam)
  if(!rows.length){postMessage({type:'infeasible',all});return}
+ // Retain only completed work. Pending groups are rebuilt from verified
+ // incumbents. Unreturned worker messages cannot change a checkpoint.
+ const identity=JSON.stringify([nodes,problem.bases,winds,pins,lam,problem.mode])
+ const previous=problem.resume&&checkpoint?.identity===identity?checkpoint:null
+ if(previous){
+  for(let j=0;j<rows.length;j++){
+   const a=rows[j]
+   a.low=previous.bounds[j];a.bound=risk(a.low,p,lam)
+   if(previous.plans.has(a.z.join())){
+    a.plans=previous.plans.get(a.z.join())
+    a.loss=mats.map((mat,o)=>verify(mat,a.z,a.plans[o],n))
+    const value=risk(a.loss,p,lam);if(value<ub){best=a;ub=value};complete++
+   }
+  }
+  for(const [k,v] of previous.savedTrees)savedTrees.set(k,v)
+  for(const [k,v] of previous.cache)cache.set(k,v)
+ }
+ checkpoint=null
  const lower=()=>{
   leader=rows.reduce((a,b)=>a.bound<=b.bound?a:b)
   lb=leader.bound
@@ -323,14 +350,19 @@ async function coordinate(problem){
  let timer
  finish=()=>{
   if(done)return
-  done=true;clearTimeout(timer);workers.forEach(w=>w.terminate());update(true,'done')
+  done=true;clearTimeout(timer);workers.forEach(w=>w.terminate());workers=[]
+  if(problem.keep)checkpoint={identity,bounds:rows.map(a=>a.low),plans:new Map(rows.filter(a=>a.plans?.every(Boolean)).map(a=>[a.z.join(),a.plans])),savedTrees,cache}
+  update(true,'done')
  }
  timer=setTimeout(finish,Math.max(0,deadline-performance.now()))
  update(true)
- const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=bp2')).arrayBuffer())
+ const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=bp3')).arrayBuffer())
  if(done)return
  const layouts=Int32Array.from(rows.flatMap(a=>a.z))
+ const projected=problem.mode==='noSubset'?[]:Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
+ const tried=p.map(()=>new Set())
  const unvisited=new Set(rows)
+ if(best)for(const a of rows)if(a.plans)unvisited.delete(a)
  function begin(){
   let row=null
   for(const a of unvisited)if(a.bound<ub&&(!row||a.prior+.8*a.bound<row.prior+.8*row.bound))row=a
@@ -340,34 +372,78 @@ async function coordinate(problem){
   row.queue=Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
   return row
  }
- let building=begin()
+ let building=best?null:begin()
  function pick(){
   if(building?.queue.length){
    const o=building.queue.shift()
    return {row:building,o,kind:'route',depth:best?8:4}
   }
   if(!best)return null
+  while(previous&&best&&previous.savedTrees.size){
+   const [key,state]=previous.savedTrees.entries().next().value
+   previous.savedTrees.delete(key)
+   const [,z,wind]=key.split('|'),o=+wind
+   const restored=rows.find(a=>a.z.join()===z)
+   if(!state.done&&restored?.plans&&!pending.has(key)){
+    return {kind:'branch',key,visits:0,o,row:restored,state,depth:2,dual:cache.get(o),plan:restored.plans[o]}
+   }
+  }
   if(trees.length)return {kind:'tree',row:leader,o:trees.shift(),depth:180}
+  if(projected.length)return {kind:'subset',row:leader,o:projected.shift(),depth:1,serial:-1}
+  if(problem.mode!=='noSubset'&&dispatch%11===0&&bp.subsets<30*(1+n)){
+   const {q}=risk(leader.low,p,lam,true)
+   let o=-1,score=-1
+   for(let j=0;j<p.length;j++)if(tried[j].size<n){
+    const v=(p[j]+lam*q[j])*(Math.max(0,ub-leader.low[j])+.01)/(1+tried[j].size)
+    if(v>score){o=j;score=v}
+   }
+   if(o>=0){
+    let serial=-1,m=-1
+    for(let i=0;i<n;i++)if(!tried[o].has(i)){
+     const v=Math.min(...leader.z.map((h,k)=>mats[o][k>>1][(n+h)*(n+12)+i]))
+     if(v>m){m=v;serial=i}
+    }
+    tried[o].add(serial)
+    return {kind:'subset',row:leader,o,depth:1,serial}
+   }
+  }
   if(dispatch%19===0&&bp.trees<1800){
    const q=risk(leader.low,p,lam,true).q
    const o=Array.from(p.keys()).sort((a,b)=>(p[b]+lam*q[b])/(1+(leader.reps?.[b]||0))-(p[a]+lam*q[a])/(1+(leader.reps?.[a]||0)))[0]
    leader.reps??=p.map(()=>0);leader.reps[o]++
    if(leader.reps[o]===1)return {kind:'tree',row:leader,o,depth:240}
   }
-  if(dispatch%31===0&&deadline-performance.now()>250){
+  const dynamic=problem.mode!=='static'
+  const gap=(ub-lb)/ub
+  const stride=dynamic?(gap>.3?37:29):23
+  if(dispatch%stride===0&&deadline-performance.now()>250){
    const row=leader.plans&&leader!==building?leader:best
-   const {q}=risk(row.loss,p,lam,true)
-   const o=Array.from(p.keys()).filter(j=>!branched.has(row.z+'|'+j))
-    .sort((a,b)=>(p[b]+lam*q[b])*(row.loss[b]-row.low[b])-(p[a]+lam*q[a])*(row.loss[a]-row.low[a]))[0]
-   if(o!==undefined){
-    branched.add(row.z+'|'+o)
-    return {kind:'branch',o,row,depth:n<=20?8:3,dual:cache.get(o),plan:row.plans[o]}
+   const {q}=risk(row===leader?row.low:row.loss,p,lam,true)
+   let task=null,score=-1
+   for(let o=0;o<p.length;o++){
+    const key='bp|'+row.z+'|'+o,state=savedTrees.get(key),visits=attempts.get(key)||0
+    if(pending.has(key)||state?.done||visits>=12)continue
+    const gain=(p[o]+lam*q[o])*(row.loss[o]-row.low[o])/(1+visits)**1.4
+    if(gain>score){
+     score=gain
+     task={kind:'branch',key,visits,o,row,state,depth:n<=20?8:(dynamic&&q[o]>0?4:2),dual:cache.get(o),plan:row.plans[o]}
+    }
    }
+   if(task)return task
   }
-  let role=+(gains[1]>gains[0])
+  const bottleneck=leader.bound<ub*.9
+  const lbShare=(gains[1]+1e-6)/(sum(gains)+2e-6)
+  let role=+(lbShare>(bottleneck?.30:.55))
   if(dispatch-lastRole[0]>=3)role=0
   if(dispatch-lastRole[1]>=(gains[0]>gains[1]?4:2))role=1
+  if(!dynamic)role=dispatch%2
   lastRole[role]=dispatch
+  if(!building&&unvisited.size&&dynamic&&unvisited.has(leader)&&dispatch%7===0){
+   unvisited.delete(leader);building=leader
+   leader.loss=p.map(()=>Infinity);leader.plans=p.map(()=>null)
+   leader.queue=Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
+   return pick()
+  }
   if(!role&&!building&&unvisited.size&&dispatch%17<2){
    building=begin()
    if(building)return pick()
@@ -379,7 +455,8 @@ async function coordinate(problem){
    const key=role+'|'+row.z.join()+'|'+o
    if(pending.has(key))continue
    const visits=attempts.get(key)||0,weight=p[o]+lam*q[o]
-   const priority=weight*Math.max(0,(role?ub:row.loss[o])-row.low[o])/(1+visits)**2
+   const residual=Math.max(0,(role?(row.loss?.[o]??ub):row.loss[o])-row.low[o])
+   const priority=weight*(Number.isFinite(residual)?residual:ub)/(1+visits)**2
    if(priority>score){
     score=priority;chosen={row,o,key,weight,visits,kind:role?'price':'exchange',depth:role?(q[o]>0?16:6):4,
       dual:role?(warm.get(key)||cache.get(o)):null,plan:role?null:row.plans[o],serial:o+100*visits}
@@ -392,14 +469,17 @@ async function coordinate(problem){
   const oldLB=lb,oldUB=ub
   let local=0
   if(key)pending.delete(key)
-  if(kind==='tree'){
+  if(kind==='tree'||kind==='subset'){
    for(let j=0;j<rows.length;j++){const a=rows[j];if(res.bounds[j]<=a.low[o])continue
     if(a.loss)check(res.bounds[j]<=a.loss[o]+1e-7)
     a.low[o]=res.bounds[j];a.bound=risk(a.low,p,lam)
    }
-   bp.trees++;lower();return
+   bp[kind==='tree'?'trees':'subsets']++;lower()
+   if(problem.mode!=='static')gains[1]=.85*gains[1]+.15*(lb-oldLB)/Math.max(.001,(performance.now()-t.start)/1000)
+   return
   }
   if(kind==='branch'){
+   savedTrees.set(key,res.state)
    for(const k in bp)bp[k]+=res[k]||0
    check(res.bound<=row.loss[o]+1e-7)
    row.low[o]=Math.max(row.low[o],res.bound)
@@ -448,13 +528,13 @@ async function coordinate(problem){
    if(key){pending.add(key);attempts.set(key,visits+1)}
    dispatch++;task.start=performance.now();w.task=task
    Object.assign(states[i],{kind,o,z:row.z,depth})
-   w.postMessage({kind,o,z:row.z,depth,serial,dual,plan,layouts:kind==='tree'?layouts:null})
+   w.postMessage({kind,o,z:row.z,depth,serial,dual,plan,state:task.state,layouts:kind==='tree'||kind==='subset'?layouts:null})
   })
   update()
  }
  function abort(e){if(!done){done=true;clearTimeout(timer);workers.forEach(w=>w.terminate());fail(e)}}
  for(let i=0;i<3;i++){
-  const w=new Worker('solver.js?v=bp2')
+  const w=new Worker('solver.js?v=bp3')
   workers.push(w);states.push({kind:'init',count:0})
   w.onerror=abort
   w.onmessage=({data})=>{
@@ -477,6 +557,6 @@ if(typeof self!=='undefined')self.onmessage=({data})=>{
   if(data.stop)finish?.()
   else if(data.module)initAgent(data).catch(fail)
   else if(data.problem)coordinate(data.problem).catch(fail)
-  else postMessage(job(data))
+  else job(data).then(x=>postMessage(x)).catch(fail)
  }catch(e){fail(e)}
 }
