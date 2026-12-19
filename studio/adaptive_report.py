@@ -19,7 +19,10 @@ def check(x):
             if key not in memo:
                 a=pf.dual.bound(c['pts'],c['bases'],z,c['kinds'],c['winds'][o],1,u)
                 if j['width']:
-                    low=ng_walk.certify(c,z,o,u,j['width'])['low']
+                    if x['mode']=='search6':
+                        import memory6
+                        low=[memory6.oracle(t,u,.015+u[c['n']+k],j['width'])[0] for k,t in enumerate(memory6.mats(c,z,o))]
+                    else:low=ng_walk.certify(c,z,o,u,j['width'])['low']
                     for k,h in enumerate(z):a['coef'][k][h]=max(a['coef'][k][h],low[k])
                 memo[key]=a
             a=memo[key]

@@ -8,10 +8,13 @@ function syncCoop(){
  if(live){$('coopPanel').hidden=true;return}
  const key=c.sha+'-'+risk
  if(key!==coKey&&!coopBusy){
+  for(const opt of $('coMode').options)if(['search6','ref6'].includes(opt.value))opt.disabled=c.n!==100
+  if(c.confirm)$('coMode').value='search6'
+  else if(c.n!==100&&['search6','ref6'].includes($('coMode').value))$('coMode').value='control4'
   coKey=key;matchedResults(key);coopResult=null;coopActive=false;coHistory=[]
   $('coGraph').replaceChildren();$('coJobs').replaceChildren()
   $('coApply').disabled=$('coExport').disabled=true
-  $('coStatus').textContent=c.adaptive?'100 点复验 · 初始部署 24 组 · 新协调器在线双进程，归档单进程。':c.phase?'左侧为复验首轮方案。新策略双进程，旧策略四进程，归档每条轨迹单进程。阶段按所选总预算切换。':'从 24 组初始驻机结果续算。训练风 30 个，预热和复核单独计时。左侧为长时归档。新策略双进程，旧策略四进程，归档单进程。'
+  $('coStatus').textContent=c.confirm?'独立复验 · 全局反馈和全弧参照在线双进程，归档单进程。':c.adaptive?'100 点复验 · 初始部署 24 组 · 新协调器在线双进程，归档单进程。':c.phase?'左侧为复验首轮方案。新策略双进程，旧策略四进程，归档每条轨迹单进程。阶段按所选总预算切换。':'从 24 组初始驻机结果续算。训练风 30 个，预热和复核单独计时。左侧为长时归档。新策略双进程，旧策略四进程，归档单进程。'
  }
  $('coCase').textContent=c.n+' 点 · '+c.seed+' · '+(risk?'λ 0.5':'λ 0')
  if(r===coopResult?.policy){
@@ -85,18 +88,18 @@ async function matchedResults(key){
  root.textContent='正在读取…'
  if(!risk){root.textContent='对照实验固定 λ=0.5。';return}
  try{
-  const list=await fetch(c.adaptive?'/adaptive-results':c.phase?'/phase-results':'/matched-results').then(r=>r.json())
+  const list=await fetch(c.confirm?'/confirm-results':c.adaptive?'/adaptive-results':c.phase?'/phase-results':'/matched-results').then(r=>r.json())
   if(c.adaptive)list.push(...await fetch('/repair-results').then(r=>r.json()))
   if(key!==coKey)return
-  root.replaceChildren(textEl('small',(c.phase||c.adaptive)?'两次重复的平均间隙 · 300 秒轨迹截点':'相对间隙 · 首轮检查点续算 · 4 个任务依次执行'))
+  root.replaceChildren(textEl('small',(c.phase||c.adaptive||c.confirm)?'两次重复的平均间隙 · 300 秒轨迹截点':'相对间隙 · 首轮检查点续算 · 4 个任务依次执行'))
   const table=document.createElement('table')
   const top=table.insertRow()
   for(const title of ['策略','15 秒','60 秒','300 秒'])top.insertCell().textContent=title
-  for(const [mode,title] of c.adaptive?[['base4','固定'],['control4','协调'],['price4','路径'],['joint4','联合'],['repair5','修正*']]:c.phase? [['joint2','原联合'],['stage3','分阶段'],['price3','强定价'],['both3','两项结合']]:[['plain2','固定'],['dynamic2','动态'],['tail2','尾权'],['joint2','联合']]){
+  for(const [mode,title] of c.confirm?[['ref6','全弧参照'],['search6','全局反馈']]:c.adaptive?[['base4','固定'],['control4','协调'],['price4','路径'],['joint4','联合'],['repair5','修正*']]:c.phase? [['joint2','原联合'],['stage3','分阶段'],['price3','强定价'],['both3','两项结合']]:[['plain2','固定'],['dynamic2','动态'],['tail2','尾权'],['joint2','联合']]){
    const line=table.insertRow();line.insertCell().textContent=title
    for(const t of [15,60,300]){
     const v=list.filter(a=>a.sha===c.sha&&a.mode===mode&&+a.budget===t)
-    line.insertCell().textContent=v.length===((c.phase||c.adaptive)?2:1)?fmt(v.reduce((s,x)=>s+Number(x.gap),0)*100/v.length,2)+'%':'待计算'
+    line.insertCell().textContent=v.length===((c.phase||c.adaptive||c.confirm)?2:1)?fmt(v.reduce((s,x)=>s+Number(x.gap),0)*100/v.length,2)+'%':'待计算'
    }
   }
   root.append(table)

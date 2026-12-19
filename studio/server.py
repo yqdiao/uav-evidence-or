@@ -31,6 +31,8 @@ for name,mime in [('mission.js','text/javascript'),('map_cases.json','applicatio
                   ('mission_windows.csv','text/csv'),('paper6_long/bounds.csv','text/csv'),('paper6_long/stages.csv','text/csv')]:
     files['/'+name]=(name,mime)
 files['/coop.js']=('coop.js','text/javascript')
+files['/confirm/map.json']=('confirm/map.json','application/json')
+files['/confirm/results.csv']=('confirm/results.csv','text/csv')
 files['/adaptive/map.json']=('adaptive/map.json','application/json')
 files['/adaptive/results.csv']=('adaptive/results.csv','text/csv')
 files['/phase/map.json']=('phase/map.json','application/json')
@@ -50,9 +52,9 @@ class Handler(BaseHTTPRequestHandler):
         return self.headers.get('Host')==host and self.headers.get('Origin',url)==url
     def do_GET(self):
         if not self.valid():return self.reply({},403)
-        if self.path in ('/matched-results','/phase-results','/adaptive-results','/repair-results'):
+        if self.path in ('/matched-results','/phase-results','/adaptive-results','/repair-results','/confirm-results'):
             import csv
-            path=STATIC/('adaptive/repair.csv' if self.path=='/repair-results' else 'adaptive/results.csv' if self.path=='/adaptive-results' else 'phase/results.csv' if self.path=='/phase-results' else 'factorial/results.csv')
+            path=STATIC/('confirm/results.csv' if self.path=='/confirm-results' else 'adaptive/repair.csv' if self.path=='/repair-results' else 'adaptive/results.csv' if self.path=='/adaptive-results' else 'phase/results.csv' if self.path=='/phase-results' else 'factorial/results.csv')
             return self.reply(list(csv.DictReader(path.open())) if path.exists() else [])
         if self.path=='/evidence':
             from lab_api import evidence
@@ -82,8 +84,8 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=='/cooperate':
                 import cooperative
                 if (args.get('seconds') not in (4,15,60,300) or args.get('mode') not in cooperative.MODES
-                    or args.get('lam') not in (0,.5) or args.get('seed') not in (*cooperative.LAYOUT4,*cooperative.NEW_SEEDS,*cooperative.SEEDS,*cooperative.pf.run.SEEDS)
-                    or (args['seed'] in cooperative.LAYOUT4 and args.get('n')!=100) or args.get('n') not in cooperative.SIZES):return self.reply(dict(error='参数无效'),400)
+                    or args.get('lam') not in (0,.5) or args.get('seed') not in (*cooperative.LAYOUT6,*cooperative.LAYOUT4,*cooperative.NEW_SEEDS,*cooperative.SEEDS,*cooperative.pf.run.SEEDS)
+                    or ((args['seed'] in (*cooperative.LAYOUT6,*cooperative.LAYOUT4) or args['mode'] in ('ref6','search6')) and args.get('n')!=100) or args.get('n') not in cooperative.SIZES):return self.reply(dict(error='参数无效'),400)
                 self.send_response(200)
                 self.send_header('Content-Type','application/x-ndjson')
                 self.send_header('Cache-Control','no-store')

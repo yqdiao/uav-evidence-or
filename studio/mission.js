@@ -32,7 +32,10 @@ function paintBounds(){
   link.href=c.independent?'/paper6_long/bounds.csv':'/advances/bounds.csv'
   link.textContent=(c.independent?'独立组':'开发组')+'风险规避界 ↓'
   $('links').lastElementChild.hidden=c.independent
-  if(c.adaptive){
+  if(c.confirm){
+   link.href='/confirm/results.csv';link.textContent='独立验证 ↓'
+   box.append(textEl('small','100 点 · 独立验证组 · 共同首轮方案'))
+  }else if(c.adaptive){
    link.href='/adaptive/results.csv';link.textContent='100 点等时实验 ↓'
    box.append(textEl('small','独立布点 · 首轮检查点 · 在协同搜索中续算'))
   }else if(c.phase){
