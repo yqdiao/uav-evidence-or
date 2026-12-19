@@ -1,22 +1,26 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>风迹 · 澳门巡检航线回放</title>
-<link rel="stylesheet" href="map/style.css?v=chase1"></head><body class="planning">
+<link rel="stylesheet" href="map/style.css?v=solve1"></head><body class="planning">
 <header><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="#66dfd7" stroke-width="2"><path d="M2 12 16 4l14 8-14 8zM2 18l14 8 14-8"/><circle cx="16" cy="12" r="2" fill="#fff"/></svg><b>风迹</b><span>澳门无人机巡检</span><nav><button id="two">二维</button><button id="three">三维</button><button id="split">双屏</button></nav><a href="https://github.com/yqdiao/uav-evidence-or/tree/main/studio/city" target="_blank" rel="noopener">实验数据 ↗</a></header>
 <main><aside>
 <h2 id="stageTitle">01　选择基地与驻机</h2>
 <div id="inputs"><label>空间分布<select id="design"><option value="random">分层随机</option><option value="cluster">双中心聚集</option></select></label><label>巡检点数<select id="n"></select></label><label>布点种子<select id="seed"></select></label><label id="windRow">风情景 · 概率<select id="wind"></select></label></div>
 <select id="risk" aria-label="风险策略"><option value="1">风险规避 · 均值 + 0.5 CVaR₉₀</option><option value="0">风险中性 · 均值</option></select>
-<div id="planning"><p>每处限驻一架。点选必选基地，或直接选择四机方案。</p><div id="sites"></div><p id="note">加载部署档案…</p><label>驻机顺序 A1 / A2 / B1 / B2 · 目标值<select id="deployment"></select></label></div>
-<div id="stats"></div>
-<div id="actions"><button id="unlock">重置</button><button id="confirm" disabled>确认部署 → 巡检</button></div><button id="back">← 重新选择基地</button><div id="operations"><h2>机队航线 <small>点选跟随</small></h2><div id="fleet"></div>
+<div id="planning"><p>锁定 0–4 处基地，余下由模型选定。四架飞机各驻一处。</p><div id="sites"></div><p id="note">加载部署档案…</p><div id="liveControls"><select id="budget" aria-label="求解预算"><option value="5">5 秒</option><option value="15" selected>15 秒</option><option value="60">60 秒</option><option value="300">300 秒</option></select><button id="solve" disabled>在线求解 LBBD</button></div>
+<label id="archive">归档回放 · 驻机顺序 A1 / A2 / B1 / B2 · 目标值<select id="deployment"></select></label></div>
+<button hidden id="review">查看搜索记录 ↗</button><div id="runSummary" hidden></div><div id="stats"></div>
+<div id="actions"><button id="unlock">重置</button><button id="confirm" disabled>回放归档方案</button></div><button id="back">← 重新选择基地</button><div id="operations"><h2>机队航线 <small>点选跟随</small></h2><div id="fleet"></div>
 </div><h2>图层</h2><div class="layers"><label><input type="checkbox" id="build" checked>三维建筑</label><label><input type="checkbox" id="labels" checked>区域名称</label><label><input type="checkbox" id="tracks" checked>计划航线</label></div>
-<details><summary>数据与模拟假设</summary><p>候选组合限于已求解档案。训练上下界合并四次搜索记录。二维为平面投影，跟随镜头采用透视投影。机体尺寸、视角高度、窗格及阴影为示意，建筑采用 OSM 标高或每层 3 米估算，缺失时用 8 米示意。无人机沿二维航线飞行，未模拟高度、避障和局部风场。起降、服务和换电耗时均为零。历史影像由外部来源提供。</p></details>
+<details><summary>数据与模拟假设</summary><p>在线模式重新计算所选范围内的有效界，限时结束可能仍有间隙。归档模式合并四次记录。二维为平面投影，跟随镜头采用透视投影。机体尺寸、视角高度、窗格及阴影为示意，建筑采用 OSM 标高或每层 3 米估算，缺失时用 8 米示意。无人机沿二维航线飞行，未模拟高度、避障和局部风场。起降、服务和换电耗时均为零。历史影像由外部来源提供。</p></details>
 </aside>
 <section><canvas id="base"></canvas><canvas id="overlay" aria-label="澳门三维建筑及巡检线路"></canvas>
 <canvas id="plane" hidden></canvas><canvas id="flatOverlay" aria-label="二维航线" hidden></canvas><div id="division" hidden>二维全局　/　三维跟随</div><div id="lookup"><button id="options" aria-label="设置">☰</button><select id="point" aria-label="巡检点"></select></div>
 <div id="pilot"><select id="follow" aria-label="跟随无人机"><option value="-1">全域浏览</option><option value="0">跟随 A1</option><option value="1">跟随 A2</option><option value="2">跟随 B1</option><option value="3">跟随 B2</option></select><label><input type="checkbox" checked id="autoPhoto">到点影像</label></div>
 <div id="telemetry" hidden></div><div id="tools"><button id="north" title="朝北">N</button><button id="reset" title="全澳门">⌂</button><button id="plus" title="放大">＋</button><button id="minus" title="缩小">−</button><button id="flat">俯视</button><button id="left" title="向左旋转">↶</button><button id="right" title="向右旋转">↷</button></div>
 <article hidden id="popup"><button id="close" aria-label="关闭详情">×</button><strong id="title"></strong><div id="detail"></div><div id="photos"></div></article>
+<article id="monitor" hidden><div class="bar"><strong>协同 LBBD · 浏览器计算</strong><button id="dismiss" hidden>关闭</button><button id="halt">提前结束</button></div>
+<div id="activity"></div><div id="values"></div><svg id="chart" viewBox="0 0 340 86" role="img" aria-label="可行上界与主问题下界"></svg>
+<div id="agents"></div><p id="message"></p><button id="downloadLog" hidden>下载求解记录</button></article>
 <div id="hint">正在加载三维场景…</div>
 <div id="player"><button id="play" aria-label="播放" disabled>▶</button><button id="restart" title="返回起点">↺</button><div id="progress"><div class="read"><b id="clock">00:00</b><span id="duration"></span><span id="count"></span></div><input id="time" type="range" aria-label="飞行进度" min="0" max="1" step="0.01" value="0"></div><select id="speed" aria-label="播放倍速"><option>1×</option><option selected>5×</option><option>10×</option><option >30×</option><option>60×</option><option>120×</option></select></div>
 <div id="credit"><span id="scale"></span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a></div>
-</section></main><script src="map/view.js?v=chase1"></script></body></html>
+</section></main><script src="map/view.js?v=solve1"></script></body></html>

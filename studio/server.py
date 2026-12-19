@@ -43,6 +43,8 @@ for name in ('index.html','map/view.js','map/style.css','map/buildings.json','ma
     files['/scene/'+name]=('../docs/'+name,{'json':'application/json','html':'text/html','css':'text/css','js':'text/javascript'}[name.split('.')[-1]])
 for item in (STATIC.parent/'docs/map/deployments').glob('*.json'):
     files['/scene/map/deployments/'+item.name]=('../docs/map/deployments/'+item.name,'application/json')
+files['/scene/map/solver.js']=('../docs/map/solver.js','text/javascript')
+files['/scene/map/kernel.wasm']=('../docs/map/kernel.wasm','application/wasm')
 guard=threading.Lock()
 class Handler(BaseHTTPRequestHandler):
     def reply(self,obj,code=200,mime='application/json'):

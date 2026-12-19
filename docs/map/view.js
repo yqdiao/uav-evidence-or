@@ -199,22 +199,28 @@ function baseLayer(){
  })
 }
 function toggleBase(i){
+ if(running)return
  if(required.includes(i))required=required.filter(x=>x!==i)
- else if(pool.some(v=>includesSites(v)&&v.z.includes(i)))required.push(i)
- else{$('note').textContent='没有包含此组合的归档方案，请取消一个已锁定基地或重置。';return}
+ else if(required.length<4)required.push(i)
+ else{$('note').textContent='四架飞机最多驻四处。请先取消一个锁定基地。';return}
  shortlist()
 }
 function shortlist(){
- if(!pool.length)return
+ if(!c||running)return
  const choices=pool.filter(includesSites)
  $('deployment').replaceChildren(...choices.map((v,i)=>new Option((i+1)+'　'+v.z.map(x=>'B'+(x+1)).join(' / ')+'　'+v.ub.toFixed(3),pool.indexOf(v))))
- $('note').textContent=choices.length+' 个归档方案可选 · 按目标值排序。彩色为预选，金边为锁定。'
- choose(choices[0])
+ $('note').textContent='已锁定 '+(required.map(i=>'B'+(i+1)).join('、')||'0 处')+' · '+(choices.length?choices.length+' 个归档方案，彩色为预选。':'无匹配归档，请在线计算。')
+ $('confirm').disabled=!choices.length
+ $('archive').hidden=!choices.length
+ $('solve').disabled=false
+ $('runSummary').hidden=true
+ $('monitor').hidden=true
+ choose(choices[0]||{z:[]})
 }
 function choose(v){
  r=v
- const L=c.policies[+$('risk').value].lb
- $('stats').innerHTML=[['全局下界',L.toFixed(3)],['方案上界',v.ub.toFixed(3)],['间隙',((1-L/v.ub)*100).toFixed(2)+'%']].map(([s,x])=>'<div>'+s+'<b>'+x+'</b></div>').join('')
+ const L=v.lb??c.policies[+$('risk').value].lb
+ $('stats').innerHTML=!v.z.length?'等待在线求解':[[v.lb!=null?'条件下界':'全局下界',L.toFixed(3)],['方案上界',v.ub.toFixed(3)],['间隙',((1-L/v.ub)*100).toFixed(2)+'%']].map(([s,x])=>'<div>'+s+'<b>'+x+'</b></div>').join('')
  $('sites').replaceChildren(...data.bases.map((_,i)=>{
   const k=v.z.indexOf(i),b=document.createElement('button');b.textContent='B'+(i+1)+(k>=0?' · '+tags[k]:'')
   b.onclick=()=>toggleBase(i);b.style.background=k>=0?colors[k]:'white';b.style.color=k>=0?'white':'#193646'
@@ -226,17 +232,20 @@ function prepare(){
  stage=1;stop();follow(-1);reset();display("two");required=[];elapsed=0
  $('wind').disabled=true;document.body.classList.add('planning')
  $('stageTitle').textContent='01　选择基地与驻机'
- $('hint').textContent='12 个候选基地 · 点选锁定，确认后开始巡检'
+ $('hint').textContent='12 个候选基地 · 锁定后在线求解或回放归档'
+ $('review').hidden=true
  $('confirm').disabled=!pool.length
- if(pool.length)shortlist()
+ if(c)shortlist()
 }
 $('deployment').onchange=e=>choose(pool[+e.target.value])
 $('unlock').onclick=()=>{required=[];shortlist()}
 $('back').onclick=prepare
-$('confirm').onclick=()=>{
+$('confirm').onclick=()=>enterFlight(false)
+function enterFlight(auto){
  stage=2;document.body.classList.remove('planning');$('wind').disabled=false
  $('stageTitle').textContent='02　风情景巡检'
- display('split');loadRoute();follow(0)
+ display('split');loadRoute();follow(0);panel.scrollTop=0
+ if(auto)$('play').click()
 }
 
 function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
@@ -433,15 +442,15 @@ async function load(){
  const ticket=++generation;pool=[];prepare();$('note').textContent='正在核对部署档案…';$('sites').replaceChildren();$('deployment').replaceChildren();$('stats').replaceChildren();dots=null
  stop();elapsed=0
  c=data.cases.find(x=>x.n===+$('n').value&&x.design===$('design').value&&x.seed===+$('seed').value)
- dots=c.nodes.map(n=>({xy:point(n)}));r=c.policies[+$('risk').value];schedule()
+ dots=c.nodes.map(n=>({xy:point(n)}));r={z:[]};shortlist();schedule()
  try{
   const obj=await fetch('map/deployments/'+c.design+'_'+c.seed+'_'+c.n+'.json').then(res=>res.json())
-  if(ticket!==generation)return
+  if(ticket!==generation||running||stage!==1)return
   if(obj.sha!==c.sha)throw Error('部署版本不匹配')
   pool=obj.rows.map(v=>({...v,ub:v.mean+(+$('risk').value)*.5*v.cvar})).sort((a,b)=>a.ub-b.ub)
-  if(Math.abs(pool[0].ub-r.ub)>1e-7)throw Error('归档上界不匹配')
-  prepare()
- }catch(e){if(ticket===generation)$('note').textContent='加载失败 · '+e.message}
+  if(Math.abs(pool[0].ub-c.policies[+$('risk').value].ub)>1e-7)throw Error('归档上界不匹配')
+  shortlist()
+ }catch(e){if(ticket===generation&&!running&&stage===1){pool=[];shortlist();$('note').textContent='归档不可用，仍可在线求解'}}
 }
 function loadRoute(){
  stop();elapsed=0
@@ -479,7 +488,7 @@ cn.onpointerup=e=>{
  setCamera(cn)
  if(stage===1){
   const i=data.bases.findIndex(v=>{const [x,y]=proj(v);return Math.abs(x-e.offsetX)<18&&Math.abs(y-e.offsetY)<15})
-  if(i>=0&&pool.length)toggleBase(i)
+  if(i>=0&&!running)toggleBase(i)
   return
  }
  if(pilot>=0&&cn!==side){
@@ -553,3 +562,80 @@ Promise.all(['cases','ground','buildings','photos'].map(k=>fetch('map/'+k+'.json
  $('hint').textContent='拖动平移 · 右键拖动旋转倾斜 · 滚轮缩放 · 点选街区'
  load();new ResizeObserver(schedule).observe(cn.parentElement)
 }).catch(e=>{$('hint').textContent='场景加载失败 · '+e.message})
+
+// No archive or selected realization enters an online optimization problem.
+let running=null,historyLog=[],input,finalLog
+const names={price:'对偶定价',route:'构造路线',exchange:'机间交换',idle:'等待派发',init:'初始化'}
+function freeze(on){
+ for(const id of ['n','seed','risk','design','deployment','unlock','solve','budget','confirm'])$(id).disabled=on
+ $('confirm').disabled=on||!pool.some(includesSites)
+ $('halt').hidden=!on;$('dismiss').hidden=on
+ $('archive').hidden=on||!pool.some(includesSites)
+ for(const b of $('sites').children)b.disabled=on
+}
+function shutdown(msg){
+ running?.terminate();running=null;freeze(false)
+ $('message').textContent=msg
+}
+function showSearch(m){
+ const gap=m.ub==null?null:Math.max(0,1-m.lb/m.ub)
+ const progress={...m,gap};delete progress.solution
+ historyLog.push(progress)
+ const baseList=z=>z?z.map(x=>'B'+(x+1)).join(' / '):'待认证'
+ $('activity').textContent=m.elapsed.toFixed(1)+' / '+input.budget+' 秒　可行驻机 '+m.feasible+' / '+m.all+'　共享割 '+m.cuts
+ $('values').innerHTML='<b>下界 '+m.lb.toFixed(4)+'</b><b>上界 '+(m.ub?.toFixed(4)??'—')+'</b><b>间隙 '+(gap===null?'—':(gap*100).toFixed(2)+'%')+'</b>'
+ const max=Math.max(.01,...historyLog.map(x=>x.ub??x.lb)),min=Math.min(...historyLog.map(x=>x.lb)),span=Math.max(.001,max-min)
+ const line=(k,col)=>'<polyline fill="none" stroke="'+col+'" stroke-width="2.4" points="'+historyLog.filter(x=>x[k]!=null).map(x=>(4+330*x.elapsed/input.budget)+','+(79-72*(x[k]-min)/span)).join(' ')+'"/>'
+ $('chart').innerHTML='<path d="M3 7H337 M3 43H337 M3 79H337" stroke="#dce8ec" stroke-dasharray="4 3"/>'+line('lb','#00786f')+line('ub','#c65b12')
+ $('agents').innerHTML='<div>主问题　'+baseList(m.leader)+'</div><div>当前最佳　'+baseList(m.z)+'</div>'+m.states.map((s,i)=>'<div>智能体 '+(i+1)+'　'+names[s.kind]+(s.o!=null?' · 风 '+(s.o+1)+' · '+s.depth+' 轮':'')+'<small>已完成 '+s.count+'</small></div>').join('')
+ $('message').textContent='已完成 '+m.complete+' 个部署的全部 30 个情景。'+(m.ub==null?'首个部署已核验 '+m.covered+' / 30。':'正在按尾部风险和界改善率派发任务。')
+ if(m.z){r={z:m.z};schedule()}
+ if(m.type!=='done')return
+ finalLog={input,events:historyLog,result:m.solution}
+ $('downloadLog').hidden=false
+ if(!m.solution){shutdown('未取得全情景可行上界，请增加预算。');return}
+ const v=m.solution
+ checkOnline(v)
+ shutdown('计算完成')
+ choose(v)
+ $('runSummary').hidden=false
+ $('runSummary').textContent='在线 LBBD · '+m.elapsed.toFixed(2)+' 秒 · '+m.cuts+' 条割 · '+(gap<=1e-7?'界已闭合':'可行解，仍有间隙')
+ $('monitor').hidden=true
+ $('review').hidden=false
+ enterFlight(true)
+}
+function checkOnline(v){
+ if(!input.pins.every(x=>v.z.includes(x))||new Set(v.z).size!==4||v.plans.length!==30)throw Error('部署或情景数不符')
+ data.winds.forEach((w,j)=>buildFlight(c,v,j,w,data.bases))
+}
+$('solve').onclick=()=>{
+ if(running||!c)return
+ historyLog=[];finalLog=null
+ input={sha:c.sha,nodes:c.nodes.map(point),bases:data.bases,winds:data.winds,pins:required.slice(),lam:+$('risk').value*.5,budget:+$('budget').value}
+ $('monitor').hidden=false;$('message').textContent='正在加载计算核心并筛选驻机方案…'
+ for(const k of ['agents','values','activity','chart','stats'])$(k).replaceChildren()
+ $('downloadLog').hidden=$('review').hidden=true
+ $('sites').querySelectorAll('button').forEach((b,i)=>{b.textContent='B'+(i+1);b.style.background='white';b.style.color='#183547'})
+ r={z:[]};schedule();freeze(true)
+ try{
+  const w=running=new Worker('map/solver.js')
+  w.onerror=e=>shutdown(e.message||'无法启动计算进程，请刷新后重试。')
+  w.onmessage=({data:m})=>{
+   if(w!==running)return
+   try{
+    if(m.type==='infeasible')return shutdown('所选组合的 '+m.all+' 个驻机方案均未通过全情景单点往返检验。请更换基地。')
+    if(m.type==='error')return shutdown(m.message)
+    showSearch(m)
+   }catch(e){shutdown(e.message)}
+  }
+  w.postMessage({problem:input})
+ }catch(e){shutdown(e.message)}
+}
+$('halt').onclick=()=>running?.postMessage({stop:true})
+$('dismiss').onclick=()=>{$('monitor').hidden=true;if(stage===1)shortlist()}
+$('review').onclick=()=>{stop();$('monitor').hidden=false;panel.classList.remove('open')}
+$('downloadLog').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(finalLog)],{type:'application/json'}))
+ a.download='lbbd-'+input.sha.slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
