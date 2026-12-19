@@ -281,7 +281,7 @@ async function initAgent({problem,module}){
   if(kind==='tree'){
    w.treeWeb(n,depth)
    ints('layoutsWeb',task.layouts.length).set(task.layouts)
-   const size=task.layouts.length/4,ptr=w.forestWeb(n,size)
+   const size=task.layouts.length/4,base=w.forestWeb(n,size),ptr=problem.mode==="noPath"?base:w.pairedWeb(n,size,100)
    return {bounds:new Float64Array(w.memory.buffer,ptr,size).slice()}
   }
   if(kind==='branch'){await loadMaster();return branch(w,t,z,n,depth,plan,dual,task.state)}
@@ -297,10 +297,12 @@ async function initAgent({problem,module}){
   if(plan){
    const buf=ints('routes',4*n);buf.fill(0);plan.forEach((a,k)=>buf.set(a,k*n))
   }
-  const cost=w.searchWeb(n,depth,plan?serial:-1)
+  let cost=w.searchWeb(n,depth,plan?serial:-1)
+  const joint=!!plan&&problem.mode!=='noJoint'&&serial%3===0
+  if(joint)cost=w.jointWeb(n,serial)
   const output=ints('routes',4*n),routes=z.map((_,k)=>Array.from(output.subarray(k*n,(k+1)*n)).filter(Boolean))
   check(cost>=0&&Math.abs(verify(t,z,routes,n)-cost)<1e-7,'路线或电池校验失败')
-  return {routes}
+  return {routes,joint}
  }
  postMessage({ready:true})
 }
@@ -315,7 +317,7 @@ async function coordinate(problem){
  const median=(nn[(n-1)>>1]+nn[n>>1])/2,dense=median<75,dynamic=problem.mode!=='static'
  const wide=n>=12&&problem.mode!=='eight'&&problem.mode!=='noSubset'
  const baseWidth=problem.mode==='eight'?8:10
- const bp={p8:0,p10:0,p12:0,p14:0,ng:0,subsets:0,lps:0,resumes:0,nodes:0,exact:0,prices:0,labels:0,splits:0,columns:0,trees:0},trees=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]),savedTrees=new Map(),cache=new Map()
+ const bp={paired:0,joint:0,recycled:0,p8:0,p10:0,p12:0,p14:0,ng:0,subsets:0,lps:0,resumes:0,nodes:0,exact:0,prices:0,labels:0,splits:0,columns:0,trees:0},trees=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]),savedTrees=new Map(),cache=new Map()
  const states=[],warm=new Map(),pending=new Set(),attempts=new Map(),gains=[0,0],lastRole=[0,0]
  const mats=winds.map(w=>matrix(problem,w))
  const {rows,all}=screen(mats,n,pins,p,lam)
@@ -338,8 +340,10 @@ async function coordinate(problem){
   for(const [k,v] of previous.cache)cache.set(k,v)
  }
  checkpoint=null
+ let lastRise=0,reclaimUntil=0,probeAt=0
  const lower=()=>{
   leader=rows.reduce((a,b)=>a.bound<=b.bound?a:b)
+  if(leader.bound>lb+1e-7&&lb>0)lastRise=dispatch
   lb=leader.bound
   check(Number.isFinite(lb)&&lb<=ub+1e-7,'上下界顺序异常，停止认证')
  }
@@ -361,13 +365,14 @@ async function coordinate(problem){
  }
  timer=setTimeout(finish,Math.max(0,deadline-performance.now()))
  update(true)
- const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=tiers1')).arrayBuffer())
+ const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=joint1')).arrayBuffer())
  if(done)return
  const layouts=Int32Array.from(rows.flatMap(a=>a.z))
  const projected=problem.mode==='noSubset'?[]:Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
  const tried=p.map(()=>new Set()),deep=p.map(()=>new Map()),active=new Set()
  const rate={tree:0,subset:0,price:0,branch:0,route:0,exchange:0}
  let lastWide=0,lastTree=0,lastBuild=0,lastBranch=0,stalls=0
+
  const rank=()=>rows.map((a,i)=>[a.bound,i]).sort((a,b)=>a[0]-b[0]).slice(0,16).map(x=>x[1])
  function expand(){
   const ids=rank(),{q}=risk(leader.low,p,lam,true)
@@ -418,13 +423,18 @@ async function coordinate(problem){
   }
   if(trees.length)return {kind:'tree',row:leader,o:trees.shift(),depth:180}
   if(projected.length)return {kind:'subset',row:leader,o:projected.shift(),depth:baseWidth,serial:-1}
+  if(dynamic&&problem.mode!=='noRecycle'&&dispatch>=probeAt&&dispatch-lastRise>=(dense?160:90)){
+   reclaimUntil=dispatch+(dense?125:72)
+   probeAt=reclaimUntil+60
+  }
+  const recycle=dispatch<reclaimUntil&&dispatch-lastRise>40
   const preferLB=gains[1]>=gains[0],useful=rate.subset>rate.tree
   const interval=dynamic?(dense?(useful||preferLB?3:6):(bp.p14<4?19:220)):11
-  if(wide&&dispatch-lastWide>=interval&&deadline-performance.now()>80){
+  if(!recycle&&wide&&dispatch-lastWide>=interval&&deadline-performance.now()>80){
    const task=expand();lastWide=dispatch
    if(task)return task
   }
-  if(problem.mode!=='noSubset'&&dispatch%(dynamic?(dense?23:175):35)===0&&bp.subsets<30*(1+n)){
+  if(!recycle&&problem.mode!=='noSubset'&&dispatch%(dynamic?(dense?23:175):35)===0&&bp.subsets<30*(1+n)){
    const {q}=risk(leader.low,p,lam,true)
    let o=-1,score=-1
    for(let j=0;j<p.length;j++)if(tried[j].size<n){
@@ -441,7 +451,7 @@ async function coordinate(problem){
     return {kind:'subset',row:leader,o,depth:baseWidth,serial}
    }
   }
-  if(dispatch-lastTree>=(dynamic?(dense?97:24):19)&&bp.trees<1800){
+  if(!recycle&&dispatch-lastTree>=(dynamic?(dense?97:24):19)&&bp.trees<1800){
    lastTree=dispatch
    const q=risk(leader.low,p,lam,true).q
    const o=Array.from(p.keys()).sort((a,b)=>(p[b]+lam*q[b])/(1+(leader.reps?.[b]||0))-(p[a]+lam*q[a])/(1+(leader.reps?.[a]||0)))[0]
@@ -449,7 +459,7 @@ async function coordinate(problem){
    if(leader.reps[o]===1)return {kind:'tree',row:leader,o,depth:240}
   }
   const stride=dynamic?(rate.branch>rate.price?42:85):45
-  if(dispatch-lastBranch>=stride&&deadline-performance.now()>250){
+  if(!recycle&&dispatch-lastBranch>=stride&&deadline-performance.now()>250){
    const row=leader.plans&&leader!==building?leader:best
    const {q}=risk(row===leader?row.low:row.loss,p,lam,true)
    let task=null,score=-1
@@ -471,8 +481,9 @@ async function coordinate(problem){
   if(dispatch-lastRole[1]>=(gains[0]>gains[1]?4:2))role=1
   if(!dynamic)role=dispatch%2
   else if(!dense&&dispatch%3!==0)role=0
+  if(recycle&&role&&dispatch%8!==0){role=0;bp.recycled++}
   lastRole[role]=dispatch
-  const cadence=dynamic?(dense?(preferLB?24:12):(complete<50?10:stalls>45?18:36)):12
+  const cadence=recycle?7:dynamic?(dense?(preferLB?24:12):(complete<50?10:stalls>45?18:36)):12
   if(!building&&unvisited.size&&dispatch-lastBuild>=cadence){
    lastBuild=dispatch+(dynamic&&dense?8:30)
    if(dynamic&&unvisited.has(leader)&&(dense||complete%5===0)){
@@ -503,6 +514,8 @@ async function coordinate(problem){
  function accept(t,res){
   const {row,o,kind,key}=t
   const oldLB=lb,oldUB=ub
+  if(kind==='tree'&&problem.mode!=='noPath')bp.paired++
+  if(res.joint)bp.joint++
   let local=0
   if(key)pending.delete(key)
   if(kind==='tree'||kind==='subset'){
@@ -575,7 +588,7 @@ async function coordinate(problem){
  }
  function abort(e){if(!done){done=true;clearTimeout(timer);workers.forEach(w=>w.terminate());fail(e)}}
  for(let i=0;i<3;i++){
-  const w=new Worker('solver.js?v=tiers1')
+  const w=new Worker('solver.js?v=joint1')
   workers.push(w);states.push({kind:'init',count:0})
   w.onerror=abort
   w.onmessage=({data})=>{

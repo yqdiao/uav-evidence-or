@@ -48,6 +48,9 @@ for(const c of cases.filter(c=>c.n===10))for(const o of [0,11,29]){
  w.treeWeb(n,180)
  const ptr=w.forestWeb(n,1)
  assert(new Float64Array(w.memory.buffer,ptr,1)[0]<=opt+1e-8)
+ const old=new Float64Array(w.memory.buffer,ptr,1)[0]
+ const paired=new Float64Array(w.memory.buffer,w.pairedWeb(n,1,90),1)[0]
+ assert(paired>=old&&paired<=opt+1e-8)
  const out=w.subsetWeb(n,1,-1)
  assert(new Float64Array(w.memory.buffer,out,1)[0]<=opt+1e-8)
  checked++
@@ -70,7 +73,11 @@ for(const c of cases.filter(c=>c.n===100)){
   assert(ub>0)
   w.treeWeb(n,100)
   const v=new Float64Array(w.memory.buffer,w.forestWeb(n,1),1)[0]
-  assert(v<=ub+1e-7)
+  const bound=new Float64Array(w.memory.buffer,w.pairedWeb(n,1,90),1)[0]
+  const improved=w.jointWeb(n,o)
+  const result=z.map((_,k)=>Array.from(new Int32Array(w.memory.buffer,w.routes()+4*n*k,n)).filter(Boolean))
+  assert(Math.abs(verify(t,z,result,n)-improved)<1e-7)
+  assert(v<=bound&&bound<=improved+1e-7&&improved<=ub+1e-7)
   for(const seed of [-1,23]){
    let lb=0
    for(const d of [8,10,12,14]){

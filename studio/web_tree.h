@@ -81,7 +81,7 @@ extern "C" double treeWeb(int n,int rounds){
 // additional depot links (cycle property). Reprice it at each deployment.
 extern "C" double *treePot(){return treeBest;}
 extern "C" int *layoutsWeb(){return layouts;}
-extern "C" double *forestWeb(int n,int count){
+static double *forestImpl(int n,int count,bool paired){
  int N=n+12;
  auto len=[&](int k,int i,int j){
   auto t=allTimes+k*N*N;
@@ -126,7 +126,7 @@ extern "C" double *forestWeb(int n,int count){
    direct+=max(0.,first-2);
    times[i]=min(first,inc[i]);
    weights[i]=2*treeBest[i];
-   root[i]={x,i,n};val+=min(0.,x);
+   root[i]={paired?2*x:x,i,n};if(!paired)val+=min(0.,x);
   }
   sort(root,root+n,less);iota(parent,parent+n+1,0);
   int a=0,b=0;double costs[100];
@@ -155,9 +155,57 @@ extern "C" double *forestWeb(int n,int count){
   double late=0,elapsed=0,modified=0;
   for(int i=0;i<n;i++){
    elapsed+=times[i];modified+=weights[i]+costs[i];
-   late+=max(0.,max(elapsed,(modified-penalty)/stretch)/4-2);
+   late+=max(0.,max(elapsed,paired?0.:(modified-penalty)/stretch)/4-2);
   }
   treeOutput[s]=val*min(.05,.13/(2+2/ratio))+.07*max(late,direct)/n-1e-7;
  }
  return treeOutput;
 }
+
+// An actual sortie is a path after removing its two depot legs. Keep
+// twice the cheaper reduced depot leg; charge two units to its vertex.
+// Optimise these potentials separately from the open-prefix relaxation.
+extern "C" double *pairedWeb(int n,int count,int rounds){
+ int N=n+12;
+ auto sym=[&](int i,int j,int k=2){
+  auto t=allTimes+k*N*N;
+  return (t[i*N+j]+t[j*N+i])*.5;
+ };
+ static double d[100][100];double home[100],u[100],dir[100]={},opt[100];
+ double scale=0,best=-1e40;
+ for(int i=0;i<n;i++){
+  home[i]=1e20;u[i]=treeBest[i];scale+=abs(u[i])/n;
+  for(int k=0;k<4;k++)home[i]=min(home[i],sym(i,n+homes[k]));
+  for(int j=0;j<N;j++)if(j!=i){
+   double v=sym(i,j);
+
+   if(j<n)d[i][j]=v;
+  }
+ }
+ for(int r=0;r<rounds;r++){
+  double key[100],val=0;int par[100],deg[100]={};bool used[100]={};
+  for(int i=0;i<n;i++){key[i]=2*(home[i]-u[i]);par[i]=-1;val+=2*u[i];}
+  for(int a=0;a<n;a++){
+   int i=-1;
+   for(int j=0;j<n;j++)if(!used[j]&&(i<0||key[j]<key[i]))i=j;
+   val+=key[i];used[i]=true;deg[i]++;
+   if(par[i]<0)deg[i]++;else deg[par[i]]++;
+   for(int j=0;j<n;j++)if(!used[j]){
+    double c=d[i][j]-u[i]-u[j];
+    if(c<key[j]){key[j]=c;par[j]=i;}
+   }
+  }
+  if(val>best){best=val;copy(u,u+n,opt);}
+  double step=.4*scale*pow(.008,double(r)/rounds);
+  for(int i=0;i<n;i++){dir[i]=.5*dir[i]+2-deg[i];u[i]+=step*dir[i];}
+ }
+ // Reuse the target MST and open-prefix bound by repricing the doubled
+ // root links in forestWeb. Keep the strongest complete bound.
+ static double prev[2970];copy(treeOutput,treeOutput+count,prev);
+ copy(opt,opt+n,treeBest);
+ forestImpl(n,count,true);
+ for(int s=0;s<count;s++)treeOutput[s]=max(prev[s],treeOutput[s]);
+ return treeOutput;
+}
+
+extern "C" double *forestWeb(int n,int count){return forestImpl(n,count,false);}

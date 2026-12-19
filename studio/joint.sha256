@@ -1,0 +1,8 @@
+e6e9fcdf44961a8c766eac94c281d6ad2e8d60ce36606a9d5923fa1f6f265f9a  ../docs/map/joint.json
+f888490681de4d63e4fac010afbebd4c05bd04b3a3cfa398dcb85b5577fdfc52  ../docs/map/solver.js
+3d645a74f61f77f4633749dcca934967b1e57fcff7e867ff944ff53eaffc5392  ../docs/map/kernel.wasm
+4e21caba96b452eb70c7796779082b7997727850a468d8ce5b0a3ee82e030e6e  ../docs/map/highs.js
+6d9b2ac11cf8e748df49ad1a55866dcc41ebf0669a907b4c7193fbeaa9cfe708  ../docs/map/highs.wasm
+2414529df8d0396ce344c705f44f2e599852c4218d6943767c65814507af2606  isolated.cjs
+702bf376d0c9ac15900e554d4bbca7615eb3cfb2bf88ea0f4cdfd950db8acb4a  joint.sh
+dbd69cba5a64ac9bc5e793222f3a9e40dd9262d912e63f8594942e481be2d049  joint_layouts.py

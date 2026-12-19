@@ -51,3 +51,45 @@ extern "C" double ngWeb(int n,int k,double beta){
  int order[101];
  return ng(n,3,n-1,localTimes,dual,.015+beta,order);
 }
+
+// Called immediately after searchWeb on the same matrices and plan.
+extern "C" double jointWeb(int n,int seed){
+ double limits[]={14.4,14.4,9.6,9.6};
+ Exchange p{{{n,4,n+4,0,localTimes,limits}}};
+ Exchange::Plan z(4);
+ for(int k=0;k<4;k++)for(int i=0;i<n&&plan[k*n+i];i++)z[k].push_back(abs(plan[k*n+i])-1);
+ double score=p.score(z);mt19937 rng(seed);
+ for(int rep=0;rep<96;rep++){
+  int order[]={0,1,2,3};shuffle(order,order+4,rng);
+  int m=2+rep%3;
+  auto trial=z;Path blocks[4];
+  for(int a=0;a<m;a++){
+   auto &v=trial[order[a]];
+   if(v.empty())continue;
+   int len=1+rng()%min(7,(int)v.size()),start=rng()%(v.size()-len+1);
+   blocks[a].assign(v.begin()+start,v.begin()+start+len);
+   v.erase(v.begin()+start,v.begin()+start+len);
+  }
+  for(int a=0;a<m;a++){
+   int k=order[(a+1)%m];auto &v=trial[k],&b=blocks[a];
+   if(b.empty())continue;
+   double best=1e60;Path keep;
+   for(int f=0;f<2;f++){
+    reverse(b.begin(),b.end());
+    for(int j=0;j<=int(v.size());j++){
+     v.insert(v.begin()+j,b.begin(),b.end());
+     auto cost=p.duty(k,v);double value=cost.fee+.07*cost.time;
+     if(value<best){best=value;keep=v;}
+     v.erase(v.begin()+j,v.begin()+j+b.size());
+    }
+   }
+   v.swap(keep);
+  }
+  if(p.score(trial)<score-1e-10){
+   z.swap(trial);score=p.improve(z);
+  }
+ }
+ fill(plan,plan+4*n,0);
+ for(int k=0;k<4;k++)p.duty(k,z[k],plan+k*n);
+ return score;
+}

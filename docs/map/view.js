@@ -442,7 +442,7 @@ function buildFlight(c,r,j,w,bases){
 async function load(){
  const oldSeed=$('seed').value
  const seeds=new Set(data.cases.filter(v=>v.n===+$('n').value).map(v=>v.seed))
- $('seed').replaceChildren(...Array.from(seeds,i=>new Option(i+ (data.cases.some(x=>x.seed===i&&x.held)?' · 独立':' '),i)))
+ $('seed').replaceChildren(...Array.from(seeds,i=>new Option(i+ (data.cases.some(x=>x.seed===i&&x.joint)?' · 新独立':data.cases.some(x=>x.seed===i&&x.held)?' · 独立':' '),i)))
  if(seeds.has(+oldSeed))$('seed').value=oldSeed
  const ticket=++generation;pool=[];prepare();$('note').textContent='正在核对部署档案…';$('sites').replaceChildren();$('deployment').replaceChildren();$('stats').replaceChildren();dots=null
  stop();elapsed=0
@@ -531,9 +531,9 @@ $('options').onclick=()=>panel.classList.toggle('open')
 $('north').onclick=()=>{angle=0;schedule()}
 $('close').onclick=()=>{$('popup').hidden=true;selected=-1;$('point').value='';schedule()}
 document.onkeydown=e=>{if(e.key==='Escape'){$('close').click();panel.classList.remove('open')}}
-Promise.all(['cases','ground','buildings','photos','held'].map(k=>fetch('map/'+k+'.json').then(v=>v.json()))).then(a=>{
+Promise.all(['cases','ground','buildings','photos','held','joint'].map(k=>fetch('map/'+k+'.json').then(v=>v.json()))).then(a=>{
  ;[data,ground,blocks,images]=a
- data.cases.push(...a[4].cases)
+ data.cases.push(...a[4].cases,...a[5].cases)
  land=[]
  const parts=ground.coast.slice()
  while(parts.length){
@@ -598,7 +598,7 @@ function showSearch(m){
  const line=(k,col)=>'<polyline fill="none" stroke="'+col+'" stroke-width="2.4" points="'+historyLog.filter(x=>x[k]!=null).map(x=>(4+330*x.elapsed/input.budget)+','+(79-72*(x[k]-min)/span)).join(' ')+'"/>'
  $('chart').innerHTML='<path d="M3 7H337 M3 43H337 M3 79H337" stroke="#dce8ec" stroke-dasharray="4 3"/>'+line('lb','#00786f')+line('ub','#c65b12')
  const b=m.bp
- if(b)$('bpStats').innerHTML='<span>近邻中位距 <b>'+m.median.toFixed(0)+' m</b></span><span>10 点投影 <b>'+b.p10+'</b></span><span>12 点投影 <b>'+b.p12+'</b></span><span>14 点投影 <b>'+b.p14+'</b></span><span>HiGHS LP <b>'+b.lps+'</b></span><span>分支树续算 <b>'+b.resumes+'</b></span><span>点群投影 <b>'+b.subsets+'</b></span><span>ng 定价 <b>'+b.ng+'</b></span><span>分支节点 <b>'+b.nodes+'</b></span><span>生成树批次 <b>'+b.trees+'</b></span><span>单机定价穷尽 <b>'+b.exact+' / '+b.prices+'</b></span><span>扩展标签 <b>'+b.labels.toLocaleString()+'</b></span>'
+ if(b)$('bpStats').innerHTML='<span>成对返航界 <b>'+b.paired+'</b></span><span>联合换点 <b>'+b.joint+'</b></span><span>回收调度 <b>'+b.recycled+'</b></span><span>近邻中位距 <b>'+m.median.toFixed(0)+' m</b></span><span>10 点投影 <b>'+b.p10+'</b></span><span>12 点投影 <b>'+b.p12+'</b></span><span>14 点投影 <b>'+b.p14+'</b></span><span>HiGHS LP <b>'+b.lps+'</b></span><span>分支树续算 <b>'+b.resumes+'</b></span><span>点群投影 <b>'+b.subsets+'</b></span><span>ng 定价 <b>'+b.ng+'</b></span><span>分支节点 <b>'+b.nodes+'</b></span><span>生成树批次 <b>'+b.trees+'</b></span><span>单机定价穷尽 <b>'+b.exact+' / '+b.prices+'</b></span><span>扩展标签 <b>'+b.labels.toLocaleString()+'</b></span>'
  $('agents').innerHTML='<div>主问题　'+baseList(m.leader)+'</div><div>当前最佳　'+baseList(m.z)+'</div>'+m.states.map((s,i)=>'<div>智能体 '+(i+1)+'　'+(names[s.kind]||'等待派发')+(s.o!=null?' · 风 '+(s.o+1)+' · '+s.depth+(s.kind==='branch'?' 节点上限':s.kind==='subset'?' 点':' 轮'):'')+'<small>已完成 '+s.count+'</small></div>').join('')
  $('message').textContent='已完成 '+m.complete+' 个部署的全部 30 个情景。'+(m.ub==null?'首个部署已核验 '+m.covered+' / 30。':(input.mode==='static'?'按固定策略分配任务。':'按尾部风险和界改善率派发任务。'))
  if(m.z){r={z:m.z};schedule()}
@@ -638,7 +638,7 @@ function startSolve(resume){
  $('sites').querySelectorAll('button').forEach((b,i)=>{b.textContent='B'+(i+1);b.style.background='white';b.style.color='#183547'})
  r={z:[]};schedule();freeze(true)
  try{
-  const w=running=resume?parked:new Worker('map/solver.js?v=tiers1');parked=null
+  const w=running=resume?parked:new Worker('map/solver.js?v=joint1');parked=null
   w.onerror=e=>shutdown(e.message||'无法启动计算进程，请刷新后重试。')
   w.onmessage=({data:m})=>{
    if(w!==running)return
