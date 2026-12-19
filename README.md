@@ -1,5 +1,9 @@
 # 风迹 · 无人机巡检研究台
 
+[二维与三维同步回放](https://yqdiao.github.io/uav-evidence-or/?view=split&n=100) · [二维航线](https://yqdiao.github.io/uav-evidence-or/?view=two) · [三维街区](https://yqdiao.github.io/uav-evidence-or/?view=three)
+
+选择播放或拖动时间轴，虚线为计划航线，实线为已飞部分。单机筛选下计数仍为全队。点选路口暂停并查看同街或区域历史影像，可跳至到达时刻。双屏使用同一二维方向风模型、路线和时钟，三维建筑只作展示。运行 `node studio/check_replay.cjs` 可复核 2,400 组归档的到点、返航和损失。
+
 [打开公网三维地图](https://yqdiao.github.io/uav-evidence-or/) · [本地三维视图](http://127.0.0.1:8776/scene/)。点选路口查看预计到达时间及区域历史照片。静态页面只提供全域训练回放。建筑基于 OSM，未标高的轮廓以楼层或统一高度示意。用 Python 安装 osmium、shapely，进入 studio 后执行 `python3 macau/build_scene.py /path/to/macau-260101.osm.pbf` 重新生成场景，快照与校验值见 [来源](studio/macau/source.json)。
 
 在固定信息截止时点，查看历史灾情通报，比较不同风情景下的无人机部署、巡检顺序与到达时间。软件用澳门历史事件演示两阶段风险规避优化，提供本地地图、命令行和可核对的计算记录。
