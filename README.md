@@ -2,6 +2,8 @@
 
 [二维与三维同步回放](https://yqdiao.github.io/uav-evidence-or/?view=split&n=100) · [二维航线](https://yqdiao.github.io/uav-evidence-or/?view=two) · [三维街区](https://yqdiao.github.io/uav-evidence-or/?view=three)
 
+**先部署，再回放。** 从 12 个候选基地中锁定希望使用的地点，选择按 A1、A2、B1、B2 排列的驻机方案。每处限驻一架。页面只列出有完整 30 情景路线的归档方案，缺少记录不能推断不可行。方案间隙采用该方案的可行上界与未限制基地的全局下界。确认后可切换风情景。双屏左侧显示全局，右侧跟随所选无人机，窄屏上下排列。选择「全域浏览」退出跟随。到点影像优先同街，其他为区域资料。快速回放只展示当前最近一次到达。飞行高度、机体比例、立面与阴影仅作展示，二维求解模型不变。用 `cd studio && python3 -B export_deployments.py` 从归档重新生成部署数据。
+
 选择播放或拖动时间轴，虚线为计划航线，实线为已飞部分。单机筛选下计数仍为全队。点选路口暂停并查看同街或区域历史影像，可跳至到达时刻。双屏使用同一二维方向风模型、路线和时钟，三维建筑只作展示。运行 `node studio/check_replay.cjs` 可复核 2,400 组归档的到点、返航和损失。
 
 [打开公网三维地图](https://yqdiao.github.io/uav-evidence-or/) · [本地三维视图](http://127.0.0.1:8776/scene/)。点选路口查看预计到达时间及区域历史照片。静态页面只提供全域训练回放。建筑基于 OSM，未标高的轮廓以楼层或统一高度示意。用 Python 安装 osmium、shapely，进入 studio 后执行 `python3 macau/build_scene.py /path/to/macau-260101.osm.pbf` 重新生成场景，快照与校验值见 [来源](studio/macau/source.json)。

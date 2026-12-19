@@ -11,6 +11,234 @@ function path(pts,fill,stroke,width=1){
  if(fill){ctx.fillStyle=fill;ctx.fill()}
  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
 }
+// Local perspective camera. All vertical offsets are presentation-only.
+let pilot=-1,range=1,heading=0,previousFrame=0,arrival=-1,visibleStops=[],world,facades
+function follow(k){
+ pilot=k;arrival=-1;previousFrame=0;selected=-1;focus=-1
+ $('follow').value=k;$('point').value='';$('popup').hidden=true
+ $('telemetry').hidden=k<0
+ cn.parentElement.classList.toggle('chasing',k>=0)
+ panel.classList.remove('open')
+ document.querySelectorAll('#fleet button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))
+ if(k>=0&&mode==='two')display('split')
+ schedule()
+}
+function updateArrival(){
+ const hit=dots.filter(d=>d.k===pilot&&d.t<=elapsed).sort((a,b)=>b.t-a.t)[0]
+ const index=hit?.i??-1
+ if(index===arrival)return
+ arrival=index;selected=index
+ if(index<0||!$('autoPhoto').checked){$('popup').hidden=true;$('point').value='';return}
+ $('point').value=index;showReport(index,true)
+}
+function makeGround(){
+ // Precompute a metric texture. Draw one depth strip at a time in the moving view.
+ world=document.createElement('canvas');world.width=2900;world.height=3500
+ ctx=world.getContext('2d');ctx.fillStyle='#699eaf';ctx.fillRect(0,0,2900,3500)
+ const uv=([x,y])=>[(x+2700)/4,(5200-y)/4]
+ for(const ring of land)path(ring.map(uv),'#d2d1bc')
+ for(const [key,fill,stroke,width] of [['green','#719b78'],['water','#699eaf'],['minor',null,'#b4b5aa',3],['minor',null,'#eeede3',1.6],['major',null,'#8c9899',5],['major',null,'#f6eed7',3.6],['major',null,'#baa784',.45]]){
+  for(const ring of ground[key])path(ring.map(uv),fill,stroke,width)
+ }
+ facades=blocks.map(([x,y,h,ring])=>{
+  let area=0
+  ring.forEach(([u,v],i)=>{const [a,b]=ring[(i+1)%ring.length];area+=u*b-a*v})
+  return {x,y,h:Math.abs(h)||8,ring:area<0?ring.slice().reverse():ring,tone:Math.abs(x+y)%4}
+ })
+}
+function chase(){
+ const route=legs[pilot],target=position(route,elapsed),[x,y]=target.pos
+ const [vx,vy]=route[Math.min(target.ix,route.length-1)].xy
+ const [ax,ay]=route[Math.max(0,Math.min(route.length-2,target.ix-1))].xy
+ const yaw=Math.atan2(vx-ax,vy-ay),now=performance.now()
+ const delta=Math.atan2(Math.sin(yaw-heading),Math.cos(yaw-heading))
+ heading+=delta*(previousFrame?1-Math.exp(-(now-previousFrame)/260):1)
+ previousFrame=now
+ const turn=Math.abs(delta)>.01
+ if(turn&&!playing)schedule()
+ const C=Math.cos(heading),S=Math.sin(heading),f=Math.max(210,Math.min(W*1.14,H*.99))
+ const eye=210*range,back=250*range,down=.40,cs=Math.cos(down),sn=Math.sin(down)
+ const center=H*(mode==='split'&&innerWidth<=900?.35:.46)
+ const view=([u,v],z=0)=>{
+  const dx=u-x,dy=v-y,t=back+S*dx+C*dy,z0=eye-z
+  const d=t*cs+z0*sn
+  return [W/2+f*(dx*C-dy*S)/Math.max(1,d),center+f*(z0*cs-t*sn)/Math.max(1,d),d]
+ }
+ const sky=ctx.createLinearGradient(0,0,0,H)
+ sky.addColorStop(0,'#78b0d4');sky.addColorStop(.24,'#d4e4e7');sky.addColorStop(.5,'#83aab5');sky.addColorStop(1,'#5b91a1')
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H)
+ const horizon=center-f*sn/cs
+ // Texture-to-screen affine transformation per horizontal strip.
+ for(let row=Math.max(0,Math.floor(horizon+10));row<H;row+=3){
+  const q=(row+1.5-center)/f,depth=eye/(sn+q*cs),t=depth*(cs-q*sn)-back
+  if(t>4400)continue
+  const a=4*f/depth,b=a*eye/depth,u=(x+S*t+2700)/4,v=(5200-y-C*t)/4
+  ctx.save();ctx.beginPath();ctx.rect(0,row,W,3);ctx.clip()
+  ctx.transform(a*C,a*0-b*S,a*S,b*C,W/2-a*(C*u+S*v),row+1.5+b*(S*u-C*v))
+  ctx.drawImage(world,0,0);ctx.restore()
+ }
+ const near=[]
+ if($('build').checked)for(const b of facades){
+  const dx=b.x-x,dy=b.y-y,t=back+dx*S+dy*C
+  if(t<22||t>1900*range||Math.abs(dx*C-dy*S)>W*.55*(t+eye*.45)/f+90)continue
+  const v=view([b.x,b.y],b.h)
+  if(v[1]>H+95)continue
+  near.push([t,b])
+ }
+ near.sort((a,b)=>b[0]-a[0])
+ for(const [t,b] of near)if(t<920){
+  path(b.ring.map(([u,v])=>view([u+b.h*.46,v-b.h*.31])),'#263f5436')
+ }
+ const roof=['#e1ddce','#e7e6de','#cad4d5','#ddd3c7']
+ for(const [t,b] of near){
+  const top=b.ring.map(v=>view(v,b.h)),foot=b.ring.map(v=>view(v))
+  if(top.some(v=>v[2]<10))continue
+  for(let j=0;j<top.length;j++){
+   const l=(j+1)%top.length,A=top[j],B=top[l],D=foot[j],E=foot[l]
+   if((B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0])<=0)continue
+   const dx=b.ring[l][0]-b.ring[j][0],dy=b.ring[l][1]-b.ring[j][1]
+   const lit=(dy*.85+dx*.52)/Math.max(1,Math.hypot(dx,dy)),v=Math.round(157+lit*39+b.tone*4)
+   path([A,B,E,D],'rgb('+v+','+(v+9)+','+(v+12)+')')
+   const n=Math.floor(b.h/3.4),len=Math.hypot(dx,dy)
+   if(n>1&&Math.abs(B[0]-A[0])>5&&t<720&&len>3){
+    const floors=Math.min(n,Math.ceil(Math.abs(D[1]-A[1])/3))
+    ctx.beginPath()
+    for(let m=0;m<floors;m++){
+     const u=(m+.46)/floors
+     ctx.moveTo(A[0]+u*(D[0]-A[0]),A[1]+u*(D[1]-A[1]))
+     ctx.lineTo(B[0]+u*(E[0]-B[0]),B[1]+u*(E[1]-B[1]))
+    }
+    ctx.lineWidth=Math.min(4,Math.abs(D[1]-A[1])/floors*.48);ctx.strokeStyle='#26465b9e';ctx.stroke()
+    if(t<420&&len>6){
+     ctx.beginPath()
+     for(let m=1;m<len/4;m++){
+      const u=4*m/len
+      ctx.moveTo(A[0]+u*(B[0]-A[0]),A[1]+u*(B[1]-A[1]))
+      ctx.lineTo(D[0]+u*(E[0]-D[0]),D[1]+u*(E[1]-D[1]))
+     }
+     ctx.strokeStyle='#e5e4d8ae';ctx.lineWidth=1;ctx.stroke()
+    }
+   }
+  }
+  path(top,roof[b.tone],t<550?'#ffffffae':null,.7)
+ }
+ const haze=ctx.createLinearGradient(0,0,0,H)
+ haze.addColorStop(0,'#deebf1cf');haze.addColorStop(.44,'#dce8ef22');haze.addColorStop(1,'#ffffff00')
+ ctx.fillStyle=haze;ctx.fillRect(0,0,W,H)
+ const color=colors[pilot],height=115*range
+ const origin=view([x,y],height),groundPos=view([x,y])
+ if($('tracks').checked){
+  let prev=origin;ctx.setLineDash([9,7])
+  for(const item of route.slice(target.ix)){
+   const next=view(item.xy,height)
+   if(next[2]<25)break
+   path([prev,next],null,'#ffffffee',5);path([prev,next],null,color,2.8);prev=next
+  }
+  ctx.setLineDash([])
+ }
+ visibleStops=[]
+ ctx.textAlign='center';ctx.font='bold 12px sans-serif'
+ for(const d of dots)if(d.k===pilot&&d.t>=elapsed-1){
+  const v=view(d.xy,height)
+  if(v[2]<60||v[2]>1350||v[1]<0||v[1]>H)continue
+  visibleStops.push([d.i,v])
+  path([v,view(d.xy)],null,'#ffffff90',1)
+  ctx.beginPath();ctx.arc(v[0],v[1],5,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='white';ctx.stroke()
+ }
+ path([origin,groundPos],null,'#132f4366',1)
+ airframe(origin[0],origin[1],color,yaw-heading,target.done)
+ const next=dots.filter(d=>d.k===pilot&&d.t>elapsed).sort((a,b)=>a.t-b.t)[0]
+ const state=target.done?'已返航':route[target.ix].home?'返航 B'+(r.z[pilot]+1):next?'下一站 '+c.nodes[next.i].names[0]+' · '+clock(next.t):'返航中'
+ $('telemetry').textContent=tags[pilot]+'　'+state
+}
+function airframe(x,y,color,angle,done){
+ ctx.save();ctx.translate(x,y);ctx.scale(Math.min(1.15,W/510,H/440),Math.min(1.15,W/510,H/440))
+ const cs=Math.cos(angle),sn=Math.sin(angle)
+ function pt(a,b,z){return [a*cs-b*sn,(a*sn+b*cs)*.43-z]}
+ const line=(a,b,w,c)=>path([pt(...a),pt(...b)],null,c,w)
+ function oval(a,b,z,w,h,c){
+  ctx.beginPath();ctx.ellipse(...pt(a,b,z),w,h,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()
+ }
+ const shell=ctx.createLinearGradient(0,-13,0,11)
+ shell.addColorStop(0,'white');shell.addColorStop(.45,'#eeeeea');shell.addColorStop(.6,'#a2b5be');shell.addColorStop(1,'#344755')
+ for(const i of [-1,1]){
+  line([i*9,-8,-5],[i*14,-8,-18],3,'#253746')
+  line([i*14,-16,-18],[i*14,16,-18],3,'#182c38')
+  for(const j of [-1,1]){
+   const a=i*37,b=j*29
+   line([0,0,1],[a,b,3],7,'#1b3447')
+   line([0,0,3],[a,b,5],3,'#b0c4ce')
+   oval(a,b,4,7,5,'#0f2029');oval(a,b,7,7,3,shell)
+   oval(a,b,1,3,2,j>0?'#ff6652':'#52ffcf')
+   const t=elapsed*9*i*j
+   oval(a,b,11,22,9,done?'#ffffff22':'#dee7efa1')
+   line([a-21*Math.cos(t),b-21*Math.sin(t),11],[a+21*Math.cos(t),b+21*Math.sin(t),11],2,'#1d303eaa')
+   oval(a,b,12,3,2,'#172934')
+  }
+ }
+ oval(0,-15,-10,7,6,'#172c39');oval(0,-16,-10,4,3,'#4b8190')
+ oval(0,0,0,15,11,'#1a3443')
+ oval(0,0,4,16,10,shell)
+ line([0,-16,6],[0,17,6],7,color)
+ oval(0,9,10,4,2,'#182e40')
+ ctx.restore()
+}
+let stage=1,pool=[],required=[],generation=0
+const includesSites=v=>required.every(i=>v.z.includes(i))
+function baseLayer(){
+ ctx.textAlign='center';ctx.font='bold 11px sans-serif'
+ for(const d of dots){
+  const [x,y]=proj(d.xy)
+  ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle='#667f89';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1;ctx.stroke()
+ }
+ data.bases.forEach((v,i)=>{
+  const [x,y]=proj(v),k=r.z.indexOf(i)
+  ctx.fillStyle=required.includes(i)?'#ffbe46':'white'
+  ctx.fillRect(x-17,y-13,34,26);ctx.fillStyle=k>=0?colors[k]:'#3b5365'
+  ctx.fillRect(x-14,y-10,28,20);ctx.fillStyle='white';ctx.fillText('B'+(i+1),x,y+4)
+ })
+}
+function toggleBase(i){
+ if(required.includes(i))required=required.filter(x=>x!==i)
+ else if(pool.some(v=>includesSites(v)&&v.z.includes(i)))required.push(i)
+ else{$('note').textContent='没有包含此组合的归档方案，请取消一个已锁定基地或重置。';return}
+ shortlist()
+}
+function shortlist(){
+ if(!pool.length)return
+ const choices=pool.filter(includesSites)
+ $('deployment').replaceChildren(...choices.map((v,i)=>new Option((i+1)+'　'+v.z.map(x=>'B'+(x+1)).join(' / ')+'　'+v.ub.toFixed(3),pool.indexOf(v))))
+ $('note').textContent=choices.length+' 个归档方案可选 · 按目标值排序。彩色为预选，金边为锁定。'
+ choose(choices[0])
+}
+function choose(v){
+ r=v
+ const L=c.policies[+$('risk').value].lb
+ $('stats').innerHTML=[['全局下界',L.toFixed(3)],['方案上界',v.ub.toFixed(3)],['间隙',((1-L/v.ub)*100).toFixed(2)+'%']].map(([s,x])=>'<div>'+s+'<b>'+x+'</b></div>').join('')
+ $('sites').replaceChildren(...data.bases.map((_,i)=>{
+  const k=v.z.indexOf(i),b=document.createElement('button');b.textContent='B'+(i+1)+(k>=0?' · '+tags[k]:'')
+  b.onclick=()=>toggleBase(i);b.style.background=k>=0?colors[k]:'white';b.style.color=k>=0?'white':'#193646'
+  b.setAttribute('aria-pressed',String(required.includes(i)));return b
+ }))
+ schedule()
+}
+function prepare(){
+ stage=1;stop();follow(-1);reset();display("two");required=[];elapsed=0
+ $('wind').disabled=true;document.body.classList.add('planning')
+ $('stageTitle').textContent='01　选择基地与驻机'
+ $('hint').textContent='12 个候选基地 · 点选锁定，确认后开始巡检'
+ $('confirm').disabled=!pool.length
+ if(pool.length)shortlist()
+}
+$('deployment').onchange=e=>choose(pool[+e.target.value])
+$('unlock').onclick=()=>{required=[];shortlist()}
+$('back').onclick=prepare
+$('confirm').onclick=()=>{
+ stage=2;document.body.classList.remove('planning');$('wind').disabled=false
+ $('stageTitle').textContent='02　风情景巡检'
+ display('split');loadRoute();follow(0)
+}
+
 function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
 function setCamera(el){
  W=el.clientWidth;H=el.clientHeight
@@ -28,7 +256,7 @@ function clear(el){
 }
 function draw(){
  raf=0;if(!c)return
- for(const el of [cn,side])if(!el.hidden){
+ for(const el of [cn,side])if(!el.hidden&&!(pilot>=0&&el===cn)){
   setCamera(el);clear(el===cn?$('base'):$('plane'));terrain(el)
  }
  render()
@@ -110,8 +338,13 @@ function paint(){
  })
 }
 function render(){
+ if(stage===1){
+  if(dots&&r)for(const el of [side,cn])if(!el.hidden){setCamera(el);clear(el);baseLayer()}
+  return
+ }
  if(!legs)return
- for(const el of [side,cn])if(!el.hidden){setCamera(el);clear(el);paint()}
+ if(pilot>=0)updateArrival()
+ for(const el of [side,cn])if(!el.hidden){setCamera(el);clear(el);if(el===cn&&pilot>=0)chase();else paint()}
  $('north').style.transform='rotate('+(-angle)+'rad)'
  $('clock').textContent=clock(elapsed);$('time').value=elapsed
  $('count').textContent=dots.filter(d=>d.t<=elapsed).length+' / '+c.n+' 已到达'
@@ -120,7 +353,7 @@ function render(){
   $('status'+k).textContent=p.done?'已返航':elapsed===0?'待起飞':route[p.ix].home?'返航中':'第 '+route[p.ix].trip+' 架次'
  })
  const dist=[5000,2000,1000,500,200,100,50,20,10,5,1].find(x=>x*scale<=96)||1
- $('scale').hidden=mode==='split';$('scale').textContent=dist+' m';$('scale').style.width=scale*dist+'px'
+ $('scale').hidden=mode==='split'||pilot>=0;$('scale').textContent=dist+' m';$('scale').style.width=scale*dist+'px'
 }
 function stop(){
  playing=false;cancelAnimationFrame(frame);$('play').textContent='▶';$('play').ariaLabel='播放'
@@ -140,6 +373,7 @@ $('restart').onclick=()=>{stop();elapsed=0;render()}
 $('time').oninput=e=>{stop();elapsed=+e.target.value;render()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 function reset(){
+ if(pilot>=0)follow(-1)
  $('flat').textContent='俯视';zoom=1;angle=0;pitch=.88;cx=3050;cy=-1610;focus=selected=-1;$('point').value=''
  $('popup').hidden=true;panel.classList.remove('open')
  document.querySelectorAll('#fleet button').forEach((b,k)=>b.setAttribute('aria-pressed','false'));schedule()
@@ -151,6 +385,10 @@ function inspect(i){
  setCamera(cn.hidden?side:cn)
  const offset=W>670?148:0
  cx=d.xy[0]-offset*cos/scale;cy=d.xy[1]+offset*sin/scale
+ showReport(i,false);schedule()
+}
+function showReport(i,auto){
+ const d=dots[i],n=c.nodes[i];$('popup').classList.toggle('auto',auto)
  $('popup').hidden=false;$('title').textContent=n.names.join(' / ')
  $('detail').textContent=zones[n.zone]+' · '+tags[d.k]+' / B'+(r.z[d.k]+1)+' · 第 '+d.trip+' 架次 · 到达 '+clock(d.t)
  const match=a=>a.roads.some(name=>n.names.includes(name))
@@ -169,7 +407,7 @@ function inspect(i){
   }
   const b=document.createElement('button');b.textContent='跳至到达';b.onclick=()=>{stop();elapsed=d.t;render()};root.append(b)
  }
- show(0);$('popup').scrollTop=0;schedule()
+ show(0);$('popup').scrollTop=0
 }
 function buildFlight(c,r,j,w,bases){
  const {u,v}=w,dots=[],homes=r.z.map(i=>bases[i])
@@ -191,29 +429,42 @@ function buildFlight(c,r,j,w,bases){
  if(Math.abs(loss-r.loss[j])>1e-7||dots.length!==c.n)throw Error('回放损失与归档不一致')
  return {legs,homes,dots,total}
 }
-function load(){
+async function load(){
+ const ticket=++generation;pool=[];prepare();$('note').textContent='正在核对部署档案…';$('sites').replaceChildren();$('deployment').replaceChildren();$('stats').replaceChildren();dots=null
  stop();elapsed=0
  c=data.cases.find(x=>x.n===+$('n').value&&x.design===$('design').value&&x.seed===+$('seed').value)
- r=c.policies[+$('risk').value]
+ dots=c.nodes.map(n=>({xy:point(n)}));r=c.policies[+$('risk').value];schedule()
+ try{
+  const obj=await fetch('map/deployments/'+c.design+'_'+c.seed+'_'+c.n+'.json').then(res=>res.json())
+  if(ticket!==generation)return
+  if(obj.sha!==c.sha)throw Error('部署版本不匹配')
+  pool=obj.rows.map(v=>({...v,ub:v.mean+(+$('risk').value)*.5*v.cvar})).sort((a,b)=>a.ub-b.ub)
+  if(Math.abs(pool[0].ub-r.ub)>1e-7)throw Error('归档上界不匹配')
+  prepare()
+ }catch(e){if(ticket===generation)$('note').textContent='加载失败 · '+e.message}
+}
+function loadRoute(){
+ stop();elapsed=0
  const j=+$('wind').value,w=data.winds[j]
  ;({legs,homes,dots,total}=buildFlight(c,r,j,w,data.bases))
  $('time').max=total;$('duration').textContent='/ '+clock(total);$('play').disabled=false
- $('stats').innerHTML=[['训练下界',r.lb.toFixed(3)],['可行上界',r.ub.toFixed(3)],['间隙',(100*r.gap).toFixed(2)+'%']].map(([s,v])=>'<div>'+s+'<b>'+v+'</b></div>').join('')
  $('hint').textContent='风速 '+Math.hypot(w.u,w.v).toFixed(1)+' m/s　·　点击圆点查看历史影像'
  $('fleet').replaceChildren(...tags.map((tag,k)=>{
   const b=document.createElement('button');b.style.setProperty('--c',colors[k])
   b.innerHTML='<b>'+tag+'</b><div>B'+(r.z[k]+1)+' · '+dots.filter(x=>x.k===k).length+' 点</div><span id="status'+k+'"></span>'
-  b.onclick=()=>{const old=focus;reset();focus=old===k?-1:k;b.setAttribute('aria-pressed',String(focus===k))};return b
+  b.onclick=()=>{reset();follow(k)};return b
  }))
  $('point').replaceChildren(new Option('选择巡检点 · 全澳 '+c.n+' 点',''),...c.nodes.map((n,i)=>new Option(zones[n.zone]+' · '+n.names.join(' / '),i)))
  reset()
 }
 let drag,land
+$('follow').onchange=e=>{const k=+e.target.value;reset();follow(k)}
+$('autoPhoto').onchange=()=>{arrival=-1;$('popup').hidden=true;schedule()}
 function controls(cn){
 cn.onpointerdown=e=>{setCamera(cn);cn.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cy,angle,pitch,e.shiftKey||e.button===2]}
 cn.oncontextmenu=e=>e.preventDefault()
 cn.onpointermove=e=>{
- if(!drag||!scale)return
+ if(!drag||!scale||pilot>=0)return
  setCamera(cn)
  const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
  if(drag[6]){angle=drag[4]+dx*.008;pitch=Math.max(0,Math.min(1.28,drag[5]+dy*.006))}
@@ -226,6 +477,16 @@ cn.onpointerup=e=>{
  const dist=Math.hypot(e.clientX-drag[0],e.clientY-drag[1]);drag=null
  if(dist>5||!dots)return
  setCamera(cn)
+ if(stage===1){
+  const i=data.bases.findIndex(v=>{const [x,y]=proj(v);return Math.abs(x-e.offsetX)<18&&Math.abs(y-e.offsetY)<15})
+  if(i>=0&&pool.length)toggleBase(i)
+  return
+ }
+ if(pilot>=0&&cn!==side){
+  const v=visibleStops.find(([,p])=>Math.hypot(p[0]-e.offsetX,p[1]-e.offsetY)<12)
+  if(v){stop();arrival=selected=v[0];showReport(selected,false)}
+  return
+ }
  let best=15,index=-1
  for(const d of dots){
   if(focus>=0&&d.k!==focus)continue
@@ -237,9 +498,11 @@ cn.onpointerup=e=>{
 
 cn.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))}
 }
-function magnify(m){zoom=Math.min(55,Math.max(.65,zoom*m));schedule()}
+function magnify(m){if(pilot>=0){range=Math.max(.72,Math.min(2,range/m));schedule();return}zoom=Math.min(55,Math.max(.65,zoom*m));schedule()}
 controls(cn);controls(side)
 function display(m){
+ if(stage===1&&m==='split')m='two'
+ if(m==="two"&&pilot>=0)follow(-1)
  mode=m
  for(const id of ['two','three','split'])$(id).setAttribute('aria-pressed',String(m===id))
  $('plane').hidden=side.hidden=m==='three';$('base').hidden=cn.hidden=m==='two'
@@ -261,15 +524,19 @@ Promise.all(['cases','ground','buildings','photos'].map(k=>fetch('map/'+k+'.json
   let ring=parts.pop().slice()
   while(String(ring[0])!==String(ring.at(-1))){
    const ix=parts.findIndex(a=>[a[0],a.at(-1)].some(q=>String(q)===String(ring.at(-1))))
-   if(ix<0)break
+   if(ix<0){
+    if(parts.some(a=>[a[0],a.at(-1)].some(q=>String(q)===String(ring[0])))){ring.reverse();continue}
+    break
+   }
    const next=parts.splice(ix,1)[0];ring.push(...(String(next[0])===String(ring.at(-1))?next:next.slice().reverse()).slice(1))
   }
   if(String(ring[0])===String(ring.at(-1)))land.push(ring)
   else if(ring.length>500){
    if(ring[0][1]>ring.at(-1)[1])ring.reverse()
-   land.push([...ring,[-1500,4835],[-1500,-7028]])
+   land.push([...ring,[2624,19000],[-20000,19000],[-20000,-19000],[1707,-19000]])
   }
  }
+ makeGround()
  const params=new URLSearchParams(location.search)
  display(['two','split'].includes(params.get('view'))?params.get('view'):'three')
  for(const k of ['n','seed'])$(k).replaceChildren(...Array.from(new Set(data.cases.map(v=>v[k])),i=>new Option(i,i)))
@@ -277,7 +544,7 @@ Promise.all(['cases','ground','buildings','photos'].map(k=>fetch('map/'+k+'.json
  $('n').value=100
  for(const k of ['design','n','seed','wind','risk']){
   if([...$(k).options].some(o=>o.value===params.get(k)))$(k).value=params.get(k)
-  $(k).onchange=load
+  $(k).onchange=k==='wind'?()=>{const current=pilot;loadRoute();follow(current)}:load
  }
  $('point').onchange=e=>inspect(e.target.value===''?-1:+e.target.value)
  $('reset').onclick=reset;$('flat').onclick=()=>{pitch=pitch?0:.88;$('flat').textContent=pitch?'俯视':'倾斜';schedule()}
