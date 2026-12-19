@@ -10,7 +10,7 @@
 <button hidden id="review">查看搜索记录 ↗</button><div id="runSummary" hidden></div><div id="stats"></div>
 <div id="actions"><button id="unlock">重置</button><button id="confirm" disabled>回放归档方案</button></div><button id="back">← 重新选择基地</button><div id="operations"><h2>机队航线 <small>点选跟随</small></h2><div id="fleet"></div>
 </div><h2>图层</h2><div class="layers"><label><input type="checkbox" id="build" checked>三维建筑</label><label><input type="checkbox" id="labels" checked>区域名称</label><label><input type="checkbox" id="tracks" checked>计划航线</label></div>
-<details><summary>数据与模拟假设</summary><a href="https://github.com/yqdiao/uav-evidence-or/blob/main/studio/HOLDOUT.md" target="_blank" rel="noopener">100 点等时对照 · 15 / 60 / 300 秒 ↗</a><p>分支定价按节点、列生成轮次和标签限额运行。穷尽次数仅指单机定价。在线模式重新计算所选范围内的有效界，限时结束可能仍有间隙。归档模式合并四次记录。二维为平面投影，跟随镜头采用透视投影。机体尺寸、视角高度、窗格及阴影为示意，建筑采用 OSM 标高或每层 3 米估算，缺失时用 8 米示意。无人机沿二维航线飞行，未模拟高度、避障和局部风场。起降、服务和换电耗时均为零。历史影像由外部来源提供。</p></details>
+<details><summary>数据与模拟假设</summary><a href="https://github.com/yqdiao/uav-evidence-or/blob/main/studio/HOLDOUT_RESULTS.md" target="_blank" rel="noopener">100 点等时对照 · 15 / 60 / 300 秒 ↗</a><p>分支定价按节点、列生成轮次和标签限额运行。穷尽次数仅指单机定价。在线模式重新计算所选范围内的有效界，限时结束可能仍有间隙。归档模式合并四次记录。二维为平面投影，跟随镜头采用透视投影。机体尺寸、视角高度、窗格及阴影为示意，建筑采用 OSM 标高或每层 3 米估算，缺失时用 8 米示意。无人机沿二维航线飞行，未模拟高度、避障和局部风场。起降、服务和换电耗时均为零。历史影像由外部来源提供。</p></details>
 </aside>
 <section><canvas id="base"></canvas><canvas id="overlay" aria-label="澳门三维建筑及巡检线路"></canvas>
 <canvas id="plane" hidden></canvas><canvas id="flatOverlay" aria-label="二维航线" hidden></canvas><div id="division" hidden>二维全局　/　三维跟随</div><div id="lookup"><button id="options" aria-label="设置">☰</button><select id="point" aria-label="巡检点"></select></div>

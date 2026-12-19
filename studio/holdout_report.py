@@ -58,6 +58,11 @@ for t in times:
     delta=[a-b for a,b in zip(series('static',t),series('full',t))]
     counts=[sum(r['bp']['p'+str(k)] for r in data.values() if r['mode']=='full' and r['budget']==t) for k in (10,12,14)]
     out.append('|{}|{}|{}|{}|{:+.3f}|{}|'.format(t,sum(x>0 for x in delta),delta.count(0),sum(x<0 for x in delta),st.mean(delta),' / '.join(map(str,counts))))
+out+=['','## 300 秒界值分解','','先逐次与相同布局和轮次的对照比较，再对组内取平均。下界提升为 LB动态 / LB对照 − 1，上界改善为 1 − UB动态 / UB对照。两列正值都表示改善。','','|布局|动态相对对照|下界提升|上界改善|','|---|---|---:|---:|']
+for name,ids in [('随机',range(4)),('聚集',range(4,8))]:
+    for m in modes[:-1]:
+        pairs=[(data['full',j,i,300],data[m,j,i,300]) for j in (1,2) for i in ids]
+        out.append('|{}|{}|{:+.3%}|{:+.3%}|'.format(name,m,st.mean(a['lb']/b['lb']-1 for a,b in pairs),st.mean(1-a['ub']/b['ub'] for a,b in pairs)))
 out+=['','最长终点耗时 {:.4f} 秒。15 秒和 60 秒取截止前最新状态。'.format(max(r['elapsed'] for r in data.values()))]
 print('\n'.join(out))
 if len(sys.argv)>1:raw.write_text('\n'.join(lines)+'\n')
