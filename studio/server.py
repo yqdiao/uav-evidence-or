@@ -39,6 +39,8 @@ files['/adaptive/map.json']=('adaptive/map.json','application/json')
 files['/adaptive/results.csv']=('adaptive/results.csv','text/csv')
 files['/phase/map.json']=('phase/map.json','application/json')
 files['/phase/results.csv']=('phase/results.csv','text/csv')
+for name in ('index.html','map/view.js','map/style.css','map/buildings.json','map/ground.json','map/cases.json','map/photos.json'):
+    files['/scene/'+name]=('../docs/'+name,{'json':'application/json','html':'text/html','css':'text/css','js':'text/javascript'}[name.split('.')[-1]])
 guard=threading.Lock()
 class Handler(BaseHTTPRequestHandler):
     def reply(self,obj,code=200,mime='application/json'):
@@ -63,6 +65,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(evidence())
         if urlsplit(self.path).path=='/':return self.reply((STATIC/'index.html').read_bytes(),200,'text/html')
         if urlsplit(self.path).path=='/fleet':return self.reply((STATIC/'field.html').read_bytes(),200,'text/html')
+        if urlsplit(self.path).path=='/scene/':
+            return self.reply((STATIC.parent/'docs/index.html').read_bytes(),200,'text/html')
         if self.path in files:
             name,mime=files[self.path]
             return self.reply((STATIC/name).read_bytes(),200,mime)

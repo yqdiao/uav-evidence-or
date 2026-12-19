@@ -1,0 +1,173 @@
+[
+  {
+    "zone": 0,
+    "kind": "海水倒灌",
+    "title": "内港部分路段",
+    "published": "2020-10-13",
+    "source": "澳门特区政府",
+    "url": "https://www.gov.mo/zh-hant/news/347336/",
+    "img": "https://www.gov.mo/zh-hant/wp-content/uploads/sites/4/2020/10/p20jmf4evw.jpeg",
+    "roads": []
+  },
+  {
+    "zone": 1,
+    "kind": "水浸 · 视频截图",
+    "title": "官也街一带",
+    "published": "2025-08-14",
+    "source": "香港01",
+    "url": "https://www.hk01.com/社會新聞/60266659/澳門黑雨嚴重水浸-有片-金光大道賭場區成澤國-氹仔水深0-8米",
+    "img": "https://cdn.hk01.com/di/media/images/dw/20250814/1032717755058491392653270.png/yy19_GsEpK9kSeuogT_1FWPD1VzA2gF6tnIVVrZyFVY",
+    "roads": [
+      "官也街"
+    ]
+  },
+  {
+    "zone": 2,
+    "kind": "水浸 · 视频截图",
+    "title": "路氹金光大道",
+    "published": "2025-08-14",
+    "source": "香港01",
+    "url": "https://www.hk01.com/社會新聞/60266659/澳門黑雨嚴重水浸-有片-金光大道賭場區成澤國-氹仔水深0-8米",
+    "img": "https://cdn.hk01.com/di/media/images/dw/20250814/1032711131472334848830967.png/jrNOib_ZHcbS15DOAF6ppBb-V1g9dXbjtIJoFbSCaBU",
+    "roads": []
+  },
+  {
+    "zone": 1,
+    "kind": "水浸 · 视频截图",
+    "title": "波尔图街与菜园街一带",
+    "published": "2025-08-14",
+    "source": "香港01",
+    "url": "https://www.hk01.com/社會新聞/60266659/澳門黑雨嚴重水浸-有片-金光大道賭場區成澤國-氹仔水深0-8米",
+    "img": "https://cdn.hk01.com/di/media/images/dw/20250814/1032710932326780928621745.png/-PIodWJLAxnjIZODTk1Fyn_1iKDNyDEEMMfxiDDH8Yg",
+    "roads": [
+      "波爾圖街",
+      "菜園街"
+    ]
+  },
+  {
+    "zone": 1,
+    "kind": "水浸 · 视频截图",
+    "title": "柯维纳马路",
+    "published": "2025-08-14",
+    "source": "香港01",
+    "url": "https://www.hk01.com/社會新聞/60266659/澳門黑雨嚴重水浸-有片-金光大道賭場區成澤國-氹仔水深0-8米",
+    "img": "https://cdn.hk01.com/di/media/images/dw/20250814/1032714713118543872087932.png/Tx7Lp8L2HGmEo04GoIKHAeMOGkXsJnF8tRCtTrUQrU4",
+    "roads": [
+      "柯維納馬路"
+    ]
+  },
+  {
+    "zone": 2,
+    "kind": "水浸 · 视频截图",
+    "title": "伦敦人与美狮美高梅之间的隧道",
+    "published": "2025-08-14",
+    "source": "香港01",
+    "url": "https://www.hk01.com/社會新聞/60266659/澳門黑雨嚴重水浸-有片-金光大道賭場區成澤國-氹仔水深0-8米",
+    "img": "https://cdn.hk01.com/di/media/images/dw/20250814/1032713588038438912970451.png/nI3uqKk7szGZkWB3Q0-6YT2-0XNJVT9ojeFf2o3hX9o",
+    "roads": []
+  },
+  {
+    "zone": 3,
+    "kind": "住宅受损",
+    "title": "路环 · 台风期间",
+    "published": "2025-09-24",
+    "source": "Macao News",
+    "url": "https://macaonews.org/news/city/macau-typhoon-ragasa-live-coverage-updates-blog-macao/",
+    "img": "https://c.macaonews.org/uploads/2025/09/House-Flooding-Typhoon-Macao-819x1024.jpg",
+    "roads": []
+  },
+  {
+    "zone": 0,
+    "kind": "街区水浸",
+    "title": "内港街区",
+    "published": "2025-09-24",
+    "source": "Macao News",
+    "url": "https://macaonews.org/news/city/macau-typhoon-ragasa-live-coverage-updates-blog-macao/",
+    "img": "https://c.macaonews.org/uploads/2025/09/Typhoon-Flooding-Macao-1024x640.jpg",
+    "roads": []
+  },
+  {
+    "zone": 1,
+    "kind": "风浪",
+    "title": "氹仔岸边望向海面",
+    "published": "2025-09-24",
+    "source": "Macao News",
+    "url": "https://macaonews.org/news/city/macau-typhoon-ragasa-live-coverage-updates-blog-macao/",
+    "img": "https://c.macaonews.org/uploads/2025/09/Ragasa-Typhoon-Macao-Images-1024x640.jpg",
+    "roads": []
+  },
+  {
+    "zone": 4,
+    "kind": "交通管制",
+    "title": "受浸路段封闭与疏导",
+    "published": "2025-08-14",
+    "source": "澳门特区政府",
+    "url": "https://www.gov.mo/zh-hant/news/1165879/",
+    "img": "https://www.gov.mo/zh-hant/wp-content/uploads/sites/4/2025/08/p25hndp95f.jpeg",
+    "roads": []
+  },
+  {
+    "zone": 2,
+    "kind": "预防作业",
+    "title": "路氹等易浸点清渠",
+    "published": "2025-09-07",
+    "source": "澳门特区政府",
+    "url": "https://www.gov.mo/zh-hant/news/1171241/",
+    "img": "https://www.gov.mo/zh-hant/wp-content/uploads/sites/4/2025/09/p25igqmsti.jpeg",
+    "roads": []
+  },
+  {
+    "zone": 0,
+    "kind": "灾后走访",
+    "title": "关前街商户受浸影响",
+    "published": "2018-09-17",
+    "source": "澳门特区政府",
+    "url": "https://www.gov.mo/zh-hant/news/255501/",
+    "img": "https://www.gov.mo/zh-hant/wp-content/uploads/sites/4/2018/09/20180917174942EQgq.jpg",
+    "roads": [
+      "關前街"
+    ]
+  },
+  {
+    "zone": 0,
+    "kind": "灾后走访",
+    "title": "内港及十月初五街一带",
+    "published": "2020-08-19",
+    "source": "澳门特区政府",
+    "url": "https://www.gov.mo/zh-hant/news/340765/",
+    "img": "https://www.gov.mo/zh-hant/wp-content/uploads/sites/4/2020/08/p20hsvhewr.jpeg",
+    "roads": [
+      "十月初五街"
+    ]
+  },
+  {
+    "zone": 4,
+    "kind": "排水作业",
+    "title": "清理堵塞排水口的落叶",
+    "published": "2020-10-13",
+    "source": "澳门特区政府",
+    "url": "https://www.gov.mo/zh-hant/news/347336/",
+    "img": "https://www.gov.mo/zh-hant/wp-content/uploads/sites/4/2020/10/p20jmelocc.jpeg",
+    "roads": []
+  },
+  {
+    "zone": 4,
+    "kind": "排水作业",
+    "title": "打开渠盖排水",
+    "published": "2022-08-25",
+    "source": "澳门特区政府",
+    "url": "https://www.gov.mo/zh-hant/news/926382/",
+    "img": "https://www.gov.mo/zh-hant/wp-content/uploads/sites/4/2022/08/p22hy4yfjs.jpeg",
+    "roads": []
+  },
+  {
+    "zone": 4,
+    "kind": "排水作业",
+    "title": "市政人员疏导积水",
+    "published": "2023-07-17",
+    "source": "澳门特区政府",
+    "url": "https://www.gov.mo/zh-hant/news/999618/",
+    "img": "https://www.gov.mo/zh-hant/wp-content/uploads/sites/4/2023/07/p23gq5wman.jpeg",
+    "roads": []
+  }
+]

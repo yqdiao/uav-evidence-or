@@ -143,6 +143,8 @@ function selectWind(){
  const dir=(Math.atan2(w.u,w.v)*180/Math.PI+360)%360
  $('compass').innerHTML='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#e3f3ef"/><path transform="rotate('+dir+' 22 22)" fill="#00695e" d="M22 5 30 34 22 29 14 34Z"/></svg><div><strong>'+fmt(Math.hypot(w.u,w.v),2)+' m/s</strong><small>风吹向 '+Math.round(dir)%360+'° · 北向上</small></div>'
  document.querySelectorAll('[data-risk]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===risk)))
+ $('open3d').hidden=!!live
+ $('open3d').onclick=()=>window.open('/scene/?'+new URLSearchParams({n:c.n,seed:c.city?c.seed:610031,design:c.design||'random',wind:held?0:j,risk}),'_blank','noopener')
  paintBounds();syncCoop()
  draw()
 }
@@ -181,7 +183,7 @@ async function init(){
  stages=(await fetch('/paper6_long/stages.csv').then(r=>r.text())).trim().split('\n').slice(1).map(s=>s.split(','))
  const area=$('area')
  area.value=param.has('area')?(['random','cluster'].includes(param.get('area'))?param.get('area'):''):(param.has('seed')&&![610031,620039,630043,640049].includes(+param.get('seed'))?'':'random')
- area.onchange=()=>{location.search=new URLSearchParams({area:area.value,n:$('size').value,seed:$('seed').value,risk})}
+ area.onchange=()=>{location.search=new URLSearchParams({area:area.value,n:$('size').value,seed:area.value?(city?$('seed').value:610031):911,risk})}
  if(area.value){
   city=await fetch('/city/map.json').then(r=>r.json())
   f.cases=city.cases.filter(a=>a.design===area.value)

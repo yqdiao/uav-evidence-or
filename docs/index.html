@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>风迹 · 澳门三维巡检</title>
+<link rel="stylesheet" href="map/style.css"><body>
+<header><b>◩　风迹　<span> /　澳门三维巡检</span></b><a href="https://github.com/yqdiao/uav-evidence-or/tree/main/studio/city" target="_blank" rel="noopener">实验数据 ↗</a></header>
+<main><section><canvas aria-label="澳门三维建筑及巡检线路"></canvas>
+<div id="tools"><button id="reset">全澳</button><button id="flat">俯视</button><button id="left">↶</button><button id="right">↷</button><button id="plus">＋</button><button id="minus">−</button></div>
+<div id="hint">正在加载澳门路网…</div>
+<div id="credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a>　2026-01</div></section>
+<aside><small>MACAO　/　全域实验回放</small><h2>巡检部署</h2>
+<div id="inputs"><label>空间分布<select id="design"><option value="random">分层随机</option><option value="cluster">双中心聚集</option></select></label><label>目标总数<select id="n"></select></label><label>布点种子<select id="seed"></select></label><label>训练风情景<select id="wind"></select></label></div>
+<select id="risk" aria-label="风险策略"><option value="1">风险规避 · 均值 + 0.5 CVaR₉₀</option><option value="0">风险中性 · 均值</option></select>
+<div id="stats"></div><div id="fleet"></div>
+<h3>巡检点详情</h3><select id="point" aria-label="巡检点"></select><div id="detail"></div>
+<div id="photos"></div>
+<p>只读仿真 · 四次搜索合池后的训练界。圆点为模拟任务，方块为驻机基地。照片按报道区域关联，日期为发布日期，不代表该点或该风况的实测灾情。</p>
+<details><summary>三维数据与限制</summary><p>正交投影，平地模型。11,234 个建筑轮廓中，6,719 个按高度标签显示，140 个按每层 3 米估算，余下以 8 米示意。航线置于图面上层，仅表示水平路径。未计算飞行高度、绕障或建筑风场。图片按需向来源网站请求。</p></details>
+</aside></main><script src="map/view.js"></script></body></html>
