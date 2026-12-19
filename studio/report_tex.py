@@ -4,6 +4,10 @@ import csv,json
 root=Path(__file__).parent
 data=list(csv.DictReader((root/'factorial/results.csv').open()))
 assert len(data)==480
+# Narrative below interprets the published run only. Reassess it for new timings.
+import hashlib
+if hashlib.sha256((root/'factorial/results.csv').read_bytes()).hexdigest()!='6643e511c6dd2164643d1b0e8c59858e0bf4c39c3cf1e896faa3b6d5773d0fe7':
+    raise ValueError('New timings require reviewing the discussion before updating the manuscript')
 modes=['plain2','dynamic2','tail2','joint2']
 times=[15,60,300]
 def group(t,m):
@@ -51,6 +55,10 @@ decomposition=r'''
 \]
 第一项衡量下界变化，第二项衡量可行损失变化。'''+''.join(f'{t}秒时，两项的平均贡献依次为{breakdown(t,k="lb_pp")}和{breakdown(t,k="ub_pp")}个百分点。' for t in [15,300])+r'''两项是对已观测差值的分解，不能分别解释为两个角色的独立因果效应。动态策略中的尾部权重还参与收益更新，因此与普通排序的差异同时包含排序和反馈的影响。
 
+表\ref{tab:coord-size}显示了不同规模的差异。15秒时，联合策略相对普通固定策略的平均降幅为0.733个百分点，中位降幅为0.178个百分点，少数较大的改进拉高了均值。两项机制单独引入的平均降幅之和超过联合降幅，因而没有观察到超加性的收益。到300秒，联合策略的配对降幅中位数为零，固定配额配合尾部排序的平均间隙反而略小。四组在三个时点的达标数分别均为8、11和14。联合策略的截断平均时间较普通固定策略缩短约3秒，仍有26例未达标。证据主要支持短时内更快缩小间隙，尚不足以说明动态配额能普遍缩短达标时间。
+
+按20、30、50和100目标划分，联合策略在300秒的平均间隙分别为6.643\%、7.474\%、9.734\%和11.157\%。只有50目标组的均值低于对应门槛。后续提高精度仍需加强下界和路线搜索本身。
+
 '''
 text=r'''
 \subsection{动态配额和风险排序的等时消融}\label{sec:factorial}
@@ -76,5 +84,5 @@ s=s[:s.index('% FACTORIAL')]+'% FACTORIAL\n'+text+'\n'+s[s.index('\\subsection{�
 path.write_text(s.rstrip()+'\n')
 main=root.parent/'manuscript/main.tex'
 s=main.read_text()
-s=s[:s.index('安排风情景。')+len('安排风情景。')]+f'在40个受控实例上，联合调度与固定配额普通排序在15秒时的平均相对间隙分别为{pct(15,modes[3])}\\%和{pct(15,modes[0])}\\%，在300秒时分别为{pct(300,modes[3])}\\%和{pct(300,modes[0])}\\%。各时间均从共同的首轮检查点起算。澳门历史通报回放得到12个带条件任务的窗口。优化证书只对冻结实例及有限风情景有效。\n'+s[s.index('\\end{abstract}'):]
+s=s[:s.index('安排风情景。')+len('安排风情景。')]+f'在40个受控实例上，联合调度与固定配额普通排序在15秒时的平均相对间隙分别为{pct(15,modes[3])}\\%和{pct(15,modes[0])}\\%，在300秒时分别为{pct(300,modes[3])}\\%和{pct(300,modes[0])}\\%。各时间均从共同的首轮检查点起算。四种策略在300秒时均有14例达到预设精度，收益集中在搜索早期。澳门历史通报回放得到12个带条件任务的窗口。优化证书只对冻结实例及有限风情景有效。\n'+s[s.index('\\end{abstract}'):]
 main.write_text(s)
