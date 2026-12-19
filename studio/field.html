@@ -38,7 +38,7 @@
 <div id="map"></div>
 <div id="coopPanel" hidden>
 <div class="coTitle"><strong>协同搜索</strong><small id="coCase"></small><button id="coClose" aria-label="关闭搜索面板">×</button></div>
-<div class="coBar"><select id="coMode" aria-label="调度策略"><option value="joint2" selected>联合 · 分侧尾权</option><option value="dynamic2">仅动态配额</option><option value="tail2">仅分侧尾权</option><option value="plain2">普通排序 · 固定配额</option><option value="risk">原版动态 + CVaR</option><option value="adaptive">动态分配</option><option value="fixed">固定分配</option><option value="stage3">分阶段 · 原定价</option><option value="price3">反馈 · 强定价</option><option value="both3">分阶段 · 强定价</option></select>
+<div class="coBar"><select id="coMode" aria-label="调度策略"><option value="repair5">全弧修正 · 探索组</option><option value="joint4">自适应协调 + 邻域定价</option><option value="price4">仅邻域定价</option><option value="control4" selected>自适应协调 · 全弧定价</option><option value="base4">固定调度 · 全弧定价</option><option value="joint2">联合 · 分侧尾权</option><option value="dynamic2">仅动态配额</option><option value="tail2">仅分侧尾权</option><option value="plain2">普通排序 · 固定配额</option><option value="risk">原版动态 + CVaR</option><option value="adaptive">动态分配</option><option value="fixed">固定分配</option><option value="stage3">分阶段 · 原定价</option><option value="price3">反馈 · 强定价</option><option value="both3">分阶段 · 强定价</option></select>
 <select id="coTime" aria-label="续算秒数"><option value="4">4 秒</option><option selected value="15">15 秒</option><option value="60">60 秒</option><option value="300">300 秒</option></select>
 <button id="coRun" class="primary">启动续算</button></div>
 <p id="coStatus" role="status"></p>

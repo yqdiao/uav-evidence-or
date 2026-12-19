@@ -11,7 +11,7 @@ function syncCoop(){
   coKey=key;matchedResults(key);coopResult=null;coopActive=false;coHistory=[]
   $('coGraph').replaceChildren();$('coJobs').replaceChildren()
   $('coApply').disabled=$('coExport').disabled=true
-  $('coStatus').textContent=c.phase?'左侧为复验首轮方案。在线四进程，归档每条轨迹单进程。阶段按所选总预算切换。':'从 24 组初始驻机结果续算。训练风 30 个，预热和复核单独计时。左侧为长时归档。在线四进程与下表单进程计时分开。'
+  $('coStatus').textContent=c.adaptive?'100 点复验 · 初始部署 24 组 · 新协调器在线双进程，归档单进程。':c.phase?'左侧为复验首轮方案。新策略双进程，旧策略四进程，归档每条轨迹单进程。阶段按所选总预算切换。':'从 24 组初始驻机结果续算。训练风 30 个，预热和复核单独计时。左侧为长时归档。新策略双进程，旧策略四进程，归档单进程。'
  }
  $('coCase').textContent=c.n+' 点 · '+c.seed+' · '+(risk?'λ 0.5':'λ 0')
  if(r===coopResult?.policy){
@@ -27,10 +27,11 @@ function graphCo(){
 }
 function showCoJobs(jobs){
  const lb=jobs.filter(j=>j.role==='LB').length
- const label=({routes:'路线优先',pricing:'定价优先',feedback:'收益反馈'})[jobs[0]?.phase]||'协调器'
+ const label=({routes:'路线优先',pricing:'定价优先',fixed:'固定配额',feedback:'收益反馈'})[jobs[0]?.phase]||'协调器'
  $('coJobs').replaceChildren(textEl('strong',label+'　下界 × '+lb+'　上界 × '+(jobs.length-lb)))
  for(const j of jobs){
   const row=textEl('div',j.role==='LB'?'定价':'路线','coJob '+j.role)
+  if(j.depth)row.textContent+=' ×'+j.depth
   row.append(textEl('span',j.z.map(i=>'B'+(1+i)).join(' ')),textEl('span','风 '+(1+j.o)),textEl('span','尾权 '+fmt(j.q*100,1)+'%'))
   $('coJobs').append(row)
  }
@@ -60,7 +61,7 @@ $('coRun').onclick=async()=>{
  $('coJobs').replaceChildren();$('coGraph').replaceChildren()
  $('coApply').disabled=$('coExport').disabled=true
  const lock=b=>document.querySelectorAll('#size,#seed,[data-risk],#experiment,#coMode,#coTime,#coReset,#coClose').forEach(el=>el.disabled=b)
- lock(true);$('coRun').textContent='停止';$('coStatus').textContent='正在读取初始界、验证路线并预热四个进程…'
+ lock(true);$('coRun').textContent='停止';$('coStatus').textContent='正在读取初始界、验证路线并预热工作进程…'
  coCtrl=new AbortController()
  try{
   $('sample').value='train';sample()
@@ -84,19 +85,21 @@ async function matchedResults(key){
  root.textContent='正在读取…'
  if(!risk){root.textContent='对照实验固定 λ=0.5。';return}
  try{
-  const list=await fetch(c.phase?'/phase-results':'/matched-results').then(r=>r.json())
+  const list=await fetch(c.adaptive?'/adaptive-results':c.phase?'/phase-results':'/matched-results').then(r=>r.json())
+  if(c.adaptive)list.push(...await fetch('/repair-results').then(r=>r.json()))
   if(key!==coKey)return
-  root.replaceChildren(textEl('small',c.phase?'两次重复的平均间隙 · 300 秒轨迹截点':'相对间隙 · 首轮检查点续算 · 4 个任务依次执行'))
+  root.replaceChildren(textEl('small',(c.phase||c.adaptive)?'两次重复的平均间隙 · 300 秒轨迹截点':'相对间隙 · 首轮检查点续算 · 4 个任务依次执行'))
   const table=document.createElement('table')
   const top=table.insertRow()
   for(const title of ['策略','15 秒','60 秒','300 秒'])top.insertCell().textContent=title
-  for(const [mode,title] of c.phase? [['joint2','原联合'],['stage3','分阶段'],['price3','强定价'],['both3','两项结合']]:[['plain2','固定'],['dynamic2','动态'],['tail2','尾权'],['joint2','联合']]){
+  for(const [mode,title] of c.adaptive?[['base4','固定'],['control4','协调'],['price4','路径'],['joint4','联合'],['repair5','修正*']]:c.phase? [['joint2','原联合'],['stage3','分阶段'],['price3','强定价'],['both3','两项结合']]:[['plain2','固定'],['dynamic2','动态'],['tail2','尾权'],['joint2','联合']]){
    const line=table.insertRow();line.insertCell().textContent=title
    for(const t of [15,60,300]){
     const v=list.filter(a=>a.sha===c.sha&&a.mode===mode&&+a.budget===t)
-    line.insertCell().textContent=v.length===(c.phase?2:1)?fmt(v.reduce((s,x)=>s+Number(x.gap),0)*100/v.length,2)+'%':'待计算'
+    line.insertCell().textContent=v.length===((c.phase||c.adaptive)?2:1)?fmt(v.reduce((s,x)=>s+Number(x.gap),0)*100/v.length,2)+'%':'待计算'
    }
   }
   root.append(table)
+  if(c.adaptive)root.append(textEl('small','* 根据首批结果追加，单独解读。'))
  }catch{root.textContent='未读到对照数据'}
 }

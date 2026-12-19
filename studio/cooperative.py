@@ -10,11 +10,14 @@ from transfer import transfer
 from exchange import move, engine
 from map_archive import policy
 
-MODES=('fixed','adaptive','risk','plain2','tail2','dynamic2','joint2','stage3','price3','both3')
+V4=('base4','control4','price4','joint4')
+LAYOUT4=(196613,224737,262147,299993)
+MODES=("repair5",)+V4+('fixed','adaptive','risk','plain2','tail2','dynamic2','joint2','stage3','price3','both3')
 NEW_SEEDS=(104729,130363,155921)
 def checkpoint(seed,n):
-    if seed in NEW_SEEDS and n in SIZES:
+    if (seed in NEW_SEEDS and n in SIZES) or (seed in LAYOUT4 and n==100):
         f=Path(__file__).parent/'phase'/f'base_{seed}_{n}.json.gz'
+        if seed in LAYOUT4:f=Path(__file__).parent/'adaptive'/f'base_{seed}.json.gz'
         x=read(f)
         if x['sha']!=pf.canonical_hash(x['instance']) or (x['instance']['seed'],x['instance']['n'])!=(seed,n):raise ValueError('identity')
         return x['instance'],x['batches'],f.name,hashlib.sha256(f.read_bytes()).hexdigest()
@@ -173,6 +176,9 @@ def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_roun
                 policy=result,status='OPTIMAL_TOL' if s['ub']-s['lb']<=1e-6 else 'BOUNDED')
 
 def run(args,emit):
+    if args['mode'] in (*V4,'repair5'):
+        from anytime import solve
+        return solve(args,emit,2)
     import large_lbbd
     tic=time.monotonic()
     c,b,name,digest=checkpoint(args['seed'],args['n'])
