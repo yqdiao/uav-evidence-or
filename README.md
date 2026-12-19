@@ -2,6 +2,8 @@
 
 [二维与三维同步回放](https://yqdiao.github.io/uav-evidence-or/?view=split&n=100) · [二维航线](https://yqdiao.github.io/uav-evidence-or/?view=two) · [三维街区](https://yqdiao.github.io/uav-evidence-or/?view=three)
 
+**新独立布点对照**　[六种配置、96 次求解](studio/JOINT_RESULTS.md) · [288 条记录](studio/joint.jsonl)。300 秒平均 Gap 为旧版 24.588%、完整动态 23.753%、固定 23.461%。动态只在 60 秒均值上领先固定。
+
 **多机联合搜索**　[新版独立百点地图](https://yqdiao.github.io/uav-evidence-or/?n=100&design=random&seed=23374900&view=split&rev=joint1) · [成对返航下界、联合换点与停滞回收](studio/JOINT.md)。选择“新独立”种子后在线求解。
 
 **前一版独立布点结果**　[等时对照与界值分解](studio/HOLDOUT_RESULTS.md) · [原始记录](studio/holdout.jsonl)。300 秒平均 Gap 旧版 26.90%、固定扩点 24.67%、动态扩点 25.12%。动态分配在 60 秒领先固定分配，未达到平均 10% 目标。
