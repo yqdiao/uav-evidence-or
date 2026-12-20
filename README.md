@@ -2,6 +2,8 @@
 
 [二维与三维同步回放](https://yqdiao.github.io/uav-evidence-or/?view=split&n=100) · [二维航线](https://yqdiao.github.io/uav-evidence-or/?view=two) · [三维街区](https://yqdiao.github.io/uav-evidence-or/?view=three)
 
+**多部署实验**　[结果与上下界分解](studio/PORTFOLIO_RESULTS.md) · [288 条记录](studio/portfolio.jsonl)。完整动态在 15 秒的平均 Gap 为 23.898%，固定为 26.778%。300 秒分别为 21.600% 和 21.679%，动态仅胜 3/8。
+
 **集合划分与多部署搜索**　[新百点地图](https://yqdiao.github.io/uav-evidence-or/?n=100&design=random&seed=25635455&view=split&rev=portfolio1) · [数学推导与复现](studio/PORTFOLIO.md)。选择“多部署独立”种子后在线求解。
 
 **前一版联合搜索对照**　[六种配置、96 次求解](studio/JOINT_RESULTS.md) · [288 条记录](studio/joint.jsonl)。300 秒平均 Gap 为旧版 24.588%、完整动态 23.753%、固定 23.461%。动态只在 60 秒均值上领先固定。
