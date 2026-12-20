@@ -16,21 +16,35 @@ struct PairMin {
 // price non-backtracking walks with up to n targets. For a fixed length,
 // replace some initial late penalties by zero (a lower bound).
 static double oracle(int n,int m,int k,const double *d,const double *dual,
-                     double *grad,vector<PairMin>& memo,int prefix){
+                     double *grad,vector<PairMin>& memo,int prefix,double battery=1e50){
     int N=n+m,h=n+k,L=0,first=-1;
     double best=0,q=.07/n,coef=.015+dual[n+k];
+    // A consecutive pair infeasible even with direct approach/return
+    // must be split by a depot visit. Never discard a multi-sortie path.
+    vector<double> leg;
+    vector<int> eligible;
+    if(battery<1e40){
+        leg.resize(n*n);
+        for(int i=0;i<n;i++){
+            if(d[h*N+i]+d[i*N+h]>battery+1e-8)continue;
+            eligible.push_back(i);
+            for(int j=0;j<n;j++)
+                leg[i*n+j]=d[h*N+i]+d[i*N+j]+d[j*N+h]>battery+1e-8?
+                    d[i*N+h]+d[h*N+j]:d[i*N+j];
+        }
+    }else for(int i=0;i<n;i++)eligible.push_back(i);
     // max(0,arrival-2) >= arrival-2; the actual first few arrivals
     // can also be bounded by their direct travel times.
-    for(int r=1;r<=n;r++){
+    for(int r=1;r<=int(eligible.size());r++){
         PairMin *row=memo.data()+(r-1)*n;
-        for(int i=0;i<n;i++){
+        for(int i:eligible){
             PairMin state;
             if(r==1)state.push(coef*d[i*N+h],h);
             else {
                 auto prev=row-n;
                 double c=coef+(r-1)*q;
-                for(int j=0;j<n;j++)if(i!=j)
-                    state.push(c*d[i*N+j]+(prev[j].a==i?prev[j].g:prev[j].f),j);
+                for(int j:eligible)if(i!=j)
+                    state.push(c*(leg.empty()?d[i*N+j]:leg[i*n+j])+(prev[j].a==i?prev[j].g:prev[j].f),j);
             }
             state.f-=dual[i]+2*q;state.g-=dual[i]+2*q;
             row[i]=state;
@@ -43,7 +57,7 @@ static double oracle(int n,int m,int k,const double *d,const double *dual,
     if(grad){
         int prev=h;
         for(int r=L;r>0;r--){
-            grad[first]-=1.;grad[n+k]+=d[prev*N+first];
+            grad[first]-=1.;grad[n+k]+=(prev==h||leg.empty()?d[prev*N+first]:leg[prev*n+first]);
             auto x=memo[(r-1)*n+first];
             int next=x.a==prev&&r>1?x.b:x.a;
             prev=first;first=next;
@@ -54,7 +68,7 @@ static double oracle(int n,int m,int k,const double *d,const double *dual,
 }
 // Reprice at each home. Each input matrix has all candidate bases in
 // the last b positions. An arbitrary aircraft index can occupy any home.
-extern "C" double optimize(int n,int m,int b,const int *z,const double* mat,int rounds,
+static double optimizeImpl(bool tighten,int n,int m,int b,const int *z,const double* mat,int rounds,
                            double *saved,double *affine,int warm) {
     int N=n+b;
     vector<double> x(n+m),grad(n+m),dir(n+m),sorted(m);
@@ -78,7 +92,7 @@ extern "C" double optimize(int n,int m,int b,const int *z,const double* mat,int 
         double val=accumulate(x.begin(),x.begin()+n,0.);
         for(int k=0;k<m;k++){
             vector<double> load(N),u(x.begin(),x.begin()+n);u.resize(N,0.);u[n+z[k]]=x[n+k];
-            val+=oracle(n,b,z[k],mat+k*N*N,u.data(),load.data(),memo,1);
+            val+=oracle(n,b,z[k],mat+k*N*N,u.data(),load.data(),memo,1,tighten?(k<2?14.4:9.6):1e50);
             for(int i=0;i<n;i++)grad[i]+=load[i];
             grad[n+k]=load[n+z[k]];
         }
@@ -104,7 +118,11 @@ extern "C" double optimize(int n,int m,int b,const int *z,const double* mat,int 
     }
     for(int k=0;k<m;k++)for(int j=0;j<b;j++){
         vector<double> u(saved,saved+n);u.resize(n+b,0.);u[n+j]=saved[n+k];
-        affine[k*b+j]=oracle(n,b,j,mat+k*N*N,u.data(),nullptr,memo,1);
+        affine[k*b+j]=oracle(n,b,j,mat+k*N*N,u.data(),nullptr,memo,1,tighten?(k<2?14.4:9.6):1e50);
     }
     return best;
+}
+
+extern "C" double optimize(int n,int m,int b,const int *z,const double* mat,int rounds,double *saved,double *affine,int warm){
+    return optimizeImpl(false,n,m,b,z,mat,rounds,saved,affine,warm);
 }

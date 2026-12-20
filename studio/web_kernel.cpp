@@ -93,3 +93,20 @@ extern "C" double jointWeb(int n,int seed){
  for(int k=0;k<4;k++)p.duty(k,z[k],plan+k*n);
  return score;
 }
+
+extern "C" double batteryWeb(int n,int rounds,int warm){
+ return optimizeImpl(true,n,4,12,homes,allTimes,rounds,dual,coef,warm);
+}
+extern "C" double memoryWeb(int n,int k,double beta){
+ int order[101];
+ // Reachability and forced returns are valid also for the ng relaxation.
+ const int N=n+1;
+ const double B=k<2?14.4:9.6;
+ for(int i=0;i<n;i++)for(int j=0;j<n;j++)if(i!=j){
+   double via=localTimes[i*N+n]+localTimes[n*N+j];
+   if(localTimes[n*N+i]+localTimes[i*N+j]+localTimes[j*N+n]>B+1e-8)
+     localTimes[i*N+j]=via;
+ }
+ for(int i=0;i<n;i++)if(!allowed[i])dual[i]=min(dual[i],-.14/n);
+ return ng(n,4,n-1,localTimes,dual,.015+beta,order);
+}

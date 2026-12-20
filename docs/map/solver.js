@@ -102,13 +102,17 @@ async function loadMaster(){
   lpEngine=await Module({locateFile:f=>new URL(f,self.location.href).href})
  }
 }
-function master(pool,n){
- const rows=Array.from({length:n+8},()=>[])
+function master(pool,n,rt){
+ const rows=Array.from({length:n+8+(rt?n:0)},()=>[])
  const obj=['0.07 T']
  pool.forEach(({k,path,time,fee},j)=>{
   const name='x'+j
   if(fee)obj.push(fee+' '+name)
   for(const v of path)rows[Math.abs(v)-1].push(name)
+  if(rt)for(const v of path){
+   const i=Math.abs(v)-1
+   rows[n+8+i].push(rt[k*n+i]+' '+name)
+  }
   rows[n+k].push(name)
   if(time)rows[n+4+k].push(time+' '+name)
  })
@@ -121,14 +125,14 @@ function master(pool,n){
   const {rowDual,colValue,rowValue}=model.getSolution()
   const x=new Float64Array(4*n)
   for(let i=0;i<n+4;i++)check(Math.abs(rowValue[i]-1)<1e-6)
-  for(let i=n+4;i<n+8;i++)check(rowValue[i]<=1e-6)
+  for(let i=n+4;i<rows.length;i++)check(rowValue[i]<=1e-6)
   pool.forEach(({k,path},j)=>{
    const v=colValue[model.getColByName('x'+j)]
    check(Number.isFinite(v)&&v>=-1e-6)
    for(const a of path)x[k*n+Math.abs(a)-1]+=v
   })
-  const beta=rowDual.slice(n+4).map(v=>Math.max(0,-v)),scale=Math.max(1,sum(beta)/.07)
-  return {x,dual:rowDual.slice(0,n),beta:beta.map(v=>v/scale),objective:model.getObjectiveValue()}
+  const beta=rowDual.slice(n+4,rows.length).map(v=>Math.max(0,-v)),scale=Math.max(1,sum(beta)/.07)
+  return {x,dual:rowDual.slice(0,n),beta:beta.slice(0,4).map(v=>v/scale),gamma:beta.slice(4).map(v=>v/scale),objective:model.getObjectiveValue()}
  })
 }
 // Exact small-instance fallback. Equivalent to the desktop complete duty
@@ -182,7 +186,7 @@ function smallDuties(t,z,n,can){
 }
 // Best-bound assignment branching. Each node inherits its parent's
 // certified bound including when a label budget expires.
-function branch(w,t,z,n,depth,plan,initial,saved){
+function branch(w,t,z,n,depth,plan,initial,saved,strong=true,pathBound=true){
  const N=n+12,pool=[],keys=new Set(),can=new Uint8Array(4*n)
  let ub=verify(t,z,plan,n),routes=plan,closed=Infinity,nodes=0,prices=0,exact=0,labels=0,splits=0
  function add(k,path){
@@ -201,6 +205,10 @@ function branch(w,t,z,n,depth,plan,initial,saved){
   for(let i=0;i<n;i++)can[k*n+i]=+(d[h*N+i]+d[i*N+h]<=limits[k]+1e-9)
  })
  if(saved)for(const c of saved.pool)add(c.k,c.path)
+ const rt=strong?Float64Array.from(can,(_,index)=>{
+  const k=Math.floor(index/n),i=index%n,h=n+z[k],d=t[k>>1]
+  return d[h*N+i]+d[i*N+h]
+ }):null
  const queue=saved?.queue??[{bound:0,can}]
  closed=saved?.closed??Infinity
  let lps=0,ng=0
@@ -223,17 +231,18 @@ function branch(w,t,z,n,depth,plan,initial,saved){
   let x
   for(let r=0;r<(n<=20?8:3);r++){
    const cols=pool.filter(c=>c.path.every(v=>can[c.k*n+Math.abs(v)-1]))
-   const lp=master(cols,n);lps++;x=lp.x
+   const lp=master(cols,n,rt);lps++;x=lp.x
    const warm=!r&&initial,dual=warm?initial.slice(0,n):lp.dual
    let value=sum(dual),changed=false
-   new Float64Array(w.memory.buffer,w.multipliers(),n).set(dual)
    for(let k=0;k<4;k++){
+    const shifted=rt&&!warm?dual.map((v,i)=>v-lp.gamma[i]*rt[k*n+i]):dual
+    new Float64Array(w.memory.buffer,w.multipliers(),n).set(shifted)
     new Uint8Array(w.memory.buffer,w.maskWeb(),n).set(can.subarray(k*n,k*n+n))
     exact+=w.elementaryWeb(n,k,n<=20?8000:1200,warm?initial[n+k]:lp.beta[k]);prices++
     const [,lo,count]=new Float64Array(w.memory.buffer,w.statsWeb(),3)
     const strengthen=!saved&&r===0&&nodes===1
     if(strengthen)ng++
-    value+=strengthen?Math.max(lo,w.ngWeb(n,k,warm?initial[n+k]:lp.beta[k])-1e-8):lo
+    value+=strengthen?Math.max(lo,(pathBound?w.memoryWeb:w.ngWeb)(n,k,warm?initial[n+k]:lp.beta[k])-1e-8):lo
     labels+=count
     if(add(k,Array.from(new Int32Array(w.memory.buffer,w.routes(),n)).filter(Boolean)))changed=true
    }
@@ -257,7 +266,7 @@ function branch(w,t,z,n,depth,plan,initial,saved){
  const bound=Math.min(ub,closed,...queue.map(x=>x.bound))
  const small=n<=11?smallDuties(t,z,n,can):null
  if(small)check(bound<=small.bound+1e-7,'分支界高于精确补救值')
- return {bound,routes,nodes,exact,prices,labels,splits,columns:pool.length-oldCols,ng,lps,resumes:+!!saved,state:{queue,pool,closed,done:!!small||!queue.length||ub-bound<=1e-7},...small}
+ return {ineq:strong?n*lps:0,bound,routes,nodes,exact,prices,labels,splits,columns:pool.length-oldCols,ng,lps,resumes:+!!saved,state:{queue,pool,closed,done:!!small||!queue.length||ub-bound<=1e-7},...small}
 }
 
 let job
@@ -284,10 +293,10 @@ async function initAgent({problem,module}){
    const size=task.layouts.length/4,base=w.forestWeb(n,size),ptr=problem.mode==="noPath"?base:w.pairedWeb(n,size,100)
    return {bounds:new Float64Array(w.memory.buffer,ptr,size).slice()}
   }
-  if(kind==='branch'){await loadMaster();return branch(w,t,z,n,depth,plan,dual,task.state)}
+  if(kind==='branch'){await loadMaster();return branch(w,t,z,n,depth,plan,dual,task.state,problem.mode!=="noLP",problem.mode!=="noBattery")}
   if(kind==='price'){
    if(dual)floats('multipliers',n+4).set(dual)
-   const val=w.priceWeb(n,depth,+!!dual)
+   const val=(problem.mode==="noBattery"?w.priceWeb:w.batteryWeb)(n,depth,+!!dual)
    const u=floats('multipliers',n+4).slice(),coef=floats('cuts',48).slice()
    const constant=sum(u.slice(0,n)),mult=u.slice(n)
    check(mult.every(v=>v>=0)&&Math.abs(sum(mult)-.07)<1e-9)
@@ -317,7 +326,7 @@ async function coordinate(problem){
  const median=(nn[(n-1)>>1]+nn[n>>1])/2,dense=median<75,dynamic=problem.mode!=='static'
  const wide=n>=12&&problem.mode!=='eight'&&problem.mode!=='noSubset'
  const baseWidth=problem.mode==='eight'?8:10
- const bp={paired:0,joint:0,recycled:0,p8:0,p10:0,p12:0,p14:0,ng:0,subsets:0,lps:0,resumes:0,nodes:0,exact:0,prices:0,labels:0,splits:0,columns:0,trees:0},trees=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]),savedTrees=new Map(),cache=new Map()
+ const bp={ineq:0,parallel:0,battery:0,paired:0,joint:0,recycled:0,p8:0,p10:0,p12:0,p14:0,ng:0,subsets:0,lps:0,resumes:0,nodes:0,exact:0,prices:0,labels:0,splits:0,columns:0,trees:0},trees=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]),savedTrees=new Map(),cache=new Map()
  const states=[],warm=new Map(),pending=new Set(),attempts=new Map(),gains=[0,0],lastRole=[0,0]
  const mats=winds.map(w=>matrix(problem,w))
  const {rows,all}=screen(mats,n,pins,p,lam)
@@ -365,7 +374,7 @@ async function coordinate(problem){
  }
  timer=setTimeout(finish,Math.max(0,deadline-performance.now()))
  update(true)
- const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=joint1')).arrayBuffer())
+ const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=portfolio1')).arrayBuffer())
  if(done)return
  const layouts=Int32Array.from(rows.flatMap(a=>a.z))
  const projected=problem.mode==='noSubset'?[]:Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
@@ -405,8 +414,25 @@ async function coordinate(problem){
   row.queue=Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
   return row
  }
- let building=best?null:begin()
+ const multi=problem.mode!=='single',flow=[0,0]
+ let building=best?null:begin(),second=null,turn=0
+ function account(t,oldLB,oldUB){
+  const ms=Math.max(1,performance.now()-t.start)
+  const role=+(t.kind==='tree'||t.kind==='subset'||t.kind==='price'||t.kind==='branch')
+  for(let a=0;a<2;a++){
+   const benefit=a?lb-oldLB:(Number.isFinite(oldUB)?oldUB-ub:0)
+   if(a===role||benefit>0)flow[a]=.96*flow[a]+.04*1000*Math.max(0,benefit)/ms
+  }
+ }
  function pick(){
+  if(best&&multi&&building&&!second&&!building.paired&&unvisited.size){
+   building.paired=true
+   second=begin()
+   if(second){second.paired=true;bp.parallel++}
+  }
+  if(second?.queue.length&&(!building?.queue.length||turn++%2)){
+   return {row:second,o:second.queue.shift(),kind:'route',depth:8}
+  }
   if(building?.queue.length){
    const o=building.queue.shift()
    return {row:building,o,kind:'route',depth:best?8:4}
@@ -423,7 +449,8 @@ async function coordinate(problem){
   }
   if(trees.length)return {kind:'tree',row:leader,o:trees.shift(),depth:180}
   if(projected.length)return {kind:'subset',row:leader,o:projected.shift(),depth:baseWidth,serial:-1}
-  if(dynamic&&problem.mode!=='noRecycle'&&dispatch>=probeAt&&dispatch-lastRise>=(dense?160:90)){
+  const share=(flow[1]+1e-7)/(flow[0]+flow[1]+2e-7)
+  if(dynamic&&dense&&share<.55&&problem.mode!=='noRecycle'&&dispatch>=probeAt&&dispatch-lastRise>=(dense?160:90)){
    reclaimUntil=dispatch+(dense?125:72)
    probeAt=reclaimUntil+60
   }
@@ -460,7 +487,7 @@ async function coordinate(problem){
   }
   const stride=dynamic?(rate.branch>rate.price?42:85):45
   if(!recycle&&dispatch-lastBranch>=stride&&deadline-performance.now()>250){
-   const row=leader.plans&&leader!==building?leader:best
+   const row=leader.plans&&leader!==building&&leader!==second?leader:best
    const {q}=risk(row===leader?row.low:row.loss,p,lam,true)
    let task=null,score=-1
    for(let o=0;o<p.length;o++){
@@ -480,12 +507,17 @@ async function coordinate(problem){
   if(dispatch-lastRole[0]>=3)role=0
   if(dispatch-lastRole[1]>=(gains[0]>gains[1]?4:2))role=1
   if(!dynamic)role=dispatch%2
-  else if(!dense&&dispatch%3!==0)role=0
+  else {
+   const target=Math.max(.23,Math.min(.78,(dense?.38:.46)+.42*(share-.5)))
+   role=+((dispatch*.61803398875)%1<target)
+   if(dispatch-lastRole[0]>=5)role=0
+   if(dispatch-lastRole[1]>=5)role=1
+  }
   if(recycle&&role&&dispatch%8!==0){role=0;bp.recycled++}
   lastRole[role]=dispatch
-  const cadence=recycle?7:dynamic?(dense?(preferLB?24:12):(complete<50?10:stalls>45?18:36)):12
+  const cadence=dynamic?(recycle?8:Math.round((dense?12:8)+20*share)):12
   if(!building&&unvisited.size&&dispatch-lastBuild>=cadence){
-   lastBuild=dispatch+(dynamic&&dense?8:30)
+   lastBuild=dispatch+(multi?45:22)
    if(dynamic&&unvisited.has(leader)&&(dense||complete%5===0)){
    unvisited.delete(leader);building=leader
    leader.loss=p.map(()=>Infinity);leader.plans=p.map(()=>null)
@@ -516,6 +548,7 @@ async function coordinate(problem){
   const oldLB=lb,oldUB=ub
   if(kind==='tree'&&problem.mode!=='noPath')bp.paired++
   if(res.joint)bp.joint++
+  if(kind==='price'&&problem.mode!=='noBattery')bp.battery++
   let local=0
   if(key)pending.delete(key)
   if(kind==='tree'||kind==='subset'){
@@ -526,6 +559,7 @@ async function coordinate(problem){
     a.low[o]=res.bounds[j];a.bound=risk(a.low,p,lam)
    }
    bp[kind==='tree'?'trees':'subsets']++;lower()
+   account(t,oldLB,oldUB)
    rate[kind]=.9*rate[kind]+.1*(lb-oldLB)/Math.max(.001,(performance.now()-t.start)/1000)
    if(problem.mode!=='static')gains[1]=.85*gains[1]+.15*(lb-oldLB)/Math.max(.001,(performance.now()-t.start)/1000)
    return
@@ -562,11 +596,13 @@ async function coordinate(problem){
    }
    if(row===building)covered=row.plans.filter(Boolean).length
    if(row.loss.every(Number.isFinite)){
-    if(row===building){complete++;building=null}
+    if(row===building){complete++;building=second;second=null}
+    else if(row===second){complete++;second=null}
     const value=risk(row.loss,p,lam)
     if(value<ub){best=row;ub=value}
    }
   }
+  account(t,oldLB,oldUB)
   const role=+(kind==='price'||kind==='branch'),benefit=lb-oldLB+(Number.isFinite(oldUB)?oldUB-ub:0)+.15*local
   rate[kind]=.9*rate[kind]+.1*(lb-oldLB+(Number.isFinite(oldUB)?oldUB-ub:0))/Math.max(.001,(performance.now()-t.start)/1000)
   if(kind==='route'&&row!==building)stalls=oldUB>ub?0:stalls+1
@@ -588,7 +624,7 @@ async function coordinate(problem){
  }
  function abort(e){if(!done){done=true;clearTimeout(timer);workers.forEach(w=>w.terminate());fail(e)}}
  for(let i=0;i<3;i++){
-  const w=new Worker('solver.js?v=joint1')
+  const w=new Worker('solver.js?v=portfolio1')
   workers.push(w);states.push({kind:'init',count:0})
   w.onerror=abort
   w.onmessage=({data})=>{

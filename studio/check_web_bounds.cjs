@@ -27,6 +27,11 @@ function brute(t,z,n){
 }
 const lp=master([{k:0,path:[-1],time:2,fee:.03},...Array.from({length:4},(_,k)=>({k,path:[],time:0,fee:0}))],1)
 assert(Math.abs(lp.objective-.17)<1e-8)
+// Split one distant visit equally over four aircraft. A valid round-trip
+// row eliminates this fractional makespan of 0.5.
+const mix=Array.from({length:4},(_,k)=>[{k,path:[],time:0,fee:0},{k,path:[-1],time:2,fee:.03}]).flat()
+assert(Math.abs(master(mix,1).objective-.065)<1e-8)
+assert(Math.abs(master(mix,1,[2,2,2,2]).objective-.17)<1e-8)
 let checked=0
 for(const c of cases.filter(c=>c.n===10))for(const o of [0,11,29]){
  const n=8,N=n+12,z=c.policies[0].z
@@ -41,6 +46,8 @@ for(const c of cases.filter(c=>c.n===10))for(const o of [0,11,29]){
   for(let i=0;i<n;i++)can[k*n+i]=+(d[h*N+i]+d[i*N+h]<=(k<2?14.4:9.6)+1e-9)
  }
  const opt=checked<3?brute(t,z,n):verify(t,z,smallDuties(t,z,n,can).routes,n)
+ const cut=w.batteryWeb(n,6,0)
+ assert(cut<=opt+1e-7)
  const seed=smallDuties(t,z,n,can)
  assert(Math.abs(opt-verify(t,z,seed.routes,n))<1e-8)
  const res=branch(w,t,z,n,3,seed.routes)
