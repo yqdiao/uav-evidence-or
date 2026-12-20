@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>科研地图 · 风迹</title>
+<title>风迹 · 澳门巡检研究工作站</title>
 <link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/field.css">
 <script defer src="/leaflet.js"></script><script defer src="/basemap.js"></script><script defer src="/field.js"></script><script defer src="/mission.js"></script><script defer src="/coop.js"></script><script defer src="/photos.js"></script></head>
 <body>
@@ -16,12 +16,17 @@
 <div class="head"><small>澳门 &nbsp; / &nbsp; 受控布点仿真</small><h1>异质机队调度</h1></div>
 <div id="current" hidden><div id="scope"></div>
 <button id="inspect">证据与求解记录</button> <button id="restore">返回受控布点</button></div>
-<div id="areaBar"><select id="area" aria-label="实验范围"><option value="">澳门半岛 · 原实验</option><option value="random">澳门全域 · 分层随机</option><option value="cluster">澳门全域 · 双中心聚集</option></select></div>
-<button id="open3d" class="primary" style="width:100%;margin-bottom:8px">进入全域三维地图 ↗</button>
-<button id="photoOpen">历史水浸影像　↗</button>
+<label id="areaBar">实验范围<select id="area" aria-label="实验范围"><option value="">澳门半岛 · 原实验</option><option value="random">澳门全域 · 分层随机</option><option value="cluster">澳门全域 · 双中心聚集</option></select></label>
 <div class="form" id="design"><label>巡检目标<select id="size"></select></label><label>布点种子<select id="seed"></select></label></div>
-<button id="coopOpen" disabled>协同搜索　<span>并行 LBBD ↗</span></button>
+
 <div id="policy"><button data-risk="0">风险中性</button><button data-risk="1">风险规避</button></div>
+<div class="entryTools">
+<button id="coopOpen" aria-controls="coopPanel" aria-expanded="false" disabled>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 4l8 4 5 1 7 2M2 20l8-5 5-1 7-1"/></svg>
+<span>双池协同搜索</span><small>LBBD · ≤ 120 秒</small></button>
+<button id="open3d" class="primary">全域双池求解与三维回放 ↗<small>搜索上限 120 秒</small></button>
+<button id="photoOpen">历史水浸影像 ↗</button>
+</div>
 <section>
 <h2>部署方案 <small id="weight"></small></h2>
 <div id="bounds"></div>
@@ -39,14 +44,23 @@
 <label><input type="checkbox" id="eta">到达时间</label><label><input type="checkbox" id="late" checked>突出迟到</label></div>
 <div class="view">
 <div id="map"></div>
-<div id="coopPanel" hidden>
-<div class="coTitle"><strong>协同搜索</strong><small id="coCase"></small><button id="coClose" aria-label="关闭搜索面板">×</button></div>
-<div class="coBar"><select id="coMode" aria-label="调度策略"><option value="search6">全局反馈 · 100点</option><option value="ref6">全弧参照 · 100点</option><option value="repair5">全弧修正 · 探索组</option><option value="joint4">自适应协调 + 邻域定价</option><option value="price4">仅邻域定价</option><option value="control4" selected>自适应协调 · 全弧定价</option><option value="base4">固定调度 · 全弧定价</option><option value="joint2">联合 · 分侧尾权</option><option value="dynamic2">仅动态配额</option><option value="tail2">仅分侧尾权</option><option value="plain2">普通排序 · 固定配额</option><option value="risk">原版动态 + CVaR</option><option value="adaptive">动态分配</option><option value="fixed">固定分配</option><option value="stage3">分阶段 · 原定价</option><option value="price3">反馈 · 强定价</option><option value="both3">分阶段 · 强定价</option></select>
-<select id="coTime" aria-label="续算秒数"><option value="4">4 秒</option><option selected value="15">15 秒</option><option value="60">60 秒</option><option value="300">300 秒</option></select>
+<div id="coopPanel" role="region" aria-labelledby="coHeading" hidden>
+<div class="coTitle">
+<div><small id="coCase"></small><strong id="coHeading">并行 LBBD · 协同搜索</strong></div>
+<button id="coClose" aria-label="关闭搜索面板">×</button></div>
+<div class="coContent">
+<div class="coBar"><label>搜索策略<select id="coMode" aria-label="调度策略"><option value="dual" selected>双池协同 · 精英解与割</option><option value="search6">全局反馈 · 100点</option><option value="ref6">全弧参照 · 100点</option><option value="repair5">全弧修正 · 探索组</option><option value="joint4">自适应协调 + 邻域定价</option><option value="price4">仅邻域定价</option><option value="control4">自适应协调 · 全弧定价</option><option value="base4">固定调度 · 全弧定价</option><option value="joint2">联合 · 分侧尾权</option><option value="dynamic2">仅动态配额</option><option value="tail2">仅分侧尾权</option><option value="plain2">普通排序 · 固定配额</option><option value="risk">原版动态 + CVaR</option><option value="adaptive">动态分配</option><option value="fixed">固定分配</option><option value="stage3">分阶段 · 原定价</option><option value="price3">反馈 · 强定价</option><option value="both3">分阶段 · 强定价</option></select></label>
+<label>搜索预算<select id="coTime" aria-label="续算秒数"><option value="4">4 秒</option><option selected value="15">15 秒</option><option value="60">60 秒</option><option value="120">120 秒</option></select></label>
 <button id="coRun" class="primary">启动续算</button></div>
+<div id="coBudget"><span id="coBudgetLabel"></span><span>上限 120 秒</span>
+<progress id="coMeter" aria-label="已记录的搜索用时" value="0" max="15"></progress></div>
 <p id="coStatus" role="status"></p>
-<details id="coTable"><summary>本实例等时对照 · 单进程</summary><div id="coData"></div></details><div id="coGraph"></div><div id="coJobs"></div>
-<div class="coBar"><button id="coApply" disabled>回放本轮路线</button><button id="coExport" disabled>导出证书</button><button id="coReset">恢复归档</button></div>
+<div id="coGraph"></div>
+<div id="coPools" hidden></div>
+<div id="coJobs"></div>
+<details id="coTable"><summary>历史等时对照 · 单进程</summary><div id="coData"></div></details>
+</div>
+<div class="coFoot"><button id="coApply" class="primary" disabled>回放本轮路线</button><button id="coExport" disabled>导出证书</button><button id="coReset">恢复归档</button></div>
 </div><div id="compass"></div><button id="fit" title="查看全部航线" aria-label="查看全部航线">⛶</button>
 <div class="legend"><b> B </b>驻机基地 <i></i>待巡检 <i class="filled"></i>已到达 <span id="delayKey"><i class="delay"></i> 迟到</span></div>
 </div>

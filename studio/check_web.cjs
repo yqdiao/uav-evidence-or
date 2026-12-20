@@ -19,6 +19,8 @@ async function run(c,pins,lam){
   const sandbox={Math,Number,Array,Float64Array,Uint8Array,Infinity,performance,setTimeout,clearTimeout,fetch:async()=>({arrayBuffer:()=>wasm}),Worker:Agent,postMessage:m=>{
    if(m.type==='error')return reject(Error(m.message))
    if(m.type==='infeasible'){assert.deepEqual(pins,[0,1,2,3]);console.log('infeasible',pins);return resolve()}
+   assert(m.usedTotal<=120&&m.budget===problem.budget)
+   if(problem.resume)assert(m.usedTotal>m.elapsed+4&&m.bp.eliteSize>=1)
    assert(m.lb>=prev-1e-8);prev=m.lb
    if(m.ub!=null){assert(m.ub<=upper+1e-8&&m.ub>=m.lb-1e-8);upper=m.ub}
    if(m.type==='done'){

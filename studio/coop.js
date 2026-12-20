@@ -5,65 +5,157 @@ function selectedPolicy(x,k,test){
 }
 function syncCoop(){
  $('coopOpen').hidden=!!live||!!c.city
- if(live||c.city){$('coopPanel').hidden=true;return}
+ if(live||c.city){$('coopPanel').hidden=true;$('coopOpen').setAttribute('aria-expanded','false');return}
  const key=c.sha+'-'+risk
  if(key!==coKey&&!coopBusy){
   for(const opt of $('coMode').options)if(['search6','ref6'].includes(opt.value))opt.disabled=c.n!==100
-  if(c.confirm)$('coMode').value='search6'
-  else if(c.n!==100&&['search6','ref6'].includes($('coMode').value))$('coMode').value='control4'
+  if(c.n!==100&&['search6','ref6'].includes($('coMode').value))$('coMode').value='dual'
   coKey=key;matchedResults(key);coopResult=null;coopActive=false;coHistory=[]
-  $('coGraph').replaceChildren();$('coJobs').replaceChildren()
-  $('coApply').disabled=$('coExport').disabled=true
-  $('coStatus').textContent=c.confirm?'独立复验 · 全局反馈和全弧参照在线双进程，归档单进程。':c.adaptive?'100 点复验 · 初始部署 24 组 · 新协调器在线双进程，归档单进程。':c.phase?'左侧为复验首轮方案。新策略双进程，旧策略四进程，归档每条轨迹单进程。阶段按所选总预算切换。':'从 24 组初始驻机结果续算。训练风 30 个，预热和复核单独计时。左侧为长时归档。新策略双进程，旧策略四进程，归档单进程。'
+  resetCoView()
  }
  $('coCase').textContent=c.n+' 点 · '+c.seed+' · '+(risk?'λ 0.5':'λ 0')
  if(r===coopResult?.policy){
   $('curve').replaceChildren(textEl('strong','协同续算 · 训练风 · '+coopResult.mode),textEl('div','均值 '+fmt(r.mean)+'　CVaR₉₀ '+fmt(r.cvar)))
  }
 }
-function graphCo(){
- const a=coHistory,last=a.at(-1),lo=a[0].lb,span=a[0].ub-lo||1
- const line=k=>a.map(v=>(2+296*v.t/Math.max(.001,last.t))+','+(73-70*(v[k]-lo)/span)).join(' ')
- const box=$('coGraph')
- box.innerHTML='<div class="coTitle"><b style="color:#007667">下界 '+fmt(last.lb)+'</b><b style="color:#b55719">上界 '+fmt(last.ub)+'</b><strong>'+fmt(last.gap*100,2)+'%</strong></div><svg role="img" aria-label="随时间变化的上下界" viewBox="0 0 300 76"><path d="M2 4H298M2 38H298M2 73H298" stroke="#e0e9e8" stroke-dasharray="4 3"/><g fill="none" stroke-width="2"><polyline stroke="#007667" points="'+line('lb')+'"/><polyline stroke="#b55719" points="'+line('ub')+'"/></g></svg>'
- box.append(textEl('small','0 → '+fmt(last.t,2)+' 秒　'+(a.length-1)+' 轮　初始间隙 '+fmt(100*a[0].gap,2)+'%'))
+function budgetCo(t=0){
+ const limit=+$('coTime').value
+ $('coMeter').max=limit
+ $('coMeter').value=Math.min(t,limit)
+ $('coBudgetLabel').textContent='搜索用时 '+fmt(t,2)+' / '+limit+' 秒'
 }
-function showCoJobs(jobs){
+function resetCoView(){
+ const mode=$('coMode').value
+ $('coopOpen').querySelector('span').textContent=mode==='dual'?'双池协同搜索':'协同搜索'
+ const lanes=['dual','search6','ref6','repair5','joint4','price4','control4','base4'].includes(mode)?2:4
+ $('coopPanel').dataset.state='ready'
+ $('coStatus').textContent='从 24 组驻机检查点续算 · 30 个训练风情景 · '+lanes+' 进程。预热和复核计入全程用时。'
+ $('coApply').disabled=$('coExport').disabled=true
+ $('coJobs').replaceChildren()
+ $('coGraph').replaceChildren()
+ $('coPools').hidden=mode!=='dual'
+ if(mode==='dual'){
+  $('coPools').replaceChildren(
+   poolGroup('上界精英池','UB','保留 5 个精英部署及最多 6 个历史方案，复核路线后更新上界。'),
+   poolGroup('下界割池','LB','每个情景最多保留 8 条割用于定价。移出池的割仍计入主问题下界。'))
+ }
+ budgetCo()
+}
+function poolGroup(title,role,hint,...items){
+ const block=textEl('div','','poolGroup '+role)
+ block.append(textEl('strong',title))
+ if(hint)block.append(textEl('p',hint))
+ for(const [label,val] of items){
+  const row=textEl('div',label)
+  row.append(textEl('b',val))
+  block.append(row)
+ }
+ return block
+}
+function renderPools(m){
+ $('coPools').hidden=!m
+ if(!m)return
+ $('coPools').replaceChildren(
+  poolGroup('上界精英池','UB','',['在池部署',m.elites],['历史方案',m.history],
+   ['候选路线组',m.donors],['方案更新次数',m.replacements]),
+  poolGroup('下界割池','LB','',['在池割',m.cuts],['有效割 / 生成割',m.effective+' / '+m.generated],
+   ['定价热启动',m.warmStarts],['全局下界提升次数',m.globalLifts]))
+}
+function graphCo(){
+ if(!coHistory.length)return
+ const a=coHistory,last=a.at(-1),first=a[0],span=first.ub-first.lb||1
+ // A bound stays in force until the next certified update. Keep the full
+ // event stream for export, but draw only changes in each step function.
+ function stairs(key){
+  const y=v=>5+64*(first.ub-v[key])/span
+  let path='M3 '+y(first),prev=first[key]
+  for(const v of a){
+   if(v[key]===prev)continue
+   path+='H'+(3+314*v.t/Math.max(.001,last.t))+'V'+y(v)
+   prev=v[key]
+  }
+  return path+'H317'
+ }
+ const box=$('coGraph')
+ const metrics=textEl('div','','coMetrics')
+ for(const [title,value,gain,style] of [
+  ['可行上界',fmt(last.ub),'下降 '+fmt(Math.max(0,first.ub-last.ub)),'UB'],
+  ['全局下界',fmt(last.lb),'提升 '+fmt(Math.max(0,last.lb-first.lb)),'LB'],
+  ['相对间隙',fmt(100*last.gap,2)+'%','初始 '+fmt(100*first.gap,2)+'%','gap']]){
+  const cell=textEl('div',title,style)
+  cell.append(textEl('strong',value),textEl('small',gain))
+  metrics.append(cell)
+ }
+ const chart=textEl('div','','coPlot')
+ chart.innerHTML='<svg role="img" aria-label="上下界随时间变化，橙色为上界，青绿为下界" viewBox="0 0 320 74"><path d="M3 5H317M3 37H317M3 69H317M82 5V69M160 5V69M239 5V69" stroke="#dae6e8" stroke-dasharray="3 3"/><g fill="none" stroke-width="2"><path stroke="var(--orange)" d="'+stairs('ub')+'"/><path stroke="var(--green)" d="'+stairs('lb')+'"/></g></svg>'
+ const caption=textEl('small','0 秒')
+ caption.append(textEl('span',(a.length-1)+' 轮更新'),textEl('span',fmt(last.t,2)+' 秒'))
+ const base=textEl('div','当前最佳驻机','coBase')
+ base.append(textEl('b',last.best.map(i=>'B'+(1+i)).join(' / ')))
+ box.replaceChildren(metrics,chart,caption,base)
+ budgetCo(coopResult?.elapsed??last.t)
+ renderPools(last.memory)
+}
+function showCoJobs(jobs,complete=false){
+ const box=$('coJobs')
+ if(!jobs?.length){box.replaceChildren();return}
  const lb=jobs.filter(j=>j.role==='LB').length
- const label=({routes:'路线优先',pricing:'定价优先',fixed:'固定配额',feedback:'收益反馈'})[jobs[0]?.phase]||'协调器'
- $('coJobs').replaceChildren(textEl('strong',label+'　下界 × '+lb+'　上界 × '+(jobs.length-lb)))
+ const label=({routes:'路线优先',pricing:'定价优先',fixed:'固定配额',feedback:'收益反馈'})[jobs[0]?.phase]||'协同搜索'
+ box.replaceChildren(textEl('strong',complete?'最后一轮已核验任务':label+' · 上界 × '+(jobs.length-lb)+'　下界 × '+lb))
  for(const j of jobs){
-  const row=textEl('div',j.role==='LB'?'定价':'路线','coJob '+j.role)
-  if(j.depth)row.textContent+=' ×'+j.depth
-  row.append(textEl('span',j.z.map(i=>'B'+(1+i)).join(' ')),textEl('span','风 '+(1+j.o)),textEl('span','尾权 '+fmt(j.q*100,1)+'%'))
-  $('coJobs').append(row)
+  const row=textEl('div','','coJob '+j.role)
+  row.append(textEl('b',(j.role==='LB'?'定价':'路线')+(j.depth?' ×'+j.depth:'')),
+   textEl('span',j.z.map(i=>'B'+(1+i)).join(' ')),textEl('span','风 '+(1+j.o)),
+   textEl('span',risk?'尾权 '+fmt(j.q*100,1)+'%':'风险中性'))
+  box.append(row)
  }
 }
+let coPaint=0
 function coEvent(e){
  if(e.type==='error')throw Error('求解失败 · '+e.reason)
  if(e.type==='loading'&&e.sha!==c.sha)throw Error('地图与求解实例不一致')
- if(e.type==='step'){coHistory.push(e);graphCo();$('coStatus').textContent='正在搜索 · 当前最佳驻机 '+e.best.map(i=>'B'+(1+i)).join(' / ')}
+ if(e.type==='step'){
+  coHistory.push(e)
+  if(coHistory.length===1){
+   $('coopPanel').dataset.state='running'
+   $('coStatus').textContent='正在协同搜索，界值按核验结果更新。'
+  }
+  if(!coPaint)coPaint=requestAnimationFrame(()=>{coPaint=0;graphCo()})
+ }
  if(e.type==='dispatch')showCoJobs(e.jobs)
  if(e.type==='done'){
   const a=e.result
-  if(a.sha!==c.sha||a.lam!==risk*.5)throw Error('实例已改变')
+  if(a.sha!==c.sha||a.lam!==risk*.5||a.mode!==$('coMode').value)throw Error('实例或策略已改变')
   coopResult=a
-  $('coStatus').textContent='主问题和路线已复核 · 续算 '+fmt(a.elapsed,2)+' 秒 · 全程 '+fmt(a.wall,2)+' 秒'
-  if(coHistory.length>1)showCoJobs(coHistory.at(-1).jobs)
+  $('coopPanel').dataset.state='done'
+  $('coStatus').textContent='主问题和路线已复核 · 搜索 '+fmt(a.elapsed,2)+' 秒 · 全程 '+fmt(a.wall,2)+' 秒'
+  graphCo()
+  showCoJobs(coHistory.at(-1)?.jobs,true)
   $('coApply').disabled=$('coExport').disabled=false
  }
 }
-$('coopOpen').onclick=()=>{stop();$('coopPanel').hidden=false;syncCoop();$('coopPanel').scrollIntoView({block:'nearest'})}
-$('coClose').onclick=()=>{$('coopPanel').hidden=true}
+$('coopOpen').onclick=()=>{
+ stop();$('coopPanel').hidden=false;syncCoop()
+ $('coopOpen').setAttribute('aria-expanded','true')
+ $('coopPanel').scrollIntoView({block:'nearest'});$('coMode').focus({preventScroll:true})
+}
+$('coClose').onclick=()=>{
+ $('coopPanel').hidden=true;$('coopOpen').setAttribute('aria-expanded','false')
+ $('coopOpen').focus({preventScroll:true})
+}
+$('coopPanel').onkeydown=e=>{if(e.key==='Escape'&&!coopBusy)$('coClose').click()}
+$('coMode').onchange=$('coTime').onchange=()=>{
+ if(coopActive){coopActive=false;selectWind();fit()}
+ coopResult=null;coHistory=[];resetCoView()
+}
 $('coApply').onclick=()=>{coopActive=true;$('sample').value='train';focus=-1;sample();fit()}
 $('coReset').onclick=()=>{coopActive=false;selectWind();fit()}
 $('coExport').onclick=()=>saveJSON(coopResult,'cooperative-'+c.seed+'-'+c.n+'-'+coopResult.mode+'.json')
 $('coRun').onclick=async()=>{
  if(coopBusy){coCtrl.abort();return}
  stop();coopBusy=true;coopResult=null;coopActive=false;coHistory=[]
- $('coJobs').replaceChildren();$('coGraph').replaceChildren()
- $('coApply').disabled=$('coExport').disabled=true
- const lock=b=>document.querySelectorAll('#size,#seed,[data-risk],#experiment,#coMode,#coTime,#coReset,#coClose').forEach(el=>el.disabled=b)
+ resetCoView();$('coopPanel').dataset.state='starting'
+ const lock=b=>document.querySelectorAll('#area,#size,#seed,[data-risk],#experiment,#coMode,#coTime,#coReset,#coClose').forEach(el=>el.disabled=b)
  lock(true);$('coRun').textContent='停止';$('coStatus').textContent='正在读取初始界、验证路线并预热工作进程…'
  coCtrl=new AbortController()
  try{
@@ -80,7 +172,10 @@ $('coRun').onclick=async()=>{
    for(const line of lines)coEvent(JSON.parse(line))
   }
   if(!coopResult)throw Error('日志中断，未收到最终证书')
- }catch(err){$('coStatus').textContent=coCtrl.signal.aborted?'已停止接收，工作进程将在批次结束后释放。':err.message}
+ }catch(err){
+  $('coopPanel').dataset.state='failed'
+  $('coJobs').replaceChildren()
+  $('coStatus').textContent=coCtrl.signal.aborted?'已停止接收，工作进程将在批次结束后释放。':err.message}
  finally{coopBusy=false;lock(false);$('coRun').textContent='启动续算'}
 }
 async function matchedResults(key){
@@ -91,7 +186,7 @@ async function matchedResults(key){
   const list=await fetch(c.confirm?'/confirm-results':c.adaptive?'/adaptive-results':c.phase?'/phase-results':'/matched-results').then(r=>r.json())
   if(c.adaptive)list.push(...await fetch('/repair-results').then(r=>r.json()))
   if(key!==coKey)return
-  root.replaceChildren(textEl('small',(c.phase||c.adaptive||c.confirm)?'两次重复的平均间隙 · 300 秒轨迹截点':'相对间隙 · 首轮检查点续算 · 4 个任务依次执行'))
+  root.replaceChildren(textEl('small',(c.phase||c.adaptive||c.confirm)?'历史实验 · 两次重复的平均间隙 · 300 秒轨迹截点':'历史实验 · 相对间隙 · 首轮检查点续算 · 4 个任务依次执行'))
   const table=document.createElement('table')
   const top=table.insertRow()
   for(const title of ['策略','15 秒','60 秒','300 秒'])top.insertCell().textContent=title

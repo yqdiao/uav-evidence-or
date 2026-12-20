@@ -14,6 +14,9 @@ LAYOUT6=(360007,420001,480013,540041)
 V4=('base4','control4','price4','joint4')
 LAYOUT4=(196613,224737,262147,299993)
 MODES=("ref6","search6","repair5",)+V4+('fixed','adaptive','risk','plain2','tail2','dynamic2','joint2','stage3','price3','both3')
+INTERACTIVE_MODES=('dual',)+MODES
+INTERACTIVE_SECONDS=(4,15,60,120)
+INTERACTIVE_SEARCH_CAP=max(INTERACTIVE_SECONDS)-1  # reserve final replay time
 NEW_SEEDS=(104729,130363,155921)
 def checkpoint(seed,n):
     if (seed in NEW_SEEDS and n in SIZES) or (seed in (*LAYOUT4,*LAYOUT6) and n==100):
@@ -63,7 +66,7 @@ def task(job):
     r['seconds']=time.monotonic()-start
     return r
 
-def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_rounds=None):
+def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_rounds=None,hard_stop=None):
     pf.validate(c)
     if mode not in MODES or lam not in (0.,.5) or not 0<seconds<=300:raise ValueError('settings')
     p=[w['p'] for w in c['winds']]
@@ -97,6 +100,7 @@ def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_roun
     point(0,[])
     start=time.monotonic()
     deadline=start+seconds
+    if hard_stop is not None:deadline=min(deadline,hard_stop)
     while time.monotonic()<deadline and s['ub']-s['lb']>1e-6:
         turn=len(log)-1
         if max_rounds is not None and turn>=max_rounds:break
@@ -178,19 +182,25 @@ def search(c,batches,pool,seconds,mode='risk',lam=.5,emit=lambda x:None,max_roun
                 policy=result,status='OPTIMAL_TOL' if s['ub']-s['lb']<=1e-6 else 'BOUNDED')
 
 def run(args,emit):
-    if args['mode'] in ('ref6','search6'):
+    if (type(args.get('seconds')) is not int or args['seconds'] not in INTERACTIVE_SECONDS
+            or args.get('mode') not in INTERACTIVE_MODES):
+        raise ValueError('invalid interactive mode or time limit')
+    if args['mode'] in ('dual','ref6','search6'):
         from confirm_search import solve6
-        return solve6(args,emit,2)
+        return solve6(args,emit,2,interactive=True)
     if args['mode'] in (*V4,'repair5'):
         from anytime import solve
-        return solve(args,emit,2)
+        return solve(args,emit,2,deadline=time.monotonic()+INTERACTIVE_SEARCH_CAP)
     import large_lbbd
     tic=time.monotonic()
     c,b,name,digest=checkpoint(args['seed'],args['n'])
     emit(dict(type='loading',sha=pf.canonical_hash(c)))
     with pf.pool(4) as pool:
         list(pool.map(warm_job,range(4)))
-        out=large_lbbd.solve_cooperative(c,b,pool,args['seconds'],args['mode'],args['lam'],emit)
+        available=INTERACTIVE_SEARCH_CAP-(time.monotonic()-tic)
+        if available<=0:raise TimeoutError('interactive preparation timeout')
+        out=large_lbbd.solve_cooperative(c,b,pool,min(args['seconds'],available),args['mode'],args['lam'],emit,
+                                         hard_stop=tic+INTERACTIVE_SEARCH_CAP)
     out.update(checkpoint=name,checksum=digest,wall=time.monotonic()-tic)
     return out
 

@@ -157,6 +157,94 @@ function joinLabels(d,n,h,k,mask,u,beta,charges){
  }
  return ans
 }
+// A deployment key records occupied bases by aircraft type. Permuting
+// identical aircraft does not create a new donor or a diversity benefit.
+function makeElitePool(p,lam,mode,bp,rows=[],saved=null){
+ const legacy=mode==='oldElite'||mode==='legacy'
+ const key=z=>(1<<z[0])|(1<<z[1])|(1<<(12+z[2]))|(1<<(12+z[3]))
+ const distance=(a,b)=>{
+  let bits=a.id^b.id,d=0
+  while(bits){bits&=bits-1;d++}
+  return d
+ }
+ const quality=(a,b)=>a.cost-b.cost||a.id-b.id
+ const ready=row=>row.loss?.length===p.length&&row.plans?.length===p.length&&
+  p.every((_,i)=>Number.isFinite(row.loss[i])&&Array.isArray(row.plans[i]))
+ const entry=(row,cost)=>({row,cost,id:key(row.z),tail:legacy?0:risk(row.loss,p,lam,true).cvar})
+ const costs=new Map()
+ let best=[],tail=[],diverse=[],history=[],batch=0
+ function publish(){
+  Object.assign(bp,{eliteBest:best.length,eliteRisk:tail.length,eliteDiverse:diverse.length,
+   eliteHistory:history.length,eliteSize:new Set([...best,...tail,...diverse,...history].map(x=>x.id)).size})
+ }
+ // Restore membership, never prior numerical bounds. The coordinator has
+ // replayed every scenario of each retained deployment under this identity.
+ if(saved&&mode!=='noElite'){
+  const available=new Map()
+  for(const row of rows)if(ready(row)){
+   const id=key(row.z),cost=risk(row.loss,p,lam)
+   costs.set(id,cost);available.set(id,row)
+  }
+  const restore=ids=>ids.filter(id=>available.has(id)).map(id=>entry(available.get(id),costs.get(id)))
+  best=restore(saved.best);tail=restore(saved.tail);diverse=restore(saved.diverse)
+  history=restore(saved.history);batch=saved.batch
+ }
+ publish()
+ function accept(row,value){
+  if(mode==='noElite'||!Number.isFinite(value))return
+  const id=key(row.z),old=costs.get(id)
+  if((old!==undefined&&old<=value)||!ready(row))return
+  costs.set(id,value)
+  const x=entry(row,value)
+  const refresh=a=>a.filter(v=>v.id!==id).concat(x)
+  if(legacy){
+   best=refresh(best).sort((a,b)=>a.cost-b.cost).slice(0,6)
+  }else{
+   best=refresh(best).sort(quality).slice(0,10)
+   tail=refresh(tail).sort((a,b)=>a.tail-b.tail||quality(a,b)).slice(0,10)
+   // A generation is eight newly verified deployments. Retain its best
+   // entrant and use the latest verified routes for that deployment.
+   if(old===undefined){
+    if(!batch){
+     history.unshift(x)
+     if(history.length>20)history.pop()
+    }else if(quality(x,history[0])<0)history[0]=x
+    batch=(batch+1)%8
+   }else history=history.map(a=>a.id===id?x:a)
+   // Greedy farthest-first selection from a bounded candidate set.
+   const choices=new Map()
+   for(const a of [...diverse,...best,...tail,...history,x])choices.set(a.id,a)
+   let anchor=best[0]
+   choices.delete(anchor.id);diverse=[]
+   for(const a of choices.values())a.dist=Infinity
+   while(choices.size&&diverse.length<10){
+    let far
+    for(const a of choices.values()){
+     a.dist=Math.min(a.dist,distance(a,anchor))
+     if(!far||a.dist>far.dist||(a.dist===far.dist&&quality(a,far)<0))far=a
+    }
+    diverse.push(far);choices.delete(far.id);anchor=far
+   }
+  }
+  publish()
+ }
+ function donor(row,o,visits,inTail){
+  if(bp.eliteSize<2)return null
+  const id=key(row.z),round=Math.floor(visits/3)
+  if(legacy)return best.filter(a=>a.id!==id)[round%(best.length-1)]?.row
+  const lists=inTail?[tail,best,tail,diverse,history]:[best,diverse,history,tail]
+  for(let j=0;j<lists.length;j++){
+   const list=lists[(round+j)%lists.length].filter(a=>a.id!==id)
+   if(!list.length)continue
+   // Prefer donors with a low loss in the current wind, then rotate.
+   list.sort((a,b)=>a.row.loss[o]-b.row.loss[o]||quality(a,b))
+   return list[Math.floor(round/lists.length)%list.length].row
+  }
+  return null
+ }
+ const ids=list=>list.map(a=>a.id)
+ return {accept,donor,save:()=>({best:ids(best),tail:ids(tail),diverse:ids(diverse),history:ids(history),batch})}
+}
 // Keep one whole duty from a different deployment. Remove its targets
 // from the recipient, then reinsert displaced tasks with battery splits.
 function crossDuty(t,z,n,base,donor,serial){
@@ -423,11 +511,92 @@ async function initAgent({problem,module}){
  }
  postMessage({ready:true})
 }
+// The master enumerates every admissible deployment. A price result
+// defines a lower affine function for one wind and all four homes.
+// Folding it into every row is lossless even if its multiplier is evicted.
+const MAX_SOLVE_SECONDS=120
+function sessionBudget(request,used=0){
+ check(Number.isFinite(request)&&request>0,'求解预算须为正数')
+ const seconds=Math.min(request,MAX_SOLVE_SECONDS-used)
+ check(seconds>=.5,'本次求解的剩余时间不足，请重新开始')
+ return seconds
+}
+function cutAt(c,z){
+ const a=c.coef
+ return c.constant+a[z[0]]+a[12+z[1]]+a[24+z[2]]+a[36+z[3]]
+}
+function makeCutPool(n,count,mode,bp,saved){
+ const enabled=mode!=='legacy'&&mode!=='noCuts'
+ const bank=saved?.bank??Array.from({length:count},()=>[])
+ const seen=saved?.seen??Array.from({length:count},()=>new Set())
+ const dry=new Map()
+ Object.assign(bp,{cutSize:bank.reduce((s,v)=>s+v.length,0),cutValid:0,cutUnique:0,
+  cutUseful:0,cutLift:0,cutHits:0,cutReplays:0,cutDup:0,cutRows:0,cutEvicted:0})
+ function apply(o,c,rows,p,lam){
+  check(c.coef.length===48&&c.dual.length===n+4&&Number.isFinite(c.constant)&&
+   c.coef.every(Number.isFinite)&&c.dual.every(Number.isFinite),'定价系数异常')
+  const b=c.dual.subarray(n)
+  check(b.every(x=>x>=0)&&Math.abs(sum(b)-.07)<1e-9,'对偶预算异常')
+  bp.cutValid++
+  // Deduplicate only exactly equal functions in the same scenario.
+  const signature=c.constant+'|'+c.coef.join(',')
+  if(seen[o].has(signature)){bp.cutDup++;return 0}
+  seen[o].add(signature);bp.cutUnique++
+  let improved=0
+  for(const row of rows){
+   const v=cutAt(c,row.z),delta=v-row.low[o]
+   if(delta<=0)continue
+   if(row.loss)check(v<=row.loss[o]+1e-7,'共享割超过可行损失')
+   if(delta>1e-9)improved++
+   row.low[o]=v;row.bound=risk(row.low,p,lam)
+  }
+  bp.cutRows+=improved
+  if(improved)bp.cutUseful++
+  return improved
+ }
+ function remember(o,c,improved,lift,task,ms){
+  if(lift>1e-9){bp.cutHits++;bp.cutLift+=lift}
+  if(!enabled)return
+  dry.set(task.key,improved?0:(dry.get(task.key)||0)+1)
+  if(!improved&&lift<=1e-9)return
+  const group=bank[o]
+  const score=(lift+1e-5*Math.log1p(improved))/Math.max(1,ms)
+  group.push({...c,score,uses:0});bp.cutSize++
+  if(group.length>12){
+   // Protect the strongest cut at this origin and a recent arrival.
+   const champion=group.reduce((a,b)=>cutAt(a,task.row.z)>=cutAt(b,task.row.z)?a:b)
+   let drop=-1
+   for(let i=0;i<group.length-1;i++)if(group[i]!==champion&&
+     (drop<0||group[i].score<group[drop].score))drop=i
+   group.splice(drop,1);bp.cutSize--;bp.cutEvicted++
+  }
+ }
+ function seed(o,row,prior,key,visits,branch=false){
+  if(!enabled||!bank[o].length)return prior
+  // A past cut is never added twice. Reuse its dual as a starting
+  // point for fresh pricing, with alternative seeds on stagnation.
+  const stale=(dry.get(key)||0)>=2
+  if(!branch&&prior&&visits%4!==0&&!stale)return prior
+  const sorted=bank[o].slice().sort((a,b)=>cutAt(b,row.z)-cutAt(a,row.z)||b.score-a.score)
+  const pick=sorted[stale?visits%Math.min(4,sorted.length):0]
+  if(prior===pick.dual)return prior
+  pick.uses++;bp.cutReplays++
+  if(!prior||branch)return pick.dual
+  return prior.map((v,i)=>.65*pick.dual[i]+.35*v)
+ }
+ return {apply,remember,seed,save:()=>({bank,seen})}
+}
 let workers=[],finish,checkpoint
 async function coordinate(problem){
- const start=performance.now(),{winds,nodes,pins,lam,budget}=problem,n=nodes.length,p=winds.map(w=>w.p)
+ const start=performance.now(),{winds,nodes,pins,lam}=problem,n=nodes.length,p=winds.map(w=>w.p)
  check([10,20,30,50,100].includes(n)&&winds.length===30&&Math.abs(sum(p)-1)<1e-8&&problem.bases.length===12)
- const deadline=start+budget*1000
+ const identity=JSON.stringify([nodes,problem.bases,winds,pins,lam,problem.mode])
+ const previous=problem.resume&&checkpoint?.identity===identity?checkpoint:null
+ if(problem.resume)check(previous,'续算需要同一实例和未用完的预算')
+ const used=previous?.used||0,budget=sessionBudget(problem.budget,used)
+ // Leave time for message delivery and final route transfer. Late
+ // results cannot mutate bounds after this internal cutoff.
+ const deadline=start+1000*budget-Math.min(250,budget*30)
  let done=false,lb=0,ub=Infinity,best=null,cuts=0,dispatch=0,covered=0,prev=0,leader,complete=0
  // Measured geometry only, no layout label or test seed enters dispatch.
  const nn=nodes.map(([x,y],i)=>Math.min(...nodes.map(([a,b],j)=>i===j?Infinity:Math.hypot(x-a,y-b)))).sort((a,b)=>a-b)
@@ -441,8 +610,6 @@ async function coordinate(problem){
  if(!rows.length){postMessage({type:'infeasible',all});return}
  // Retain only completed work. Pending groups are rebuilt from verified
  // incumbents. Unreturned worker messages cannot change a checkpoint.
- const identity=JSON.stringify([nodes,problem.bases,winds,pins,lam,problem.mode])
- const previous=problem.resume&&checkpoint?.identity===identity?checkpoint:null
  if(previous){
   for(let j=0;j<rows.length;j++){
    const a=rows[j]
@@ -474,20 +641,24 @@ async function coordinate(problem){
   area+=prevGap*(seconds-stamp);stamp=seconds
   if(Number.isFinite(ub)&&firstFeasible===null)firstFeasible=seconds
   prevGap=Number.isFinite(ub)?Math.max(0,1-lb/ub):1
-  postMessage({type,firstFeasible,area,elapsed:(now-start)/1000,lb,ub:Number.isFinite(ub)?ub:null,z:best?.z,leader:leader.z,
+  const usedTotal=used+(now-start)/1000
+  postMessage({type,firstFeasible,area,elapsed:(now-start)/1000,budget,usedTotal,remaining:Math.max(0,MAX_SOLVE_SECONDS-usedTotal),lb,ub:Number.isFinite(ub)?ub:null,z:best?.z,leader:leader.z,
    all,feasible:rows.length,cuts,complete,covered,dispatch,states,gains,bp,median,solution:type==='done'&&best?
    {z:best.z,plans:best.plans,loss:best.loss,ub,lb}:null})
  }
+ const pool=makeCutPool(n,p.length,problem.mode,bp,previous?.pool)
+ const elite=makeElitePool(p,lam,problem.mode,bp,rows,previous?.elite)
  let timer
  finish=()=>{
   if(done)return
   done=true;clearTimeout(timer);workers.forEach(w=>w.terminate());workers=[]
-  if(problem.keep)checkpoint={identity,bounds:rows.map(a=>a.low),plans:new Map(rows.filter(a=>a.plans?.every(Boolean)).map(a=>[a.z.join(),a.plans])),savedTrees,cache}
+  if(problem.keep&&used+(performance.now()-start)/1000<MAX_SOLVE_SECONDS-.5)checkpoint={identity,elite:elite.save(),pool:pool.save(),bounds:rows.map(a=>a.low),plans:new Map(rows.filter(a=>a.plans?.every(Boolean)).map(a=>[a.z.join(),a.plans])),savedTrees,cache}
+  if(checkpoint)checkpoint.used=used+(performance.now()-start)/1000
   update(true,'done')
  }
  timer=setTimeout(finish,Math.max(0,deadline-performance.now()))
  update(true)
- const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=elite1')).arrayBuffer())
+ const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=memory1')).arrayBuffer())
  if(done)return
  const layouts=Int32Array.from(rows.flatMap(a=>a.z))
  const projected=problem.mode==='noSubset'?[]:Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
@@ -527,7 +698,6 @@ async function coordinate(problem){
   row.queue=Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
   return row
  }
- const elite=[]
  const multi=problem.mode!=='single',flow=[0,0]
  let building=best?null:begin(),second=null,turn=0
  function account(t,oldLB,oldUB){
@@ -655,9 +825,9 @@ async function coordinate(problem){
       dual:role?(warm.get(key)||cache.get(o)):null,plan:role?null:row.plans[o],serial:o+100*visits}
    }
   }
-  if(!role&&chosen&&elite.length>1&&chosen.visits%3===1){
-   const donor=elite[1+Math.floor(chosen.visits/3)%(elite.length-1)]
-   const trial=crossDuty(mats[chosen.o],row.z,n,chosen.plan,donor.plans[chosen.o],chosen.o+chosen.visits)
+  if(!role&&chosen&&chosen.visits%3===1){
+   const donor=elite.donor(row,chosen.o,chosen.visits,q[chosen.o]>0)
+   const trial=donor&&crossDuty(mats[chosen.o],row.z,n,chosen.plan,donor.plans[chosen.o],chosen.o+chosen.visits)
    if(trial){chosen.plan=trial;bp.crosses++}
   }
   return chosen
@@ -691,17 +861,11 @@ async function coordinate(problem){
    row.bound=risk(row.low,p,lam);lower()
   }
   if(kind==='price'){
-   const {coef,constant,dual}=res;warm.set(key,dual);cache.set(o,dual)
+   const {dual}=res;warm.set(key,dual);cache.set(o,dual)
    const before=row.low[o]
-   for(const a of rows){
-    const z=a.z
-    const v=constant+coef[z[0]]+coef[12+z[1]]+coef[24+z[2]]+coef[36+z[3]]
-    if(v>a.low[o]){
-     if(a.loss)check(v<=a.loss[o]+1e-7,'共享割超过可行损失')
-     a.low[o]=v;a.bound=risk(a.low,p,lam)
-    }
-   }
+   const improved=pool.apply(o,res,rows,p,lam)
    cuts++;local=t.weight*(row.low[o]-before);lower()
+   pool.remember(o,res,improved,lb-oldLB,t,performance.now()-t.start)
   }else{
    for(let j=0;j<p.length;j++){
     if(kind==='route'&&j!==o)continue
@@ -718,13 +882,7 @@ async function coordinate(problem){
     if(row===building){complete++;building=second;second=null}
     else if(row===second){complete++;second=null}
     const value=risk(row.loss,p,lam)
-    if(problem.mode!=='noElite'){
-     row.eliteCost=value
-     if(!elite.includes(row))elite.push(row)
-     elite.sort((a,b)=>a.eliteCost-b.eliteCost)
-     if(elite.length>6)elite.pop()
-     bp.eliteSize=elite.length
-    }
+    elite.accept(row,value)
     if(value<ub){best=row;ub=value}
    }
   }
@@ -738,19 +896,21 @@ async function coordinate(problem){
   if(done)return
   if(performance.now()>=deadline||ub-lb<=1e-7)return finish()
   workers.forEach((w,i)=>{
-   if(!w.ready||w.task)return
+   if(done||!w.ready||w.task)return
    const task=pick();if(!task)return
-   const {row,o,kind,key,visits,depth,serial,dual,plan}=task
+   if(performance.now()>=deadline)return finish()
+   const {row,o,kind,key,visits,depth,serial,plan}=task
+   const dual=kind==='price'||kind==='branch'?pool.seed(o,row,task.dual,key,visits,kind==='branch'):task.dual
    if(key){pending.add(key);attempts.set(key,visits+1)}
    dispatch++;task.start=performance.now();w.task=task
    Object.assign(states[i],{kind,o,z:row.z,depth})
    w.postMessage({kind,o,z:row.z,depth,serial,dual,plan,state:task.state,layouts:task.targets?Int32Array.from(task.targets.flatMap(i=>rows[i].z)):kind==='tree'||kind==='subset'?layouts:null})
   })
-  update()
+  if(!done)update()
  }
  function abort(e){if(!done){done=true;clearTimeout(timer);workers.forEach(w=>w.terminate());fail(e)}}
  for(let i=0;i<3;i++){
-  const w=new Worker('solver.js?v=elite1')
+  const w=new Worker('solver.js?v=memory1')
   workers.push(w);states.push({kind:'init',count:0})
   w.onerror=abort
   w.onmessage=({data})=>{

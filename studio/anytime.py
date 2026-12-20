@@ -63,7 +63,7 @@ def commit(m,plans,dual,c,j,r):
                 assert v+1e-7>=m.theta[i,h]
     return gain,m.optimize()
 
-def solve(args,emit=lambda x:None,lanes=1):
+def solve(args,emit=lambda x:None,lanes=1,deadline=None):
     tic=clock();mode=args['mode'];seconds=args['seconds'];lam=args['lam']
     repair=mode=="repair5"
     assert (repair or mode in V4) and 0<seconds<=300 and lam in (0,.5)
@@ -82,9 +82,13 @@ def solve(args,emit=lambda x:None,lanes=1):
         for _ in range(lanes):
             a,d=ctx.Pipe();proc=ctx.Process(target=worker,args=(d,c,repair))
             proc.start();procs.append(proc);pipes.append(a);d.close()
-        for a in pipes:assert a.recv()
+        for a in pipes:
+            if deadline is not None and not a.poll(max(0.,deadline-clock())):
+                raise TimeoutError('interactive preparation timeout')
+            assert a.recv()
         log(0.,[])
         start=clock();stop=start+seconds-min(.35,.05*seconds)
+        if deadline is not None:stop=min(stop,deadline)
         while clock()<stop and s['ub']-s['lb']>1e-6:
             for a in pipes:
                 if a in busy:continue

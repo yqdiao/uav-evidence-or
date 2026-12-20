@@ -39,18 +39,20 @@ files['/adaptive/map.json']=('adaptive/map.json','application/json')
 files['/adaptive/results.csv']=('adaptive/results.csv','text/csv')
 files['/phase/map.json']=('phase/map.json','application/json')
 files['/phase/results.csv']=('phase/results.csv','text/csv')
-for name in ('index.html','map/view.js','map/style.css','map/buildings.json','map/ground.json','map/cases.json','map/photos.json'):
+for name in ('index.html','map/view.js','map/style.css','map/buildings.json','map/ground.json','map/cases.json','map/photos.json',
+             'map/held.json','map/joint.json','map/portfolio.json','map/elite.json','map/audit.json','map/solver_audit.js','map/highs.js'):
     files['/scene/'+name]=('../docs/'+name,{'json':'application/json','html':'text/html','css':'text/css','js':'text/javascript'}[name.split('.')[-1]])
 for item in (STATIC.parent/'docs/map/deployments').glob('*.json'):
     files['/scene/map/deployments/'+item.name]=('../docs/map/deployments/'+item.name,'application/json')
 files['/scene/map/solver.js']=('../docs/map/solver.js','text/javascript')
 files['/scene/map/kernel.wasm']=('../docs/map/kernel.wasm','application/wasm')
+files['/scene/map/highs.wasm']=('../docs/map/highs.wasm','application/wasm')
 guard=threading.Lock()
 class Handler(BaseHTTPRequestHandler):
     def reply(self,obj,code=200,mime='application/json'):
         data=obj if isinstance(obj,bytes) else json.dumps(obj,ensure_ascii=False,allow_nan=False).encode()
         self.send_response(code)
-        self.send_header('Content-Type',mime+'; charset=utf-8')
+        self.send_header('Content-Type',mime if mime=='application/wasm' else mime+'; charset=utf-8')
         self.send_header('Content-Length',str(len(data)))
         self.send_header('X-Frame-Options','DENY')
         self.send_header('Cache-Control','no-store')
@@ -71,7 +73,8 @@ class Handler(BaseHTTPRequestHandler):
         if urlsplit(self.path).path=='/fleet':return self.reply((STATIC/'field.html').read_bytes(),200,'text/html')
         if urlsplit(self.path).path=='/scene/':
             return self.reply((STATIC.parent/'docs/index.html').read_bytes(),200,'text/html')
-        if urlsplit(self.path).path in ('/scene/map/view.js','/scene/map/style.css'):
+        if urlsplit(self.path).path in ('/scene/map/view.js','/scene/map/style.css','/scene/map/solver.js','/scene/map/solver_audit.js',
+                                       '/scene/map/kernel.wasm','/scene/map/highs.js','/scene/map/highs.wasm'):
             name,mime=files[urlsplit(self.path).path]
             return self.reply((STATIC/name).read_bytes(),200,mime)
         if self.path in files:
@@ -96,7 +99,8 @@ class Handler(BaseHTTPRequestHandler):
             args=json.loads(self.rfile.read(size))
             if self.path=='/cooperate':
                 import cooperative
-                if (args.get('seconds') not in (4,15,60,300) or args.get('mode') not in cooperative.MODES
+                if (type(args.get('seconds')) is not int or args['seconds'] not in cooperative.INTERACTIVE_SECONDS
+                    or args.get('mode') not in cooperative.INTERACTIVE_MODES
                     or args.get('lam') not in (0,.5) or args.get('seed') not in (*cooperative.LAYOUT6,*cooperative.LAYOUT4,*cooperative.NEW_SEEDS,*cooperative.SEEDS,*cooperative.pf.run.SEEDS)
                     or ((args['seed'] in (*cooperative.LAYOUT6,*cooperative.LAYOUT4) or args['mode'] in ('ref6','search6')) and args.get('n')!=100) or args.get('n') not in cooperative.SIZES):return self.reply(dict(error='参数无效'),400)
                 self.send_response(200)

@@ -1,5 +1,6 @@
 """Reference and feedback strategies under matched process and CPU caps."""
 from confirm_init import ROOT,SEEDS,save,read
+from cooperative import INTERACTIVE_SEARCH_CAP
 from memory6 import load,price,mats,oracle
 from anytime import clock,mp,wait,collections,engine,pf,repair5,move,np,checkpoint,tail,score,policy,time
 from anytime import prepare,commit,verify
@@ -36,28 +37,39 @@ def work(ch,c):
             ans=dict(dual=a['dual'],coef=a['coef'])
         ch.send((ans,cpu()-t))
 
-def solve6(args,emit=lambda x:None,lanes=1):
+def solve6(args,emit=lambda x:None,lanes=1,interactive=False):
     tic=clock();mode=args['mode'];seconds=args['seconds'];lam=args['lam']
-    assert mode in MODES and 0<seconds<=300 and lam in (0,.5) and args['n']==100
-    new=mode=='search6'
+    paired=mode=='dual'
+    if paired or interactive:
+        if not 0 < seconds <= 120:raise ValueError('interactive limit is 120 seconds')
+    assert (paired or mode in MODES and args['n']==100) and 0<seconds<=300 and lam in (0,.5)
+    new=mode=='search6' or paired
     c,b,name,digest=checkpoint(args['seed'],args['n'])
     sha=pf.canonical_hash(c);emit(dict(type='loading',sha=sha))
     m,plans,dual=prepare(c,b,lam)
     p=np.array(m.p);s=initial=m.optimize()
+    if paired:
+        from dual_memory import DualMemory
+        memory=DualMemory(m,plans,b)
     ctx=mp.get_context('spawn');pipes=[];procs=[]
     busy={};trace=[];updates=[];rates=dict(LB=0.,UB=0.);cost={}
     visits=collections.Counter();stale=collections.Counter();seen=set();skips=0
     N=0;last=dict(UB=0,LB=0);used=0.
     def log(t,jobs):
         row=dict(t=t,lb=s['lb'],ub=s['ub'],gap=max(0,1-s['lb']/s['ub']),best=m.homes[s['best']],rates=rates.copy(),jobs=jobs,cpu=used)
+        if paired:row['memory']=memory.summary()
         trace.append(row);emit(dict(type='step',**row))
     try:
         for _ in range(lanes):
             a,d=ctx.Pipe();proc=ctx.Process(target=work,args=(d,c))
             proc.start();procs.append(proc);pipes.append(a);d.close()
-        for a in pipes:assert a.recv()
+        for a in pipes:
+            if (interactive or paired) and not a.poll(max(0.,tic+INTERACTIVE_SEARCH_CAP-clock())):
+                raise TimeoutError('workers did not start within the interactive deadline')
+            assert a.recv()
         log(0.,[])
         parent=cpu();start=clock();stop=start+seconds-min(.35,.05*seconds)
+        if interactive or paired:stop=min(stop,tic+INTERACTIVE_SEARCH_CAP)
         while clock()<stop and s['ub']-s['lb']>1e-6:
             for a in pipes:
                 if a in busy:continue
@@ -70,7 +82,10 @@ def solve6(args,emit=lambda x:None,lanes=1):
                 last[role]=N;N+=1
                 i=s['master'] if role=='LB' else s['best']
                 others=[]
-                if new and role=='UB':
+                if paired and role=='UB':
+                    i=memory.target(last.get('route',0))
+                    last['route']=last.get('route',0)+1
+                elif new and role=='UB':
                     top=sorted(m.upper,key=lambda k:score(m.upper[k],m.p,*m.risk)['value'])[:3]
                     if last.get('route',0)%5==3:i=top[min(1,len(top)-1)]
                     last['route']=last.get('route',0)+1
@@ -106,19 +121,22 @@ def solve6(args,emit=lambda x:None,lanes=1):
                 mult=min(mult,max(.35,(stop-clock())/max(.01,cost.get(role,.5))))
                 depth=max(1,int((6 if role=='UB' else 96)*mult))
                 width=0
+                u=dual[i,o]
+                if paired and role=='LB':u=memory.pricing_start(i,o,u,v)
                 if new and role=='LB':
                     depth=max(8,int((68 if v==0 else 15)*mult))
                     width=5 if v==0 else 7
-                    key=(i,o,width,depth,tuple(dual[i,o]))
+                    key=(i,o,width,depth,tuple(u))
                     if key in seen:
                         skips+=1;stale[role,i,o]=2
                         continue
                     seen.add(key)
                 if new and role=='UB':
-                    others=[plans[k,o] for k in top if k!=i]
+                    others=memory.donors(i,o,last['route']) if paired else [plans[k,o] for k in top if k!=i]
                     if v%3==2:depth*=2
                 j=dict(i=i,z=m.homes[i],o=o,q=float(q[o]),depth=depth,role=role,visit=v,width=width,phase=phase)
-                busy[a]=(j,clock());a.send((j,dual[i,o],plans[i,o],m.upper[i][o],others))
+                if paired:j.update(warmStart=u is not dual[i,o],donors=len(others))
+                busy[a]=(j,clock());a.send((j,u,plans[i,o],m.upper[i][o],others))
                 emit(dict(type='dispatch',jobs=[x[0] for x in busy.values()]))
             if not busy:
                 if new and role=='LB' and pick is None:break
@@ -128,7 +146,15 @@ def solve6(args,emit=lambda x:None,lanes=1):
             a=ready[0];j,then=busy.pop(a);r,spent=a.recv()
             used+=spent
             if used>seconds*lanes:break
+            if paired:
+                if j['role']=='UB':old=memory.snapshot(j['i'])
+                else:old=m.theta[:,j['o']].copy()
             gain,newstate=commit(m,plans,dual,c,j,r)
+            if paired:
+                memory.stats['warmStarts']+=int(j['warmStart'])
+                memory.stats['donors']+=j['donors']
+                if j['role']=='UB':memory.archive(j['i'],old)
+                else:memory.record_cut(j['o'],r,c['n'],old,newstate['lb']-s['lb'])
             role=j['role'];dt=clock()-then
             key=(role,j['i'],j['o'])
             stale[key]=stale[key]+1 if gain<1e-5 else 0
@@ -145,9 +171,12 @@ def solve6(args,emit=lambda x:None,lanes=1):
         for a in pipes:a.close()
     assert elapsed<=seconds
     stamp=m.milp();out=policy(m,plans,c,lam)
-    return dict(**args,sha=sha,checksum=digest,checkpoint=name,trace=trace,initial=initial,updates=updates,
+    result=dict(**args,sha=sha,checksum=digest,checkpoint=name,trace=trace,initial=initial,updates=updates,
                 policy=out,elapsed=elapsed,setup=start-tic,wall=clock()-tic,master=stamp,lanes=lanes,
                 coordinator_cpu=parent,worker_cpu=used,duplicates_skipped=skips,retired=sum(k[0]=='LB' and (v>=5 or stale[k]>=2) for k,v in visits.items()))
+
+    if paired:result['memory']=memory.summary()
+    return result
 
 def lane(k):
     assert SEEDS==(360007,420001,480013,540041) and ROOT.name=='confirm'

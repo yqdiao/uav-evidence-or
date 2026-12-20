@@ -31,19 +31,38 @@ function updateArrival(){
  if(index<0||!$('autoPhoto').checked){$('popup').hidden=true;$('point').value='';return}
  $('point').value=index;showReport(index,true)
 }
+// Draw the same height classes in the oblique overview and follow camera.
+// Only the roof colour encodes height. Side tones are fixed in world space.
+const cityPaint={
+ land:'#F1EFE8',water:'#AFD8EB',park:'#BBDAC2',coast:'#84B6CC',
+ roofs:['#E9D8AF','#9FC9BB','#70A9C7','#817FB6','#E1E6E7']
+}
+const wallTones=cityPaint.roofs.map(hex=>{
+ const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))
+ return Array.from({length:17},(_,i)=>{
+  const light=.50+i*.025
+  return 'rgb('+rgb.map((v,k)=>Math.round(v*light+[32,58,88][k]*(1-light))).join(',')+')'
+ })
+})
 function makeGround(){
  // Precompute a metric texture. Draw one depth strip at a time in the moving view.
  world=document.createElement('canvas');world.width=2900;world.height=3500
- ctx=world.getContext('2d');ctx.fillStyle='#699eaf';ctx.fillRect(0,0,2900,3500)
+ ctx=world.getContext('2d');ctx.fillStyle=cityPaint.water;ctx.fillRect(0,0,2900,3500)
  const uv=([x,y])=>[(x+2700)/4,(5200-y)/4]
- for(const ring of land)path(ring.map(uv),'#d2d1bc')
- for(const [key,fill,stroke,width] of [['green','#719b78'],['water','#699eaf'],['minor',null,'#b4b5aa',3],['minor',null,'#eeede3',1.6],['major',null,'#8c9899',5],['major',null,'#f6eed7',3.6],['major',null,'#baa784',.45]]){
+ for(const ring of land)path(ring.map(uv),cityPaint.land)
+ for(const [key,fill,stroke,width] of [['green',cityPaint.park],['water',cityPaint.water],['coast',null,cityPaint.coast,1.4],['minor',null,'#D0CEC4',3],['minor',null,'#FFFFFF',2],['major',null,'#BFBDB0',5.5],['major',null,'#FFF8DD',4.2],['major',null,'#D3B77D',.4]]){
   for(const ring of ground[key])path(ring.map(uv),fill,stroke,width)
  }
  facades=blocks.map(([x,y,h,ring])=>{
   let area=0
   ring.forEach(([u,v],i)=>{const [a,b]=ring[(i+1)%ring.length];area+=u*b-a*v})
-  return {x,y,h:Math.abs(h)||8,ring:area<0?ring.slice().reverse():ring,tone:Math.abs(x+y)%4}
+  if(area<0)ring=ring.slice().reverse()
+  const height=Math.abs(h)||8
+  const light=ring.map(([u,v],j)=>{
+   const next=ring[(j+1)%ring.length],dx=next[0]-u,dy=next[1]-v
+   return Math.round(8-8*(.83*dy+.55*dx)/Math.max(1,Math.hypot(dx,dy)))
+  })
+  return {x,y,h:height,ring,light,tone:height<15?0:height<30?1:height<60?2:3}
  })
 }
 function chase(){
@@ -65,7 +84,7 @@ function chase(){
   return [W/2+f*(dx*C-dy*S)/Math.max(1,d),center+f*(z0*cs-t*sn)/Math.max(1,d),d]
  }
  const sky=ctx.createLinearGradient(0,0,0,H)
- sky.addColorStop(0,'#78b0d4');sky.addColorStop(.24,'#d4e4e7');sky.addColorStop(.5,'#83aab5');sky.addColorStop(1,'#5b91a1')
+ sky.addColorStop(0,'#8BBFE2');sky.addColorStop(.20,'#E1F0F7');sky.addColorStop(.48,cityPaint.water);sky.addColorStop(1,cityPaint.water)
  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H)
  const horizon=center-f*sn/cs
  // Texture-to-screen affine transformation per horizontal strip.
@@ -87,18 +106,17 @@ function chase(){
  }
  near.sort((a,b)=>b[0]-a[0])
  for(const [t,b] of near)if(t<920){
-  path(b.ring.map(([u,v])=>view([u+b.h*.46,v-b.h*.31])),'#263f5436')
+  path(b.ring.map(([u,v])=>view([u+b.h*.46,v-b.h*.31])),'#30465C35')
  }
- const roof=['#e1ddce','#e7e6de','#cad4d5','#ddd3c7']
+ const colored=$('heightColors')?.checked!==false
  for(const [t,b] of near){
-  const top=b.ring.map(v=>view(v,b.h)),foot=b.ring.map(v=>view(v))
+  const top=b.ring.map(v=>view(v,b.h)),foot=b.ring.map(v=>view(v)),tone=colored?b.tone:4
   if(top.some(v=>v[2]<10))continue
   for(let j=0;j<top.length;j++){
    const l=(j+1)%top.length,A=top[j],B=top[l],D=foot[j],E=foot[l]
    if((B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0])<=0)continue
    const dx=b.ring[l][0]-b.ring[j][0],dy=b.ring[l][1]-b.ring[j][1]
-   const lit=(dy*.85+dx*.52)/Math.max(1,Math.hypot(dx,dy)),v=Math.round(157+lit*39+b.tone*4)
-   path([A,B,E,D],'rgb('+v+','+(v+9)+','+(v+12)+')')
+   path([A,B,E,D],wallTones[tone][b.light[j]])
    const n=Math.floor(b.h/3.4),len=Math.hypot(dx,dy)
    if(n>1&&Math.abs(B[0]-A[0])>5&&t<720&&len>3){
     const floors=Math.min(n,Math.ceil(Math.abs(D[1]-A[1])/3))
@@ -108,7 +126,7 @@ function chase(){
      ctx.moveTo(A[0]+u*(D[0]-A[0]),A[1]+u*(D[1]-A[1]))
      ctx.lineTo(B[0]+u*(E[0]-B[0]),B[1]+u*(E[1]-B[1]))
     }
-    ctx.lineWidth=Math.min(4,Math.abs(D[1]-A[1])/floors*.48);ctx.strokeStyle='#26465b9e';ctx.stroke()
+    ctx.lineWidth=Math.min(4,Math.abs(D[1]-A[1])/floors*.48);ctx.strokeStyle='#1F395E77';ctx.stroke()
     if(t<420&&len>6){
      ctx.beginPath()
      for(let m=1;m<len/4;m++){
@@ -116,14 +134,14 @@ function chase(){
       ctx.moveTo(A[0]+u*(B[0]-A[0]),A[1]+u*(B[1]-A[1]))
       ctx.lineTo(D[0]+u*(E[0]-D[0]),D[1]+u*(E[1]-D[1]))
      }
-     ctx.strokeStyle='#e5e4d8ae';ctx.lineWidth=1;ctx.stroke()
+     ctx.strokeStyle='#F0F7F99A';ctx.lineWidth=1;ctx.stroke()
     }
    }
   }
-  path(top,roof[b.tone],t<550?'#ffffffae':null,.7)
+  if(b.h<eye)path(top,cityPaint.roofs[tone],t<650?'#FFFFFFAB':null,.75)
  }
  const haze=ctx.createLinearGradient(0,0,0,H)
- haze.addColorStop(0,'#deebf1cf');haze.addColorStop(.44,'#dce8ef22');haze.addColorStop(1,'#ffffff00')
+ haze.addColorStop(0,'#EDF6F9CD');haze.addColorStop(.38,'#E3EFF512');haze.addColorStop(1,'#FFFFFF00')
  ctx.fillStyle=haze;ctx.fillRect(0,0,W,H)
  const color=colors[pilot],height=115*range
  const origin=view([x,y],height),groundPos=view([x,y])
@@ -193,9 +211,11 @@ function baseLayer(){
  }
  data.bases.forEach((v,i)=>{
   const [x,y]=proj(v),k=r.z.indexOf(i)
-  ctx.fillStyle=required.includes(i)?'#ffbe46':'white'
-  ctx.fillRect(x-17,y-13,34,26);ctx.fillStyle=k>=0?colors[k]:'#3b5365'
-  ctx.fillRect(x-14,y-10,28,20);ctx.fillStyle='white';ctx.fillText('B'+(i+1),x,y+4)
+  ctx.fillStyle=required.includes(i)?'#f9ad24':'white'
+  ctx.shadowColor='#17485A65';ctx.shadowBlur=7;ctx.shadowOffsetY=2
+  ctx.beginPath();ctx.roundRect(x-17,y-13,34,26,6);ctx.fill()
+  ctx.shadowBlur=ctx.shadowOffsetY=0;ctx.fillStyle=k>=0?colors[k]:'#25455b'
+  ctx.beginPath();ctx.roundRect(x-14,y-10,28,20,4);ctx.fill();ctx.fillStyle='white';ctx.fillText('B'+(i+1),x,y+4)
  })
 }
 function toggleBase(i){
@@ -207,9 +227,10 @@ function toggleBase(i){
 }
 function shortlist(){
  if(!c||running)return
- const choices=pool.filter(includesSites)
+ const choices=pool.filter(includesSites);$('actions').hidden=!choices.length
  $('deployment').replaceChildren(...choices.map((v,i)=>new Option((i+1)+'　'+v.z.map(x=>'B'+(x+1)).join(' / ')+'　'+v.ub.toFixed(3),pool.indexOf(v))))
- $('note').textContent='已锁定 '+(required.map(i=>'B'+(i+1)).join('、')||'0 处')+' · '+(choices.length?choices.length+' 个归档方案，彩色为预选。':'无匹配归档，请在线计算。')
+ $('pinCount').textContent=required.length+' / 4 已锁定'
+ $('note').textContent=(required.length?'已锁定 '+required.map(i=>'B'+(i+1)).join('、')+'。':'留空自动选址。')+(choices.length?'彩色为归档预览。':'无匹配归档，可在线求解。')
  $('confirm').disabled=!choices.length
  $('archive').hidden=!choices.length
  $('solve').disabled=false
@@ -223,19 +244,19 @@ function choose(v){
  $('stats').innerHTML=!v.z.length?'等待在线求解':[[v.lb!=null?'条件下界':'全局下界',L.toFixed(3)],['方案上界',v.ub.toFixed(3)],['间隙',((1-L/v.ub)*100).toFixed(2)+'%']].map(([s,x])=>'<div>'+s+'<b>'+x+'</b></div>').join('')
  $('sites').replaceChildren(...data.bases.map((_,i)=>{
   const k=v.z.indexOf(i),b=document.createElement('button');b.textContent='B'+(i+1)+(k>=0?' · '+tags[k]:'')
-  b.onclick=()=>toggleBase(i);b.style.background=k>=0?colors[k]:'white';b.style.color=k>=0?'white':'#193646'
+  b.title=(required.includes(i)?'解除锁定 ':'锁定 ')+'B'+(i+1);b.onclick=()=>toggleBase(i);b.style.background=k>=0?colors[k]:'white';b.style.color=k>=0?'white':'#193646'
   b.setAttribute('aria-pressed',String(required.includes(i)));return b
  }))
  schedule()
 }
 function prepare(){
  parked?.terminate();parked=null;$('extend').hidden=true
- stage=1;stop();follow(-1);reset();display("two");required=[];elapsed=0
+ stage=1;stop();follow(-1);reset();display(mode==='two'?'two':'three');required=[];elapsed=0
  $('wind').disabled=true;document.body.classList.add('planning')
- $('stageTitle').textContent='01　选择基地与驻机'
- $('hint').textContent='12 个候选基地 · 锁定后在线求解或回放归档'
+ $('stageTitle').textContent='基地部署'
+ $('hint').textContent='12 处候选基地　/　4 架无人机　/　30 个风情景'
  $('review').hidden=true
- $('confirm').disabled=!pool.length
+ $('confirm').disabled=!pool.length;panel.scrollTop=0
  if(c)shortlist()
 }
 $('deployment').onchange=e=>choose(pool[+e.target.value])
@@ -243,8 +264,8 @@ $('unlock').onclick=()=>{required=[];shortlist()}
 $('back').onclick=prepare
 $('confirm').onclick=()=>enterFlight(false)
 function enterFlight(auto){
- stage=2;document.body.classList.remove('planning');$('wind').disabled=false
- $('stageTitle').textContent='02　风情景巡检'
+ stage=2;document.body.classList.remove('planning');$('wind').disabled=false;reset()
+ $('stageTitle').textContent='风情景巡检'
  display('split');loadRoute();follow(0);panel.scrollTop=0
  if(auto)$('play').click()
 }
@@ -273,25 +294,29 @@ function draw(){
 }
 function terrain(el){
  const ocean=ctx.createLinearGradient(0,0,0,H)
- ocean.addColorStop(0,'#9bc7d6');ocean.addColorStop(1,'#c2e2e6')
+ ocean.addColorStop(0,'#9ECDE6');ocean.addColorStop(.56,cityPaint.water);ocean.addColorStop(1,'#C5E7F2')
  ctx.fillStyle=ocean;ctx.fillRect(0,0,W,H)
- for(const ring of land)path(ring.map(v=>proj(v)),'#e7e8df')
- for(const [k,fill,line,width] of [['green','#b3d9c5'],['water','#aed9e7'],['coast',null,'#89b9c8',2],['minor',null,'#fff',Math.min(6,scale*5)],['major',null,'#fffdf4',Math.min(15,scale*12)]]){
+ for(const ring of land)path(ring.map(v=>proj(v)),cityPaint.land)
+ for(const [k,fill,line,width] of [['green',cityPaint.park],['water',cityPaint.water],['coast',null,cityPaint.coast,1.4],['minor',null,'#FFFFFF',Math.min(6,scale*5)],['major',null,'#D0C9B7',Math.min(16,scale*15)],['major',null,'#FFF9E8',Math.min(14,scale*12)]]){
   for(const ring of ground[k])path(ring.map(v=>proj(v)),fill,line,width)
  }
- const seen=[]
- if(el===cn&&$('build').checked)for(const b of blocks){
-  const [x,y]=proj(b)
+ const seen=[],colored=$('heightColors')?.checked!==false
+ if(el===cn&&$('build').checked)for(const b of facades){
+  const [x,y]=proj([b.x,b.y])
   if(x>-180&&x<W+180&&y>-120&&y<H+420*scale)seen.push([y,b])
  }
  seen.sort((a,b)=>a[0]-b[0])
+ for(const [,b] of seen)if(sp>0&&b.h*scale>3){
+  path(b.ring.map(([u,v])=>proj([u+b.h*.46,v-b.h*.31])),'#273E5B2C')
+ }
  for(const [,b] of seen){
-  const roof=b[3].map(v=>proj(v,Math.abs(b[2])||8)),h=(Math.abs(b[2])||8)*sp*scale
-  if(h>1)for(let i=0;i<roof.length;i++){
+  const roof=b.ring.map(v=>proj(v,b.h)),h=b.h*sp*scale,tone=colored?b.tone:4
+  if(h>.5)for(let i=0;i<roof.length;i++){
    const a=roof[i],v=roof[(i+1)%roof.length]
-   path([a,v,[v[0],v[1]+h],[a[0],a[1]+h]],a[1]>v[1]?'#92adbc':'#7996a7')
+   if(a[0]>=v[0])continue
+   path([a,v,[v[0],v[1]+h],[a[0],a[1]+h]],wallTones[tone][b.light[i]])
   }
-  path(roof,b[2]?'#f2f6f7':'#c1d2d9','#a7bbc4',.45)
+  path(roof,cityPaint.roofs[tone],scale>.45?'#FFFFFFAA':'#334D6D46',scale>.45?.65:.3)
  }
  if($('labels').checked&&zoom<3){
   ctx.font='600 13px sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#ffffffed';ctx.fillStyle='#284759'
@@ -349,13 +374,14 @@ function paint(){
 }
 function render(){
  if(stage===1){
+  $('north').querySelector('svg').style.transform='rotate('+(-angle)+'rad)'
   if(dots&&r)for(const el of [side,cn])if(!el.hidden){setCamera(el);clear(el);baseLayer()}
   return
  }
  if(!legs)return
  if(pilot>=0)updateArrival()
  for(const el of [side,cn])if(!el.hidden){setCamera(el);clear(el);if(el===cn&&pilot>=0)chase();else paint()}
- $('north').style.transform='rotate('+(-angle)+'rad)'
+ $('north').querySelector('svg').style.transform='rotate('+(-angle)+'rad)'
  $('clock').textContent=clock(elapsed);$('time').value=elapsed
  $('count').textContent=dots.filter(d=>d.t<=elapsed).length+' / '+c.n+' 已到达'
  legs.forEach((route,k)=>{
@@ -384,7 +410,7 @@ $('time').oninput=e=>{stop();elapsed=+e.target.value;render()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 function reset(){
  if(pilot>=0)follow(-1)
- $('flat').textContent='俯视';zoom=1;angle=0;pitch=.88;cx=3050;cy=-1610;focus=selected=-1;$('point').value=''
+ highlightZone(-1);$('flat').textContent='俯视';zoom=1;angle=0;pitch=.88;cx=3050;cy=-1610;focus=selected=-1;$('point').value=''
  $('popup').hidden=true;panel.classList.remove('open')
  document.querySelectorAll('#fleet button').forEach((b,k)=>b.setAttribute('aria-pressed','false'));schedule()
 }
@@ -442,14 +468,14 @@ function buildFlight(c,r,j,w,bases){
 async function load(){
  const oldSeed=$('seed').value
  const seeds=new Set(data.cases.filter(v=>v.n===+$('n').value).map(v=>v.seed))
- $('seed').replaceChildren(...Array.from(seeds,i=>new Option(i+ (data.cases.some(x=>x.seed===i&&x.elite)?' · 精英池独立':data.cases.some(x=>x.seed===i&&x.portfolio)?' · 多部署独立':data.cases.some(x=>x.seed===i&&x.joint)?' · 新独立':data.cases.some(x=>x.seed===i&&x.held)?' · 独立':' '),i)))
+ $('seed').replaceChildren(...Array.from(seeds,i=>new Option(i+ (data.cases.some(x=>x.seed===i&&x.audit)?' · 双池验证集':data.cases.some(x=>x.seed===i&&x.elite)?' · 双池开发集':data.cases.some(x=>x.seed===i&&x.portfolio)?' · 多部署独立':data.cases.some(x=>x.seed===i&&x.joint)?' · 新独立':data.cases.some(x=>x.seed===i&&x.held)?' · 独立':' '),i)))
  if(seeds.has(+oldSeed))$('seed').value=oldSeed
  const ticket=++generation;pool=[];prepare();$('note').textContent='正在核对部署档案…';$('sites').replaceChildren();$('deployment').replaceChildren();$('stats').replaceChildren();dots=null
  stop();elapsed=0
  c=data.cases.find(x=>x.n===+$('n').value&&x.design===$('design').value&&x.seed===+$('seed').value)
  dots=c.nodes.map(n=>({xy:point(n)}));r={z:[]};shortlist();schedule()
  try{
-  if(c.held){$('note').textContent='独立布点 · 仅在线计算，请按需锁定基地。';return}
+  if(c.held){$('note').textContent=(c.elite?'开发集':'独立布点')+' · 可锁定基地或留空自动选址。';return}
   const obj=await fetch('map/deployments/'+c.design+'_'+c.seed+'_'+c.n+'.json').then(res=>res.json())
   if(ticket!==generation||running||stage!==1)return
   if(obj.sha!==c.sha)throw Error('部署版本不匹配')
@@ -458,10 +484,39 @@ async function load(){
   shortlist()
  }catch(e){if(ticket===generation&&!running&&stage===1){pool=[];shortlist();$('note').textContent='归档不可用，仍可在线求解'}}
 }
+// Fractional mass at the 90th percentile mirrors the coordinator's risk().
+function decomposeRisk(loss,weights){
+ if(!loss?.length||loss.length!==weights.length||!loss.every(Number.isFinite))throw Error('风情景损失不完整')
+ const mean=loss.reduce((v,x,i)=>v+weights[i]*x,0)
+ const tail=[]
+ let cvar=0,left=.1
+ for(const o of loss.map((_,i)=>i).sort((i,j)=>loss[j]-loss[i])){
+  const mass=Math.min(weights[o],left)
+  if(mass>1e-12)tail.push({o,mass})
+  cvar+=10*mass*loss[o]
+  left-=mass
+  if(left<=0)break
+ }
+ return {mean,cvar,tail}
+}
+function renderRisk(j){
+ const {mean,cvar,tail}=decomposeRisk(r.loss,data.winds.map(w=>w.p))
+ const active=tail.find(v=>v.o===j),w=data.winds[j]
+ $('riskSplit').textContent='均值 '+mean.toFixed(4)+'　·　CVaR₉₀ '+cvar.toFixed(4)
+ $('riskText').textContent='风 '+(j+1)+' 的损失为 '+r.loss[j].toFixed(4)+(active?'，占尾部 '+(1000*active.mass).toFixed(1)+'%。':'，未计入本次尾部。')+'原概率 '+(100*w.p).toFixed(2)+'%。'+(w.source?.timestamp?' '+w.source.timestamp.slice(0,16)+' UTC。':'')+'下列比例为最坏 10% 中的份额，点击查看航线。'
+ $('tailWinds').replaceChildren(...tail.map(({o,mass})=>{
+  const b=document.createElement('button')
+  b.textContent='风 '+(o+1)+' · '+(1000*mass).toFixed(1)+'%'
+  b.setAttribute('aria-pressed',String(o===j))
+  b.onclick=()=>{$('wind').value=o;$('wind').onchange()}
+  return b
+ }))
+}
 function loadRoute(){
  stop();elapsed=0
  const j=+$('wind').value,w=data.winds[j]
  ;({legs,homes,dots,total}=buildFlight(c,r,j,w,data.bases))
+ renderRisk(j)
  $('time').max=total;$('duration').textContent='/ '+clock(total);$('play').disabled=false
  $('hint').textContent='风速 '+Math.hypot(w.u,w.v).toFixed(1)+' m/s　·　点击圆点查看历史影像'
  $('fleet').replaceChildren(...tags.map((tag,k)=>{
@@ -515,25 +570,44 @@ cn.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))}
 }
 function magnify(m){if(pilot>=0){range=Math.max(.72,Math.min(2,range/m));schedule();return}zoom=Math.min(55,Math.max(.65,zoom*m));schedule()}
 controls(cn);controls(side)
+// Each neighbourhood shortcut centres on a recorded street cluster.
+// Coordinates use the same local metre conversion as the flight simulator.
+const neighbourhoods=[[1480,2030],[3020,-2690],[3450,-3970],[3320,-5730]]
+function highlightZone(zone){
+ for(const b of $('regions').children)b.setAttribute('aria-pressed',String(+b.dataset.zone===zone))
+}
+for(const b of $('regions').children)b.onclick=()=>{
+ const z=+b.dataset.zone
+ reset()
+ if(z<0)return
+ highlightZone(z);display('three')
+ ;[cx,cy]=neighbourhoods[z];zoom=[6.5,7.2,5.9,6.6][z];angle=-.43;pitch=1.02
+ schedule()
+}
+function showLegend(){
+ $('heightColors').disabled=!$('build').checked
+ $('heightLegend').hidden=mode==='two'||!$('build').checked||!$('heightColors').checked
+ $('legend').hidden=stage!==1&&$('heightLegend').hidden
+}
 function display(m){
- if(stage===1&&m==='split')m='two'
+ if(stage===1&&m==='split')m='three'
  if(m==="two"&&pilot>=0)follow(-1)
  mode=m
  for(const id of ['two','three','split'])$(id).setAttribute('aria-pressed',String(m===id))
  $('plane').hidden=side.hidden=m==='three';$('base').hidden=cn.hidden=m==='two'
  $('division').hidden=m!=='split';$('flat').hidden=m==='two'
- cn.parentElement.classList.toggle('dual',m==='split')
+ cn.parentElement.classList.toggle('dual',m==='split');showLegend()
  schedule()
 }
 for(const id of ['two','three','split'])$(id).onclick=()=>display(id)
-for(const id of ['build','labels','tracks'])$(id).onchange=schedule
+for(const id of ['build','labels','tracks','heightColors'])$(id).onchange=()=>{showLegend();schedule()}
 $('options').onclick=()=>panel.classList.toggle('open')
 $('north').onclick=()=>{angle=0;schedule()}
 $('close').onclick=()=>{$('popup').hidden=true;selected=-1;$('point').value='';schedule()}
 document.onkeydown=e=>{if(e.key==='Escape'){$('close').click();panel.classList.remove('open')}}
-Promise.all(['cases','ground','buildings','photos','held','joint','portfolio','elite'].map(k=>fetch('map/'+k+'.json').then(v=>v.json()))).then(a=>{
+Promise.all(['cases','ground','buildings','photos','held','joint','portfolio','elite','audit'].map(k=>fetch('map/'+k+'.json').then(v=>v.json()))).then(a=>{
  ;[data,ground,blocks,images]=a
- data.cases.push(...a[4].cases,...a[5].cases,...a[6].cases,...a[7].cases)
+ data.cases.push(...a[4].cases,...a[5].cases,...a[6].cases,...a[7].cases,...a[8].cases)
  land=[]
  const parts=ground.coast.slice()
  while(parts.length){
@@ -562,56 +636,109 @@ Promise.all(['cases','ground','buildings','photos','held','joint','portfolio','e
   if([...$(k).options].some(o=>o.value===params.get(k)))$(k).value=params.get(k)
   $(k).onchange=k==='wind'?()=>{const current=pilot;loadRoute();follow(current)}:load
  }
+ for(const id of ['strategy','budget']){
+  const v=params.get(id)
+  if(v&&Array.from($(id).options).some(o=>o.value===v))$(id).value=v
+ }
  $('point').onchange=e=>inspect(e.target.value===''?-1:+e.target.value)
  $('reset').onclick=reset;$('flat').onclick=()=>{pitch=pitch?0:.88;$('flat').textContent=pitch?'俯视':'倾斜';schedule()}
  $('left').onclick=()=>{angle-=.35;schedule()};$('right').onclick=()=>{angle+=.35;schedule()}
  $('plus').onclick=()=>magnify(1.6);$('minus').onclick=()=>magnify(.625)
  $('hint').textContent='拖动平移 · 右键拖动旋转倾斜 · 滚轮缩放 · 点选街区'
- load();new ResizeObserver(schedule).observe(cn.parentElement)
+ load()
+ const region=params.get('zone')
+ if(['0','1','2','3'].includes(region))$('regions').querySelector('[data-zone="'+region+'"]').click()
+ new ResizeObserver(schedule).observe(cn.parentElement)
 }).catch(e=>{$('hint').textContent='场景加载失败 · '+e.message})
 
 // No archive or selected realization enters an online optimization problem.
-let parked=null,running=null,historyLog=[],input,finalLog
+let parked=null,running=null,historyLog=[],input,finalLog,guard,priorRounds=[]
+function memoryStats(b){
+ const line=(k,v)=>'<div>'+k+'<b>'+v+'</b></div>'
+ return '<div class="memUpper"><strong>上界 · 精英部署</strong><em>'+b.eliteSize+'</em>'+
+  line('综合 / 尾部',b.eliteBest+' / '+b.eliteRisk)+
+  line('多样 / 历史',b.eliteDiverse+' / '+b.eliteHistory)+line('重组派发',b.crosses)+'</div>'+
+  '<div class="memLower"><strong>下界 · 保留割</strong><em>'+b.cutSize+'</em>'+
+  line('改善局部界',b.cutUseful)+line('抬高全局界',b.cutHits)+line('复用乘子',b.cutReplays)+'</div>'
+}
 const names={subset:'点群投影',branch:'分支定价',tree:'生成树下界',price:'对偶定价',route:'构造路线',exchange:'机间交换',idle:'等待派发',init:'初始化'}
 function freeze(on){
  for(const id of ['n','seed','risk','design','strategy','deployment','unlock','solve','budget','confirm'])$(id).disabled=on
- $('confirm').disabled=on||!pool.some(includesSites)
+ $('confirm').disabled=on||!pool.some(includesSites);document.body.classList.toggle('searching',on)
  $('halt').hidden=!on;$('dismiss').hidden=on
- $('archive').hidden=on||!pool.some(includesSites)
+ $('archive').hidden=on||!pool.some(includesSites);$('actions').hidden=$('archive').hidden
  for(const b of $('sites').children)b.disabled=on
 }
 function shutdown(msg,keep=false){
+ clearTimeout(guard)
  if(keep)parked=running
  else running?.terminate()
  $('extend').hidden=!keep
  running=null;freeze(false)
  $('message').textContent=msg
 }
+// Count busy worker snapshots only. No inferred task duration or CPU quota.
+function workMix(events){
+ let route=0,bound=0
+ for(const e of events){
+  if(e.type==='done')continue
+  for(const s of e.states){
+   if(s.kind==='exchange'||s.kind==='route')route++
+   if(['price','branch','tree','subset'].includes(s.kind))bound++
+  }
+ }
+ const all=route+bound
+ if(!all)return '等待工作线程报告'
+ const u=Math.round(route*100/all)
+ return '<div>路线与重组 '+u+'% <span>定价与下界 '+(100-u)+'%</span></div>'+
+  '<i style="--route:'+u+'%"></i>已采集 '+all+' 个工作线程快照'
+}
 function showSearch(m){
  const gap=m.ub==null?null:Math.max(0,1-m.lb/m.ub)
  const progress={...m,gap};delete progress.solution
  historyLog.push(progress)
  const baseList=z=>z?z.map(x=>'B'+(x+1)).join(' / '):'待认证'
- $('activity').textContent=m.elapsed.toFixed(1)+' / '+input.budget+' 秒　可行驻机 '+m.feasible+' / '+m.all+'　共享割 '+m.cuts
- $('values').innerHTML='<b>下界 '+m.lb.toFixed(4)+'</b><b>上界 '+(m.ub?.toFixed(4)??'—')+'</b><b>间隙 '+(gap===null?'—':(gap*100).toFixed(2)+'%')+'</b>'
+ $('timerBar').max=m.budget;$('timerBar').value=Math.min(m.budget,m.elapsed)
+ $('activity').textContent='本轮 '+m.elapsed.toFixed(1)+' / '+m.budget.toFixed(1)+' 秒 · 累计 '+m.usedTotal.toFixed(1)+' / 120 秒 · 可行驻机 '+m.feasible+' / '+m.all
+ const metric=(text,v)=>'<b>'+text+'<strong>'+v+'</strong></b>'
+ $('values').innerHTML=metric('下界 LB',m.lb.toFixed(4))+metric('上界 UB',m.ub?.toFixed(4)??'—')+metric('相对间隙',gap===null?'—':(gap*100).toFixed(2)+'%')
  const max=Math.max(.01,...historyLog.map(x=>x.ub??x.lb)),min=Math.min(...historyLog.map(x=>x.lb)),span=Math.max(.001,max-min)
- const line=(k,col)=>'<polyline fill="none" stroke="'+col+'" stroke-width="2.4" points="'+historyLog.filter(x=>x[k]!=null).map(x=>(4+330*x.elapsed/input.budget)+','+(79-72*(x[k]-min)/span)).join(' ')+'"/>'
- $('chart').innerHTML='<path d="M3 7H337 M3 43H337 M3 79H337" stroke="#dce8ec" stroke-dasharray="4 3"/>'+line('lb','#00786f')+line('ub','#c65b12')
+ const line=(k,col)=>{
+  const points=historyLog.filter(x=>x[k]!=null)
+  if(!points.length)return ''
+  const x=v=>(5+330*Math.min(v.elapsed/m.budget,1)).toFixed(1),y=v=>(77-70*(v[k]-min)/span).toFixed(1)
+  const d=points.map((v,i)=>i?'H'+x(v)+'V'+y(v):'M'+x(v)+' '+y(v)).join('')
+  return '<path d="'+d+'" stroke="'+col+'" stroke-width="2" fill="none"/><circle cx="'+x(m)+'" cy="'+y(m)+'" r="3" fill="'+col+'"/>'
+ }
+ $('chart').innerHTML='<path d="M5 7H335 M5 42H335 M5 77H335" stroke="#dce8ec" stroke-dasharray="4 3"/>'+line('lb','#00786f')+line('ub','#c65b12')+
+  '<g font-size="10" fill="#5b7180"><text x="5" y="96">0 s</text><text x="170" y="96" text-anchor="middle">'+ +(m.budget/2).toFixed(1)+' s</text><text x="335" y="96" text-anchor="end">'+ +m.budget.toFixed(1)+' s</text></g>'
  const b=m.bp
- if(b)$('bpStats').innerHTML='<span>首次可行 <b>'+(m.firstFeasible==null?'—':m.firstFeasible.toFixed(3)+' s')+'</b></span><span>PDI <b>'+m.area.toFixed(3)+' s</b></span><span>子集行累计 <b>'+b.srcRows+'</b></span><span>ng 加深 <b>'+b.ngDeep+'</b></span><span>双向新列 <b>'+b.joinCols+'</b></span><span>精英部署 <b>'+b.eliteSize+'</b></span><span>重组派发 <b>'+b.crosses+'</b></span><span>LP 增强行累计 <b>'+b.ineq+'</b></span><span>电池定价批次 <b>'+b.battery+'</b></span><span>双部署启动 <b>'+b.parallel+'</b></span><span>成对返航界 <b>'+b.paired+'</b></span><span>联合换点 <b>'+b.joint+'</b></span><span>回收调度 <b>'+b.recycled+'</b></span><span>近邻中位距 <b>'+m.median.toFixed(0)+' m</b></span><span>10 点投影 <b>'+b.p10+'</b></span><span>12 点投影 <b>'+b.p12+'</b></span><span>14 点投影 <b>'+b.p14+'</b></span><span>HiGHS LP <b>'+b.lps+'</b></span><span>分支树续算 <b>'+b.resumes+'</b></span><span>点群投影 <b>'+b.subsets+'</b></span><span>ng 定价 <b>'+b.ng+'</b></span><span>分支节点 <b>'+b.nodes+'</b></span><span>生成树批次 <b>'+b.trees+'</b></span><span>单机定价穷尽 <b>'+b.exact+' / '+b.prices+'</b></span><span>扩展标签 <b>'+b.labels.toLocaleString()+'</b></span>'
- $('agents').innerHTML='<div>主问题　'+baseList(m.leader)+'</div><div>当前最佳　'+baseList(m.z)+'</div>'+m.states.map((s,i)=>'<div>智能体 '+(i+1)+'　'+(names[s.kind]||'等待派发')+(s.o!=null?' · 风 '+(s.o+1)+' · '+s.depth+(s.kind==='branch'?' 节点上限':s.kind==='subset'?' 点':' 轮'):'')+'<small>已完成 '+s.count+'</small></div>').join('')
- $('message').textContent='已完成 '+m.complete+' 个部署的全部 30 个情景。'+(m.ub==null?'首个部署已核验 '+m.covered+' / 30。':(input.mode==='static'?'按固定策略分配任务。':'按尾部风险和界改善率派发任务。'))
- if(m.z){r={z:m.z};schedule()}
+ if(b&&b.cutUnique!=null)$('memoryStats').innerHTML=memoryStats(b)
+ if(b&&b.cutUnique!=null)$('bpStats').innerHTML='<span>定价批次 <b>'+m.cuts+'</b></span><span>重复割 <b>'+b.cutDup+'</b></span><span>不同割 <b>'+b.cutUnique+'</b></span><span>全局增量 <b>'+b.cutLift.toFixed(5)+'</b></span><span>本轮首次可行 <b>'+(m.firstFeasible==null?'—':m.firstFeasible.toFixed(3)+' s')+'</b></span><span>本轮 PDI <b>'+m.area.toFixed(3)+' s</b></span><span>子集行累计 <b>'+b.srcRows+'</b></span><span>ng 加深 <b>'+b.ngDeep+'</b></span><span>双向新列 <b>'+b.joinCols+'</b></span><span>精英部署 <b>'+b.eliteSize+'</b></span><span>重组派发 <b>'+b.crosses+'</b></span><span>LP 增强行累计 <b>'+b.ineq+'</b></span><span>电池定价批次 <b>'+b.battery+'</b></span><span>双部署启动 <b>'+b.parallel+'</b></span><span>成对返航界 <b>'+b.paired+'</b></span><span>联合换点 <b>'+b.joint+'</b></span><span>回收调度 <b>'+b.recycled+'</b></span><span>近邻中位距 <b>'+m.median.toFixed(0)+' m</b></span><span>10 点投影 <b>'+b.p10+'</b></span><span>12 点投影 <b>'+b.p12+'</b></span><span>14 点投影 <b>'+b.p14+'</b></span><span>HiGHS LP <b>'+b.lps+'</b></span><span>分支树续算 <b>'+b.resumes+'</b></span><span>点群投影 <b>'+b.subsets+'</b></span><span>ng 定价 <b>'+b.ng+'</b></span><span>分支节点 <b>'+b.nodes+'</b></span><span>生成树批次 <b>'+b.trees+'</b></span><span>单机定价穷尽 <b>'+b.exact+' / '+b.prices+'</b></span><span>扩展标签 <b>'+b.labels.toLocaleString()+'</b></span>'
+ const first=historyLog.find(x=>x.ub!=null)
+ $('gainReadout').textContent='本轮下界提升 '+(m.lb-historyLog[0].lb).toFixed(4)+'　/　上界下降 '+(first?(first.ub-m.ub).toFixed(4):'—')
+ if($('workDetails').open||m.type==='done')$('assignment').innerHTML=workMix(historyLog)
+ $('agents').innerHTML='<div>主问题　'+baseList(m.leader)+'</div><div>当前最佳　'+baseList(m.z)+'</div>'+m.states.map((s,i)=>'<div>智能体 '+(i+1)+'　'+(m.type==='done'?'已停止':names[s.kind]||'等待派发')+(s.o!=null&&s.kind!=='idle'&&m.type!=='done'?' · 风 '+(s.o+1)+' · '+s.depth+(s.kind==='branch'?' 节点上限':s.kind==='subset'?' 点':' 轮'):'')+'<small>已完成 '+s.count+'</small></div>').join('')
+ $('message').textContent='已完成 '+m.complete+' 个部署的全部 30 个情景。'+(m.ub==null?'首个部署已核验 '+m.covered+' / 30。':(input.mode==='static'?'固定调度对照。':input.mode==='quota'?'常规角色按派发序号交替。':input.mode==='blind'?'按概率排序，关闭尾部优先。':'按尾部风险和界改善率派发任务。'))
+ if(m.z&&String(m.z)!==String(r?.z)){
+  r={z:m.z}
+  Array.from($('sites').children).forEach((b,i)=>{
+   const k=m.z.indexOf(i);b.textContent='B'+(i+1)+(k<0?'':' · '+tags[k]);b.style.background=k<0?'white':colors[k];b.style.color=k<0?'#193646':'white'
+  })
+  schedule()
+ }
  if(m.type!=='done')return
- finalLog={input,events:historyLog,result:m.solution}
+ finalLog={input,events:historyLog,result:m.solution,priorRounds}
  $('downloadLog').hidden=false
- if(!m.solution){shutdown('未取得全情景可行上界，请增加预算。');return}
+ if(!m.solution){shutdown('本次时限内尚未取得全情景可行上界。');return}
  const v=m.solution
  checkOnline(v)
- shutdown(gap<=1e-7?'上下界已在容差内闭合':'已取得可行解，仍有间隙。单机定价穷尽次数不代表全局最优。',gap>1e-7)
+ const more=m.remaining>=.5&&gap>1e-7
+ if(more)$('extend').textContent='续算 '+Math.min(+$('budget').value,m.remaining).toFixed(1)+' 秒'
+ shutdown(gap<=1e-7?'上下界已在容差内闭合':'已取得可行解，仍有间隙。单机定价穷尽次数不代表全局最优。',more)
  choose(v)
  $('runSummary').hidden=false
- $('runSummary').textContent='在线 LBBD · '+m.elapsed.toFixed(2)+' 秒 · '+m.cuts+' 条割 · '+(gap<=1e-7?'界已闭合':'可行解，仍有间隙')
+ $('runSummary').textContent='在线 LBBD · 累计 '+m.usedTotal.toFixed(2)+' 秒 · 本轮 '+m.bp.cutHits+' 批提升全局界 · '+(gap<=1e-7?'界已闭合':'可行解，仍有间隙')
  $('monitor').hidden=true
  $('review').hidden=false
  enterFlight(true)
@@ -619,35 +746,51 @@ function showSearch(m){
 function checkOnline(v){
  if(!input.pins.every(x=>v.z.includes(x))||new Set(v.z).size!==4||v.plans.length!==30)throw Error('部署或情景数不符')
  data.winds.forEach((w,j)=>buildFlight(c,v,j,w,data.bases))
+ const {mean,cvar}=decomposeRisk(v.loss,data.winds.map(w=>w.p))
+ if(!Number.isFinite(v.ub)||Math.abs(mean+input.lam*cvar-v.ub)>1e-7||!Number.isFinite(v.lb)||v.lb>v.ub+1e-7)throw Error('风险目标与优化界不一致')
 }
+$('workDetails').ontoggle=()=>{if($('workDetails').open)$('assignment').innerHTML=workMix(historyLog)}
 $('solve').onclick=()=>startSolve(false)
 $('extend').onclick=()=>{if(parked)startSolve(true)}
 function startSolve(resume){
+ if(running||!c)return
+ const available=resume?historyLog.at(-1)?.remaining:120
+ if(!(available>=.5))return
+ const seconds=Math.min(120,available,+$('budget').value)
+ if(!resume){parked?.terminate();parked=null}
  if(resume){
-  stop();stage=1;follow(-1);display('two');document.body.classList.add('planning')
-  $('stageTitle').textContent='01　续算基地与驻机'
+  stop();stage=1;follow(-1);document.body.classList.add('planning');display('three')
+  $('stageTitle').textContent='部署续算'
   $('wind').disabled=true
  }
  $('extend').hidden=true
- if(running||!c)return
+ $('runSummary').hidden=true
+ priorRounds=resume&&finalLog?[...priorRounds,{input:finalLog.input,events:historyLog}]:[]
  historyLog=[];finalLog=null
- input={mode:resume?input.mode:$('strategy').value,resume,keep:true,sha:c.sha,nodes:c.nodes.map(point),bases:data.bases,winds:data.winds,pins:required.slice(),lam:+$('risk').value*.5,budget:+$('budget').value}
- $('monitor').hidden=false;$('message').textContent='正在加载计算核心并筛选驻机方案…'
- for(const k of ['bpStats','agents','values','activity','chart','stats'])$(k).replaceChildren()
+ input={mode:resume?input.mode:$('strategy').value,resume,keep:true,sha:c.sha,nodes:c.nodes.map(point),bases:data.bases,winds:data.winds,pins:required.slice(),lam:+$('risk').value*.5,budget:seconds}
+ $('timerBar').value=0;$('note').textContent='彩色标记为搜索中已验证的最佳部署。';$('monitor').hidden=false;$('message').textContent='正在加载计算核心并筛选驻机方案…'
+ for(const k of ['memoryStats','gainReadout','assignment','bpStats','agents','values','activity','chart','stats'])$(k).replaceChildren()
  $('downloadLog').hidden=$('review').hidden=true
  $('sites').querySelectorAll('button').forEach((b,i)=>{b.textContent='B'+(i+1);b.style.background='white';b.style.color='#183547'})
  r={z:[]};schedule();freeze(true)
  try{
-  const w=running=resume?parked:new Worker('map/solver.js?v=elite1');parked=null
+  const w=running=resume?parked:new Worker(['quota','blind'].includes(input.mode)?'map/solver_audit.js?v=atlas3':'map/solver.js?v=memory1');parked=null
   w.onerror=e=>shutdown(e.message||'无法启动计算进程，请刷新后重试。')
   w.onmessage=({data:m})=>{
    if(w!==running)return
    try{
     if(m.type==='infeasible')return shutdown('所选组合的 '+m.all+' 个驻机方案均未通过全情景单点往返检验。请更换基地。')
     if(m.type==='error')return shutdown(m.message)
+    if(!historyLog.length&&m.type!=='done'){
+     guard=setTimeout(()=>{
+      if(w===running)shutdown('求解已按预算停止。未收到完整路线，未生成回放。')
+     },Math.max(0,(seconds-m.elapsed)*1000))
+    }
     showSearch(m)
    }catch(e){shutdown(e.message)}
   }
+  // Stop a stalled coordinator too. The worker leaves a 250 ms reserve.
+  // Start counting only once the worker has loaded and begun execution.
   w.postMessage({problem:input})
  }catch(e){shutdown(e.message)}
 }

@@ -5,6 +5,14 @@
 \usepackage{booktabs,tabularx,longtable,array}
 \usepackage{graphicx,tikz,xcolor,enumitem}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+% FandolSong lacks U+6C39 in some installations.
+\newcommand{\TaipaChar}{凼}
+\IfFontExistsTF{Noto Serif CJK TC}
+  {\newCJKfontfamily\TaipaFace{Noto Serif CJK TC}\renewcommand{\TaipaChar}{{\TaipaFace 氹}}}
+  {\IfFontExistsTF{Songti TC}
+    {\newCJKfontfamily\TaipaFace{Songti TC}\renewcommand{\TaipaChar}{{\TaipaFace 氹}}}
+    {\IfFontExistsTF{AR PL UKai TW}
+      {\newCJKfontfamily\TaipaFace{AR PL UKai TW}\renewcommand{\TaipaChar}{{\TaipaFace 氹}}}{}}}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[authoryear,round]{natbib}
 \usepackage{xcolor}
@@ -33,7 +41,7 @@
 \vspace{-1.2em}
 
 \begin{abstract}
-有限的求解时间应当用于改进可行路线，还是用于证明其他部署难以取得更低损失？本文研究固定信息截止时点下的两阶段风险规避部署。证据核验和地理匹配产生带来源的候选任务，历史风矢量经条件抽样与缩减形成离散情景。第一阶段在基地容量约束下确定逐机驻地，第二阶段根据风况调整任务分配、访问顺序和返航换电安排。目标同时衡量期望损失与条件风险价值。在静态风、可直飞及瞬时换电等假设下，我们证明逐机单点往返覆盖等价于存在可行补救。利用这一结构，本文将并行情景逻辑型 Benders 分解与整机任务列定价结合，给出搜索中断后仍可使用的情景下界及跨部署共享割。本文让定价与路线搜索分别选择影响全局下界和上界的部署，按近期单位计算时间的收益分配任务，并用两侧各自的尾部损失安排风情景。在40个受控实例上，联合调度与固定配额普通排序在15秒时的平均相对间隙分别为9.976\%和10.709\%，在300秒时分别为8.752\%和8.797\%。各时间均从共同的首轮检查点起算。四种策略在300秒时均有14例达到预设精度，收益集中在搜索早期。在另外12个新布点实例上各重复两次，强化定价使300秒平均间隙从8.121\%降至7.742\%，再加入分阶段配额后为7.745\%。澳门历史通报回放得到12个带条件任务的窗口。优化证书只对冻结实例及有限风情景有效。
+应急巡检需要在风况揭示前确定无人机驻地。有限的计算时间既要用于寻找可行航线，也要用于判断其他部署还能改进多少。本文建立两阶段风险规避模型，以期望运行损失和条件风险价值衡量部署质量。在静态方向风、可直飞与瞬时换电等条件下，逐机单点往返覆盖等价于存在可行补救。利用该结论，我们将逻辑型 Benders 分解与整机任务列定价结合。路线智能体共享已验证的部署和访问顺序，定价智能体共享按风情景计算的有效割与乘子。协调器根据单位时间的上下界改善调整任务分派，并分别识别影响上界和下界的尾部情景。以澳门历史水浸为仿真背景，实验区分首次取得可行部署的时间、搜索过程中的累计间隙及截止时的最优性间隙。在八个新生成的百目标布局上，固定两类共享池，仅将固定调度改为动态调度，15秒平均间隙从29.04\%降至24.59\%，120秒内的平均间隙积分从31.64秒降至29.68秒。120秒时，动态与固定调度的平均间隙分别为22.88\%与23.19\%。主要收益来自更快改善可行方案，下界仍限制认证精度。优化界只对给定任务、驻机限制及有限风情景有效。
 \end{abstract}
 
 \noindent\textbf{关键词：}灾后巡检；多智能体；无人机部署；两阶段随机规划；条件风险价值；逻辑型Benders分解；协同搜索
