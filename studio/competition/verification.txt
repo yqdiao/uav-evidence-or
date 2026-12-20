@@ -1,0 +1,37 @@
+cases.json SHA-256 48da0f312c6e5dfd3e748e6a697df84564947ff966f0bf619092978125361575
+mode limit runs   mean_UB    mean_E    mean_CVaR   gap_pct  first_s   PDI_s
+broad  120   16   2.03061   1.28049   1.50023  23.15950   2.10457  31.64380
+focus    5   16   2.33411   1.44843   1.77135  32.85214   0.98461   2.85927
+focus   15   16   2.03717   1.28432   1.50570  24.50400   1.22183   5.58337
+focus   60   16   2.03157   1.28021   1.50272  23.26706   1.14204  16.02842
+focus  120   16   2.02706   1.27901   1.49610  23.03209   2.98725  31.79063
+full     5   16   2.36336   1.46168   1.80336  33.88250   1.53369   3.13901
+full    15   16   2.04371   1.28640   1.51462  24.76524   1.57334   5.84679
+full    60   16   2.03190   1.28050   1.50281  23.28206   1.52685  16.37035
+full   120   16   2.02977   1.27998   1.49958  23.04029   1.54299  30.37941
+lift     5   16   2.30228   1.43453   1.73551  31.53291   1.24284   2.90112
+lift    15   16   2.04288   1.28657   1.51262  24.52180   1.17707   5.47887
+lift    60   16   2.03182   1.28023   1.50318  23.32326   1.45108  16.31318
+lift   120   16   2.03011   1.27986   1.50050  23.08350   1.78614  30.74080
+quota    5   16   2.44645   1.50900   1.87492  36.75381   1.62233   3.19886
+quota   15   16   2.04457   1.28726   1.51462  24.83769   1.59408   5.83784
+quota   60   16   2.03245   1.28146   1.50197  23.36767   1.85089  16.78892
+quota  120   16   2.03191   1.28151   1.50079  23.04385   1.40678  30.09907
+PASS 272 runs, 928 checkpoints, 8160 terminal scenario plans, 41261 sorties.
+Past limit: 0 solver finishes, 7 callbacks.
+No independent LB proof, intermediate route replay or CPU isolation check.
+cases.json SHA-256 48da0f312c6e5dfd3e748e6a697df84564947ff966f0bf619092978125361575
+mode limit runs   mean_UB    mean_E    mean_CVaR   gap_pct  first_s   PDI_s
+transfer 120   16   2.03078   1.27995   1.50165  23.13794   1.94840  31.41620
+PASS 16 runs, 96 checkpoints, 480 terminal scenario plans, 2405 sorties.
+Past limit: 0 solver finishes, 0 callbacks.
+No independent LB proof, intermediate route replay or CPU isolation check.
+© OpenStreetMap contributors, ODbL 1.0 | 8 unique 100-point layouts, all IDs, ordering, coordinates, winds and digests match.
+{ checks: 96, strong: 72, swaps: 384, larger: 222 }
+Checked eligible deployment sets, origin values and 48 coefficients per distinct pricing input.
+{
+  terminals: 16,
+  all: 4529,
+  unique: 2336,
+  largest: 4.440892098500626e-16
+}

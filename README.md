@@ -2,6 +2,24 @@
 
 [二维与三维同步回放](https://yqdiao.github.io/uav-evidence-or/?view=split&n=100) · [二维航线](https://yqdiao.github.io/uav-evidence-or/?view=two) · [三维街区](https://yqdiao.github.io/uav-evidence-or/?view=three)
 
+## 竞争部署的下界与限时调度
+
+[地图试算](https://yqdiao.github.io/uav-evidence-or/?strategy=deficit&n=100&design=random&seed=19372189&budget=60&view=split) · [288 次求解的交互对照](https://yqdiao.github.io/uav-evidence-or/map/deficit-results.html) · [归档航线回放](https://yqdiao.github.io/uav-evidence-or/?strategy=deficit&n=100&budget=120&seed=19372189&design=random&replay=deficit&rep=1) · [方法和复现](studio/deficit/README.md) · [论文](manuscript/main.pdf)
+
+当多个驻机方案的下界接近时，只改进其中一个，主问题下界可能不动。协调器记录这些方案离同一阶段目标还差多少，按单位时间消除的不足量、上下界变化和各部署的 CVaR 尾部风险分配搜索任务。强化路径界会按接收部署重新计算，可在 8、16、32、64 个部署间调整计算范围。满足全局有效性条件的定价割仍发给所有适用部署。
+
+四个新种子各生成随机与聚集布局，共八个百目标实例。六种配置从相同初始部署与 30 个情景方案开始，每个预算独立运行两次。每次绑定独立虚拟 CPU，宿主机物理资源共享。初始方案的生成不计时。以下为各次相对间隙的等权平均。
+
+|时限|竞争调度基准|完整协调器|六组中平均间隙最低的配置|
+|---|---:|---:|---|
+|15 秒|22.763%|23.047%|沿用旧路径界 22.745%|
+|60 秒|21.493%|21.168%|固定接收范围 21.046%|
+|120 秒|20.889%|20.609%|关闭新增定价回收 20.579%|
+
+完整协调器在 120 秒时的平均间隙仍高于 10%。随机布局为 28.490%，聚集布局为 12.728%。最终航线、风险上界和初筛下界均经独立复算，后续下界核对日志一致性。浏览器试算从头计算，耗时与归档环境不同。如需逐次查看论文数据，请从交互对照中选定配置、布局和重复编号，再点击“回放本次航线”。
+
+[分组结果](studio/deficit/RESULTS.md) · [终点记录](studio/deficit/endpoints.csv) · [共享范围的离线诊断](studio/deficit/FRONTIER.md) · [核验范围](studio/deficit/verification.txt) · [此前的竞争调度实验](studio/competition/README.md)
+
 ## 120 秒内的双池协同搜索
 
 [全澳百点在线求解](https://yqdiao.github.io/uav-evidence-or/?n=100&design=random&seed=23907183&view=three&zone=0&rev=atlas3) · [实验协议](studio/MEMORY.md) · [开发集四组](studio/MEMORY_RESULTS.md) · [独立布点五组](studio/HOLD_MEMORY_RESULTS.md) · [离线复核](studio/MEMORY.md#复核) · [论文](manuscript/main.pdf)

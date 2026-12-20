@@ -1,0 +1,27 @@
+cases.json SHA-256 cb9bfc945fb667681c26e8632b81671d8060e2286a9ae6c3d712db8fe2f84080
+start.json SHA-256 144567c235b32bc69b3e65fb4667417c75f5210e8279da3e96dfa140b9183341
+PASS eight starting deployments, 240 initial scenario plans and risk values.
+PASS all initial deployment screens, lower bounds and first-phase deficits.
+mode    limit runs   mean_UB    mean_E mean_CVaR   gap_pct   first_s     PDI_s     CPU_s
+deficit    15   16   2.01388   1.26659   1.49458  23.04669   0.69688   5.19727  14.23139
+deficit    60   16   1.96910   1.24156   1.45508  21.16770   0.74018  15.00955  59.06343
+deficit   120   16   1.95183   1.22923   1.44521  20.60923   0.75581  27.23801 119.04440
+fixed      15   16   2.00936   1.26661   1.48551  23.02052   0.71010   5.23191  14.22288
+fixed      60   16   1.96142   1.23401   1.45483  21.04553   0.79196  15.05238  59.07618
+fixed     120   16   1.95168   1.22905   1.44528  20.61237   0.71696  27.14867 119.07425
+focus      15   16   1.99813   1.25912   1.47802  22.76295   0.69356   5.22516  14.23586
+focus      60   16   1.98332   1.24732   1.47200  21.49254   0.74985  15.10837  59.05413
+focus     120   16   1.96332   1.23887   1.44890  20.88909   0.72463  27.60155 119.06971
+keepPrice  15   16   2.01952   1.27237   1.49429  23.20693   0.69525   5.24870  14.24179
+keepPrice  60   16   1.96525   1.23693   1.45664  21.18183   0.79787  15.12889  59.05834
+keepPrice 120   16   1.95217   1.22967   1.44500  20.57898   0.85958  27.31049 119.04044
+noD        15   16   2.01388   1.26567   1.49642  23.07848   0.70290   5.22095  14.23810
+noD        60   16   1.97147   1.23845   1.46603  21.31718   0.84654  15.31814  59.05522
+noD       120   16   1.95537   1.23294   1.44486  20.69717   0.76100  27.38006 119.04795
+weak       15   16   1.99790   1.25767   1.48045  22.74523   0.70033   5.19195  14.23513
+weak       60   16   1.96404   1.23597   1.45614  21.16115   0.92808  15.17132  59.05419
+weak      120   16   1.95472   1.23217   1.44511  20.72604   0.64719  27.16918 119.07769
+PASS 288 runs, 1152 checkpoints, 8640 terminal scenario plans, 44039 sorties.
+Past limit: 0 solver finishes, 0 callbacks.
+Initial plan construction excluded. CPU time sampled at logging, not at checkpoint.
+No independent proof of search LB, intermediate plans or physical CPU exclusivity.

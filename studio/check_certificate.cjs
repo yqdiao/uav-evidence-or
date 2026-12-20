@@ -13,9 +13,10 @@ const archives = {
   joint: 'e6e9fcdf44961a8c766eac94c281d6ad2e8d60ce36606a9d5923fa1f6f265f9a',
   portfolio: '6c1a1bc98fe5e890c027e2349f505f36fce20107332fbde2cad4b96e124694a9',
   elite: '75374f2578b649c7823c580207aa2b528096de45760435b2cb6595b8e25ff1b0',
+  deficit: 'cb9bfc945fb667681c26e8632b81671d8060e2286a9ae6c3d712db8fe2f84080',
   audit: 'dd0e765c4605d8bd70d3ebe75178a328a08b9eee76555ba35eb7f940932962ac'
 }
-const strategies = new Set(['full','noCuts','oldElite','legacy','static','quota','blind','noSRC',
+const strategies = new Set(['deficit','full','noCuts','oldElite','legacy','static','quota','blind','noSRC',
   'fixedNG','noJoin','noElite','noLP','noBattery','single','noRecycle','noPath','noJoint','eight','noSubset'])
 const speeds = [15,15,18,18], battery = [14.4,14.4,9.6,9.6]
 const sum = a => a.reduce((s,x)=>s+x,0)
@@ -46,6 +47,7 @@ function frozen(input){
   check(Array.isArray(input.pins) && input.pins.length<=4 && input.pins.every(site)
     && new Set(input.pins).size===input.pins.length,'锁定基地列表非法')
   check([0,.5].includes(input.lam) && strategies.has(input.mode),'风险权重或策略非法')
+  if(input.mode==='deficit')check(matched.n===100,'不足量模式仅支持百目标')
   return matched
 }
 
@@ -102,7 +104,8 @@ function auditEvents(log){
   for(const [r,round] of rounds.entries()){
     const {input,events}=round, {budget,pins}=input
     const label='第 '+(r+1)+' 轮'
-    check(input.resume===(r>0) && input.keep===true,label+' 续算标志异常')
+    const adaptive=input.mode==='deficit'
+    check(input.resume===(r>0) && input.keep===!adaptive && (!adaptive || rounds.length===1),label+' 续算标志异常')
     for(const k of ['sha','mode','lam','nodes','bases','winds','pins'])
       check(same(input[k],log.input[k]),label+' 续算输入发生变化 '+k)
     check(finite(budget) && budget>=.5 && budget<=120-total+1e-8,label+' 申请超出剩余预算')
@@ -122,6 +125,17 @@ function auditEvents(log){
       check(e.usedTotal<=120+1e-8 && total+e.elapsed<=120+1e-8,ctx+' 超出 120 秒')
       check(finite(e.lb) && e.lb>=0 && (!last || e.lb>=last.lb-1e-8),ctx+' 下界非法或回退')
       deployment(e.leader,pins,ctx)
+      if(adaptive){
+        const {closed,horizon,deficit,eligible,reclaimed,width}=e.bp
+        check([closed,eligible,reclaimed,width].every(x=>Number.isInteger(x)&&x>=0)&&width<=64&&eligible<=e.feasible,ctx+' 共享参数错误')
+        const shortage=Math.max(0,horizon-e.lb)
+        check(finite(horizon)&&finite(deficit)&&horizon>=0&&horizon<=1.005*e.lb+1e-7&&
+          deficit>=0&&deficit+1e-7>=shortage&&deficit<=eligible*shortage+1e-7,ctx+' 累计不足量越界')
+        if(last){
+          check(closed>=last.bp.closed&&reclaimed>=last.bp.reclaimed,ctx+' 阶段或回收次数回退')
+          if(closed===last.bp.closed)check(horizon===last.bp.horizon&&deficit<=last.bp.deficit+1e-7&&eligible<=last.bp.eligible,ctx+' 同阶段不足量回升')
+        }
+      }
       const dt=e.elapsed-stamp
       area+=gap*dt; globalPDI+=prevGap*dt; stamp=e.elapsed
       close(e.area,area,ctx+' 本轮 PDI 错误')

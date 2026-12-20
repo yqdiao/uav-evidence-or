@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风场不确定性下的协同搜索 · 竞争部署实验</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#122f33;--mute:#526864;--line:#cad1c8;--sea:#00675f;--rust:#ac451e;--mono:"SF Mono","Menlo","Consolas",monospace;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.65 "PingFang SC","Microsoft Yahei",sans-serif}
+main{width:min(1380px,93vw);margin:auto;padding-bottom:38px}header,.controls,.heading,.tics,.summary{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}header{padding:22px 0 14px;border-bottom:1px solid var(--ink);letter-spacing:.12em}
+.mono,header,.idx,.small,table{font:13px/1.55 var(--mono);font-variant-numeric:tabular-nums}.brand{display:flex;align-items:center;gap:14px;font-weight:700}.brand svg{color:var(--sea)}.key{color:var(--sea);font-weight:700}.small,.note{color:var(--mute)}h1{font:700 clamp(30px,4vw,58px)/1.2 var(--serif);letter-spacing:.025em;margin:28px 0 10px}
+.subtitle{margin:0;color:var(--mute)}.heading{margin-bottom:22px}.badge{align-self:flex-end;text-align:right}
+button,select{font:inherit;background:transparent;color:inherit;cursor:pointer;padding:7px 14px;border:1px solid #aab9ad;border-radius:3px}button:hover,select:hover{background:#e4ebe4}button:focus-visible,select:focus-visible{outline:3px solid #ec8e54;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}.controls{background:#eaeee6; padding:14px 18px;border-block:1px solid var(--line);gap:12px}.controls>div{display:flex;align-items:center;gap:4px}.controls span,.controls label{font-size:13px;color:var(--mute);padding-right:8px}
+.summary{padding:19px 0 18px;align-items:baseline;justify-content:flex-start;border-bottom:1px solid var(--ink);gap:6px 22px}.summary b{color:var(--sea);font-size:18px}.summary .note{font-size:14px}
+h2{font-size:19px;letter-spacing:.035em;margin:0 0 6px}p{margin:8px 0}.idx{letter-spacing:.1em;color:var(--rust);margin-right:9px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;padding:24px 0;border-bottom:1px solid var(--ink)}.grid>div{min-width:0}.legend{display:flex;gap:4px 17px;flex-wrap:wrap;font-size:13px;margin-top:9px}.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#plot{position:relative}#plot svg{width:100%;display:block;overflow:visible}.note{font-size:13px}.wrap{overflow-x:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:13px}th,td{padding:11px 7px;text-align:right;border-bottom:1px solid var(--line)}
+th{font:13px "PingFang SC",sans-serif;color:var(--mute);background:#e9eee7}td:first-child,th:first-child{text-align:left;padding-left:9px}td:first-child{font:14px "PingFang SC",sans-serif}tr.best{background:#dfede5}td.win{font-weight:800;color:var(--sea)}.tt{border-bottom:1px dotted #7e9592}
+#bars{display:flex;gap:0;margin-top:8px;flex-direction:column}.barline{display:grid;grid-template-columns:96px 1fr 90px;align-items:center;padding-block:5px;column-gap:9px}.rail{height:10px;background:#e1e5db}.rail i{height:100%;display:block}.number{font:14px var(--mono);text-align:right}.emb{color:var(--rust)}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:600;cursor:pointer}details p{max-width:920px}footer{margin:22px 0;line-height:1.9}
+#scrub{width:100%;margin:3px 0;accent-color:var(--sea);cursor:ew-resize}.tics{font-size:13px;align-items:baseline;gap:8px}.ruler{margin:4px 0 5px}
+@media(max-width:1030px){.grid{grid-template-columns:1fr;gap:20px}.badge{display:none}.controls{padding:12px}.summary{gap:6px 10px}}
+@media(max-width:600px){main{width:92vw}.controls{gap:10px;align-items:flex-start}.controls>div{flex-wrap:wrap}button,select{font-size:13px;padding:8px}header{font-size:11px;gap:7px}.grid{padding:18px 0}.barline{grid-template-columns:84px 1fr 76px;font-size:13px}.number{font-size:12px}.controls span{min-width:48px}.controls label{min-width:48px}h2{font-size:17px}.note{line-height:1.6}.summary{padding:14px 0}}
+@media print{main{width:100%}body{background:white}.grid{break-inside:avoid}button:not([aria-pressed=true]),#scrub{display:none}}
+</style>
+<main>
+<header><div class="brand"><svg aria-hidden="true" width="47" height="29" viewBox="0 0 47 29"><path d="M1 6h16l7 7h21M1 22h16l7-7h21M9 14h8l7-12h12M17 14l7 12h12" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="45" cy="14" r="2" fill="#b84a22"/></svg>风场与决策研究 · 多智能体协同搜索</div><div id="count"></div></header>
+<div class="heading"><div><h1>哪些共享割能缩小全局间隙？</h1><p class="subtitle">100 个巡检目标 · 12 个候选基地 · 4 架异质无人机 · 30 个风情景</p></div><div class="small badge">澳门全域受控布局<br>期望损失 + 0.5 × CVaR<sub>90%</sub></div></div>
+<div class="controls">
+<div id="time"><span>独立预算</span></div>
+<div id="design"><span>布局</span><button data-val="all">全部</button><button data-val="random">随机</button><button data-val="cluster">聚集</button></div>
+<div><label for="seed">布点种子</label><select id="seed"><option value="all">全部种子</option></select></div>
+</div>
+<div id="summary" class="summary" aria-live="polite"></div>
+<section class="grid">
+<div><h2><span class="idx">01</span>预算内收敛轨迹</h2><p class="note">未发布首个可行方案时，Gap 按 100% 计。拖动时间轴查看同次求解的中间状态。</p>
+<label class="note"><input type="checkbox" id="zoom"> 放大后半程，同一预算内比较细微差别</label><div id="plot"></div>
+<div class="ruler"><div class="tics"><label for="scrub">读取时刻</label><output class="mono" id="stamp"></output></div><input type="range" id="scrub" step=".1" min="0" value="120"><div id="legend" class="legend"></div></div></div>
+<div><h2><span class="idx">02</span>独立启动的终点</h2><p class="note">每个布局重复两次。着色行标记平均 Gap 最低的模式，粗体标记各列最优值。</p>
+<div class="wrap"><table id="score"></table></div><p class="note" id="bounds"></p><p class="note">Gap 按每次的上下界计算后平均。PDI 为相对间隙随时间的积分，越小越好。首解和 PDI 单位均为秒。</p></div>
+</section>
+<section class="grid">
+<div><h2><span class="idx">03</span>定价割有没有帮到其他部署？</h2>
+<p class="note">命中指该批次至少改善一个其他竞争部署。竞争部署的风险下界在当时全局下界的 1.01 倍以内。</p>
+<div class="wrap"><table id="peer"></table></div><p id="sub" class="note"></p></div>
+<div><h2><span class="idx">04</span>有多少贡献保留到终点？</h2>
+<p class="note">固定本次已返回的其他信息与上界，去除共享定价割并重算全局下界。条长表示恢复这些割减少的 Gap，单位为百分点。</p><div id="bars"></div>
+<p id="contrast" class="note"></p></div>
+</section>
+<details open><summary>实验口径与适用范围</summary>
+<p>原动态使用精英解池、共享割池和动态调度。交替分派仅改变常规角色的分派顺序。共享增强采用同型机置换及接收部署的结构下界。竞争调度进一步将定价分给多个接近全局下界的部署，并暂缓重复无效的情景。宽覆盖是看过首轮结果后追加的 120 秒探索，支撑界接收数从 16 扩至最多 512。</p>
+<p>每个预算单独运行。虚拟处理器绑核，宿主机资源共享。仅布点变化，风样本固定。四个种子支持探索性比较。中间记录可核对上下界，完整航线仅在终点保存。普通定价割移除后仍保留分支任务的下界。</p></details>
+<details><summary>为什么命中很多，Gap 却没有明显下降？</summary><p>全局下界取所有部署下界的最小值。如果两个部署都处在 5.50，只把一个提高到 6.95，另一个仍把全局界留在 5.50。即使两者都提高，第三个部署也可能在 5.80 接替。改进割的覆盖范围只是第一步，还要判断耗费的时间能否用在更有效的任务上。</p></details>
+<footer class="small">协同 LBBD · 离线实验记录　/　100 目标历史风仿真　/　所有图表均由归档终点与发布轨迹生成</footer>
+</main>
+<script>
+const data=@@records@@;
+const $=s=>document.getElementById(s), entries=Object.entries
+const palette={full:['原动态','#164a62'],quota:['交替分派','#a86517'],lift:['共享增强','#75598b'],focus:['竞争调度','#007961'],broad:['宽覆盖*','#b03b25']}
+const modes=Object.keys(palette), color=m=>palette[m][1], label=m=>palette[m][0]
+const name=m=>'<span class="sw" style="background:'+color(m)+'"></span>'+label(m)
+const avg=a=>a.reduce((v,x)=>v+x,0)/a.length
+const format=(x,d=3)=>x.toFixed(d)
+const s={time:120,design:'all',seed:'all'}
+$('count').textContent=data.length+' 次求解　/　'+(data.length*30).toLocaleString('en-US')+' 份情景计划'
+for(const n of [...new Set(data.map(r=>r.limit))].sort((x,y)=>x-y))$('time').insertAdjacentHTML('beforeend','<button data-val="'+n+'">'+n+' 秒</button>')
+for(const n of [...new Set(data.map(r=>r.seed))].sort())$('seed').add(new Option(n,n))
+for(const k of ['time','design'])for(const b of $(k).querySelectorAll('button'))b.onclick=()=>{s[k]=k==='time'?+b.dataset.val:b.dataset.val;render()}
+$('seed').onchange=e=>{s.seed=e.target.value;render()}
+function gapAt(r,t){
+ let val=100
+ for(const [sec,l,u] of r.trace){if(sec>t)break;if(u!==null)val=100*Math.max(0,1-l/u)}
+ return val
+}
+let groups
+function render(){
+ for(const k of ['time','design'])for(const b of $(k).querySelectorAll('button'))b.setAttribute('aria-pressed',String(s[k])===b.dataset.val)
+ const rows=data.filter(r=>r.limit===s.time&&(s.design==='all'||s.design===r.design)&&(s.seed==='all'||+s.seed===r.seed))
+ groups=modes.map(m=>[m,rows.filter(r=>r.mode===m)]).filter(([,a])=>a.length)
+ const metrics=['gap','pdi','first','lb','ub']
+ const M=groups.map(([m,a])=>[m,...metrics.map(k=>avg(a.map(r=>r[k])))])
+ const best=metrics.map((k,j)=>(j===3?Math.max:Math.min)(...M.map(u=>u[j+1])))
+ const order=M.slice().sort((a,b)=>a[1]-b[1])
+ const [m,g]=order[0],diff=order[1]?order[1][1]-g:0
+ const winners=order.filter(z=>Math.abs(g-z[1])<1e-8)
+ $('summary').innerHTML='<b>'+winners.map(x=>label(x[0])).join('、')+'　'+format(g,2)+'%</b><span>当前筛选下终点平均 Gap '+(winners.length>1?'并列':'')+'最低'+(order.length>1&&winners.length===1?'，领先第二名 '+format(diff,3)+' 个百分点':'')+'。</span><span class="note">每组 '+(groups[0][1].length/2)+' 个布局 × 2 轮</span>'
+ $('score').innerHTML='<thead><tr><th>调度策略</th><th>Gap ↓</th><th>PDI ↓</th><th>首解 ↓</th><th>LB ↑</th><th>UB ↓</th></tr></thead><tbody>'+M.map(([k,...x])=>'<tr class="'+(Math.abs(x[0]-g)<1e-8?'best':'')+'"><td>'+name(k)+'</td>'+x.map((v,i)=>'<td class="'+(best[i]===v?'win':'')+'">'+format(v,i===0?3:i<3?2:4)+(i===0?'%':'')+'</td>').join('')+'</tr>').join('')+'</tbody>'
+ const late=rows.filter(a=>a.callback>a.limit).length
+ $('bounds').textContent=(late?'当前选择有 '+late+' 次终点回调超时，表内按协调器记录计算。':'')+'LB 为全局下界，UB 为可行部署的风险目标。'+(diff<.25?'本组前两名差距较小，单看均值难以判定稳定优势。':'当前排序仅反映所选样本。')
+ const p=groups.filter(([,a])=>a[0].peerUseful!==undefined)
+ const total=(a,k)=>a.reduce((v,r)=>v+r[k],0)
+ $('peer').innerHTML='<thead><tr><th>策略</th><th>定价批次</th><th>他部署命中</th><th>命中率</th><th>全局命中</th></tr></thead><tbody>'+p.map(([k,a])=>{
+ const h=total(a,'peerUseful'),c=total(a,'cutValid')
+ return '<tr><td>'+name(k)+'</td><td>'+c+'</td><td>'+h+'</td><td>'+(c?format(100*h/c,2)+'%':'—')+'</td><td>'+total(a,'cutHits')+'</td></tr>'}).join('')+'</tbody>'
+ $('sub').textContent='只列出有接收方记录的策略。全局命中指一次定价直接抬高全局下界。两列命中可能重合。'
+ const bars=p.map(([m,a])=>[m,avg(a.map(r=>100*(r.lb-r.withoutPrice)/r.ub))])
+ const top=Math.max(.0001,...bars.map(a=>a[1]))
+ $('bars').innerHTML=bars.map(([m,v])=>'<div class="barline"><span>'+label(m)+'</span><div class="rail"><i style="background:'+color(m)+';width:'+Math.max(0,100*v/top)+'%"></i></div><div class="number">'+format(v,5)+'</div></div>').join('')
+ const front=p.find(([k])=>k==='focus')
+ $('contrast').textContent=front?'竞争调度终点仍有 '+Math.min(...front[1].map(r=>r.near))+' 至 '+Math.max(...front[1].map(r=>r.near))+' 个竞争部署。移除法衡量证书对定价割的依赖，未计取消定价后腾出的预算。':'交叉核验中。'
+ $('scrub').max=s.time;$('scrub').min=$('zoom').checked?s.time/2:0;$('scrub').value=s.time
+ plot()
+}
+function plot(){
+ const t=+$('scrub').value,W=Math.max(290,$('plot').clientWidth),H=245,l=47,r=W-16,b=215,top=12
+ const zoom=$('zoom').checked
+ const from=zoom?s.time/2:0
+ const ends=groups.flatMap(([,a])=>[from,s.time].map(u=>avg(a.map(rec=>gapAt(rec,u)))))
+ const lo=zoom?Math.max(0,Math.floor((Math.min(...ends)-.08)*10)/10):0
+ const hi=zoom?Math.min(100,Math.ceil((Math.max(...ends)+.08)*10)/10):100
+ const X=u=>l+(r-l)*(u-from)/(s.time-from), Y=v=>b-(b-top)*(v-lo)/(hi-lo)
+ let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="各模式平均 Gap 随时间的阶梯曲线" font-family="monospace" font-size="11" fill="#526864">'
+ for(const v of (zoom?[0,1,2,3,4].map(t=>lo+t*(hi-lo)/4):[0,10,25,50,75,100])){
+  svg+='<line x1="'+l+'" x2="'+r+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+(v===10?'#ae552e':'#ced5cd')+'" '+(v===10?'stroke-dasharray="4 4"':'')+'/><text x="'+(l-7)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+(zoom?v.toFixed(1):v)+'%</text>'
+ }
+ for(let i=0;i<=5;i++)svg+='<text x="'+X(from+i*(s.time-from)/5)+'" y="235" text-anchor="middle">'+(from+i*(s.time-from)/5)+'s</text>'
+ let legend=''
+ for(const [k,a] of groups){
+  let current=avg(a.map(rec=>gapAt(rec,from))),events=[]
+  for(const row of a){
+   let last=100
+   for(const [sec,lo,up] of row.trace){
+    const next=up===null?100:100*Math.max(0,1-lo/up)
+    if(sec>from&&next!==last)events.push([sec,(next-last)/a.length])
+    last=next
+   }
+  }
+  let d='M '+l+' '+Y(current)
+  for(const [u,dg] of events.sort((x,y)=>x[0]-y[0])){current+=dg;d+='H'+X(u).toFixed(2)+'V'+Y(current).toFixed(2)}
+  svg+='<path d="'+d+'H'+r+'" stroke="'+color(k)+'" fill="none" stroke-width="1.9" opacity=".9"/>'
+  const value=avg(a.map(row=>gapAt(row,t)))
+  svg+='<circle cx="'+X(t)+'" cy="'+Y(value)+'" r="3" fill="'+color(k)+'"/>'
+  legend+='<span>'+name(k)+' <b class="mono">'+format(value,2)+'%</b></span>'
+ }
+ $('plot').innerHTML=svg+'<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+top+'" y2="'+b+'" stroke="#203733" stroke-dasharray="3 3"/></svg>'
+ $('stamp').textContent=format(t,1)+' / '+s.time+' 秒'
+ $('legend').innerHTML=legend
+}
+$('zoom').onchange=render
+$('scrub').oninput=plot
+window.addEventListener('resize',plot)
+render()
+</script></html>

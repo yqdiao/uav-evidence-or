@@ -1,0 +1,53 @@
+\subsection{竞争部署的累计下界不足量与自适应调度}\label{sec:deficit}
+
+式\eqref{eq:finite-master}取所有部署风险下界的最小值。若两个部署并列取得最小值，只提高其中一个的下界，当前 $LB$ 就不会变化。此时按 $LB$ 的即时增量评分，会低估这次工作的价值。为识别多次定价的互补作用，协调器在下界任务之间分配计算时间时，考察各部署距离同一阶段目标还有多远。
+
+在 $0<LB<UB<+\infty$ 时，取本轮开始时的 $H=\min\{UB,1.005\,LB\}$，轮内固定 $H$。用 $r$ 表示已接收的更新批次，$l^r_{a\cdot}$ 为部署 $a$ 在第 $r$ 批更新后的情景下界向量。定义
+\begin{equation}
+ \underline F_r(a)=\mathfrak R(l^r_{a\cdot}),\qquad
+ h_{ar}=\pos{H-\underline F_r(a)},\qquad
+ \Phi_r(H)=\sum_{a\in\mathcal A}h_{ar}.
+ \label{eq:phase-deficit}
+\end{equation}
+称 $h_{ar}>0$ 的方案为本轮的竞争部署。累计不足量 $\Phi_r(H)$ 对同一时刻的部署求和。其值为零当且仅当 $LB_r\ge H$，其中 $LB_r=\min_{a\in\mathcal A}\underline F_r(a)$。阶段目标只用于调度，达到该目标仍须检查全局间隙。
+
+在部署集合不变时，令 $\Delta_{ar}=\underline F_{r+1}(a)-\underline F_r(a)$。各项有效下界逐次取最大值，由风险单调性有 $\Delta_{ar}\ge0$。逐项相减可得
+\begin{equation}
+ \Phi_r(H)-\Phi_{r+1}(H)=
+ \sum_{a\in\mathcal A}\min\{h_{ar},\Delta_{ar}\}.
+ \label{eq:deficit-gain}
+\end{equation}
+同一部署的增益最多计至 $H$。因而，对已经达到目标的部署继续提高下界，不会掩盖其他部署的不足。跨轮更换 $H$ 时重新计算不足量，避免把目标变化计作搜索收益。
+
+对情景 $\omega$ 上的共享割 $L_{c\omega}$，记 $\mathfrak S_{\rm id}$ 为保持机体参数、驻机限制和任务资格不变的组内编号置换集合。置换 $P$ 将部署 $a$ 及其可行路线一一映射到 $Pa$ 及其可行路线，损失不变。因此
+\begin{equation}
+ \widetilde L_{c\omega}(a)
+ =\max_{P\in\mathfrak S_{\rm id}}L_{c\omega}(Pa)
+ \le Q_\omega(a).
+ \label{eq:deficit-symmetry}
+\end{equation}
+两种机型各有两架可互换的无人机时，只需在每组内比较原编号和交换编号的两项取值。该式要求割对所有等价派机方式均有效，带个机分支限制的局部界不能直接共享。
+
+考虑仅更新情景 $\omega$ 的一批割。将同批适用割按接收部署逐一取最大值，记情景下界的实际增量为 $\delta_{a\omega}=l^{r+1}_{a\omega}-l^r_{a\omega}$。令 $q^L_{a\omega}$ 为更新前依据 $l^r_{a\cdot}$ 计算的归一化尾部权重。原尾部权重在更新后仍可行，由式\eqref{eq:screen-risk}和式\eqref{eq:deficit-gain}得到
+\begin{equation}
+ \sum_{a\in\mathcal A}
+ \min\!\left\{h_{ar},(\pi_\omega+\lambda q^L_{a\omega})\delta_{a\omega}\right\}
+ \le \Phi_r(H)-\Phi_{r+1}(H).
+ \label{eq:deficit-tail}
+\end{equation}
+左端给出已返回割对累计不足量改善的保守估计。尾部情景切换时，实际改善可能更大。协调器按更新后的向量重新计算风险。并行任务依据接收时已有的界值计算增量，避免对重叠的改善重复计分。
+
+当 $\Phi_r(H)>0$ 时，协调器将竞争部署按 $h_{ar}$ 降序排列，取累计达到 $\Phi_r(H)/2$ 所需的最少部署数。从 $\{8,16,32,64\}$ 中选取不小于该数量的最小值，超过上限时取 $64$。这一数值给出重新计算结构下界的候选规模。实际接收数还受可选部署数、单位时间内不足量的降幅、近期停滞和剩余时间限制。优先处理下界最低的部署，扩大范围时轮换部分接收者。已生成的通用割仍可更新全部适用部署。
+
+\paragraph{定价顺序与资源回收。}
+每次接收下界任务后，将式\eqref{eq:deficit-gain}除以本轮初始不足量与任务耗时，得到每秒消除的初始不足量比例。对各情景的常规定价分别维护指数平滑值 $e_\omega$，初值为零，新观测权重为 $0.25$。令 $E=\sum_\omega e_\omega$，$f$ 为剩余内部搜索时间占总预算的比例，$s$ 为上一小节给出的下界收益占比。常规定价的目标派发比例为
+\begin{equation}
+ \operatorname{clip}_{[0.18,0.78]}\!
+ \left(b_0+0.42(s-0.5)+0.26\left(\frac{E}{E+0.12}-0.5\right)+0.10(0.5-f)\right).
+ \label{eq:deficit-role}
+\end{equation}
+其中 $b_0$ 在最近邻距离中位数小于 $75$ 米时取 $0.38$，其余取 $0.46$。截断函数将结果限制在给定区间。该比例用于常规派发，构造新部署、投影与补派仍可占用计算时间。
+
+定价从风险下界不超过 $1.01LB$ 的部署中优先考虑下界最低的四个。按各自的尾部权重对情景剩余改善量加权，并优先考虑能填补当前缺口、近期单位时间收益较高且在途任务较少的情景。尚无该部署的可行路线时，借用当前最优部署的情景损失仅作排序参考。对密集与其余布局，常规定价连续 $12$ 次与 $32$ 次未减少不足量后，协调器将部分派发机会转给路线改进，密集布局还可追加子集投影。两类布局分别按至少 $47$ 次和 $17$ 次派发的间隔保留试探机会。系数与阈值均为计算设置。
+
+若尚无有限上界，以 $1.005LB$ 作为阶段目标，待取得可行方案后再按上述规则开启后续阶段。任何未获额外计算时间的部署仍保留其原下界，所有未排除部署共同参与式\eqref{eq:finite-master}的计算。只要上界来自全情景可行部署，仍有 $LB\le F^*\le UB$。调度可以改变截止时的间隙，无法单独保证达到指定精度。
