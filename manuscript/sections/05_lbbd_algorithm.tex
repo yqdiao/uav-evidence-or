@@ -746,3 +746,77 @@ d_L^{\rm fb},&0.15\le s/T<0.50,\\
 \end{equation}
 将右端除以 $q_C$ 并对可能的 $C$ 取最小值，与直达、入边和首次起飞航段的已有到达下界逐项取大，再按到达顺序取前缀最大值，得到 $\underline t_{(r)}$。把 $0.07\sum_{r=1}^n\pos{\underline t_{(r)}-2}/n$ 加到运行成本下界上，得到情景损失下界。若沿用已经包含迟到项的旧界，只补入迟到下界的增量。对多种完整损失下界取最大值，避免重复计费。
 % END DEFICIT-METHOD
+
+% BEGIN JOINT-METHOD
+\subsection{跨部署的路径下界与限时分支定价}\label{sec:joint-search}
+
+当多个部署的风险下界接近时，协调器需要同时考虑一次计算能改善多少个部署，以及在单个部署上继续定价的收益。为此，先在同一风情景内共享目标势和目标间的最小生成树，再按接收部署的驻地和续航条件计算下界。对仍可能限制全局下界的部署，进一步求解带分支限制的整机选列问题。
+
+\paragraph{按机体保留架次与续航信息。}
+沿用式\eqref{eq:active-forest}的记号。将 $2(s_kd^k_{h_ki}-u_i)$ 在 $i\in E_k$ 上升序排列为 $g_{k1},g_{k2},\ldots$，缺项取 $+\infty$，故 $g_{k1}=g_k$。设机 $k$ 执行 $j_k$ 个非空架次，以 $r_k=\min\{j_k,3\}$ 区分闲置、一次、两次和至少三次。四架飞机至多产生 $4^4-1$ 个非空组合 $\mathbf r$。令 $J_{\mathbf r}=\sum_k r_k$，$e_{\mathbf r}=\min_{k:r_k=3}g_{k4}$，空集上的最小值取 $+\infty$。对 $J_{\mathbf r}\le n$ 且所需端点齐全的组合，有
+\begin{equation}
+ \sum_k s_k T_k\ \ge\ D_{\mathbf r}
+ =2\sum_i u_i+\sum_k\sum_{p=1}^{r_k}g_{kp}
+ +\min_{0\le b\le n-J_{\mathbf r}}\!
+ \left\{F_{n-J_{\mathbf r}-b}(u)+b e_{\mathbf r}\right\}.
+ \label{eq:joint-work}
+\end{equation}
+这里 $b$ 为超出每机前三次的架次总数，取非负整数。当 $e_{\mathbf r}=+\infty$ 时只取 $b=0$，额外费用为零。每个架次选取费用较低的驻地端点并将费用加倍。由于每个目标只巡检一次，同一飞机在不同架次所取的端点互异。按费用排序后，前三个以外的端点各至少支付该机的第四小费用。取实际的 $b=\sum_k(j_k-r_k)$ 时，删去驻地边恰好得到含 $n-J_{\mathbf r}-b$ 条边的森林，故对 $b$ 取最小值仍给出下界。
+
+令 $C=\{k:r_k>0\}$。对阈值 $\tau\in\{0,9.6,14.4,19.2\}$（分钟），令 $C_\tau=\{k\in C:r_k<3,\ r_kB_k^{\rm time}\le\tau\}$。当 $C\setminus C_\tau$ 非空时，取上节定义的 $c=c_{C\setminus C_\tau}$。由 $T_k\le r_kB_k^{\rm time}$（$k\in C_\tau$）和其余机体的超额权重之和不超过 $0.07$，有
+\begin{equation}
+ 0.015\sum_k T_k+0.07\max_k T_k
+ \ \ge\ cD_{\mathbf r}-
+ \sum_{k\in C_\tau}\pos{c s_k-0.015}\,r_kB_k^{\rm time}.
+ \label{eq:joint-capacity}
+\end{equation}
+固定 $\mathbf r$，对各可用阈值的右端和零取最大值，再对组合取最小值。这样保留了一至两架次时的续航上限，也允许实际架次数超过三次。
+
+另将驻地收缩为公共根，以 $v_i$ 为根到目标 $i$ 的边权。每条任务链保留一个端点连根即可形成生成树。故增广最小生成树费用加回 $2\sum_i u_i$ 后乘以 $c_K$，也给出飞行与返航成本下界。取两项成本下界的较大值。式\eqref{eq:arrival-forest}中，按两种机型的活跃架数枚举，允许两项前缀估计分别选取同型机中费用最小的组合。这放松了机体选择的一致性，所得时间仍不超过实际到达时刻。合并直达与入边估计后只加一次迟到损失，减去 $2\times10^{-7}$ 的数值余量，再与原情景下界取大。
+
+记 $G_\omega(a;u)$ 为上述计算对部署 $a$ 给出的完整情景下界，$y_a^{\rm row}$ 为式\eqref{eq:finite-master}等价选行模型中选取该部署的二元变量。由 $\sum_{a\in\mathcal A}y_a^{\rm row}=1$，得到一条覆盖所有接收部署的有效割
+\begin{equation}
+ \vartheta_\omega\ge
+ \sum_{a\in\mathcal A} \max\{0,G_\omega(a;u)\}\,y_a^{\rm row}.
+ \label{eq:joint-receiver}
+\end{equation}
+任一整数部署只选中一行，其系数均不超过该行的 $Q_\omega(a)$。只对部分部署重算时，其余行保留原有有效下界。程序按部署更新系数并取最大值，无需显式增加选行变量。这条不等式依赖枚举部署，并不直接给出对原始驻机变量 $z$ 的紧凑线性割。
+
+\paragraph{强化选列松弛并修复定价下界。}
+对式\eqref{eq:node-lp}中的列 $\sigma$，记 $I_\sigma$ 为其覆盖集，$p_{S\sigma}=\lfloor |S\cap I_\sigma|/2\rfloor$。加入
+\begin{equation}
+ \sum_{k,\sigma}a_{i\sigma}T_{k\sigma}x_{k\sigma}\le T\quad(i\in I),
+ \qquad
+ \sum_{k,\sigma}p_{S\sigma}x_{k\sigma}\le\lfloor |S|/2\rfloor
+ \quad(|S|\in\{3,5\}).
+ \label{eq:joint-rows}
+\end{equation}
+整数解中恰有一列访问 $i$，该列返航不晚于 $T$。第二式由各列对 $S$ 的覆盖数合计为 $|S|$ 及向下取整的性质得到。分数列的共同覆盖情况用于筛选五点集合，随后用全部当前列核算违反量，每次至多加入三条五点不等式。
+
+分别记两组新增约束的非负乘子为 $\xi_i$ 和 $\chi_S$，令 $\mathcal S_3,\mathcal S_5$ 为已选的三点和五点集合族。将 $b_k,\xi_i$ 同比例缩放至 $\sum_k b_k+\sum_i\xi_i\le\beta_T$。设 $R_{ki}=t^k_{h_ki}+t^k_{ih_k}$。由捷径性质，若 $i\in I_\sigma$，则 $R_{ki}\le T_{k\sigma}$。将新增时间项弱化为单点往返时间，并舍去非负的五点列费用，得到
+\begin{align}
+ \widetilde r_{k\sigma}
+ &=d_{k\sigma}+b_kT_{k\sigma}
+ -\sum_i(\zeta_i-\xi_i R_{ki})a_{i\sigma}
+ +\sum_{S\in\mathcal S_3}\chi_S p_{S\sigma},\label{eq:joint-price}\\
+ \underline D_v
+ &=\sum_i\zeta_i-\sum_{S\in\mathcal S_3}\chi_S
+ -2\sum_{S\in\mathcal S_5}\chi_S+\sum_k\underline m_k(v)-10^{-7}.
+ \label{eq:joint-dual}
+\end{align}
+其中 $\underline m_k(v)\le\min_{\sigma\in\mathcal D_k(v)}\widetilde r_{k\sigma}$。五点行的对偶常数仍须扣除。由于式\eqref{eq:joint-price}逐列不超过完整修正费用，命题\ref{prop:price-repair}的论证仍成立。限额搜索保留未展开标签的下界，启用邻域路径松弛时再与其有效下界取大。每次分支将某目标交给指定机体或禁止该机体访问该目标，两个子节点均继承父界。已关闭叶的界与待处理节点的界共同取最小值，避免因限时退出而高估节点下界。
+
+\paragraph{联合调度与终点核验。}
+沿用式\eqref{eq:deficit-role}的 $b_0,s,E,f$。令 $E_{\rm tree}$ 为各情景树任务的平滑收益之和，$Z$ 表示常规定价连续超过 $12$ 次未明显减少不足量且 $E_{\rm tree}>E$ 的指示变量。对 $15,60,120$ 秒预算分别取 $\delta=-0.10,-0.04,0.025$，联合策略的常规定价目标比例为
+\begin{equation}
+ \operatorname{clip}_{[0.12,0.72]}\!
+ \left(b_0+0.42(s-0.5)+\delta+
+ 0.22\left(\frac{E}{E+0.12}-0.5\right)+0.16(0.5-f)-0.09Z\right).
+ \label{eq:joint-role}
+\end{equation}
+初轮树任务对所有部署计算式\eqref{eq:joint-work}至式\eqref{eq:joint-capacity}的下界。后续树任务仅在目标最近邻距离中位数不低于 $75$ 米、仍有至少 $16$ 个竞争部署且剩余时间超过 $1.6$ 秒时重复该计算。更细的逐部署核算仍按不足量选取接收者。常规定价依据当前尾部权重、竞争部署数、近期收益和剩余时间分配 $4$ 至 $32$ 轮迭代。每次分支任务处理至多 $1$、$2$ 或 $4$ 个节点，对应每机每轮至多扩展 $650$、$1600$ 或 $2600$ 个标签。
+
+为比较同一强化松弛下的两种调度方案，另设一组采用相同强化松弛的对照。每次树任务均向全体部署传递结构下界，再对下界最低的至多 $16$ 个部署作细化计算。常规定价固定为 $12$ 轮，分支任务至多处理两个节点。该组仍按式\eqref{eq:deficit-role}分派角色。两组的差异反映多项调度规则的联合影响，不能单独归因于某个参数。
+
+启用凭证记录时，协调器按接收顺序保存定价乘子、树与投影任务的输入索引、分支选择及逐轮定价参数。回放程序复用同一数值内核，重建各部署的情景下界和分支前沿，按式\eqref{eq:finite-master}重算终点 $LB$。另由终点航线逐段核对覆盖、续航、到达与返航时刻，再由全情景损失重算 $UB$。这一核验以给定实例、数值内核及容差为前提，覆盖终点界值，不认证中途每个时刻的航线或限时策略的优越性。
+% END JOINT-METHOD

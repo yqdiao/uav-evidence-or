@@ -257,3 +257,7 @@ section #legend .markers{display:none}.planning #legend .markers{display:flex}
  .deficitMetrics{grid-template-columns:1fr 1fr}
  .deficitMetrics span{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-right:6px}
 }
+
+#jointMetrics{border-top-style:dashed}
+#jointMetrics b{color:#005f56}
+#studyLink{white-space:nowrap;color:#006d63;text-decoration:underline;text-underline-offset:2px}

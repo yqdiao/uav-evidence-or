@@ -1,0 +1,15 @@
+Layout 6 9 records replayed
+Layout 5 9 records replayed
+Layout 4 9 records replayed
+Layout 7 9 records replayed
+Layout 1 9 records replayed
+Layout 0 9 records replayed
+Layout 2 9 records replayed
+Layout 3 9 records replayed
+events 75791
+cutValid 23923
+prices 149604
+nodes 12467
+splits 12467
+resumes 1577
+PASS 216 terminal bounds; maximum absolute deviation 4.440892098500626e-16

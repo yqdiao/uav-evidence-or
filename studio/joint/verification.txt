@@ -1,0 +1,19 @@
+cases.json SHA-256 7febec0685b118c3a08a1d0c6428112e462255b83e1470ec34686f72eea97f29
+start.json SHA-256 093c1aee0772e79d6e2aca560f022c419d942f1c90b7eaa2d80a53516614e3d2
+PASS eight starting deployments, 240 initial scenario plans and risk values.
+PASS all initial deployment screens, lower bounds and first-phase deficits.
+mode    limit runs   mean_UB    mean_E mean_CVaR   gap_pct   first_s     PDI_s     CPU_s
+deficit    15   24   1.97132   1.24875   1.44514  23.61770   0.81700   5.68366  14.22340
+deficit    60   24   1.92885   1.21956   1.41857  21.77285   0.80703  15.55174  59.06160
+deficit   120   24   1.92405   1.21689   1.41432  21.38622   0.70393  28.11092 119.00462
+joint      15   24   2.18750   1.36359   1.64782  28.04115   0.87183   6.51898  14.19604
+joint      60   24   1.92686   1.21868   1.41636  21.33953   0.81814  15.87648  59.06261
+joint     120   24   1.92341   1.21672   1.41338  20.73397   0.72965  28.01810 119.01555
+staticJ    15   24   1.97578   1.25069   1.45017  23.56305   0.87472   6.37002  14.20628
+staticJ    60   24   1.92654   1.21874   1.41560  21.32684   0.79953  16.00370  59.06656
+staticJ   120   24   1.92340   1.21677   1.41326  21.01758   0.73891  28.24589 118.99841
+PASS 216 runs, 864 checkpoints, 6480 terminal scenario plans, 32496 sorties.
+Past limit: 0 solver finishes, 0 callbacks.
+Reported proof events: 75791. Archive counts checked: True.
+Initial plan construction excluded. CPU time sampled at logging, not at checkpoint.
+No independent proof of search LB, intermediate plans or physical CPU exclusivity.

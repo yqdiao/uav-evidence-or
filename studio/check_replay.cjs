@@ -30,23 +30,35 @@ for(const c of cases){
  }
 }
 console.log(verified,'deployment-scenario pairs verified')
-// Follow-up dataset. Recheck exact routes used by the public experiment links.
-if(fs.existsSync(path+'deficit-routes.json')){
- const d=JSON.parse(fs.readFileSync(path+'deficit.json'))
- const entries=JSON.parse(fs.readFileSync(path+'deficit-routes.json'))
- const keys=new Set()
+// Verify both independent studies against their own layouts. The baseline
+// 'deficit' occurs in both archives, so a strategy ID alone is insufficient.
+function checkStudy(study,layout,modes,reps){
+ const filename=path+study+'-routes.json'
+ if(!fs.existsSync(filename))return
+ const d=JSON.parse(fs.readFileSync(path+layout+'.json'))
+ const entries=JSON.parse(fs.readFileSync(filename))
+ const keys=new Set(),budgets=[15,60,120]
  assert.deepEqual(d.winds,winds);assert.deepEqual(d.bases,bases)
+ assert.equal(d.cases.length,8);assert.equal(new Set(d.cases.map(c=>c.sha)).size,8)
  for(const v of entries){
   const c=d.cases.find(c=>c.sha===v.sha)
-  assert(c&&v.seed===c.seed&&v.design===c.design&&v.plans.length===30)
-  assert(['fixed','weak','focus','noD','keepPrice','deficit'].includes(v.mode)&&[1,2].includes(v.rep)&&[15,60,120].includes(v.limit))
+  assert(c&&c.n===100&&v.seed===c.seed&&v.design===c.design&&v.plans.length===30&&v.loss.length===30)
+  assert(modes.includes(v.mode)&&reps.includes(v.rep)&&budgets.includes(v.limit))
+  assert(v.z.length===4&&v.z.every(j=>Number.isInteger(j)&&j>=0&&j<bases.length)&&new Set(v.z).size===4)
+  assert(Number.isFinite(v.lb)&&Number.isFinite(v.ub)&&v.lb>=0&&v.lb<=v.ub+1e-7)
   keys.add([v.mode,v.limit,v.rep,v.sha].join('/'))
   winds.forEach((w,j)=>{
    const {dots,legs,total}=lib.buildFlight(c,v,j,w,bases)
    assert.equal(dots.filter(Boolean).length,100)
    for(const line of legs)assert(lib.position(line,total).done)
   })
+  const mean=fn=>v.loss.reduce((total,x,j)=>total+winds[j].p*fn(x),0)
+  const tail=Math.min(...v.loss.map(t=>t+10*mean(x=>Math.max(0,x-t))))
+  assert(Math.abs(mean(x=>x)+.5*tail-v.ub)<1e-7,'mean-CVaR mismatch in '+study)
  }
- assert.equal(keys.size,288);assert.equal(entries.length,288)
- console.log(keys.size*30,'additional experiment routes verified')
+ const count=d.cases.length*modes.length*reps.length*budgets.length
+ assert.equal(keys.size,count);assert.equal(entries.length,count)
+ console.log(keys.size*30,study,'experiment routes verified')
 }
+checkStudy('deficit','deficit',['fixed','weak','focus','noD','keepPrice','deficit'],[1,2])
+checkStudy('joint','joint-layouts',['deficit','joint','staticJ'],[1,2,3])

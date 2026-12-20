@@ -14,9 +14,13 @@ const archives = {
   portfolio: '6c1a1bc98fe5e890c027e2349f505f36fce20107332fbde2cad4b96e124694a9',
   elite: '75374f2578b649c7823c580207aa2b528096de45760435b2cb6595b8e25ff1b0',
   deficit: 'cb9bfc945fb667681c26e8632b81671d8060e2286a9ae6c3d712db8fe2f84080',
+  'reserve-layouts': '604370613df9c3d3cb0edbe2003cc809cd20f64ca72cc70a247264c23a58af50',
+  'joint-layouts': '7febec0685b118c3a08a1d0c6428112e462255b83e1470ec34686f72eea97f29',
   audit: 'dd0e765c4605d8bd70d3ebe75178a328a08b9eee76555ba35eb7f940932962ac'
 }
-const strategies = new Set(['deficit','full','noCuts','oldElite','legacy','static','quota','blind','noSRC',
+const jointModes = new Set(['joint','staticJ','reserve'])
+const singleRound = new Set(['deficit',...jointModes])
+const strategies = new Set([...singleRound,'full','noCuts','oldElite','legacy','static','quota','blind','noSRC',
   'fixedNG','noJoin','noElite','noLP','noBattery','single','noRecycle','noPath','noJoint','eight','noSubset'])
 const speeds = [15,15,18,18], battery = [14.4,14.4,9.6,9.6]
 const sum = a => a.reduce((s,x)=>s+x,0)
@@ -47,7 +51,7 @@ function frozen(input){
   check(Array.isArray(input.pins) && input.pins.length<=4 && input.pins.every(site)
     && new Set(input.pins).size===input.pins.length,'锁定基地列表非法')
   check([0,.5].includes(input.lam) && strategies.has(input.mode),'风险权重或策略非法')
-  if(input.mode==='deficit')check(matched.n===100,'不足量模式仅支持百目标')
+  if(singleRound.has(input.mode))check(matched.n===100,'不足量与联合共享模式仅支持百目标')
   return matched
 }
 
@@ -104,10 +108,11 @@ function auditEvents(log){
   for(const [r,round] of rounds.entries()){
     const {input,events}=round, {budget,pins}=input
     const label='第 '+(r+1)+' 轮'
-    const adaptive=input.mode==='deficit'
+    const adaptive=singleRound.has(input.mode)
     check(input.resume===(r>0) && input.keep===!adaptive && (!adaptive || rounds.length===1),label+' 续算标志异常')
     for(const k of ['sha','mode','lam','nodes','bases','winds','pins'])
       check(same(input[k],log.input[k]),label+' 续算输入发生变化 '+k)
+    if(input.mode==='reserve')check(budget===15,label+' 追加复验模式仅支持 15 秒')
     check(finite(budget) && budget>=.5 && budget<=120-total+1e-8,label+' 申请超出剩余预算')
     check(Array.isArray(events) && events.length>=2,label+' 事件缺失')
     const offset=events[0].usedTotal-events[0].elapsed
@@ -128,6 +133,20 @@ function auditEvents(log){
       if(adaptive){
         const {closed,horizon,deficit,eligible,reclaimed,width}=e.bp
         check([closed,eligible,reclaimed,width].every(x=>Number.isInteger(x)&&x>=0)&&width<=64&&eligible<=e.feasible,ctx+' 共享参数错误')
+        if(jointModes.has(input.mode)){
+          const {jointGain,jointLift,jointHits,priceDepth,lpCuts}=e.bp
+          check([jointHits,priceDepth,lpCuts].every(v=>Number.isInteger(v)&&v>=0)&&finite(jointGain)&&jointGain>=0&&
+            finite(jointLift)&&jointLift>=0&&jointLift<=e.lb+1e-7&&jointLift<=jointGain+1e-7,
+            ctx+' 联合共享计数非法')
+          if(input.mode==='reserve')check([0,4,10].includes(priceDepth),ctx+' 15 秒预留调度定价深度不符')
+          if(input.mode==='staticJ'){
+            check((priceDepth===0||priceDepth===12)&&(width===0||width===Math.min(16,e.feasible)),
+              ctx+' 联合固定定价深度或接收数与策略不符')
+          }
+          if(last)check(jointGain>=last.bp.jointGain-1e-8&&jointHits>=last.bp.jointHits&&lpCuts>=last.bp.lpCuts&&
+            jointLift>=last.bp.jointLift-1e-8&&jointLift-last.bp.jointLift<=e.lb-last.lb+1e-7,
+            ctx+' 联合共享累计计数回退')
+        }
         const shortage=Math.max(0,horizon-e.lb)
         check(finite(horizon)&&finite(deficit)&&horizon>=0&&horizon<=1.005*e.lb+1e-7&&
           deficit>=0&&deficit+1e-7>=shortage&&deficit<=eligible*shortage+1e-7,ctx+' 累计不足量越界')
@@ -183,7 +202,7 @@ function verify(log){
     minBatterySlackMinutes:Math.min(...checks.map(x=>x.slack)),mean,cvar90,ub,reportedLB:last.lb,
     reportedGapPercent:100*last.gap,elapsedSeconds:total,firstFeasibleSeconds:first,
     continuousPDISeconds:globalPDI,rounds:details,
-    scope:'终点可行上界已独立复算。下界、间隙、计时和历史事件仅核对日志一致性。导出文件不含完整定价树和全部割，无法独立证明全局最优性。'}
+    scope:Array.isArray(log.pricingProof)?'终点上界已独立复算。下界另用 studio/joint/live.cjs 重建。':'终点上界已独立复算。此记录仅能核对下界、间隙和计时的一致性。'}
 }
 
 if(require.main===module){

@@ -2,7 +2,25 @@
 
 [二维与三维同步回放](https://yqdiao.github.io/uav-evidence-or/?view=split&n=100) · [二维航线](https://yqdiao.github.io/uav-evidence-or/?view=two) · [三维街区](https://yqdiao.github.io/uav-evidence-or/?view=three)
 
-## 竞争部署的下界与限时调度
+## 百目标联合搜索与终点证书
+
+[120 秒联合自适应](https://yqdiao.github.io/uav-evidence-or/?strategy=joint&n=100&design=random&seed=1107244190&budget=120&view=split) · [60 秒联合固定](https://yqdiao.github.io/uav-evidence-or/?strategy=staticJ&n=100&design=random&seed=1107244190&budget=60&view=split) · [15 秒预留调度](https://yqdiao.github.io/uav-evidence-or/?strategy=reserve&n=100&design=random&seed=754203593&budget=15&view=split) · [等时实验与航线回放](https://yqdiao.github.io/uav-evidence-or/map/joint-results.html) · [中文论文](manuscript/main.pdf)
+
+当多种部署的下界相近时，单独改进一处可能无法提高全局下界。新算法共享同一风情景的目标势与森林信息，按接收部署的驻地和机型重算架次与负载下界。协调器参考 CVaR 尾部风险、剩余时间和累计不足量的下降速度，决定常规定价轮数、分支节点数和局部接收范围。地图保留两种联合策略，并为 15 秒提供单独的预留调度选项。
+
+主试验采用四个新布点种子、随机和聚集两类布局。各布局共 100 个目标，沿用 30 个风情景。三种策略从相同的可行方案开始，各时限分别启动，重复三次，共 216 次。每个容器绑定一个不同的虚拟 CPU，宿主机物理资源仍然共享。表中为各次终点相对间隙的等权均值。
+
+|预算|累计不足量基线|联合固定|联合自适应|
+|---|---:|---:|---:|
+|15 秒|23.618%|23.563%|28.041%|
+|60 秒|21.773%|21.327%|21.340%|
+|120 秒|21.386%|21.018%|20.734%|
+
+120 秒联合自适应较基线缩小 0.652 个百分点，随机布局由 29.218% 降至 27.912%，聚集布局约为 13.556%。平均 Gap 仍高于 10%。短时频繁启动新部署会挤占现有航线的改进时间。另四个新种子的 72 次复验中，延后启动下一对部署后，15 秒平均间隙从 30.572% 降至 25.013%，同组联合固定为 26.427%。两批布局不同，不能直接比较两表的均值。
+
+[主试验与逐次配对](studio/joint/RESULTS.md) · [预算选择](studio/joint/POLICY.md) · [15 秒独立复验](studio/joint/hold/RESULTS.md) · [下界分项删除](studio/joint/DELETION.md) · [完整重跑方法](studio/joint/) · [地图日志核验](studio/joint/#地图求解记录)
+
+## 上一轮实验与累计不足量调度
 
 [地图试算](https://yqdiao.github.io/uav-evidence-or/?strategy=deficit&n=100&design=random&seed=19372189&budget=60&view=split) · [288 次求解的交互对照](https://yqdiao.github.io/uav-evidence-or/map/deficit-results.html) · [归档航线回放](https://yqdiao.github.io/uav-evidence-or/?strategy=deficit&n=100&budget=120&seed=19372189&design=random&replay=deficit&rep=1) · [方法和复现](studio/deficit/README.md) · [论文](manuscript/main.pdf)
 

@@ -447,40 +447,55 @@ function showReport(i,auto){
 }
 function buildFlight(c,r,j,w,bases){
  const {u,v}=w,dots=[],homes=r.z.map(i=>bases[i])
+ if(homes.length!==4||new Set(r.z).size!==4||!homes.every(Boolean)||r.plans[j]?.length!==4)throw Error('驻机与航线数量不符')
  const legs=r.plans[j].map((seq,k)=>{
+  const battery=60*(k<2?14.4:9.6)
+  let launch=0
+  if(seq.length&&seq[0]>=0)throw Error('缺少首架次标记')
   let t=0,trip=0,prev=homes[k],line=[{xy:prev,t}]
   const D=(k<2?225:324)-u*u-v*v
   function fly(x,home){
    const a=x[0]-prev[0],b=x[1]-prev[1],p=u*a+v*b
    t+=(Math.sqrt(p*p+D*(a*a+b*b))-p)/D;prev=x;line.push({xy:x,t,trip,home})
+   if(home){
+    if(t-launch>battery+1e-6)throw Error('航线超过单架次续航')
+    launch=t
+   }
   }
   for(const val of seq){
    if(val<0){if(trip)fly(homes[k],true);trip++}
-   const i=Math.abs(val)-1,xy=point(c.nodes[i]);fly(xy,false);dots[i]={xy,k,i,t,trip}
+   const i=Math.abs(val)-1
+   if(!Number.isInteger(val)||i<0||i>=c.n||dots[i])throw Error('巡检点编号无效或重复')
+   const xy=point(c.nodes[i]);fly(xy,false);dots[i]={xy,k,i,t,trip}
   }
   fly(homes[k],true);return line
  })
+ if(dots.filter(Boolean).length!==c.n)throw Error('巡检点覆盖不完整')
  const ends=legs.map(a=>a.at(-1).t),total=Math.max(...ends)
  const loss=(.015*ends.reduce((a,b)=>a+b,0)+.07*(total+dots.reduce((a,d)=>a+Math.max(0,d.t-120),0)/c.n))/60
- if(Math.abs(loss-r.loss[j])>1e-7||dots.length!==c.n)throw Error('回放损失与归档不一致')
+ if(!Number.isFinite(loss)||!Number.isFinite(r.loss[j])||Math.abs(loss-r.loss[j])>1e-7)throw Error('回放损失与归档不一致')
  return {legs,homes,dots,total}
 }
 // A result-page link refers to an archived, common-start run. Never substitute an online result.
 async function archiveRun(params,ticket){
- const codes={focus:'原竞争调度',deficit:'完整不足量调度',weak:'原路径下界',fixed:'固定共享范围',noD:'关闭缺口评分',keepPrice:'保留定价'}
+ if(c?.reserveStudy||$('strategy').value==='reserve'){
+  $('note').textContent='15 秒追加复验只提供在线试算，不读取主实验归档。';return
+ }
+ const joint=c?.jointStudy
+ const codes=joint?{joint:'联合共享 · 预算自适应',staticJ:'联合共享 · 固定深度与范围',deficit:'累计不足量'}:{focus:'原竞争调度',deficit:'完整不足量调度',weak:'原路径下界',fixed:'固定共享范围',noD:'关闭缺口评分',keepPrice:'保留定价'}
  const code=params.get('replay'),rep=+params.get('rep'),limit=+params.get('budget')
- if(!c?.deficit||!Object.hasOwn(codes,code)||![1,2].includes(rep)||![15,60,120].includes(limit)||$('risk').value!=='1'){
+ if(!(joint||c?.deficit)||!Object.hasOwn(codes,code)||!(joint?[1,2,3]:[1,2]).includes(rep)||![15,60,120].includes(limit)||$('risk').value!=='1'){
   $('note').textContent='归档参数不符。可从实验报告重新选择一条轨迹。';return
  }
  const untouched=()=>ticket===generation&&!running&&stage===1&&!required.length&&$('budget').value===String(limit)
  $('note').textContent='正在读取本次实验的 30 个情景方案…'
  try{
-  const response=await fetch('map/deficit-routes.json')
+  const response=await fetch(joint?'map/joint-routes.json?v=joint1':'map/deficit-routes.json')
   if(!response.ok)throw Error('未取得归档')
   const archive=await response.json()
   if(!untouched())return
   const a=archive.find(x=>x.sha===c.sha&&x.mode===code&&x.rep===rep&&x.limit===limit&&x.design===c.design&&x.seed===c.seed)
-  if(!a||a.plans.length!==30||a.z.length!==4||new Set(a.z).size!==4||!Number.isFinite(a.lb)||!Number.isFinite(a.ub)||a.lb>a.ub+1e-7)throw Error('记录不完整')
+  if(!a||a.plans.length!==30||a.loss.length!==30||a.z.length!==4||new Set(a.z).size!==4||a.z.some(i=>!Number.isInteger(i)||!data.bases[i])||!Number.isFinite(a.lb)||!Number.isFinite(a.ub)||a.lb>a.ub+1e-7)throw Error('记录不完整')
   data.winds.forEach((w,j)=>buildFlight(c,a,j,w,data.bases))
   const {mean,cvar}=decomposeRisk(a.loss,data.winds.map(w=>w.p))
   if(Math.abs(mean+.5*cvar-a.ub)>1e-7)throw Error('归档目标值错误')
@@ -491,33 +506,61 @@ async function archiveRun(params,ticket){
   enterFlight(false)
  }catch(e){if(untouched())$('note').textContent='未能核对这条归档记录。可返回实验报告，或在线重新求解。'}
 }
+const studyStrategies={
+ reserve:{name:'预留调度',option:'联合共享 · 15 秒预留调度',description:'限 15 秒。减缓后续部署的启动节奏，为现有部署预留搜索机会。',worker:'reserve'},
+ deficit:{name:'累计不足量',option:'累计不足量 · 自适应共享',description:'按竞争部署的下界缺口调整共享范围。',worker:'deficit_solver'},
+ joint:{name:'联合自适应',option:'联合共享 · 预算自适应',description:'按预算调整定价深度和共享范围。',worker:'joint_solver'},
+ staticJ:{name:'联合固定',option:'联合共享 · 固定深度与范围',description:'定价深度固定为 12，局部结构界最多选 16 个接收部署。',worker:'joint_solver'}
+}
+const studyMode=mode=>Object.hasOwn(studyStrategies,mode)
+const jointMode=mode=>mode==='reserve'||studyStrategies[mode]?.worker==='joint_solver'
+let budgetBeforeReserve=null
 function syncStrategy(){
  const large=+$('n').value===100
- const selected=$('strategy').value==='deficit'
- $('deficitOption').disabled=!large
- $('deficitOption').textContent=large?'累计不足量 · 自适应共享':'累计不足量 · 仅限 100 目标'
- $('strategyHint').hidden=!selected
- if(!selected)return
+ const selected=$('strategy').value
+ const reserve=large&&selected==='reserve'
+ const budget=$('budget')
+ if(reserve){
+  budgetBeforeReserve??=budget.value
+  budget.value='15'
+ }else if(budgetBeforeReserve!==null){
+  budget.value=budgetBeforeReserve
+  budgetBeforeReserve=null
+ }
+ for(const option of budget.options)option.disabled=reserve&&option.value!=='15'
+ $('budgetLabel').textContent=reserve?'固定 15 秒':'上限 120 秒'
+ for(const [k,config] of Object.entries(studyStrategies)){
+  $(k+'Option').disabled=!large
+  $(k+'Option').textContent=large?config.option:config.name+' · 仅限 100 目标'
+ }
+ $('strategyHint').hidden=!studyMode(selected)
+ if(!studyMode(selected))return
  if(!large){
   $('strategy').value='full'
-  $('strategyHint').textContent='累计不足量仅适用于 100 目标，已切回双池动态分配。'
+  $('strategyHint').textContent='所选实验策略仅适用于 100 目标，已切回双池动态分配。'
  }else{
-  $('strategyHint').textContent='实验模式 · 按竞争部署的下界缺口调整共享范围。可锁定基地，单次求解不续算。'
+  $('strategyHint').textContent='实验模式 · '+studyStrategies[selected].description+'可锁定基地，单次求解不续算。'
  }
+}
+function seedLabel(row){
+ for(const [key,label] of [['reserveStudy','15 秒追加复验'],['jointStudy','联合共享验证集'],['deficit','不足量验证集'],['audit','双池验证集'],['elite','双池开发集'],['portfolio','多部署独立'],['joint','新独立'],['held','独立']]){
+  if(row[key])return row.seed+' · '+label
+ }
+ return String(row.seed)
 }
 $('strategy').onchange=syncStrategy
 async function load(){
  syncStrategy()
  const oldSeed=$('seed').value
- const seeds=new Set(data.cases.filter(v=>v.n===+$('n').value).map(v=>v.seed))
- $('seed').replaceChildren(...Array.from(seeds,i=>new Option(i+ (data.cases.some(x=>x.seed===i&&x.deficit)?' · 不足量验证集':data.cases.some(x=>x.seed===i&&x.audit)?' · 双池验证集':data.cases.some(x=>x.seed===i&&x.elite)?' · 双池开发集':data.cases.some(x=>x.seed===i&&x.portfolio)?' · 多部署独立':data.cases.some(x=>x.seed===i&&x.joint)?' · 新独立':data.cases.some(x=>x.seed===i&&x.held)?' · 独立':' '),i)))
- if(seeds.has(+oldSeed))$('seed').value=oldSeed
+ const choices=data.cases.filter(v=>v.n===+$('n').value&&v.design===$('design').value)
+ $('seed').replaceChildren(...choices.map(v=>new Option(seedLabel(v),v.seed)))
+ if(choices.some(row=>row.seed===+oldSeed))$('seed').value=oldSeed
  const ticket=++generation;pool=[];prepare();$('note').textContent='正在核对部署档案…';$('sites').replaceChildren();$('deployment').replaceChildren();$('stats').replaceChildren();dots=null
  stop();elapsed=0
  c=data.cases.find(x=>x.n===+$('n').value&&x.design===$('design').value&&x.seed===+$('seed').value)
  dots=c.nodes.map(n=>({xy:point(n)}));r={z:[]};shortlist();schedule()
  try{
-  if(c.held){$('note').textContent=(c.elite?'开发集':'独立布点')+' · 可锁定基地或留空自动选址。';return}
+  if(c.held){$('note').textContent=(c.reserveStudy?'追加复验布点，仅在线试算':c.elite?'开发集':'独立布点')+' · 可锁定基地或留空自动选址。';return}
   const obj=await fetch('map/deployments/'+c.design+'_'+c.seed+'_'+c.n+'.json').then(res=>res.json())
   if(ticket!==generation||running||stage!==1)return
   if(obj.sha!==c.sha)throw Error('部署版本不匹配')
@@ -648,16 +691,17 @@ $('north').onclick=()=>{angle=0;schedule()}
 $('close').onclick=()=>{$('popup').hidden=true;selected=-1;$('point').value='';schedule()}
 document.onkeydown=e=>{if(e.key==='Escape'){$('close').click();panel.classList.remove('open')}}
 // Treat the additional experiment as optional so old map files still work offline.
-const newLayouts=fetch('map/deficit.json?v=deficit1').then(r=>r.json()).catch(()=>null)
-Promise.all(['cases','ground','buildings','photos','held','joint','portfolio','elite','audit'].map(k=>fetch('map/'+k+'.json').then(v=>v.json())).concat(newLayouts)).then(a=>{
+const extraStudies=[['deficit','deficit','deficit1'],['joint-layouts','jointStudy','joint1'],['reserve-layouts','reserveStudy','hold1']]
+const extraFiles=extraStudies.map(([file,,version])=>fetch('map/'+file+'.json?v='+version).then(r=>r.json()).catch(()=>null))
+Promise.all(['cases','ground','buildings','photos','held','joint','portfolio','elite','audit'].map(k=>fetch('map/'+k+'.json').then(v=>v.json())).concat(extraFiles)).then(a=>{
  ;[data,ground,blocks,images]=a
  data.cases.push(...a[4].cases,...a[5].cases,...a[6].cases,...a[7].cases,...a[8].cases)
- const extra=a[9]
- if(extra?.cases?.length&&['winds','bases'].every(k=>JSON.stringify(extra[k])===JSON.stringify(data[k]))){
-  data.cases.push(...extra.cases.map(x=>({...x,held:true,deficit:true})))
- }else{
-  console.warn('未载入不足量验证集，请检查文件与基础数据版本。')
- }
+ extraStudies.forEach(([file,tag],i)=>{
+  const extra=a[i+9]
+  if(extra?.cases?.length&&['winds','bases'].every(k=>JSON.stringify(extra[k])===JSON.stringify(data[k]))){
+   data.cases.push(...extra.cases.map(x=>({...x,held:true,[tag]:true})))
+  }else console.warn('未载入 '+file+' 验证集，请检查文件与基础数据版本。')
+ })
  land=[]
  const parts=ground.coast.slice()
  while(parts.length){
@@ -690,6 +734,10 @@ Promise.all(['cases','ground','buildings','photos','held','joint','portfolio','e
   const v=params.get(id)
   if(v&&Array.from($(id).options).some(o=>o.value===v))$(id).value=v
  }
+ if(!params.has('seed')&&jointMode($('strategy').value)&&$('n').value==='100'){
+  const row=data.cases.find(v=>$('strategy').value==='reserve'?v.reserveStudy:v.jointStudy)
+  if(row)$('seed').value=row.seed
+ }
  const unavailable=params.has('seed')&&!data.cases.some(x=>x.seed===+params.get('seed')&&x.n===+$('n').value&&x.design===$('design').value)
  $('point').onchange=e=>inspect(e.target.value===''?-1:+e.target.value)
  $('reset').onclick=reset;$('flat').onclick=()=>{pitch=pitch?0:.88;$('flat').textContent=pitch?'俯视':'倾斜';schedule()}
@@ -712,9 +760,19 @@ Promise.all(['cases','ground','buildings','photos','held','joint','portfolio','e
 // No archive or selected realization enters an online optimization problem.
 let parked=null,running=null,historyLog=[],input,finalLog,guard,priorRounds=[]
 function showDeficit(b){
- $('deficitExplain').hidden=$('deficitPanel').hidden=input.mode!=='deficit'
+ const joint=jointMode(input.mode)
+ $('jointExplain').hidden=$('jointMetrics').hidden=!joint
+ $('deficitExplain').hidden=$('deficitPanel').hidden=!studyMode(input.mode)
  if($('deficitPanel').hidden)return
  const fmt=v=>Number.isFinite(v)?v.toFixed(5):'—'
+ $('studyLink').href=input.mode==='reserve'?$('reserveProtocol').href:joint?'map/joint-results.html':'map/deficit-results.html'
+ $('studyLink').textContent=input.mode==='reserve'?'查看追加复验 ↗':'查看等时实验 ↗'
+ if(joint){
+  $('jointScope').textContent=input.pins.length?'条件':'全局'
+  $('jointLift').textContent=fmt(b?.jointLift)
+  $('jointGain').textContent=fmt(b?.jointGain)
+  for(const key of ['jointHits','priceDepth','lpCuts'])$(key).textContent=b?.[key]??'—'
+ }
  $('deficitTarget').textContent=fmt(b?.horizon)
  $('deficitValue').textContent=fmt(b?.deficit)
  $('deficitCount').textContent=b?.eligible!=null?b.eligible+' 个部署未达标。':''
@@ -764,11 +822,11 @@ function workMix(events){
 }
 function showSearch(m){
  const gap=m.ub==null?null:Math.max(0,1-m.lb/m.ub)
- const progress={...m,gap};delete progress.solution
+ const progress={...m,gap};delete progress.solution;delete progress.proof
  historyLog.push(progress)
  const baseList=z=>z?z.map(x=>'B'+(x+1)).join(' / '):'待认证'
  $('timerBar').max=m.budget;$('timerBar').value=Math.min(m.budget,m.elapsed)
- $('activity').textContent='本轮 '+m.elapsed.toFixed(1)+' / '+m.budget.toFixed(1)+' 秒 · 累计 '+m.usedTotal.toFixed(1)+' / 120 秒 · 可行驻机 '+m.feasible+' / '+m.all
+ $('activity').textContent='本轮 '+m.elapsed.toFixed(1)+' / '+m.budget.toFixed(1)+' 秒'+(input.keep?' · 累计 '+m.usedTotal.toFixed(1)+' / 120 秒':'')+' · 可行驻机 '+m.feasible+' / '+m.all
  const metric=(text,v)=>'<b>'+text+'<strong>'+v+'</strong></b>'
  $('values').innerHTML=metric(input.pins.length?'条件下界 LB':'下界 LB',m.lb.toFixed(4))+metric('上界 UB',m.ub?.toFixed(4)??'—')+metric('相对间隙',gap===null?'—':(gap*100).toFixed(2)+'%')
  const max=Math.max(.01,...historyLog.map(x=>x.ub??x.lb)),min=Math.min(...historyLog.map(x=>x.lb)),span=Math.max(.001,max-min)
@@ -789,7 +847,7 @@ function showSearch(m){
  $('gainReadout').textContent='本轮下界提升 '+(m.lb-historyLog[0].lb).toFixed(4)+'　/　上界下降 '+(first?(first.ub-m.ub).toFixed(4):'—')
  if($('workDetails').open||m.type==='done')$('assignment').innerHTML=workMix(historyLog)
  $('agents').innerHTML='<div>主问题　'+baseList(m.leader)+'</div><div>当前最佳　'+baseList(m.z)+'</div>'+m.states.map((s,i)=>'<div>智能体 '+(i+1)+'　'+(m.type==='done'?'已停止':names[s.kind]||'等待派发')+(s.o!=null&&s.kind!=='idle'&&m.type!=='done'?' · 风 '+(s.o+1)+' · '+s.depth+(s.kind==='branch'?' 节点上限':s.kind==='subset'?' 点':' 轮'):'')+'<small>已完成 '+s.count+'</small></div>').join('')
- $('message').textContent='已完成 '+m.complete+' 个部署的全部 30 个情景。'+(m.ub==null?'首个部署已核验 '+m.covered+' / 30。':(input.mode==='deficit'?'按下界不足量调整共享范围。':input.mode==='static'?'固定调度对照。':input.mode==='quota'?'常规角色按派发序号交替。':input.mode==='blind'?'按概率排序，关闭尾部优先。':'按尾部风险和界改善率派发任务。'))
+ $('message').textContent='已完成 '+m.complete+' 个部署的全部 30 个情景。'+(m.ub==null?'首个部署已核验 '+m.covered+' / 30。':(studyMode(input.mode)?studyStrategies[input.mode].description:input.mode==='static'?'固定调度对照。':input.mode==='quota'?'常规角色按派发序号交替。':input.mode==='blind'?'按概率排序，关闭尾部优先。':'按尾部风险和界改善率派发任务。'))
  if(m.z&&String(m.z)!==String(r?.z)){
   r={z:m.z}
   Array.from($('sites').children).forEach((b,i)=>{
@@ -798,7 +856,7 @@ function showSearch(m){
   schedule()
  }
  if(m.type!=='done')return
- finalLog={input,events:historyLog,result:m.solution,priorRounds}
+ finalLog={input,events:historyLog,result:m.solution,priorRounds,...(m.proof?{pricingProof:m.proof}:{})}
  $('downloadLog').hidden=false
  if(!m.solution){shutdown('本次时限内尚未取得全情景可行上界。');return}
  const v=m.solution
@@ -808,7 +866,7 @@ function showSearch(m){
  shutdown(gap<=1e-7?'上下界已在容差内闭合':'已取得可行解，仍有间隙。单机定价穷尽次数不代表全局最优。',more)
  choose(v)
  $('runSummary').hidden=false
- $('runSummary').textContent=(input.mode==='deficit'?'累计不足量 · '+m.bp.closed+' 轮达标':'在线 LBBD')+' · 累计 '+m.usedTotal.toFixed(2)+' 秒 · 本轮 '+m.bp.cutHits+' 批提升'+(input.pins.length?'条件':'全局')+'下界 · '+(gap<=1e-7?'界已闭合':'可行解，仍有间隙')
+ $('runSummary').textContent=(studyMode(input.mode)?studyStrategies[input.mode].name+' · '+m.bp.closed+' 轮达标':'在线 LBBD')+' · 累计 '+m.usedTotal.toFixed(2)+' 秒 · 本轮 '+m.bp.cutHits+' 批提升'+(input.pins.length?'条件':'全局')+'下界 · '+(gap<=1e-7?'界已闭合':'可行解，仍有间隙')
  $('monitor').hidden=true
  $('review').hidden=false
  enterFlight(true)
@@ -826,10 +884,10 @@ function startSolve(resume){
  if(running||!c)return
  generation++
  const mode=resume?input.mode:$('strategy').value
- if(mode==='deficit'&&(c.n!==100||resume))return
+ if(studyMode(mode)&&(c.n!==100||resume))return
  const available=resume?historyLog.at(-1)?.remaining:120
  if(!(available>=.5))return
- const seconds=Math.min(120,available,+$('budget').value)
+ const seconds=mode==='reserve'?15:Math.min(120,available,+$('budget').value)
  if(!resume){parked?.terminate();parked=null}
  if(resume){
   stop();stage=1;follow(-1);document.body.classList.add('planning');display('three')
@@ -840,7 +898,7 @@ function startSolve(resume){
  $('runSummary').hidden=true
  priorRounds=resume&&finalLog?[...priorRounds,{input:finalLog.input,events:historyLog}]:[]
  historyLog=[];finalLog=null
- input={mode,resume,keep:mode!=='deficit',sha:c.sha,nodes:c.nodes.map(point),bases:data.bases,winds:data.winds,pins:required.slice(),lam:+$('risk').value*.5,budget:seconds}
+ input={mode,logProof:jointMode(mode),resume,keep:!studyMode(mode),sha:c.sha,nodes:c.nodes.map(point),bases:data.bases,winds:data.winds,pins:required.slice(),lam:+$('risk').value*.5,budget:seconds}
  $('timerBar').value=0;$('note').textContent='彩色标记为搜索中已验证的最佳部署。';$('monitor').hidden=false;$('message').textContent='正在加载计算核心并筛选驻机方案…'
  showDeficit(null);$('monitor').scrollTop=0
  for(const k of ['memoryStats','gainReadout','assignment','bpStats','agents','values','activity','chart','stats'])$(k).replaceChildren()
@@ -848,8 +906,8 @@ function startSolve(resume){
  $('sites').querySelectorAll('button').forEach((b,i)=>{b.textContent='B'+(i+1);b.style.background='white';b.style.color='#183547'})
  r={z:[]};schedule();freeze(true)
  try{
-  const workerFile=mode==='deficit'?'deficit_solver':['quota','blind'].includes(mode)?'solver_audit':'solver'
-  const w=running=resume?parked:new Worker('map/'+workerFile+'.js?v=deficit1');parked=null
+  const workerFile=studyMode(mode)?studyStrategies[mode].worker:['quota','blind'].includes(mode)?'solver_audit':'solver'
+  const w=running=resume?parked:new Worker('map/'+workerFile+'.js?v='+(mode==='reserve'?'hold1':jointMode(mode)?'joint1':'deficit1'));parked=null
   w.onerror=e=>shutdown(e.message||'无法启动计算进程，请刷新后重试。')
   w.onmessage=({data:m})=>{
    if(w!==running)return
@@ -864,7 +922,7 @@ function startSolve(resume){
     showSearch(m)
    }catch(e){shutdown(e.message)}
   }
-  // Stop a stalled coordinator too. The worker leaves a 250 ms reserve.
+  // Stop a stalled coordinator too. The worker keeps a mode-specific return allowance.
   // Start counting only once the worker has loaded and begun execution.
   w.postMessage({problem:input})
  }catch(e){shutdown(e.message)}

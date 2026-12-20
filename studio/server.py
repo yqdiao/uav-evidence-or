@@ -40,11 +40,14 @@ files['/adaptive/results.csv']=('adaptive/results.csv','text/csv')
 files['/phase/map.json']=('phase/map.json','application/json')
 files['/phase/results.csv']=('phase/results.csv','text/csv')
 for name in ('index.html','map/view.js','map/style.css','map/buildings.json','map/ground.json','map/cases.json','map/photos.json',
+             'map/reserve.js','map/reserve-layouts.json',
+             'map/joint-layouts.json','map/joint-routes.json','map/joint_solver.js','map/joint-results.html',
              'map/deficit-routes.json','map/deficit.json','map/deficit_solver.js','map/deficit-results.html','map/held.json','map/joint.json','map/portfolio.json','map/elite.json','map/audit.json','map/solver_audit.js','map/highs.js'):
     files['/scene/'+name]=('../docs/'+name,{'json':'application/json','html':'text/html','css':'text/css','js':'text/javascript'}[name.split('.')[-1]])
 for item in (STATIC.parent/'docs/map/deployments').glob('*.json'):
     files['/scene/map/deployments/'+item.name]=('../docs/map/deployments/'+item.name,'application/json')
 files['/scene/map/solver.js']=('../docs/map/solver.js','text/javascript')
+files['/scene/map/joint.wasm']=('../docs/map/joint.wasm','application/wasm')
 files['/scene/map/deficit.wasm']=('../docs/map/deficit.wasm','application/wasm')
 files['/scene/map/kernel.wasm']=('../docs/map/kernel.wasm','application/wasm')
 files['/scene/map/highs.wasm']=('../docs/map/highs.wasm','application/wasm')
@@ -72,12 +75,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(evidence())
         if urlsplit(self.path).path=='/':return self.reply((STATIC/'index.html').read_bytes(),200,'text/html')
         if urlsplit(self.path).path=='/fleet':return self.reply((STATIC/'field.html').read_bytes(),200,'text/html')
-        if urlsplit(self.path).path=='/scene/':
+        # Accept both map entry URLs with strategy, replay and seed parameters.
+        if urlsplit(self.path).path in ('/scene/', '/scene/index.html'):
             return self.reply((STATIC.parent/'docs/index.html').read_bytes(),200,'text/html')
-        if urlsplit(self.path).path in ('/scene/map/view.js','/scene/map/style.css','/scene/map/solver.js','/scene/map/solver_audit.js',
-                                       '/scene/map/deficit.wasm','/scene/map/deficit.json','/scene/map/deficit_solver.js','/scene/map/deficit-results.html',
-                                       '/scene/map/kernel.wasm','/scene/map/highs.js','/scene/map/highs.wasm'):
-            name,mime=files[urlsplit(self.path).path]
+        # Resolve versioned map assets only through the explicit file registry.
+        asset = urlsplit(self.path).path
+        if asset.startswith('/scene/map/') and asset in files:
+            name,mime=files[asset]
+            if not (STATIC/name).is_file():
+                return self.reply({},404)
             return self.reply((STATIC/name).read_bytes(),200,mime)
         if self.path in files:
             name,mime=files[self.path]
