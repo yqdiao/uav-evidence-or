@@ -4,7 +4,7 @@ const root=__dirname+'/../docs/map/'
 const {winds,bases,cases}=require(root+'cases.json')
 ;(async()=>{
 const highs=await require(root+"highs.js")()
-const {matrix,verify,smallDuties,branch,master}=Function('engine',fs.readFileSync(root+'solver.js','utf8')+';lpEngine=engine;return {matrix,verify,smallDuties,branch,master}')(highs)
+const {matrix,verify,smallDuties,branch,master,separate}=Function('engine',fs.readFileSync(root+'solver.js','utf8')+';lpEngine=engine;return {matrix,verify,smallDuties,branch,master,separate}')(highs)
 const w=new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(root+'kernel.wasm')),{wasi_snapshot_preview1:{random_get(){return 0}}}).exports
 w._initialize?.()
 function brute(t,z,n){
@@ -32,6 +32,15 @@ assert(Math.abs(lp.objective-.17)<1e-8)
 const mix=Array.from({length:4},(_,k)=>[{k,path:[],time:0,fee:0},{k,path:[-1],time:2,fee:.03}]).flat()
 assert(Math.abs(master(mix,1).objective-.065)<1e-8)
 assert(Math.abs(master(mix,1,[2,2,2,2]).objective-.17)<1e-8)
+const triangle=[0,1,2,3].map(k=>({k,path:[],time:0,fee:0}))
+for(let i=0;i<3;i++){
+ triangle.push({k:i,path:[-1-i,1+(i+1)%3],time:0,fee:1},{k:i,path:[-1-i],time:0,fee:1})
+}
+const fractional=master(triangle,3),cuts=separate(triangle,fractional.values,3)
+assert.deepEqual(cuts,[[0,1,2]])
+const tightened=master(triangle,3,null,cuts)
+assert(Math.abs(fractional.objective-1.5)<1e-8&&Math.abs(tightened.objective-2)<1e-8)
+assert(tightened.charges[0][3]>0)
 let checked=0
 for(const c of cases.filter(c=>c.n===10))for(const o of [0,11,29]){
  const n=8,N=n+12,z=c.policies[0].z

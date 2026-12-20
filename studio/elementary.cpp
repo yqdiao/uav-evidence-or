@@ -21,6 +21,8 @@ struct Price{
  vector<unsigned char> used;
  int seen=0;
  double best=0,live=1e60;
+ const double *triples=nullptr;
+ int cutCount=0;
  double arc(int i,int j)const{return t[i*(n+1)+j];}
  struct Step{double bound,cost,arrival,spent;int target;};
  double suffix(int prev,int i)const{
@@ -37,6 +39,13 @@ struct Price{
        if(s+arc(i,n)>B+1e-9)continue;
        double arr=time+leg;
        double c=cost+a*leg+q*max(0.,arr-2)-dual[i];
+       // Charge each triple once on entering its second distinct member.
+       // The suffix bound safely omits all nonnegative future charges.
+       for(int b=0;b<cutCount;b++){
+        auto v=triples+4*b;
+        if(v[0]==i||v[1]==i||v[2]==i)
+         if(used[int(v[0])]+used[int(v[1])]+used[int(v[2])]==1)c+=v[3];
+       }
        // Memoized suffix ignores capacity. Further lateness is nonnegative.
        double low=c+suffix(last,i);
        if(low<best-1e-10)options.push_back({low,c,arr,s,reset||last==n?-i-1:i+1});
@@ -77,6 +86,9 @@ struct Price{
 }
 extern "C" int price(int n,int budget,const double *t,const double *dual,const unsigned char *allowed,double B,double a,int *out,double *ret){
  Price p{n,budget,t,dual,allowed,B,a,.07/n,vector<SuffixCost>(n),{},{},vector<unsigned char>(n)};
+#ifdef WEB_ORACLE_ONLY
+ p.triples=tripleData;p.cutCount=tripleCount;
+#endif
  p.build();p.expand(n,0,0,0);
  copy(p.choice.begin(),p.choice.end(),out);
  ret[0]=p.best;ret[1]=min(p.live,p.best)-1e-9;ret[2]=p.seen;

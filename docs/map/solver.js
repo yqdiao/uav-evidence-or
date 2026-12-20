@@ -102,7 +102,93 @@ async function loadMaster(){
   lpEngine=await Module({locateFile:f=>new URL(f,self.location.href).href})
  }
 }
-function master(pool,n,rt){
+// Three-target subset rows. Look for fractional triangles by pair overlap.
+// Each pair's LP mass is counted once; columns covering all three need
+// a correction of two. Only the final exact violation triggers separation.
+function separate(cols,values,n){
+ const pairs=new Float64Array(n*n),frac=[]
+ for(let j=0;j<cols.length;j++)if(values[j]>1e-7&&values[j]<1-1e-7){
+  const ids=cols[j].path.map(v=>Math.abs(v)-1)
+  frac.push([new Set(ids),values[j]])
+  for(const a of ids)for(const b of ids)if(a!==b)pairs[a*n+b]+=values[j]
+ }
+ const cuts=[]
+ for(let a=0;a<n&&cuts.length<4;a++)for(let b=a+1;b<n&&cuts.length<4;b++){
+  const ab=pairs[a*n+b]
+  if(ab<1e-7)continue
+  for(let c=b+1;c<n&&cuts.length<4;c++){
+   let lhs=ab+pairs[a*n+c]+pairs[b*n+c]
+   if(lhs<=1.000001)continue
+   for(const [ids,v] of frac)if(ids.has(a)&&ids.has(b)&&ids.has(c))lhs-=2*v
+   if(lhs>1.000001)cuts.push([a,b,c])
+  }
+ }
+ return cuts
+}
+// Bounded bidirectional elementary pricing: join disjoint forward and
+// backward labels, then rescore the exact single-sortie reduced cost.
+// These columns enrich the LP only. A beam minimum is never a bound.
+function joinLabels(d,n,h,k,mask,u,beta,charges){
+ const N=n+12,A=.015+beta,q=.07/n,B=limits[k]
+ const extend=(front,reverse)=>{
+  const next=[]
+  for(const x of front)for(let i=0;i<n;i++){
+   if(!mask[k*n+i]||x.path.includes(i))continue
+   const length=x.length+(reverse?d[i*N+x.end]:d[x.end*N+i])
+   if(length+(reverse?d[h*N+i]:d[i*N+h])>B+1e-9)continue
+   next.push({end:i,path:x.path.concat(i),length,cost:x.cost-u[i]})
+  }
+  next.sort((a,b)=>a.cost+A*a.length-b.cost-A*b.length)
+  return next.slice(0,10)
+ }
+ let f=[{end:h,path:[],length:0,cost:0}],b=f
+ const left=[],right=[]
+ for(let i=0;i<6;i++){f=extend(f,false);b=extend(b,true);left.push(...f);right.push(...b)}
+ let low=-1e-8,ans=null
+ for(const a of left)for(const z of right){
+  const dur=a.length+d[a.end*N+z.end]+z.length
+  let cost=dur*A+a.cost+z.cost
+  if(dur>B+1e-9||cost>=low||a.path.some(i=>z.path.includes(i)))continue
+  const path=a.path.concat(z.path.slice().reverse())
+  let last=h,time=0
+  for(const i of path){time+=d[last*N+i];cost+=q*Math.max(0,time-2);last=i}
+  for(const [i,j,l,g] of charges)if(+path.includes(i)+path.includes(j)+path.includes(l)>=2)cost+=g
+  if(cost<low){low=cost;ans=path.map((i,j)=>j?i+1:-1-i)}
+ }
+ return ans
+}
+// Keep one whole duty from a different deployment. Remove its targets
+// from the recipient, then reinsert displaced tasks with battery splits.
+function crossDuty(t,z,n,base,donor,serial){
+ const N=n+12,k=serial%4,ids=a=>a.map(v=>Math.abs(v)-1)
+ const take=ids(donor[k]),seen=new Set(take)
+ if(!take.length)return null
+ const orders=base.map((a,j)=>j===k?take:ids(a).filter(i=>!seen.has(i)))
+ const left=ids(base[k]).filter(i=>!seen.has(i))
+ for(const i of left){
+  let val=Infinity,at=-1,pos=-1
+  for(let j=0;j<4;j++){
+   const a=orders[j],d=t[j>>1],h=n+z[j]
+   if(d[h*N+i]+d[i*N+h]>limits[j]+1e-9)continue
+   for(let r=0;r<=a.length;r++){
+    const l=a[r-1]??h,b=a[r]??h,v=d[l*N+i]+d[i*N+b]-d[l*N+b]
+    if(v<val){at=j;pos=r;val=v}
+   }
+  }
+  if(at<0)return null
+  orders[at].splice(pos,0,i)
+ }
+ const trial=orders.map((a,j)=>{
+  const h=n+z[j],d=t[j>>1];let prev=h,spent=0
+  return a.map(i=>{
+   if(spent+d[prev*N+i]+d[i*N+h]>limits[j]+1e-9){prev=h;spent=0}
+   const v=prev===h?-1-i:i+1;spent+=d[prev*N+i];prev=i;return v
+  })
+ })
+ return Number.isFinite(verify(t,z,trial,n))?trial:null
+}
+function master(pool,n,rt,triples=[]){
+ const extra=triples.map(()=>[]),values=[]
  const rows=Array.from({length:n+8+(rt?n:0)},()=>[])
  const obj=['0.07 T']
  pool.forEach(({k,path,time,fee},j)=>{
@@ -113,11 +199,15 @@ function master(pool,n,rt){
    const i=Math.abs(v)-1
    rows[n+8+i].push(rt[k*n+i]+' '+name)
   }
+  if(triples.length){
+   const cover=new Set(path.map(v=>Math.abs(v)-1))
+   triples.forEach(([a,b,c],i)=>{if(+cover.has(a)+cover.has(b)+cover.has(c)>=2)extra[i].push(name)})
+  }
   rows[n+k].push(name)
   if(time)rows[n+4+k].push(time+' '+name)
  })
  const text=['Minimize',' obj: '+obj.join(' + '),'Subject To',...rows.map((r,i)=>
-  ' r'+i+': '+(i<n+4?r.join(' + ')+' = 1':(r.length?r.join(' + '):'0 T')+' - T <= 0')),'End'].join('\n')
+  ' r'+i+': '+(i<n+4?r.join(' + ')+' = 1':(r.length?r.join(' + '):'0 T')+' - T <= 0')),...extra.map((v,i)=>' s'+i+': '+v.join(' + ')+' <= 1'),'End'].join('\n')
  return lpEngine.withModel({format:'lp',data:text},model=>{
   model.options.set({output_flag:false,solver:'simplex',primal_feasibility_tolerance:1e-9,dual_feasibility_tolerance:1e-9})
   model.run()
@@ -128,11 +218,15 @@ function master(pool,n,rt){
   for(let i=n+4;i<rows.length;i++)check(rowValue[i]<=1e-6)
   pool.forEach(({k,path},j)=>{
    const v=colValue[model.getColByName('x'+j)]
-   check(Number.isFinite(v)&&v>=-1e-6)
+   values.push(v);check(Number.isFinite(v)&&v>=-1e-6)
    for(const a of path)x[k*n+Math.abs(a)-1]+=v
   })
   const beta=rowDual.slice(n+4,rows.length).map(v=>Math.max(0,-v)),scale=Math.max(1,sum(beta)/.07)
-  return {x,dual:rowDual.slice(0,n),beta:beta.slice(0,4).map(v=>v/scale),gamma:beta.slice(4).map(v=>v/scale),objective:model.getObjectiveValue()}
+  const charges=triples.map((a,i)=>{
+   check(rowValue[rows.length+i]<=1.000001)
+   return [...a,Math.max(0,-rowDual[rows.length+i])]
+  })
+  return {values,charges,x,dual:rowDual.slice(0,n),beta:beta.slice(0,4).map(v=>v/scale),gamma:beta.slice(4).map(v=>v/scale),objective:model.getObjectiveValue()}
  })
 }
 // Exact small-instance fallback. Equivalent to the desktop complete duty
@@ -186,7 +280,8 @@ function smallDuties(t,z,n,can){
 }
 // Best-bound assignment branching. Each node inherits its parent's
 // certified bound including when a label budget expires.
-function branch(w,t,z,n,depth,plan,initial,saved,strong=true,pathBound=true){
+function branch(w,t,z,n,depth,plan,initial,saved,strong=true,pathBound=true,mode="full"){
+ let srcRows=0,joinCalls=0,joinCols=0,ngDeep=0
  const N=n+12,pool=[],keys=new Set(),can=new Uint8Array(4*n)
  let ub=verify(t,z,plan,n),routes=plan,closed=Infinity,nodes=0,prices=0,exact=0,labels=0,splits=0
  function add(k,path){
@@ -231,18 +326,31 @@ function branch(w,t,z,n,depth,plan,initial,saved,strong=true,pathBound=true){
   let x
   for(let r=0;r<(n<=20?8:3);r++){
    const cols=pool.filter(c=>c.path.every(v=>can[c.k*n+Math.abs(v)-1]))
-   const lp=master(cols,n,rt);lps++;x=lp.x
+   let lp=master(cols,n,rt);lps++
+   if(mode!=='noSRC'){
+    const cuts=separate(cols,lp.values,n)
+    if(cuts.length){lp=master(cols,n,rt,cuts);lps++;srcRows+=cuts.length}
+   }
+   x=lp.x
    const warm=!r&&initial,dual=warm?initial.slice(0,n):lp.dual
-   let value=sum(dual),changed=false
+   const charges=warm?[]:lp.charges
+   new Float64Array(w.memory.buffer,w.triplesWeb(charges.length),4*charges.length).set(charges.flat())
+   let value=sum(dual)-sum(charges.map(a=>a[3])),changed=false
    for(let k=0;k<4;k++){
     const shifted=rt&&!warm?dual.map((v,i)=>v-lp.gamma[i]*rt[k*n+i]):dual
     new Float64Array(w.memory.buffer,w.multipliers(),n).set(shifted)
     new Uint8Array(w.memory.buffer,w.maskWeb(),n).set(can.subarray(k*n,k*n+n))
+    if(mode!=='noJoin'&&r===1){
+     joinCalls++
+     const joined=joinLabels(t[k>>1],n,n+z[k],k,can,shifted,lp.beta[k],charges)
+     if(joined&&add(k,joined)){changed=true;joinCols++}
+    }
     exact+=w.elementaryWeb(n,k,n<=20?8000:1200,warm?initial[n+k]:lp.beta[k]);prices++
     const [,lo,count]=new Float64Array(w.memory.buffer,w.statsWeb(),3)
     const strengthen=!saved&&r===0&&nodes===1
     if(strengthen)ng++
-    value+=strengthen?Math.max(lo,(pathBound?w.memoryWeb:w.ngWeb)(n,k,warm?initial[n+k]:lp.beta[k])-1e-8):lo
+    value+=strengthen?Math.max(lo,(pathBound?w.memoryWeb:w.ngWeb)(n,k,warm?initial[n+k]:lp.beta[k],+(mode!=="fixedNG"))-1e-8):lo
+    if(strengthen&&pathBound&&new Float64Array(w.memory.buffer,w.statsWeb(),3)[0]>4)ngDeep++
     labels+=count
     if(add(k,Array.from(new Int32Array(w.memory.buffer,w.routes(),n)).filter(Boolean)))changed=true
    }
@@ -266,7 +374,7 @@ function branch(w,t,z,n,depth,plan,initial,saved,strong=true,pathBound=true){
  const bound=Math.min(ub,closed,...queue.map(x=>x.bound))
  const small=n<=11?smallDuties(t,z,n,can):null
  if(small)check(bound<=small.bound+1e-7,'分支界高于精确补救值')
- return {ineq:strong?n*lps:0,bound,routes,nodes,exact,prices,labels,splits,columns:pool.length-oldCols,ng,lps,resumes:+!!saved,state:{queue,pool,closed,done:!!small||!queue.length||ub-bound<=1e-7},...small}
+ return {srcRows,joinCalls,joinCols,ngDeep,ineq:strong?n*lps:0,bound,routes,nodes,exact,prices,labels,splits,columns:pool.length-oldCols,ng,lps,resumes:+!!saved,state:{queue,pool,closed,done:!!small||!queue.length||ub-bound<=1e-7},...small}
 }
 
 let job
@@ -293,7 +401,7 @@ async function initAgent({problem,module}){
    const size=task.layouts.length/4,base=w.forestWeb(n,size),ptr=problem.mode==="noPath"?base:w.pairedWeb(n,size,100)
    return {bounds:new Float64Array(w.memory.buffer,ptr,size).slice()}
   }
-  if(kind==='branch'){await loadMaster();return branch(w,t,z,n,depth,plan,dual,task.state,problem.mode!=="noLP",problem.mode!=="noBattery")}
+  if(kind==='branch'){await loadMaster();return branch(w,t,z,n,depth,plan,dual,task.state,problem.mode!=="noLP",problem.mode!=="noBattery",problem.mode)}
   if(kind==='price'){
    if(dual)floats('multipliers',n+4).set(dual)
    const val=(problem.mode==="noBattery"?w.priceWeb:w.batteryWeb)(n,depth,+!!dual)
@@ -326,7 +434,7 @@ async function coordinate(problem){
  const median=(nn[(n-1)>>1]+nn[n>>1])/2,dense=median<75,dynamic=problem.mode!=='static'
  const wide=n>=12&&problem.mode!=='eight'&&problem.mode!=='noSubset'
  const baseWidth=problem.mode==='eight'?8:10
- const bp={ineq:0,parallel:0,battery:0,paired:0,joint:0,recycled:0,p8:0,p10:0,p12:0,p14:0,ng:0,subsets:0,lps:0,resumes:0,nodes:0,exact:0,prices:0,labels:0,splits:0,columns:0,trees:0},trees=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]),savedTrees=new Map(),cache=new Map()
+ const bp={srcRows:0,joinCalls:0,joinCols:0,ngDeep:0,crosses:0,eliteSize:0,ineq:0,parallel:0,battery:0,paired:0,joint:0,recycled:0,p8:0,p10:0,p12:0,p14:0,ng:0,subsets:0,lps:0,resumes:0,nodes:0,exact:0,prices:0,labels:0,splits:0,columns:0,trees:0},trees=Array.from(p.keys()).sort((a,b)=>p[b]-p[a]),savedTrees=new Map(),cache=new Map()
  const states=[],warm=new Map(),pending=new Set(),attempts=new Map(),gains=[0,0],lastRole=[0,0]
  const mats=winds.map(w=>matrix(problem,w))
  const {rows,all}=screen(mats,n,pins,p,lam)
@@ -357,11 +465,16 @@ async function coordinate(problem){
   check(Number.isFinite(lb)&&lb<=ub+1e-7,'上下界顺序异常，停止认证')
  }
  lower()
+ let firstFeasible=null,area=0,stamp=0,prevGap=1
  function update(force=false,type='step'){
   const now=performance.now()
   if(!force&&now-prev<140)return
   prev=now
-  postMessage({type,elapsed:(now-start)/1000,lb,ub:Number.isFinite(ub)?ub:null,z:best?.z,leader:leader.z,
+  const seconds=Math.min(budget,(now-start)/1000)
+  area+=prevGap*(seconds-stamp);stamp=seconds
+  if(Number.isFinite(ub)&&firstFeasible===null)firstFeasible=seconds
+  prevGap=Number.isFinite(ub)?Math.max(0,1-lb/ub):1
+  postMessage({type,firstFeasible,area,elapsed:(now-start)/1000,lb,ub:Number.isFinite(ub)?ub:null,z:best?.z,leader:leader.z,
    all,feasible:rows.length,cuts,complete,covered,dispatch,states,gains,bp,median,solution:type==='done'&&best?
    {z:best.z,plans:best.plans,loss:best.loss,ub,lb}:null})
  }
@@ -374,7 +487,7 @@ async function coordinate(problem){
  }
  timer=setTimeout(finish,Math.max(0,deadline-performance.now()))
  update(true)
- const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=portfolio1')).arrayBuffer())
+ const module=await WebAssembly.compile(await (await fetch('kernel.wasm?v=elite1')).arrayBuffer())
  if(done)return
  const layouts=Int32Array.from(rows.flatMap(a=>a.z))
  const projected=problem.mode==='noSubset'?[]:Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
@@ -414,6 +527,7 @@ async function coordinate(problem){
   row.queue=Array.from(p.keys()).sort((a,b)=>p[b]-p[a])
   return row
  }
+ const elite=[]
  const multi=problem.mode!=='single',flow=[0,0]
  let building=best?null:begin(),second=null,turn=0
  function account(t,oldLB,oldUB){
@@ -541,6 +655,11 @@ async function coordinate(problem){
       dual:role?(warm.get(key)||cache.get(o)):null,plan:role?null:row.plans[o],serial:o+100*visits}
    }
   }
+  if(!role&&chosen&&elite.length>1&&chosen.visits%3===1){
+   const donor=elite[1+Math.floor(chosen.visits/3)%(elite.length-1)]
+   const trial=crossDuty(mats[chosen.o],row.z,n,chosen.plan,donor.plans[chosen.o],chosen.o+chosen.visits)
+   if(trial){chosen.plan=trial;bp.crosses++}
+  }
   return chosen
  }
  function accept(t,res){
@@ -599,6 +718,13 @@ async function coordinate(problem){
     if(row===building){complete++;building=second;second=null}
     else if(row===second){complete++;second=null}
     const value=risk(row.loss,p,lam)
+    if(problem.mode!=='noElite'){
+     row.eliteCost=value
+     if(!elite.includes(row))elite.push(row)
+     elite.sort((a,b)=>a.eliteCost-b.eliteCost)
+     if(elite.length>6)elite.pop()
+     bp.eliteSize=elite.length
+    }
     if(value<ub){best=row;ub=value}
    }
   }
@@ -624,7 +750,7 @@ async function coordinate(problem){
  }
  function abort(e){if(!done){done=true;clearTimeout(timer);workers.forEach(w=>w.terminate());fail(e)}}
  for(let i=0;i<3;i++){
-  const w=new Worker('solver.js?v=portfolio1')
+  const w=new Worker('solver.js?v=elite1')
   workers.push(w);states.push({kind:'init',count:0})
   w.onerror=abort
   w.onmessage=({data})=>{

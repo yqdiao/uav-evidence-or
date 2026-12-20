@@ -30,6 +30,9 @@ void operator delete(void* p) noexcept{free(p);}
 void operator delete(void* p,size_t) noexcept{free(p);}
 namespace std { inline namespace __1 { void __libcpp_verbose_abort(const char*, ...){__builtin_trap();} } }
 #define WEB_ORACLE_ONLY
+static int tripleCount;
+static double tripleData[16];
+extern "C" double* triplesWeb(int count){tripleCount=count;return tripleData;}
 #include "elementary.cpp"
 #include "web_tree.h"
 static unsigned char allowed[100];
@@ -97,7 +100,7 @@ extern "C" double jointWeb(int n,int seed){
 extern "C" double batteryWeb(int n,int rounds,int warm){
  return optimizeImpl(true,n,4,12,homes,allTimes,rounds,dual,coef,warm);
 }
-extern "C" double memoryWeb(int n,int k,double beta){
+extern "C" double memoryWeb(int n,int k,double beta,int adaptive){
  int order[101];
  // Reachability and forced returns are valid also for the ng relaxation.
  const int N=n+1;
@@ -108,5 +111,15 @@ extern "C" double memoryWeb(int n,int k,double beta){
      localTimes[i*N+j]=via;
  }
  for(int i=0;i<n;i++)if(!allowed[i])dual[i]=min(dual[i],-.14/n);
- return ng(n,4,n-1,localTimes,dual,.015+beta,order);
+ double v=ng(n,4,n-1,localTimes,dual,.015+beta,order);
+ result[0]=4;
+ if(adaptive&&v< -1e-7){
+  bool seen[100]={};int repeats=0;
+  for(int i=1;i<=order[0];i++){int j=order[i];repeats+=seen[j];seen[j]=true;}
+  if(repeats){
+   int width=repeats>=4?6:5;result[0]=width;
+   v=max(v,ng(n,width,n-1,localTimes,dual,.015+beta,order));
+  }
+ }
+ return v;
 }
